@@ -16,6 +16,13 @@ public class SampleModule : IModule
 
     public string DisplayName => "Sample Module";
 
+    public DataWindowDescriptor DataWindow { get; } = new(
+        DisplayName: "Sample",
+        SingleInstance: true,
+        Modes: new[] { new ModeDefinition("View", IsViewable: true, IsEditable: false) },
+        Group: "editors",
+        SortOrder: 99);
+
     public void Initialize()
     {
         Trace.TraceInformation("SampleModule initialized.");
