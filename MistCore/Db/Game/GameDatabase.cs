@@ -5,10 +5,11 @@ using Microsoft.Data.Sqlite;
 namespace MistCore.Db.Game;
 
 /// <summary>
-/// SQLite-backed game database working copy. This is the
-/// db the app opens and edits. It is created from the pristine game data
-/// (compact.sqlite3, built from sql_base) which the app itself never edits -
-/// that creation pipeline is PRD-002 scope. Unlike
+/// SQLite-backed game database (Mist_game_data\db\mist_compact.sqlite3).
+/// This is the app's own game db, opened and edited directly. It is built
+/// from sql_base, which is dumped from the raw client db
+/// (game\db\compact.sqlite3) - the client db itself is never edited by the
+/// app. The dump/build pipeline is PRD-002 scope. Unlike
 /// <see cref="App.AppDatabase"/>, this file may not exist on disk.
 /// <see cref="Open"/> never throws when the file is absent - it simply
 /// leaves <see cref="IsOpen"/> false so the shell can show a "no game db"
@@ -20,7 +21,7 @@ public sealed class GameDatabase : IDatabase, IDisposable
     private bool _disposed;
 
     /// <summary>
-    /// Absolute path to the working copy db file (name decided by boot wiring).
+    /// Absolute path to the game db file (mist_compact.sqlite3 by convention).
     /// </summary>
     public string FilePath { get; }
 
@@ -41,7 +42,7 @@ public sealed class GameDatabase : IDatabase, IDisposable
     /// Create a GameDatabase instance targeting the given file path.
     /// Call <see cref="Open"/> to attempt opening (tolerates missing file).
     /// </summary>
-    /// <param name="filePath">Full path to the working copy db file.</param>
+    /// <param name="filePath">Full path to the game db file.</param>
     public GameDatabase(string filePath)
     {
         if (string.IsNullOrWhiteSpace(filePath))
