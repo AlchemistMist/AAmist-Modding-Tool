@@ -2,6 +2,18 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Mist Modding Tool" Width="1200" Height="800">
-    <!-- T-001 placeholder. T-007 adds the menu bar built from ToolCatalog. -->
-    <Grid />
+    <DockPanel>
+        <!-- Menu bar - built from ToolCatalog in code-behind -->
+        <Menu x:Name="MainMenu" DockPanel.Dock="Top" />
+
+        <!-- Status bar with game-db status -->
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" />
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- Main content area - empty until feature modules land -->
+        <Grid />
+    </DockPanel>
 </Window>
