@@ -1,10 +1,27 @@
 <Window x:Class="MistApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:avalonDock="https://github.com/Dirkster99/AvalonDock"
+        xmlns:avalonDockLayout="clr-namespace:AvalonDock.Layout;assembly=AvalonDock"
+        xmlns:avalonDockThemes="clr-namespace:AvalonDock.Themes;assembly=AvalonDock.Themes.VS2013"
         Title="Mist Modding Tool" Width="1200" Height="800">
     <DockPanel>
         <!-- Menu bar - built from ToolCatalog in code-behind -->
         <Menu x:Name="MainMenu" DockPanel.Dock="Top" />
+
+        <!-- Module bar (PRD-003 D-03b) - data window launchers.
+             Generated from ModuleRegistry modules with non-null DataWindow
+             descriptor. Empty bar stays Collapsed. -->
+        <Border x:Name="ModuleBar"
+                DockPanel.Dock="Top"
+                Background="{DynamicResource Theme.PanelBackground}"
+                BorderBrush="{DynamicResource Theme.BorderSubtle}"
+                BorderThickness="0,0,0,1"
+                Padding="4,2"
+                Visibility="Collapsed"
+                AutomationProperties.AutomationId="ModuleBar">
+            <StackPanel x:Name="ModuleBarPanel" Orientation="Horizontal" />
+        </Border>
 
         <!-- Status bar with game-db status -->
         <StatusBar DockPanel.Dock="Bottom">
@@ -13,7 +30,50 @@
             </StatusBarItem>
         </StatusBar>
 
-        <!-- Main content area - empty until feature modules land -->
-        <Grid />
+        <!-- AvalonDock DockingManager -->
+        <avalonDock:DockingManager x:Name="DockManager">
+            <avalonDock:DockingManager.Theme>
+                <avalonDockThemes:Vs2013DarkTheme />
+            </avalonDock:DockingManager.Theme>
+            <!-- UIA accessibility: AvalonDock tab headers default to showing
+                 the LayoutDocument type name. This template uses Title so
+                 screen readers and automation tools see the tab name. -->
+            <avalonDock:DockingManager.DocumentHeaderTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Title}"
+                               AutomationProperties.Name="{Binding Title}" />
+                </DataTemplate>
+            </avalonDock:DockingManager.DocumentHeaderTemplate>
+            <avalonDockLayout:LayoutRoot>
+                <avalonDockLayout:LayoutPanel Orientation="Horizontal">
+                    <avalonDockLayout:LayoutDocumentPaneGroup>
+                        <avalonDockLayout:LayoutDocumentPane>
+                            <avalonDockLayout:LayoutDocument x:Name="WelcomeDocument"
+                                                            Title="Welcome"
+                                                            CanClose="False"
+                                                            IsSelected="True"
+                                                            ContentId="WelcomeDoc"
+                                                            AutomationProperties.Name="Welcome">
+                                <Grid Background="{DynamicResource Theme.BackgroundDeep}"
+                                      AutomationProperties.Name="Welcome">
+                                    <StackPanel VerticalAlignment="Center"
+                                                HorizontalAlignment="Center">
+                                        <TextBlock Text="Mist Modding Tool"
+                                                   FontSize="16" FontWeight="Light"
+                                                   Foreground="{DynamicResource Theme.TextMuted}"
+                                                   HorizontalAlignment="Center" />
+                                        <TextBlock Text="v2"
+                                                   FontSize="12"
+                                                   Foreground="{DynamicResource Theme.TextFaint}"
+                                                   HorizontalAlignment="Center"
+                                                   Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                            </avalonDockLayout:LayoutDocument>
+                        </avalonDockLayout:LayoutDocumentPane>
+                    </avalonDockLayout:LayoutDocumentPaneGroup>
+                </avalonDockLayout:LayoutPanel>
+            </avalonDockLayout:LayoutRoot>
+        </avalonDock:DockingManager>
     </DockPanel>
 </Window>
