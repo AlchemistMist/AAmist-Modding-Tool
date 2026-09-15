@@ -8,6 +8,7 @@ using MistCore.Db;
 using MistCore.Db.App;
 using MistCore.Db.Game;
 using MistCore.Tools;
+using MistCore.Tools.GameDb;
 using MistModules.Contracts;
 
 namespace MistApp;
@@ -88,6 +89,14 @@ public partial class App : Application
         var catalog = new ToolCatalog();
         catalog.Register(new HelloTool());
 
+        var gameDbPaths = new GameDbPaths(
+            BootPaths.SourceClientDb,
+            BootPaths.SqlBaseDir,
+            BootPaths.SqlUpdateDir,
+            BootPaths.GameDatabase);
+        catalog.Register(new DumpSqlBaseTool(gameDbPaths, BootPaths.LogsDir));
+        catalog.Register(new BuildMistCompactTool(gameDbPaths, BootPaths.LogsDir, gameDb, router));
+
         // 6. Create ModuleRegistry, register modules
         var modules = new ModuleRegistry();
         modules.Register(new MistModules.Sample.SampleModule());
@@ -99,8 +108,8 @@ public partial class App : Application
             Trace.TraceWarning($"Module '{moduleId}' failed to initialize: {error.Message}");
         }
 
-        // 8-9. Build MainWindow from catalog and show
-        var mainWindow = new MainWindow(catalog, gameDb);
+        // 8-9. Build MainWindow from catalog, router, and show
+        var mainWindow = new MainWindow(catalog, gameDb, router);
         mainWindow.Show();
 
         // Stash references for OnExit cleanup

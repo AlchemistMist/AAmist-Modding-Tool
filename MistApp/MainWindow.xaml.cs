@@ -5,20 +5,25 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using MistCore.Db.Game;
 using MistCore.Tools;
+using MistModules.Contracts;
 
 namespace MistApp;
 
 public partial class MainWindow : Window
 {
     private readonly ToolCatalog _catalog;
+    private readonly GameDatabase _gameDb;
 
-    public MainWindow(ToolCatalog catalog, GameDatabase gameDb)
+    public MainWindow(ToolCatalog catalog, GameDatabase gameDb, Router router)
     {
         InitializeComponent();
 
         _catalog = catalog;
+        _gameDb = gameDb;
         BuildMenu();
         UpdateStatus(gameDb);
+
+        router.Handle<GameDbChanged>(_ => Dispatcher.Invoke(() => UpdateStatus(_gameDb)));
     }
 
     /// <summary>
@@ -80,6 +85,7 @@ public partial class MainWindow : Window
         if (gameDb.IsOpen)
         {
             StatusText.Text = "Game database loaded.";
+            StatusText.ClearValue(ForegroundProperty);
         }
         else
         {
