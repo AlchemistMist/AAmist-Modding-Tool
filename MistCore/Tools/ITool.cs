@@ -30,4 +30,16 @@ public interface ITool
         string buttonId,
         IReadOnlyDictionary<string, string> values,
         IProgress<string> log);
+
+    /// <summary>
+    /// Called by the shell before dispatching <see cref="OnButtonAsync"/>.
+    /// Return null to proceed, or a question string the shell shows as a
+    /// Yes/No dialog before dispatch. Answering No cancels the action.
+    /// This keeps confirmation logic in the tool (WPF-free) while letting
+    /// the shell own the UI.
+    /// </summary>
+    /// <param name="buttonId">The Id of the button about to fire.</param>
+    /// <param name="values">Current input values keyed by the input element's Id.</param>
+    /// <returns>Null to proceed, or a confirmation question string.</returns>
+    string? ConfirmBeforeRun(string buttonId, IReadOnlyDictionary<string, string> values) => null;
 }

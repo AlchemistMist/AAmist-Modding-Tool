@@ -14,7 +14,7 @@ public sealed record LabelElement(string Text) : ToolElement;
 public sealed record TextInput(string Id, string Label, bool Required = false, string? Default = null) : ToolElement;
 
 /// <summary>File or folder path input with a browse button on the shell side.</summary>
-public sealed record PathInput(string Id, string Label, PathKind Kind, bool Required = false) : ToolElement;
+public sealed record PathInput(string Id, string Label, PathKind Kind, bool Required = false, string? Default = null) : ToolElement;
 
 /// <summary>Static image displayed from a file path.</summary>
 public sealed record ImageElement(string ImagePath) : ToolElement;
@@ -27,4 +27,10 @@ public enum PathKind
 {
     File,
     Folder,
+
+    /// <summary>
+    /// Save target - the file may not exist yet. The shell maps this to a
+    /// SaveFileDialog instead of an OpenFileDialog.
+    /// </summary>
+    SaveFile,
 }
