@@ -3,6 +3,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
+using MistApp.Shell;
 using MistCore;
 using MistCore.Db;
 using MistCore.Db.App;
@@ -108,8 +109,11 @@ public partial class App : Application
             Trace.TraceWarning($"Module '{moduleId}' failed to initialize: {error.Message}");
         }
 
-        // 8-9. Build MainWindow from catalog, router, and show
-        var mainWindow = new MainWindow(catalog, gameDb, router);
+        // 8. Create DataWindowContentRegistry (modules register content at boot)
+        var contentRegistry = new DataWindowContentRegistry();
+
+        // 9. Build MainWindow and show
+        var mainWindow = new MainWindow(catalog, gameDb, router, modules, contentRegistry);
         mainWindow.Show();
 
         // Stash references for OnExit cleanup
