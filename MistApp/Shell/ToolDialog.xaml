@@ -1,0 +1,44 @@
+<!-- ToolDialog.xaml - Author: AAmistAI -->
+<Window x:Class="MistApp.Shell.ToolDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="520" MinWidth="400"
+        Height="500" MinHeight="350"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Tool elements (scrollable, capped so the log always has room) -->
+            <RowDefinition Height="Auto" />
+            <!-- Log output (fills remaining space) -->
+            <RowDefinition Height="*" MinHeight="80" />
+            <!-- Status bar -->
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0"
+                      VerticalScrollBarVisibility="Auto"
+                      MaxHeight="350">
+            <StackPanel x:Name="ElementsPanel" Margin="12,12,12,4" />
+        </ScrollViewer>
+
+        <TextBox x:Name="LogBox"
+                 Grid.Row="1"
+                 Margin="12,4"
+                 IsReadOnly="True"
+                 FontFamily="Consolas"
+                 FontSize="12"
+                 TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 Background="{DynamicResource Theme.PanelBackground}"
+                 BorderBrush="{DynamicResource Theme.BorderSubtle}" />
+
+        <Border Grid.Row="2"
+                Padding="12,6"
+                Background="{DynamicResource Theme.StatusBarBackground}">
+            <TextBlock x:Name="StatusText"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource Theme.TextDim}" />
+        </Border>
+    </Grid>
+</Window>
