@@ -7,9 +7,10 @@ MistBin/
 MistBin-verify/
 
 # Game data (local only, not committed) - root-anchored so source folders
-# like MistCore/Db/Game are not swallowed
+# like MistCore/Db/Game are not swallowed. game_pak is a FILE (the pak
+# archive itself, ~64GB), so no trailing slash - that would match dirs only.
 /game/
-/game_pak/
+/game_pak
 
 # Node / frontend
 node_modules/
