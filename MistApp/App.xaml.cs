@@ -90,8 +90,7 @@ public partial class App : Application
 
         // 6. Create ModuleRegistry, register modules
         var modules = new ModuleRegistry();
-        // -- T-009: register SampleModule here --
-        // modules.Register(new MistModules.Sample.SampleModule());
+        modules.Register(new MistModules.Sample.SampleModule());
 
         // 7. InitializeAll modules (log failures, do not crash)
         var initFailures = modules.InitializeAll();
