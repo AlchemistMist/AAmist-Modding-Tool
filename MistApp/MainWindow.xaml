@@ -1,0 +1,7 @@
+<Window x:Class="MistApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mist Modding Tool" Width="1200" Height="800">
+    <!-- T-001 placeholder. T-007 adds the menu bar built from ToolCatalog. -->
+    <Grid />
+</Window>

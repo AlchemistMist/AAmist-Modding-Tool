@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="MistApp/MistApp.csproj" />
+  <Project Path="MistCore/MistCore.csproj" />
+  <Project Path="MistModules/Contracts/MistModules.Contracts.csproj" />
+  <Project Path="MistModules/Sample/MistModules.Sample.csproj" />
+  <Project Path="MistTests/MistTests.csproj" />
+</Solution>

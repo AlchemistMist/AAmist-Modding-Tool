@@ -1,0 +1,10 @@
+<Project>
+
+  <!-- Shared build settings for all projects. Keep minimal. -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+</Project>
