@@ -7,3 +7,10 @@ namespace MistModules.Contracts;
 /// Payload-free by design - the handler checks GameDatabase.IsOpen itself.
 /// </summary>
 public sealed record GameDbChanged();
+
+/// <summary>
+/// Fire-and-forget router message requesting that the shell open (or
+/// focus) the data window for the given module. MainWindow registers
+/// the handler during boot.
+/// </summary>
+public sealed record OpenDataWindowRequest(string ModuleId);

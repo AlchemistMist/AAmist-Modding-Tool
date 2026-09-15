@@ -25,4 +25,11 @@ public interface IModule
     /// Called once at app close. Release resources and flush any pending state.
     /// </summary>
     void Shutdown();
+
+    /// <summary>
+    /// Data window metadata. Modules with a non-null descriptor get a
+    /// button in the module bar. Modules without a data window leave
+    /// this null (the default).
+    /// </summary>
+    DataWindowDescriptor? DataWindow => null;
 }
