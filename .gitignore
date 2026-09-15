@@ -6,9 +6,10 @@ obj/
 MistBin/
 MistBin-verify/
 
-# Game data (local only, not committed)
-game/
-game_pak/
+# Game data (local only, not committed) - root-anchored so source folders
+# like MistCore/Db/Game are not swallowed
+/game/
+/game_pak/
 
 # Node / frontend
 node_modules/

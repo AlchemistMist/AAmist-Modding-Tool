@@ -1,0 +1,116 @@
+// Author: AAmistAI
+
+using Microsoft.Data.Sqlite;
+
+namespace MistCore.Db.Game;
+
+/// <summary>
+/// SQLite-backed game database working copy (data\game.sqlite3). This is the
+/// db the app opens and edits. It is created from the pristine game data
+/// (compact.sqlite3, built from sql_base) which the app itself never edits -
+/// that creation pipeline is PRD-002 scope. Unlike
+/// <see cref="App.AppDatabase"/>, this file may not exist on disk.
+/// <see cref="Open"/> never throws when the file is absent - it simply
+/// leaves <see cref="IsOpen"/> false so the shell can show a "no game db"
+/// state and guide the user to create one.
+/// </summary>
+public sealed class GameDatabase : IDatabase, IDisposable
+{
+    private SqliteConnection? _connection;
+    private bool _disposed;
+
+    /// <summary>
+    /// Absolute path to game.sqlite3 (or wherever the working copy lives).
+    /// </summary>
+    public string FilePath { get; }
+
+    public string Name => "game";
+
+    public bool IsOpen => _connection is not null
+        && _connection.State == System.Data.ConnectionState.Open
+        && !_disposed;
+
+    /// <summary>
+    /// True when the database file exists on disk, regardless of whether
+    /// the connection is open. The shell uses this to decide between
+    /// "db present but closed" vs "no game db at all".
+    /// </summary>
+    public bool IsPresent => File.Exists(FilePath);
+
+    /// <summary>
+    /// Create a GameDatabase instance targeting the given file path.
+    /// Call <see cref="Open"/> to attempt opening (tolerates missing file).
+    /// </summary>
+    /// <param name="filePath">Full path to the working copy (game.sqlite3).</param>
+    public GameDatabase(string filePath)
+    {
+        if (string.IsNullOrWhiteSpace(filePath))
+            throw new ArgumentException("File path must not be empty.", nameof(filePath));
+
+        FilePath = Path.GetFullPath(filePath);
+    }
+
+    /// <summary>
+    /// Attempt to open the game database. If the file does not exist,
+    /// <see cref="IsOpen"/> stays false and no exception is thrown.
+    /// If the file exists, a connection is opened with WAL journal mode
+    /// and foreign keys enabled.
+    /// </summary>
+    public void Open()
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+
+        if (IsOpen)
+            return;
+
+        if (!File.Exists(FilePath))
+            return; // Not an error - the shell handles the absent state.
+
+        var csb = new SqliteConnectionStringBuilder
+        {
+            DataSource = FilePath,
+            Mode = SqliteOpenMode.ReadWrite,
+            Pooling = false
+        };
+
+        var conn = new SqliteConnection(csb.ConnectionString);
+        conn.Open();
+
+        EnablePragmas(conn);
+
+        _connection = conn;
+    }
+
+    /// <summary>
+    /// Close the database connection. Safe to call when already closed
+    /// or when the file was never opened.
+    /// </summary>
+    public void Close()
+    {
+        if (_connection is null) return;
+
+        if (_connection.State != System.Data.ConnectionState.Closed)
+            _connection.Close();
+
+        _connection.Dispose();
+        _connection = null;
+    }
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        Close();
+    }
+
+    // ------------------------------------------------------------------
+    // Internal helpers
+    // ------------------------------------------------------------------
+
+    private static void EnablePragmas(SqliteConnection conn)
+    {
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = "PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;";
+        cmd.ExecuteNonQuery();
+    }
+}
