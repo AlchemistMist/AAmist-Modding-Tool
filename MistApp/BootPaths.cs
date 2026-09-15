@@ -42,4 +42,28 @@ public static class BootPaths
     /// Log directory. Tools write timestamped log files here per team convention.
     /// </summary>
     public static string LogsDir { get; } = Path.Combine(ExeDir, "logs");
+
+    /// <summary>
+    /// Raw client database shipped with the game. Lives one level above the
+    /// exe directory in game\db\. This file is never written to by the app -
+    /// the pipeline dumps it into sql_base and the app works from its own
+    /// built copy (<see cref="GameDatabase"/>).
+    /// </summary>
+    public static string SourceClientDb { get; } =
+        Path.GetFullPath(Path.Combine(ExeDir, "..", "game", "db", "compact.sqlite3"));
+
+    /// <summary>
+    /// Directory holding per-table .sql files dumped from the client db.
+    /// The build pipeline reads these to produce <see cref="GameDatabase"/>.
+    /// </summary>
+    public static string SqlBaseDir { get; } =
+        Path.Combine(ExeDir, "Mist_game_data", "db", "sql_base");
+
+    /// <summary>
+    /// Directory holding incremental .sql patch files applied after sql_base
+    /// during the build step. May be empty or absent - the pipeline treats
+    /// missing patches as a no-op.
+    /// </summary>
+    public static string SqlUpdateDir { get; } =
+        Path.Combine(ExeDir, "Mist_game_data", "db", "sql_update");
 }

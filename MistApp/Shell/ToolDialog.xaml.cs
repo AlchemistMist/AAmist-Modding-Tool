@@ -99,6 +99,7 @@ public partial class ToolDialog : Window
 
         var box = new TextBox
         {
+            Text = el.Default ?? string.Empty,
             Tag = el.Id,
             Padding = new Thickness(4, 3, 4, 3),
         };
@@ -206,6 +207,21 @@ public partial class ToolDialog : Window
             if (dlg.ShowDialog(this) == true)
                 target.Text = dlg.FolderName;
         }
+        else if (kind == PathKind.SaveFile)
+        {
+            var dlg = new SaveFileDialog();
+            if (!string.IsNullOrWhiteSpace(target.Text))
+            {
+                var dir = Path.GetDirectoryName(target.Text);
+                if (!string.IsNullOrEmpty(dir))
+                    dlg.InitialDirectory = dir;
+                var filename = Path.GetFileName(target.Text);
+                if (!string.IsNullOrEmpty(filename))
+                    dlg.FileName = filename;
+            }
+            if (dlg.ShowDialog(this) == true)
+                target.Text = dlg.FileName;
+        }
         else
         {
             var dlg = new OpenFileDialog();
@@ -233,6 +249,11 @@ public partial class ToolDialog : Window
     /// </summary>
     private async Task HandleButtonClickAsync(string buttonId)
     {
+        // Collect all input values keyed by element Id.
+        var values = new Dictionary<string, string>();
+        foreach (var (id, box) in _inputBoxes)
+            values[id] = box.Text;
+
         // Required-field validation - show error and bail on first violation.
         foreach (var (label, box) in _requiredFields)
         {
@@ -244,10 +265,21 @@ public partial class ToolDialog : Window
             }
         }
 
-        // Collect all input values keyed by element Id.
-        var values = new Dictionary<string, string>();
-        foreach (var (id, box) in _inputBoxes)
-            values[id] = box.Text;
+        // Give the tool a chance to ask for confirmation (e.g. overwrite warnings).
+        // Runs on the UI thread - expected to be a cheap check like File.Exists.
+        var confirmQuestion = _tool.ConfirmBeforeRun(buttonId, values);
+        if (confirmQuestion is not null)
+        {
+            var answer = MessageBox.Show(
+                this,
+                confirmQuestion,
+                "Mist Modding Tool",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+            if (answer != MessageBoxResult.Yes)
+                return;
+        }
 
         // Lock the entire elements panel during execution.
         ElementsPanel.IsEnabled = false;
