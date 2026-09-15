@@ -1,0 +1,1405 @@
+<!--
+  Implicit control styles for the dark theme.
+
+  Every style here references Theme.* brushes from DarkTheme.xaml only -
+  no hex colour literals allowed (ThemeGuardTests enforces this).
+
+  Do NOT add an implicit TextBlock style. TextBlocks inherit Foreground
+  from the Window style via property inheritance; an implicit TextBlock
+  style leaks into AvalonDock and third-party templates unpredictably.
+
+  THEME-02 - AAmistAI
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Window: dark background, light text. The OnStartup OverrideMetadata
+         call in App.xaml.cs makes this apply to every Window subclass. -->
+    <Style TargetType="{x:Type Window}">
+        <Setter Property="Background" Value="{DynamicResource Theme.Background}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+    </Style>
+
+    <!-- Label -->
+    <Style TargetType="{x:Type Label}">
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+    </Style>
+
+    <!-- StatusBar -->
+    <Style TargetType="{x:Type StatusBar}">
+        <Setter Property="Background" Value="{DynamicResource Theme.StatusBarBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+    </Style>
+
+    <!-- StatusBarItem -->
+    <Style TargetType="{x:Type StatusBarItem}">
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+    </Style>
+
+    <!-- GridSplitter -->
+    <Style TargetType="{x:Type GridSplitter}">
+        <Setter Property="Background" Value="{DynamicResource Theme.Border}" />
+    </Style>
+
+    <!-- ToolTip -->
+    <Style TargetType="{x:Type ToolTip}">
+        <Setter Property="Background" Value="{DynamicResource Theme.ControlBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.Border}" />
+    </Style>
+
+    <!-- GroupBox -->
+    <Style TargetType="{x:Type GroupBox}">
+        <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.Border}" />
+    </Style>
+
+    <!-- ProgressBar -->
+    <Style TargetType="{x:Type ProgressBar}">
+        <Setter Property="Background" Value="{DynamicResource Theme.ControlBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Accent}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.Border}" />
+    </Style>
+
+    <!-- TextBox -->
+    <Style TargetType="{x:Type TextBox}">
+        <Setter Property="Background" Value="{DynamicResource Theme.ControlBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.Border}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource Theme.SelectionBackground}" />
+    </Style>
+
+    <!-- ================================================================
+         THEME-03: Menu, MenuItem, ContextMenu, Separator - AAmistAI
+
+         Stock Aero2 templates hardcode system colours for the dropdown
+         popup background, item highlight, and icon column. Only a full
+         retemplate fixes them. Four templates cover MenuItem's four
+         roles; the implicit style swaps templates via Role triggers.
+         ================================================================ -->
+
+    <!-- Menu (the bar across the top of the window) -->
+    <Style TargetType="{x:Type Menu}">
+        <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+    </Style>
+
+    <!-- ContextMenu: dark popup for right-click menus -->
+    <Style TargetType="{x:Type ContextMenu}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ContextMenu}">
+                    <Border Background="{DynamicResource Theme.ControlBackground}"
+                            BorderBrush="{DynamicResource Theme.Border}"
+                            BorderThickness="1" Padding="0,2"
+                            SnapsToDevicePixels="True">
+                        <ItemsPresenter Grid.IsSharedSizeScope="True" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Separator inside menus. MenuItem.SeparatorStyleKey makes WPF
+         pick this up automatically for Separators inside MenuItems. -->
+    <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="{x:Type Separator}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Separator}">
+                    <Border Background="{StaticResource Theme.BorderSubtle}"
+                            Height="1" Margin="28,4,4,4"
+                            SnapsToDevicePixels="True" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ..............................................................
+         MenuItem role templates
+         .............................................................. -->
+
+    <!-- TopLevelHeader: menu bar item with a dropdown (File, View, etc.)
+         Border for hover highlight, Popup for the dropdown. -->
+    <ControlTemplate x:Key="Theme.MenuItem.TopLevelHeader" TargetType="{x:Type MenuItem}">
+        <Grid>
+            <Border x:Name="Bd" Background="{StaticResource Theme.Transparent}"
+                    Padding="8,4" SnapsToDevicePixels="True">
+                <ContentPresenter ContentSource="Header"
+                                  RecognizesAccessKey="True"
+                                  VerticalAlignment="Center" />
+            </Border>
+            <Popup IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                   Placement="Bottom" AllowsTransparency="True"
+                   Focusable="False" PopupAnimation="None">
+                <Border Background="{StaticResource Theme.ControlBackground}"
+                        BorderBrush="{StaticResource Theme.Border}"
+                        BorderThickness="1" Padding="0,2"
+                        SnapsToDevicePixels="True">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsPresenter Grid.IsSharedSizeScope="True" />
+                    </ScrollViewer>
+                </Border>
+            </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Bd" Property="Background"
+                        Value="{StaticResource Theme.SelectionBackground}" />
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextBright}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextDim}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- TopLevelItem: menu bar item without children (e.g. Settings) -->
+    <ControlTemplate x:Key="Theme.MenuItem.TopLevelItem" TargetType="{x:Type MenuItem}">
+        <Border x:Name="Bd" Background="{StaticResource Theme.Transparent}"
+                Padding="8,4" SnapsToDevicePixels="True">
+            <ContentPresenter ContentSource="Header"
+                              RecognizesAccessKey="True"
+                              VerticalAlignment="Center" />
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Bd" Property="Background"
+                        Value="{StaticResource Theme.SelectionBackground}" />
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextBright}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextDim}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- SubmenuItem: leaf item inside a dropdown popup.
+         Columns: icon/check | header | gesture text | right padding -->
+    <ControlTemplate x:Key="Theme.MenuItem.SubmenuItem" TargetType="{x:Type MenuItem}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" SharedSizeGroup="MistMenuIcon" MinWidth="28" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="MistMenuGesture" />
+                <ColumnDefinition Width="16" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="Bd" Grid.ColumnSpan="4" Background="{StaticResource Theme.Transparent}"
+                    SnapsToDevicePixels="True" />
+            <!-- Icon (hidden when null, replaced by check mark when IsCheckable) -->
+            <ContentPresenter x:Name="IconContent" Grid.Column="0"
+                              Content="{TemplateBinding Icon}"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Center"
+                              Width="16" Height="16" Margin="6,0" />
+            <Path x:Name="CheckMark" Grid.Column="0"
+                  Data="M 0 4 L 3 7 L 8 0"
+                  Stroke="{StaticResource Theme.Text}"
+                  StrokeThickness="1.5"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  Margin="6,0"
+                  Visibility="Collapsed" />
+            <!-- Header text -->
+            <ContentPresenter Grid.Column="1"
+                              ContentSource="Header"
+                              RecognizesAccessKey="True"
+                              VerticalAlignment="Center"
+                              Margin="0,4,8,4" />
+            <!-- Input gesture text (Ctrl+S, etc.) -->
+            <TextBlock x:Name="GestureText" Grid.Column="2"
+                       Text="{TemplateBinding InputGestureText}"
+                       VerticalAlignment="Center"
+                       Foreground="{StaticResource Theme.TextDim}"
+                       Margin="16,4,8,4" />
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="Icon" Value="{x:Null}">
+                <Setter TargetName="IconContent" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="IsCheckable" Value="True">
+                <Setter TargetName="IconContent" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="CheckMark" Property="Visibility" Value="Hidden" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Bd" Property="Background"
+                        Value="{StaticResource Theme.SelectionBackground}" />
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextBright}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextDim}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- SubmenuHeader: dropdown item that opens a nested submenu.
+         Same column layout as SubmenuItem, with an arrow glyph and a Popup. -->
+    <ControlTemplate x:Key="Theme.MenuItem.SubmenuHeader" TargetType="{x:Type MenuItem}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" SharedSizeGroup="MistMenuIcon" MinWidth="28" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="Bd" Grid.ColumnSpan="3" Background="{StaticResource Theme.Transparent}"
+                    SnapsToDevicePixels="True" />
+            <!-- Icon -->
+            <ContentPresenter x:Name="IconContent" Grid.Column="0"
+                              Content="{TemplateBinding Icon}"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Center"
+                              Width="16" Height="16" Margin="6,0" />
+            <!-- Header text -->
+            <ContentPresenter Grid.Column="1"
+                              ContentSource="Header"
+                              RecognizesAccessKey="True"
+                              VerticalAlignment="Center"
+                              Margin="0,4,8,4" />
+            <!-- Right arrow glyph -->
+            <Path Grid.Column="2"
+                  Data="M 0 0 L 4 4 L 0 8 Z"
+                  Fill="{StaticResource Theme.Text}"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  Margin="4,0" />
+            <!-- Nested submenu popup -->
+            <Popup IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                   Placement="Right" AllowsTransparency="True"
+                   Focusable="False" PopupAnimation="None">
+                <Border Background="{StaticResource Theme.ControlBackground}"
+                        BorderBrush="{StaticResource Theme.Border}"
+                        BorderThickness="1" Padding="0,2"
+                        SnapsToDevicePixels="True">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsPresenter Grid.IsSharedSizeScope="True" />
+                    </ScrollViewer>
+                </Border>
+            </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="Icon" Value="{x:Null}">
+                <Setter TargetName="IconContent" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Bd" Property="Background"
+                        Value="{StaticResource Theme.SelectionBackground}" />
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextBright}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextDim}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- Implicit MenuItem style: assigns the right template per role.
+         Default template is SubmenuItem; role triggers swap the others in. -->
+    <Style TargetType="{x:Type MenuItem}">
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="Background" Value="{StaticResource Theme.Transparent}" />
+        <Setter Property="Template" Value="{StaticResource Theme.MenuItem.SubmenuItem}" />
+        <Style.Triggers>
+            <Trigger Property="Role" Value="TopLevelHeader">
+                <Setter Property="Template"
+                        Value="{StaticResource Theme.MenuItem.TopLevelHeader}" />
+            </Trigger>
+            <Trigger Property="Role" Value="TopLevelItem">
+                <Setter Property="Template"
+                        Value="{StaticResource Theme.MenuItem.TopLevelItem}" />
+            </Trigger>
+            <Trigger Property="Role" Value="SubmenuHeader">
+                <Setter Property="Template"
+                        Value="{StaticResource Theme.MenuItem.SubmenuHeader}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ================================================================
+         THEME-04: ScrollBar retemplate (both orientations) - AAmistAI
+
+         Stock Aero2 scrollbar templates hardcode system chrome colours
+         for track, thumb, and line buttons. Full retemplate replaces
+         them with Theme.* brushes.
+
+         Classic layout: full-width (17px), arrow buttons at both ends,
+         square thumb to match the app's angular look. Two templates
+         swapped by an Orientation trigger on the implicit style.
+         ================================================================ -->
+
+    <!-- Arrow line buttons (up/down/left/right).
+         Content is a Path whose Fill binds to the button's Foreground
+         so hover/disabled triggers change the arrow colour too. -->
+    <Style x:Key="Theme.ScrollBar.LineButton" TargetType="{x:Type RepeatButton}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{StaticResource Theme.Text}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RepeatButton}">
+                    <Border x:Name="Bd"
+                            Background="{StaticResource Theme.PanelBackground}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.BorderSubtle}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Page-up / page-down track RepeatButtons: transparent, structural only -->
+    <Style x:Key="Theme.ScrollBar.PageButton" TargetType="{x:Type RepeatButton}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RepeatButton}">
+                    <Border Background="{StaticResource Theme.Transparent}" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Thumb: square corners, ControlBackgroundHover at rest,
+         BorderLight on hover/drag for subtle feedback. -->
+    <Style x:Key="Theme.ScrollBar.Thumb" TargetType="{x:Type Thumb}">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <Border x:Name="ThumbBd"
+                            Background="{StaticResource Theme.ControlBackgroundHover}"
+                            SnapsToDevicePixels="True" />
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ThumbBd" Property="Background"
+                                    Value="{StaticResource Theme.BorderLight}" />
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="ThumbBd" Property="Background"
+                                    Value="{StaticResource Theme.BorderLight}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="ThumbBd" Property="Background"
+                                    Value="{StaticResource Theme.BorderSubtle}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Vertical ScrollBar template. Track named PART_Track so
+         ScrollBar can wire up value/viewport bindings. -->
+    <ControlTemplate x:Key="Theme.ScrollBar.Vertical" TargetType="{x:Type ScrollBar}">
+        <Grid Width="17" Background="{StaticResource Theme.PanelBackground}"
+              SnapsToDevicePixels="True">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="17" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="17" />
+            </Grid.RowDefinitions>
+            <RepeatButton Grid.Row="0"
+                          Style="{StaticResource Theme.ScrollBar.LineButton}"
+                          Command="ScrollBar.LineUpCommand">
+                <Path Data="M 0 4 L 4 0 L 8 4 Z"
+                      Fill="{Binding Foreground,
+                             RelativeSource={RelativeSource AncestorType={x:Type RepeatButton}}}" />
+            </RepeatButton>
+            <Track Grid.Row="1" x:Name="PART_Track" IsDirectionReversed="True">
+                <Track.DecreaseRepeatButton>
+                    <RepeatButton Style="{StaticResource Theme.ScrollBar.PageButton}"
+                                  Command="ScrollBar.PageUpCommand" />
+                </Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                    <Thumb Style="{StaticResource Theme.ScrollBar.Thumb}" />
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton>
+                    <RepeatButton Style="{StaticResource Theme.ScrollBar.PageButton}"
+                                  Command="ScrollBar.PageDownCommand" />
+                </Track.IncreaseRepeatButton>
+            </Track>
+            <RepeatButton Grid.Row="2"
+                          Style="{StaticResource Theme.ScrollBar.LineButton}"
+                          Command="ScrollBar.LineDownCommand">
+                <Path Data="M 0 0 L 4 4 L 8 0 Z"
+                      Fill="{Binding Foreground,
+                             RelativeSource={RelativeSource AncestorType={x:Type RepeatButton}}}" />
+            </RepeatButton>
+        </Grid>
+    </ControlTemplate>
+
+    <!-- Horizontal ScrollBar template -->
+    <ControlTemplate x:Key="Theme.ScrollBar.Horizontal" TargetType="{x:Type ScrollBar}">
+        <Grid Height="17" Background="{StaticResource Theme.PanelBackground}"
+              SnapsToDevicePixels="True">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="17" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="17" />
+            </Grid.ColumnDefinitions>
+            <RepeatButton Grid.Column="0"
+                          Style="{StaticResource Theme.ScrollBar.LineButton}"
+                          Command="ScrollBar.LineLeftCommand">
+                <Path Data="M 4 0 L 0 4 L 4 8 Z"
+                      Fill="{Binding Foreground,
+                             RelativeSource={RelativeSource AncestorType={x:Type RepeatButton}}}" />
+            </RepeatButton>
+            <Track Grid.Column="1" x:Name="PART_Track" IsDirectionReversed="False">
+                <Track.DecreaseRepeatButton>
+                    <RepeatButton Style="{StaticResource Theme.ScrollBar.PageButton}"
+                                  Command="ScrollBar.PageLeftCommand" />
+                </Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                    <Thumb Style="{StaticResource Theme.ScrollBar.Thumb}" />
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton>
+                    <RepeatButton Style="{StaticResource Theme.ScrollBar.PageButton}"
+                                  Command="ScrollBar.PageRightCommand" />
+                </Track.IncreaseRepeatButton>
+            </Track>
+            <RepeatButton Grid.Column="2"
+                          Style="{StaticResource Theme.ScrollBar.LineButton}"
+                          Command="ScrollBar.LineRightCommand">
+                <Path Data="M 0 0 L 4 4 L 0 8 Z"
+                      Fill="{Binding Foreground,
+                             RelativeSource={RelativeSource AncestorType={x:Type RepeatButton}}}" />
+            </RepeatButton>
+        </Grid>
+    </ControlTemplate>
+
+    <!-- Implicit ScrollBar style: vertical by default, horizontal
+         template swapped in by Orientation trigger. -->
+    <Style TargetType="{x:Type ScrollBar}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Template" Value="{StaticResource Theme.ScrollBar.Vertical}" />
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Horizontal">
+                <Setter Property="Template"
+                        Value="{StaticResource Theme.ScrollBar.Horizontal}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ================================================================
+         THEME-05: Button, CheckBox, RadioButton - AAmistAI
+
+         Stock Aero2 templates hardcode system-coloured hover/pressed
+         chrome and white glyph boxes. Small retemplates fix all three.
+
+         Keyed styles (NewProjectDialog PrimaryButton, ItemSearchTab
+         ToolbarButton/PagingButton, ItemInfoPanel ModeButton, etc.)
+         fully replace this implicit style via WPF precedence - they
+         keep their look with no changes needed here.
+         ================================================================ -->
+
+    <!-- Button: Border-based retemplate. IsDefault gets an accent
+         border so the primary OK button reads as the default action. -->
+    <Style TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="{DynamicResource Theme.ControlBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderLight}" />
+        <Setter Property="Padding" Value="10,3" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsDefault" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush"
+                                    Value="{StaticResource Theme.Accent}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundDisabled}" />
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.TextMuted}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- CheckBox: retemplated glyph box. Check mark = Theme.Accent
+         (design call: accent blue pops better than Theme.Text grey as
+         a checked indicator, consistent with VS Code / VS dark themes).
+         Content text inherits Foreground from the style. -->
+    <Style TargetType="{x:Type CheckBox}">
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type CheckBox}">
+                    <BulletDecorator>
+                        <BulletDecorator.Bullet>
+                            <Border x:Name="Box"
+                                    Width="14" Height="14"
+                                    Background="{DynamicResource Theme.ControlBackground}"
+                                    BorderBrush="{DynamicResource Theme.BorderLight}"
+                                    BorderThickness="1"
+                                    SnapsToDevicePixels="True">
+                                <Grid>
+                                    <Path x:Name="CheckMark"
+                                          Data="M 2 6 L 5 9 L 10 2"
+                                          Stroke="{StaticResource Theme.Accent}"
+                                          StrokeThickness="1.5"
+                                          Visibility="Collapsed"
+                                          Margin="1" />
+                                    <Rectangle x:Name="IndetMark"
+                                               Width="8" Height="8"
+                                               Fill="{StaticResource Theme.Accent}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Visibility="Collapsed" />
+                                </Grid>
+                            </Border>
+                        </BulletDecorator.Bullet>
+                        <ContentPresenter Margin="4,0,0,0"
+                                          VerticalAlignment="Center"
+                                          RecognizesAccessKey="True" />
+                    </BulletDecorator>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="CheckMark" Property="Visibility"
+                                    Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="{x:Null}">
+                            <Setter TargetName="IndetMark" Property="Visibility"
+                                    Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.TextDim}" />
+                            <Setter TargetName="CheckMark" Property="Stroke"
+                                    Value="{StaticResource Theme.TextDim}" />
+                            <Setter TargetName="IndetMark" Property="Fill"
+                                    Value="{StaticResource Theme.TextDim}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- RadioButton: retemplated circular bullet, same visual language
+         as CheckBox. Filled dot = Theme.Accent. -->
+    <Style TargetType="{x:Type RadioButton}">
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RadioButton}">
+                    <BulletDecorator>
+                        <BulletDecorator.Bullet>
+                            <Grid>
+                                <Ellipse x:Name="Circle"
+                                         Width="14" Height="14"
+                                         Fill="{DynamicResource Theme.ControlBackground}"
+                                         Stroke="{DynamicResource Theme.BorderLight}"
+                                         StrokeThickness="1" />
+                                <Ellipse x:Name="Dot"
+                                         Width="6" Height="6"
+                                         Fill="{StaticResource Theme.Accent}"
+                                         HorizontalAlignment="Center"
+                                         VerticalAlignment="Center"
+                                         Visibility="Collapsed" />
+                            </Grid>
+                        </BulletDecorator.Bullet>
+                        <ContentPresenter Margin="4,0,0,0"
+                                          VerticalAlignment="Center"
+                                          RecognizesAccessKey="True" />
+                    </BulletDecorator>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Dot" Property="Visibility"
+                                    Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Circle" Property="Fill"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.TextDim}" />
+                            <Setter TargetName="Dot" Property="Fill"
+                                    Value="{StaticResource Theme.TextDim}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================================================================
+         THEME-06: TabControl / TabItem - AAmistAI
+
+         Stock Aero2 TabItem headers use gradient system chrome. Full
+         retemplate replaces them with flat dark headers matching the
+         local TabItem style already living in ItemViewerControl.xaml.
+
+         TabControl itself only needs setters - the stock template
+         respects Background and BorderBrush for the content area.
+
+         Divergences from ItemViewerControl's local template:
+           - Hover uses Theme.ControlBackgroundHover (consistent with
+             other control hover states) instead of Theme.BorderSubtle
+           - No FontSize setter (let TabItems inherit naturally)
+           - Added IsEnabled=False trigger for disabled tabs
+           - Added SnapsToDevicePixels on the Border
+
+         ItemViewerControl's local style (in TabControl.Resources) wins
+         by WPF resource lookup precedence - its tabs stay unchanged.
+         AvalonDock tabs are LayoutDocumentTabItem, not WPF TabItem,
+         so this style does not reach them.
+         ================================================================ -->
+
+    <!-- TabControl: dark content area, subtle border, no padding -->
+    <Style TargetType="{x:Type TabControl}">
+        <Setter Property="Background" Value="{DynamicResource Theme.Background}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <!-- TabItem: retemplated header. Flat border with rounded top corners,
+         matching the visual language of ItemViewerControl's search tabs.
+         ContentPresenter uses ContentSource="Header" so UIA reads the
+         tab name through AutomationProperties. -->
+    <Style TargetType="{x:Type TabItem}">
+        <Setter Property="Background" Value="{DynamicResource Theme.StatusBarBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.TextDim}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TabItem}">
+                    <Border x:Name="TabBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1,1,1,0"
+                            Padding="{TemplateBinding Padding}"
+                            Margin="1,0,0,0"
+                            CornerRadius="3,3,0,0"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter ContentSource="Header"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="TabBorder" Property="Background"
+                                    Value="{StaticResource Theme.Background}" />
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.TextSemiBright}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="TabBorder" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.TextMuted}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================================================================
+         THEME-07: DataGrid, ListBox, ListView - AAmistAI
+
+         DataGrid: setter-only implicit style for the grid itself.
+         DataGridColumnHeader: retemplated for dark hover, sort arrows,
+             and resize grippers. The three existing grids (TableBrowser,
+             ItemSearchTab, CsvImportValidationDialog) all set inline
+             ColumnHeaderStyle which replaces this implicit style entirely.
+         DataGridRow: minimal retemplate so the IsSelected trigger can
+             override RowBackground (a local value set by DataGrid
+             internals, which would beat a style trigger). Row headers
+             and details presenter are omitted - add them if needed.
+         DataGridCell: setter-only with IsSelected trigger and no focus
+             border. TableBrowser and ItemSearchTab have inline CellStyle
+             that replaces this. CsvImportValidationDialog has none,
+             so this implicit style applies there (dark selection).
+         ListBox / ListBoxItem: dark background and retemplated items
+             for dark hover/selection (stock uses SystemColors).
+             TableBrowser's ListBox has local property values that beat
+             the implicit ListBox setters; its items get this implicit
+             ListBoxItem style (dark selection replaces stock blue).
+         ListView / ListViewItem / GridViewColumnHeader: future-proofing
+             only, no live instances in the codebase.
+         ================================================================ -->
+
+    <!-- DataGrid: setter-only. Local property values on existing grids
+         (Background, Foreground, RowBackground, etc.) beat these. -->
+    <Style TargetType="{x:Type DataGrid}">
+        <Setter Property="Background" Value="{DynamicResource Theme.Background}" />
+        <Setter Property="RowBackground" Value="{DynamicResource Theme.Background}" />
+        <Setter Property="AlternatingRowBackground" Value="{DynamicResource Theme.RowAlternate}" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+        <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+    </Style>
+
+    <!-- Transparent thumb used by DataGridColumnHeader resize grippers -->
+    <Style x:Key="Theme.DataGrid.HeaderGripper" TargetType="{x:Type Thumb}">
+        <Setter Property="Width" Value="4" />
+        <Setter Property="Background" Value="{StaticResource Theme.Transparent}" />
+        <Setter Property="Cursor" Value="SizeWE" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <Border Background="{StaticResource Theme.Transparent}" Width="{TemplateBinding Width}" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- DataGridColumnHeader: retemplated for dark hover, press states,
+         sort direction arrows, and column resize grippers (PART_Left/
+         RightHeaderGripper). Existing grids override via inline
+         ColumnHeaderStyle and keep the stock Aero2 template. -->
+    <Style TargetType="{x:Type DataGridColumnHeader}">
+        <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.TextSemiBright}" />
+        <Setter Property="Padding" Value="6,4" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                    <Grid>
+                        <Border x:Name="HeaderBd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="0,0,1,1"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter Grid.Column="0"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="Center"
+                                                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                <Path x:Name="SortArrow" Grid.Column="1"
+                                      Visibility="Collapsed"
+                                      Margin="4,0,0,0"
+                                      VerticalAlignment="Center"
+                                      Fill="{DynamicResource Theme.TextDim}" />
+                            </Grid>
+                        </Border>
+                        <Thumb x:Name="PART_LeftHeaderGripper"
+                               HorizontalAlignment="Left"
+                               Style="{StaticResource Theme.DataGrid.HeaderGripper}" />
+                        <Thumb x:Name="PART_RightHeaderGripper"
+                               HorizontalAlignment="Right"
+                               Style="{StaticResource Theme.DataGrid.HeaderGripper}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="HeaderBd" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="HeaderBd" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                        </Trigger>
+                        <Trigger Property="SortDirection" Value="Ascending">
+                            <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="SortArrow" Property="Data" Value="M 0 4 L 4 0 L 8 4 Z" />
+                        </Trigger>
+                        <Trigger Property="SortDirection" Value="Descending">
+                            <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="SortArrow" Property="Data" Value="M 0 0 L 4 4 L 8 0 Z" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- DataGridRow: retemplated so the IsSelected trigger can override
+         RowBackground (which DataGrid sets as a local value on each row,
+         beating any style-level trigger). Template trigger on the named
+         Border works because it targets the element directly.
+         Row headers and details presenter are omitted for simplicity.
+         Grids needing those features can provide a local RowStyle. -->
+    <Style TargetType="{x:Type DataGridRow}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DataGridRow}">
+                    <Border x:Name="DGR_Border"
+                            Background="{TemplateBinding Background}"
+                            SnapsToDevicePixels="True">
+                        <DataGridCellsPresenter
+                            ItemsPanel="{TemplateBinding ItemsPanel}"
+                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="DGR_Border" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- DataGridCell: setter-only. BorderThickness 0 and null
+         FocusVisualStyle remove the stock dotted focus rectangle.
+         IsSelected trigger provides selection feedback at cell level. -->
+    <Style TargetType="{x:Type DataGridCell}">
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource Theme.SelectionBackground}" />
+                <Setter Property="Foreground" Value="{StaticResource Theme.TextBright}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ListBox: setter-only dark background and border -->
+    <Style TargetType="{x:Type ListBox}">
+        <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+    </Style>
+
+    <!-- ListBoxItem: retemplated because stock selection triggers use
+         SystemColors (blue highlight on dark background looks wrong).
+         TableBrowser's ListBox has no ItemContainerStyle, so this
+         implicit style applies to its items - an improvement over
+         the stock blue selection on a dark background. -->
+    <Style TargetType="{x:Type ListBoxItem}">
+        <Setter Property="Background" Value="{StaticResource Theme.Transparent}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.TextBright}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ............................................................
+         ListView / ListViewItem / GridViewColumnHeader
+         Future-proofing: no live instances in the codebase today.
+         ............................................................. -->
+
+    <!-- ListView: setter-only, same palette as ListBox -->
+    <Style TargetType="{x:Type ListView}">
+        <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+    </Style>
+
+    <!-- ListViewItem: separate from ListBoxItem because WPF implicit
+         styles match exact type (ListViewItem.DefaultStyleKey is
+         typeof(ListViewItem), not typeof(ListBoxItem)).
+         Uses ContentPresenter rather than GridViewRowPresenter so
+         the template works whether or not a GridView is the View.
+         ListView+GridView users who need column layout should set
+         an explicit ItemContainerStyle with GridViewRowPresenter. -->
+    <Style TargetType="{x:Type ListViewItem}">
+        <Setter Property="Background" Value="{StaticResource Theme.Transparent}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListViewItem}">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.TextBright}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- GridViewColumnHeader: retemplated for dark chrome with hover
+         and sort click feedback. PART_HeaderGripper preserved for
+         column resizing. Stock template uses gradient light chrome
+         that cannot be fixed with setters alone. -->
+    <Style TargetType="{x:Type GridViewColumnHeader}">
+        <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.TextSemiBright}" />
+        <Setter Property="Padding" Value="6,4" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
+                    <Grid>
+                        <Border x:Name="HeaderBd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="0,0,1,1"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="Center"
+                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </Border>
+                        <Thumb x:Name="PART_HeaderGripper"
+                               HorizontalAlignment="Right"
+                               Width="4"
+                               Background="{StaticResource Theme.Transparent}"
+                               Cursor="SizeWE">
+                            <Thumb.Template>
+                                <ControlTemplate TargetType="{x:Type Thumb}">
+                                    <Border Background="{StaticResource Theme.Transparent}"
+                                            Width="{TemplateBinding Width}" />
+                                </ControlTemplate>
+                            </Thumb.Template>
+                        </Thumb>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="HeaderBd" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="HeaderBd" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================================================================
+         THEME-08: ToolBar / ToolBarTray - AAmistAI
+
+         Stock Aero2 ToolBar templates hardcode gradient chrome on the
+         background, grip handle, and overflow toggle button. Full
+         retemplate replaces them with Theme.* dark brushes.
+
+         WPF ToolBar overrides its children's default styles via static
+         resource keys (ToolBar.ButtonStyleKey, etc.). Without keyed
+         styles under those keys, controls placed inside a ToolBar
+         silently fall back to stock light-themed variants even when
+         the app has dark implicit styles. The keyed styles below are
+         BasedOn the implicit styles from earlier tickets where they
+         exist.
+         ================================================================ -->
+
+    <!-- ToolBarTray: dark panel background -->
+    <Style TargetType="{x:Type ToolBarTray}">
+        <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
+    </Style>
+
+    <!-- ToolBar template: dark overflow button, dark grip, dark popup.
+         PART_ToolBarPanel and PART_ToolBarOverflowPanel are required
+         named parts that ToolBar uses to distribute items between the
+         visible panel and the overflow popup. -->
+    <ControlTemplate x:Key="Theme.ToolBar" TargetType="{x:Type ToolBar}">
+        <Grid x:Name="Grid" SnapsToDevicePixels="True">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Grip thumb: visible only when the parent ToolBarTray
+                 is unlocked. Stays collapsed for standalone ToolBars
+                 (no ToolBarTray ancestor, binding returns null). -->
+            <Thumb x:Name="ToolBarThumb" Grid.Column="0"
+                   Width="10" Margin="0,1"
+                   Cursor="SizeAll"
+                   Visibility="Collapsed">
+                <Thumb.Template>
+                    <ControlTemplate TargetType="{x:Type Thumb}">
+                        <Border Background="{StaticResource Theme.Transparent}" Padding="3,0">
+                            <Rectangle Width="4"
+                                       Fill="{StaticResource Theme.BorderSubtle}"
+                                       RadiusX="1" RadiusY="1" />
+                        </Border>
+                    </ControlTemplate>
+                </Thumb.Template>
+            </Thumb>
+
+            <!-- Main content panel -->
+            <Border Grid.Column="1"
+                    Background="{TemplateBinding Background}"
+                    Padding="{TemplateBinding Padding}">
+                <ToolBarPanel x:Name="PART_ToolBarPanel"
+                              IsItemsHost="True"
+                              Margin="0"
+                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+            </Border>
+
+            <!-- Overflow toggle button: collapsed when no items
+                 overflow (HasOverflowItems = false), dark when
+                 visible. -->
+            <ToggleButton x:Name="OverflowButton" Grid.Column="2"
+                          ClickMode="Press"
+                          FocusVisualStyle="{x:Null}"
+                          IsEnabled="{TemplateBinding HasOverflowItems}"
+                          IsChecked="{Binding IsOverflowOpen, Mode=TwoWay,
+                                      RelativeSource={RelativeSource TemplatedParent}}">
+                <ToggleButton.Template>
+                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                        <Border x:Name="OverflowBd"
+                                Background="{DynamicResource Theme.PanelBackground}"
+                                SnapsToDevicePixels="True"
+                                Width="12">
+                            <Canvas Width="6" Height="7"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    SnapsToDevicePixels="True">
+                                <Path Data="M 0 0.5 L 6 0.5"
+                                      Stroke="{DynamicResource Theme.Text}"
+                                      StrokeThickness="1" />
+                                <Path Data="M 0 3 L 3 6 L 6 3 Z"
+                                      Fill="{DynamicResource Theme.Text}" />
+                            </Canvas>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="OverflowBd" Property="Background"
+                                        Value="{StaticResource Theme.ControlBackgroundHover}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="OverflowBd" Property="Background"
+                                        Value="{StaticResource Theme.SelectionBackground}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </ToggleButton.Template>
+            </ToggleButton>
+
+            <!-- Overflow popup: dark dropdown for items that do not
+                 fit in the panel when the window is narrow -->
+            <Popup Grid.Column="1"
+                   x:Name="OverflowPopup"
+                   Placement="Bottom"
+                   StaysOpen="False"
+                   AllowsTransparency="True"
+                   Focusable="False"
+                   PopupAnimation="None"
+                   IsOpen="{Binding IsOverflowOpen,
+                            RelativeSource={RelativeSource TemplatedParent}}">
+                <Border Background="{DynamicResource Theme.ControlBackground}"
+                        BorderBrush="{DynamicResource Theme.Border}"
+                        BorderThickness="1"
+                        Padding="2"
+                        SnapsToDevicePixels="True">
+                    <ToolBarOverflowPanel x:Name="PART_ToolBarOverflowPanel"
+                                          FocusVisualStyle="{x:Null}"
+                                          Focusable="True"
+                                          KeyboardNavigation.TabNavigation="Cycle"
+                                          KeyboardNavigation.DirectionalNavigation="Cycle"
+                                          WrapWidth="200"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </Border>
+            </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <!-- Show grip when parent ToolBarTray is unlocked -->
+            <DataTrigger Binding="{Binding IsLocked,
+                         RelativeSource={RelativeSource AncestorType={x:Type ToolBarTray}}}"
+                         Value="False">
+                <Setter TargetName="ToolBarThumb" Property="Visibility"
+                        Value="Visible" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- Implicit ToolBar style -->
+    <Style TargetType="{x:Type ToolBar}">
+        <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template" Value="{StaticResource Theme.ToolBar}" />
+    </Style>
+
+    <!-- ..............................................................
+         ToolBar.*StyleKey styles
+
+         WPF ToolBar overrides its children's default styles via these
+         static resource keys. Without them, controls placed inside a
+         ToolBar silently ignore the app-level dark implicit styles.
+
+         BasedOn the implicit styles from earlier tickets where they
+         exist. Button and ToggleButton use transparent backgrounds
+         so toolbar buttons stay flat at rest (hover still highlights).
+         .............................................................. -->
+
+    <!-- Button inside a ToolBar: flat/transparent at rest, dark hover.
+         Inherits the THEME-05 template and triggers; only overrides
+         the rest-state background and border to transparent. -->
+    <Style x:Key="{x:Static ToolBar.ButtonStyleKey}"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="{StaticResource Theme.Transparent}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Theme.Transparent}" />
+    </Style>
+
+    <!-- ToggleButton inside a ToolBar: no implicit ToggleButton style
+         exists, so this is standalone with the same visual language
+         as the implicit Button from THEME-05. Flat at rest, dark
+         hover, accent-tinted when checked. -->
+    <Style x:Key="{x:Static ToolBar.ToggleButtonStyleKey}"
+           TargetType="{x:Type ToggleButton}">
+        <Setter Property="Background" Value="{StaticResource Theme.Transparent}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Theme.Transparent}" />
+        <Setter Property="Padding" Value="10,3" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundDisabled}" />
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.TextMuted}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- CheckBox inside a ToolBar: inherits THEME-05 implicit style -->
+    <Style x:Key="{x:Static ToolBar.CheckBoxStyleKey}"
+           TargetType="{x:Type CheckBox}"
+           BasedOn="{StaticResource {x:Type CheckBox}}" />
+
+    <!-- ComboBox inside a ToolBar: inherits THEME-05 implicit style
+         (defined in DarkTheme.xaml, promoted from keyed to implicit) -->
+    <Style x:Key="{x:Static ToolBar.ComboBoxStyleKey}"
+           TargetType="{x:Type ComboBox}"
+           BasedOn="{StaticResource {x:Type ComboBox}}" />
+
+    <!-- TextBox inside a ToolBar: inherits THEME-02 implicit style -->
+    <Style x:Key="{x:Static ToolBar.TextBoxStyleKey}"
+           TargetType="{x:Type TextBox}"
+           BasedOn="{StaticResource {x:Type TextBox}}" />
+
+    <!-- Separator inside a ToolBar: thin vertical divider between
+         toolbar items. Stock separator is horizontal; this template
+         draws a 1px vertical line matching the toolbar's dark look. -->
+    <Style x:Key="{x:Static ToolBar.SeparatorStyleKey}"
+           TargetType="{x:Type Separator}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Separator}">
+                    <Border Background="{StaticResource Theme.BorderSubtle}"
+                            Width="1" Margin="4,2"
+                            SnapsToDevicePixels="True" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================================================================
+         THEME-T7: Expander - AAmistAI
+
+         Stock Aero2 Expander uses system-chrome toggle button that
+         renders a white circle on dark backgrounds. Retemplated with
+         a simple arrow glyph (down = expanded, right = collapsed)
+         using Theme.* brushes.
+         ================================================================ -->
+
+    <Style TargetType="{x:Type Expander}">
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="Background" Value="{StaticResource Theme.Transparent}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Expander}">
+                    <Border BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="0,0,0,1"
+                            Background="{TemplateBinding Background}"
+                            SnapsToDevicePixels="True">
+                        <DockPanel>
+                            <ToggleButton DockPanel.Dock="Top"
+                                          IsChecked="{Binding IsExpanded, Mode=TwoWay,
+                                                      RelativeSource={RelativeSource TemplatedParent}}"
+                                          Focusable="False"
+                                          OverridesDefaultStyle="True">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                        <Border x:Name="HeaderBd"
+                                                Background="{StaticResource Theme.Transparent}"
+                                                Padding="4,6"
+                                                SnapsToDevicePixels="True">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Path x:Name="Arrow"
+                                                      Data="M 0 0 L 4 4 L 8 0 Z"
+                                                      Fill="{StaticResource Theme.TextDim}"
+                                                      VerticalAlignment="Center"
+                                                      Margin="2,0,6,0"
+                                                      SnapsToDevicePixels="True" />
+                                                <ContentPresenter Grid.Column="1"
+                                                                  Content="{Binding Header,
+                                                                            RelativeSource={RelativeSource AncestorType={x:Type Expander}}}"
+                                                                  VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="False">
+                                                <Setter TargetName="Arrow" Property="Data"
+                                                        Value="M 0 0 L 4 4 L 0 8 Z" />
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Arrow" Property="Fill"
+                                                        Value="{StaticResource Theme.Text}" />
+                                                <Setter TargetName="HeaderBd" Property="Background"
+                                                        Value="{StaticResource Theme.ControlBackgroundHover}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter x:Name="ExpanderContent"
+                                              DockPanel.Dock="Bottom"
+                                              Visibility="Collapsed"
+                                              Margin="4,0,0,4" />
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="ExpanderContent" Property="Visibility"
+                                    Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================================================================
+         Stripped from v1 for v2 skeleton (styles will be ported when
+         their host features land):
+           - AnchorablePaneTitle (LP-10 collapse-in-place, AvalonDock)
+         ================================================================ -->
+
+</ResourceDictionary>

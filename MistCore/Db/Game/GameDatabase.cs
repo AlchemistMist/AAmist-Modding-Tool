@@ -5,7 +5,7 @@ using Microsoft.Data.Sqlite;
 namespace MistCore.Db.Game;
 
 /// <summary>
-/// SQLite-backed game database working copy (data\game.sqlite3). This is the
+/// SQLite-backed game database working copy. This is the
 /// db the app opens and edits. It is created from the pristine game data
 /// (compact.sqlite3, built from sql_base) which the app itself never edits -
 /// that creation pipeline is PRD-002 scope. Unlike
@@ -20,7 +20,7 @@ public sealed class GameDatabase : IDatabase, IDisposable
     private bool _disposed;
 
     /// <summary>
-    /// Absolute path to game.sqlite3 (or wherever the working copy lives).
+    /// Absolute path to the working copy db file (name decided by boot wiring).
     /// </summary>
     public string FilePath { get; }
 
@@ -41,7 +41,7 @@ public sealed class GameDatabase : IDatabase, IDisposable
     /// Create a GameDatabase instance targeting the given file path.
     /// Call <see cref="Open"/> to attempt opening (tolerates missing file).
     /// </summary>
-    /// <param name="filePath">Full path to the working copy (game.sqlite3).</param>
+    /// <param name="filePath">Full path to the working copy db file.</param>
     public GameDatabase(string filePath)
     {
         if (string.IsNullOrWhiteSpace(filePath))

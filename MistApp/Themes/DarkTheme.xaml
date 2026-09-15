@@ -1,0 +1,235 @@
+<!--
+  Shared dark theme for the Mist Modding Tool.
+
+  Purpose: one place for theme colors instead of hex values scattered
+  through every control's XAML. Controls should reference these brushes
+  (DynamicResource for future theme switching, StaticResource is fine
+  until a second theme exists). Migration from the hardcoded values is
+  gradual - new work uses this, old XAML moves over as it gets touched.
+
+  Author: AAmistAI
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Structural: invisible background for hit-test-visible areas.
+         Centralised here so DarkTheme.Controls.xaml stays free of
+         named colour literals. -->
+    <SolidColorBrush x:Key="Theme.Transparent" Color="Transparent" />
+
+    <!-- Core palette. Matches the values already used across the app. -->
+    <SolidColorBrush x:Key="Theme.Background" Color="#1e1e1e" />
+    <SolidColorBrush x:Key="Theme.PanelBackground" Color="#252525" />
+    <SolidColorBrush x:Key="Theme.ControlBackground" Color="#2d2d2d" />
+    <SolidColorBrush x:Key="Theme.ControlBackgroundHover" Color="#3a3a3a" />
+    <SolidColorBrush x:Key="Theme.Border" Color="#444444" />
+    <SolidColorBrush x:Key="Theme.BorderSubtle" Color="#333333" />
+    <SolidColorBrush x:Key="Theme.Text" Color="#cccccc" />
+    <SolidColorBrush x:Key="Theme.TextBright" Color="#ffffff" />
+    <SolidColorBrush x:Key="Theme.TextDim" Color="#999999" />
+    <SolidColorBrush x:Key="Theme.Accent" Color="#0078d4" />
+    <SolidColorBrush x:Key="Theme.SelectionBackground" Color="#264f78" />
+
+    <!-- VP-31: selected layer row highlight in the layers panel. -->
+    <SolidColorBrush x:Key="Theme.LayerRowSelectedBackground" Color="#2a4a6b" />
+
+    <!-- Layout backgrounds - AAmistAI -->
+    <SolidColorBrush x:Key="Theme.BackgroundDeep" Color="#1a1a1a" />
+    <SolidColorBrush x:Key="Theme.StatusBarBackground" Color="#2a2a2a" />
+    <SolidColorBrush x:Key="Theme.RowAlternate" Color="#222222" />
+
+    <!-- Extended text hierarchy - AAmistAI -->
+    <SolidColorBrush x:Key="Theme.TextSemiBright" Color="#dddddd" />
+    <SolidColorBrush x:Key="Theme.TextSubtle" Color="#bbbbbb" />
+    <SolidColorBrush x:Key="Theme.TextLabel" Color="#aaaaaa" />
+    <SolidColorBrush x:Key="Theme.TextMuted" Color="#888888" />
+    <SolidColorBrush x:Key="Theme.TextDisabled" Color="#777777" />
+    <SolidColorBrush x:Key="Theme.TextPlaceholder" Color="#666666" />
+    <SolidColorBrush x:Key="Theme.TextFaint" Color="#555555" />
+
+    <!-- Border variants - AAmistAI -->
+    <SolidColorBrush x:Key="Theme.BorderLight" Color="#555555" />
+
+    <!-- Control states - AAmistAI -->
+    <SolidColorBrush x:Key="Theme.ControlBackgroundDisabled" Color="#555555" />
+
+    <!-- Status colours - AAmistAI -->
+    <SolidColorBrush x:Key="Theme.Success" Color="#5cb85c" />
+    <SolidColorBrush x:Key="Theme.Info" Color="#5bc0de" />
+    <SolidColorBrush x:Key="Theme.Error" Color="#d9534f" />
+    <SolidColorBrush x:Key="Theme.Warning" Color="#cc9966" />
+
+    <!-- Action button colours - AAmistAI -->
+    <SolidColorBrush x:Key="Theme.ConfirmBackground" Color="#3a6b3a" />
+    <SolidColorBrush x:Key="Theme.ConfirmBorder" Color="#4a8a4a" />
+    <SolidColorBrush x:Key="Theme.ApplyBackground" Color="#2d5a3d" />
+    <SolidColorBrush x:Key="Theme.ApplyBorder" Color="#44aa88" />
+
+    <!-- Splitter backgrounds - AAmistAI -->
+    <SolidColorBrush x:Key="Theme.SplitterBackground" Color="#333333" />
+
+    <!-- Overlay backgrounds - AAmistAI -->
+    <SolidColorBrush x:Key="Theme.OverlayBackground" Color="#CC1e1e1e" />
+
+    <!-- Accent variants - AAmistAI -->
+    <SolidColorBrush x:Key="Theme.AccentBorder" Color="#005a9e" />
+    <SolidColorBrush x:Key="Theme.AccentHover" Color="#1a86d9" />
+
+    <!-- NPC grade colours (NE-12) - AAmistAI -->
+    <SolidColorBrush x:Key="Theme.NpcGrade.Elite" Color="#4ec94e" />
+    <SolidColorBrush x:Key="Theme.NpcGrade.Strong" Color="#3d9eff" />
+    <SolidColorBrush x:Key="Theme.NpcGrade.BossC" Color="#c86dfc" />
+    <SolidColorBrush x:Key="Theme.NpcGrade.BossA" Color="#ffa500" />
+    <SolidColorBrush x:Key="Theme.NpcGrade.BossB" Color="#ffd700" />
+    <SolidColorBrush x:Key="Theme.NpcGrade.BossS" Color="#ff4444" />
+
+    <!-- NPC spawner bucket dot colours (NS-08) - AAmistAI -->
+    <SolidColorBrush x:Key="Theme.BucketEnemies" Color="#d9534f" />
+    <SolidColorBrush x:Key="Theme.BucketQuestNpcs" Color="#f0ad4e" />
+    <SolidColorBrush x:Key="Theme.BucketVendors" Color="#5cb85c" />
+    <SolidColorBrush x:Key="Theme.BucketGuards" Color="#5bc0de" />
+    <SolidColorBrush x:Key="Theme.BucketEnvHumans" Color="#a8a8a8" />
+    <SolidColorBrush x:Key="Theme.BucketEnvAnimals" Color="#8b6e4e" />
+    <SolidColorBrush x:Key="Theme.BucketPirates" Color="#9b59b6" />
+    <SolidColorBrush x:Key="Theme.BucketThirdCorps" Color="#e67e22" />
+    <SolidColorBrush x:Key="Theme.BucketVehicles" Color="#3498db" />
+    <SolidColorBrush x:Key="Theme.BucketCustom" Color="#95a5a6" />
+
+    <!-- Module bar launcher buttons (DW-04) - flat until hover -->
+    <SolidColorBrush x:Key="Theme.ModuleBarButtonBackground" Color="Transparent" />
+
+    <!--
+      Dark ComboBox - THEME-05 promotion to implicit, AAmistAI
+
+      The stock Windows ComboBox template draws its dropdown popup with
+      system colors (white), ignoring Background/Foreground setters
+      entirely. Only a full retemplate fixes the popup.
+
+      WARNING: This template lacks PART_EditableTextBox. It must not be
+      used for IsEditable combos (none exist today). If an editable
+      combo is ever needed, the template needs the editable part added.
+
+      Solid dark background on ComboBoxItem is deliberate: transparency
+      would put grey text on white in any popup that inherits stock
+      chrome.
+    -->
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="Background" Value="{StaticResource Theme.ControlBackground}" />
+        <Setter Property="Foreground" Value="{StaticResource Theme.Text}" />
+        <Setter Property="Padding" Value="6,3" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="ItemBorder"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="ItemBorder" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.TextBright}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.TextDim}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Keyed aliases so existing StaticResource references stay valid.
+         ItemSearchTab DarkComboBox, CreateItemDialog, ItemEditWindow.xaml.cs
+         all reference Theme.ComboBoxItem / Theme.ComboBox by name. -->
+    <Style x:Key="Theme.ComboBoxItem" TargetType="ComboBoxItem"
+           BasedOn="{StaticResource {x:Type ComboBoxItem}}" />
+
+    <Style TargetType="ComboBox">
+        <Setter Property="Background" Value="{StaticResource Theme.ControlBackground}" />
+        <Setter Property="Foreground" Value="{StaticResource Theme.Text}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Theme.Border}" />
+        <Setter Property="Padding" Value="6,3" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <!-- Whole control is the toggle: click anywhere to open. -->
+                        <ToggleButton x:Name="DropToggle"
+                                      Focusable="False"
+                                      ClickMode="Press"
+                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border x:Name="ToggleBorder"
+                                            Background="{StaticResource Theme.ControlBackground}"
+                                            BorderBrush="{StaticResource Theme.Border}"
+                                            BorderThickness="1"
+                                            SnapsToDevicePixels="True">
+                                        <Path HorizontalAlignment="Right"
+                                              VerticalAlignment="Center"
+                                              Margin="0,0,8,0"
+                                              Data="M 0 0 L 4 4 L 8 0 Z"
+                                              Fill="{StaticResource Theme.Text}" />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="ToggleBorder" Property="Background"
+                                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+
+                        <!-- Selected item text over the toggle, arrow area excluded. -->
+                        <!-- ContentTemplateSelector binding is required for DisplayMemberPath
+                             to render in the closed box (WPF routes it through
+                             ItemTemplateSelector, not SelectionBoxItemTemplate). -->
+                        <ContentPresenter Content="{TemplateBinding SelectionBoxItem}"
+                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                          ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                          ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"
+                                          HorizontalAlignment="Left"
+                                          IsHitTestVisible="False" />
+
+                        <Popup x:Name="PART_Popup"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               Placement="Bottom"
+                               AllowsTransparency="True"
+                               StaysOpen="False">
+                            <Border Background="{StaticResource Theme.ControlBackground}"
+                                    BorderBrush="{StaticResource Theme.Border}"
+                                    BorderThickness="1"
+                                    MinWidth="{TemplateBinding ActualWidth}"
+                                    MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                    SnapsToDevicePixels="True">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <ItemsPresenter />
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.TextDim}" />
+                            <Setter Property="Opacity" Value="0.6" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Theme.ComboBox" TargetType="ComboBox"
+           BasedOn="{StaticResource {x:Type ComboBox}}" />
+
+</ResourceDictionary>
