@@ -107,12 +107,11 @@ public class GameDbBuildServiceTests : IDisposable
         var reports = new List<GameDbBuildService.BuildProgress>();
 
         var svc = new GameDbBuildService();
+        // SyncProgress invokes inline - Progress<T> posts async and races the assert.
         svc.Build(sqlBase, dbPath, progress:
-            new Progress<GameDbBuildService.BuildProgress>(r => reports.Add(r)));
+            new Helpers.SyncProgress<GameDbBuildService.BuildProgress>(reports.Add));
 
-        // Progress<T> posts to SynchronizationContext, which in a test runner
-        // may be null (ThreadPool). Give it a moment, but the callback list
-        // should have at least 2 entries (one per base file).
+        // At least 2 entries (one per base file).
         Assert.True(reports.Count >= 2);
     }
 

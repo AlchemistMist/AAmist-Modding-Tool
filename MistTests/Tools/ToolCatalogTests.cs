@@ -80,7 +80,8 @@ public class ToolCatalogTests
             };
 
             var progressLines = new List<string>();
-            var progress = new Progress<string>(line => progressLines.Add(line));
+            // SyncProgress invokes inline - Progress<T> posts async and races the assert.
+            var progress = new Helpers.SyncProgress<string>(progressLines.Add);
 
             var result = await tool.OnButtonAsync("run", values, progress);
 
