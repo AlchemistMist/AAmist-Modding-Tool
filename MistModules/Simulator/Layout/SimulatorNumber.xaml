@@ -1,0 +1,15 @@
+<UserControl x:Class="MistModules.Simulator.Layout.SimulatorNumber"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:local="clr-namespace:MistModules.Simulator.Layout">
+ <Grid Margin="0,3,0,7">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="80"/></Grid.ColumnDefinitions>
+  <TextBlock Grid.ColumnSpan="2" Text="{Binding Label, RelativeSource={RelativeSource AncestorType={x:Type local:SimulatorNumber}}}" Margin="0,0,0,4"/>
+  <Slider Grid.Row="1" Minimum="{Binding Minimum, RelativeSource={RelativeSource AncestorType={x:Type local:SimulatorNumber}}}"
+   Maximum="{Binding Maximum, RelativeSource={RelativeSource AncestorType={x:Type local:SimulatorNumber}}}"
+   Value="{Binding Value, RelativeSource={RelativeSource AncestorType={x:Type local:SimulatorNumber}}, Mode=TwoWay}"
+   TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" Margin="0,0,10,0"/>
+  <TextBox x:Name="AmountBox" Grid.Row="1" Grid.Column="1" Padding="5,3" TextChanged="Amount_TextChanged"/>
+ </Grid>
+</UserControl>
