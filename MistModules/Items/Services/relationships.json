@@ -1,0 +1,2693 @@
+{
+  "table_count": 580,
+  "tables": {
+    "climates": {},
+    "common_farms": {
+      "links": {
+        "farm_group_id": "farm_groups"
+      }
+    },
+    "conflict_zones": {
+      "links": {
+        "zone_group_id": "zone_groups"
+      }
+    },
+    "district_return_points": {
+      "links": {
+        "district_id": "districts",
+        "return_point_id": "return_points"
+      }
+    },
+    "districts": {
+      "links": {
+        "quest_category_id": "quest_categories"
+      }
+    },
+    "farm_group_doodads": {
+      "links": {
+        "farm_group_id": "farm_groups",
+        "doodad_id": "doodad_almighties",
+        "item_id": "items"
+      }
+    },
+    "farm_groups": {},
+    "guard_tower_settings": {
+      "links": {
+        "initial_buff_id": "buffs"
+      }
+    },
+    "guard_tower_steps": {
+      "links": {
+        "guard_tower_setting_id": "guard_tower_settings",
+        "buff_id": "buffs"
+      }
+    },
+    "return_points": {
+      "links": {
+        "quest_category_id": "quest_categories"
+      }
+    },
+    "sub_zones": {
+      "links": {
+        "linked_zone_group_id": "zone_groups",
+        "parent_sub_zone_id": "sub_zones",
+        "sound_id": "sounds",
+        "sound_pack_id": "sound_packs"
+      }
+    },
+    "world_groups": {},
+    "world_var_defaults": {},
+    "zone_climate_elems": {
+      "links": {
+        "zone_climate_id": "zone_climates",
+        "climate_id": "climates"
+      }
+    },
+    "zone_climates": {},
+    "zone_group_banned_tags": {
+      "links": {
+        "zone_group_id": "zone_groups",
+        "tag_id": "tags"
+      }
+    },
+    "zone_groups": {
+      "links": {
+        "sound_id": "sounds",
+        "faction_chat_region_id": "faction_chat_regions",
+        "sound_pack_id": "sound_packs",
+        "buff_id": "buffs",
+        "fishing_sea_loot_pack_id": {
+          "table": "loots",
+          "column": "loot_pack_id",
+          "is_collection": true
+        },
+        "fishing_land_loot_pack_id": {
+          "table": "loots",
+          "column": "loot_pack_id",
+          "is_collection": true
+        }
+      }
+    },
+    "zones": {
+      "links": {
+        "group_id": "zone_groups",
+        "zone_climate_id": "zone_climates"
+      }
+    },
+    "sphere_accept_quest_quests": {
+      "links": {
+        "sphere_accept_quest_id": "sphere_accept_quests",
+        "quest_id": "quest_contexts"
+      }
+    },
+    "sphere_accept_quests": {},
+    "sphere_bubbles": {},
+    "sphere_buffs": {
+      "links": {
+        "buff_id": "buffs"
+      }
+    },
+    "sphere_chat_bubbles": {
+      "links": {
+        "sphere_bubble_id": "sphere_bubbles",
+        "npc_id": "npcs",
+        "npc_spawner_id": "npc_spawners",
+        "sound_id": "sounds"
+      }
+    },
+    "sphere_doodad_interacts": {
+      "links": {
+        "skill_id": "skills"
+      }
+    },
+    "sphere_quest_mails": {
+      "links": {
+        "mail_id": "quest_mails"
+      }
+    },
+    "sphere_quests": {
+      "links": {
+        "quest_id": "quest_contexts"
+      }
+    },
+    "sphere_skills": {
+      "links": {
+        "skill_id": "skills"
+      }
+    },
+    "sphere_sounds": {
+      "links": {
+        "sound_id": "sounds"
+      }
+    },
+    "spheres": {
+      "actual": {
+        "id_col": "sphere_detail_id",
+        "type_col": "sphere_detail_type",
+        "map": {}
+      }
+    },
+    "transfer_binding_doodads": {
+      "links": {
+        "doodad_id": "doodad_almighties"
+      }
+    },
+    "transfer_bindings": {
+      "links": {
+        "transfer_id": "transfers"
+      }
+    },
+    "transfer_paths": {
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {}
+      }
+    },
+    "transfers": {
+      "links": {
+        "model_id": "models"
+      }
+    },
+    "accept_quest_effects": {
+      "links": {
+        "quest_id": "quest_contexts"
+      }
+    },
+    "account_attribute_effects": {},
+    "aggro_effects": {
+      "links": {
+        "charged_buff_id": "buffs"
+      }
+    },
+    "cleanup_ucc_effects": {},
+    "conversion_effects": {},
+    "craft_effects": {},
+    "damage_effects": {
+      "links": {
+        "target_buff_tag_id": "tags",
+        "charged_buff_id": "buffs",
+        "target_charged_buff_id": "buffs",
+        "actability_group_id": "actability_groups"
+      }
+    },
+    "dispel_effects": {
+      "links": {
+        "buff_tag_id": "tags"
+      }
+    },
+    "effects": {
+      "actual": {
+        "id_col": "actual_id",
+        "type_col": "actual_type",
+        "map": {
+          "DamageEffect": "damage_effects",
+          "HealEffect": "heal_effects",
+          "BuffEffect": "buff_effects",
+          "SpawnEffect": "spawn_effects",
+          "GainLootPackItemEffect": "gain_loot_pack_item_effects"
+        }
+      }
+    },
+    "flying_state_change_effects": {},
+    "gain_loot_pack_item_effects": {
+      "links": {
+        "consume_item_id": "items",
+        "loot_pack_id": {
+          "table": "loots",
+          "column": "loot_pack_id",
+          "is_collection": true
+        }
+      }
+    },
+    "heal_effects": {
+      "links": {
+        "charged_buff_id": "buffs",
+        "actability_group_id": "actability_groups"
+      }
+    },
+    "imprint_ucc_effects": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "impulse_effects": {},
+    "interaction_effects": {
+      "links": {
+        "doodad_id": "doodad_almighties"
+      }
+    },
+    "kill_npc_without_corpse_effects": {
+      "links": {
+        "npc_id": "npcs"
+      }
+    },
+    "mana_burn_effects": {},
+    "move_to_rez_point_effects": {},
+    "open_portal_effects": {},
+    "physical_explosion_effects": {},
+    "play_log_effects": {},
+    "put_down_backpack_effects": {
+      "links": {
+        "backpack_doodad_id": "doodad_almighties"
+      }
+    },
+    "recover_exp_effects": {},
+    "repair_slave_effects": {},
+    "report_crime_effects": {},
+    "reset_aoe_diminishing_effects": {},
+    "restore_mana_effects": {},
+    "scoped_f_effects": {
+      "links": {
+        "doodad_id": "doodad_almighties"
+      }
+    },
+    "spawn_effects": {},
+    "spawn_fish_effects": {
+      "links": {
+        "doodad_id": "doodad_almighties"
+      }
+    },
+    "spawn_gimmick_effects": {
+      "links": {
+        "gimmick_id": "gimmicks"
+      }
+    },
+    "special_effects": {},
+    "tooltip_skill_effects": {
+      "links": {
+        "skill_id": "skills",
+        "effect_id": "effects"
+      }
+    },
+    "skill_controllers": {
+      "links": {
+        "start_anim_id": "anims",
+        "end_anim_id": "anims",
+        "transition_anim_1_id": "anims",
+        "transition_anim_2_id": "anims",
+        "end_skill_id": "skills"
+      }
+    },
+    "skill_effects": {
+      "links": {
+        "skill_id": "skills",
+        "effect_id": "effects",
+        "target_buff_tag_id": "tags",
+        "target_nobuff_tag_id": "tags",
+        "source_buff_tag_id": "tags",
+        "source_nobuff_tag_id": "tags",
+        "target_npc_tag_id": "tags",
+        "consume_item_id": "items",
+        "item_set_id": "item_sets"
+      }
+    },
+    "skill_modifiers": {
+      "links": {
+        "tag_id": "tags",
+        "skill_id": "skills"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Skill": "skills",
+          "SkillTag": "tags"
+        }
+      }
+    },
+    "skill_products": {
+      "links": {
+        "skill_id": "skills",
+        "item_id": "items"
+      }
+    },
+    "skill_reagents": {
+      "links": {
+        "skill_id": "skills",
+        "item_id": "items"
+      }
+    },
+    "skill_req_skill_tags": {
+      "links": {
+        "skill_req_id": "skill_reqs",
+        "skill_tag_id": "tags"
+      }
+    },
+    "skill_req_skills": {
+      "links": {
+        "skill_req_id": "skill_reqs",
+        "skill_id": "skills"
+      }
+    },
+    "skill_reqs": {
+      "links": {
+        "buff_id": "buffs",
+        "buff_tag_id": "tags"
+      }
+    },
+    "skill_synergy_icons": {
+      "links": {
+        "skill_id": "skills",
+        "buff_tag_id": "tags"
+      }
+    },
+    "skill_visual_groups": {
+      "links": {
+        "fx_group_id": "fx_groups",
+        "projectile_id": "projectiles"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Skill": "skills",
+          "Item": "items"
+        }
+      }
+    },
+    "skills": {
+      "links": {
+        "icon_id": "icons",
+        "start_anim_id": "anims",
+        "fire_anim_id": "anims",
+        "fx_group_id": "fx_groups",
+        "projectile_id": "projectiles",
+        "channeling_anim_id": "anims",
+        "channeling_target_buff_id": "buffs",
+        "channeling_doodad_id": "doodad_almighties",
+        "cooldown_tag_id": "tags",
+        "skill_controller_id": "skill_controllers",
+        "toggle_buff_id": "buffs",
+        "channeling_buff_id": "buffs",
+        "mainhand_tool_id": "items",
+        "offhand_tool_id": "items",
+        "twohand_fire_anim_id": "anims",
+        "plot_id": "plots",
+        "actability_group_id": "actability_groups",
+        "doodad_bundle_id": "doodad_bundles"
+      }
+    },
+    "aoe_diminishings": {},
+    "aoe_shapes": {},
+    "mount_skills": {
+      "links": {
+        "skill_id": "skills"
+      }
+    },
+    "plot_aoe_conditions": {
+      "links": {
+        "event_id": "plot_events",
+        "condition_id": "plot_conditions"
+      }
+    },
+    "plot_conditions": {},
+    "plot_effects": {
+      "links": {
+        "event_id": "plot_events"
+      },
+      "actual": {
+        "id_col": "actual_id",
+        "type_col": "actual_type"
+      }
+    },
+    "plot_event_conditions": {
+      "links": {
+        "event_id": "plot_events",
+        "condition_id": "plot_conditions"
+      }
+    },
+    "plot_events": {
+      "links": {
+        "plot_id": "plots"
+      }
+    },
+    "plot_next_events": {
+      "links": {
+        "event_id": "plot_events",
+        "next_event_id": "plot_events"
+      }
+    },
+    "plots": {},
+    "buff_breakers": {
+      "links": {
+        "buff_id": "buffs"
+      }
+    },
+    "buff_effects": {
+      "links": {
+        "buff_id": "buffs"
+      }
+    },
+    "buff_modifiers": {
+      "links": {
+        "buff_id": "buffs",
+        "tag_id": "tags"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Buff": "buffs",
+          "Skill": "skills"
+        }
+      }
+    },
+    "buff_mount_skills": {
+      "links": {
+        "buff_id": "buffs",
+        "mount_skill_id": "mount_skills"
+      }
+    },
+    "buff_skills": {
+      "links": {
+        "buff_id": "buffs",
+        "skill_id": "skills"
+      }
+    },
+    "buff_tick_effects": {
+      "links": {
+        "buff_id": "buffs",
+        "effect_id": "effects",
+        "target_buff_tag_id": "tags",
+        "target_nobuff_tag_id": "tags"
+      }
+    },
+    "buff_tolerance_steps": {
+      "links": {
+        "buff_tolerance_id": "buff_tolerances"
+      }
+    },
+    "buff_tolerances": {
+      "links": {
+        "buff_tag_id": "tags",
+        "final_step_buff_id": "buffs"
+      }
+    },
+    "buff_triggers": {
+      "links": {
+        "buff_id": "buffs",
+        "effect_id": "effects",
+        "target_buff_tag_id": "tags",
+        "target_no_buff_tag_id": "tags"
+      }
+    },
+    "buff_unit_modifiers": {
+      "links": {
+        "tag_id": "tags",
+        "buff_id": "buffs"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Buff": "buffs"
+        }
+      }
+    },
+    "buffs": {
+      "links": {
+        "icon_id": "icons",
+        "anim_start_id": "anims",
+        "anim_end_id": "anims",
+        "link_buff_id": "buffs",
+        "require_buff_id": "buffs",
+        "fx_group_id": "fx_groups",
+        "skill_controller_id": "skill_controllers",
+        "aura_slave_buff_id": "buffs",
+        "custom_dual_material_id": "custom_dual_materials",
+        "transform_buff_id": "buffs",
+        "mainhand_tool_id": "items",
+        "offhand_tool_id": "items",
+        "tick_mainhand_tool_id": "items",
+        "tick_offhand_tool_id": "items",
+        "crowd_buff_id": "buffs",
+        "immune_except_skill_tag_id": "tags",
+        "anim_action_id": "anim_actions"
+      }
+    },
+    "armor_grade_buffs": {
+      "links": {
+        "item_grade_id": "item_grades",
+        "buff_id": "buffs"
+      }
+    },
+    "change_equipment_buffs": {
+      "links": {
+        "buff_id": "buffs"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Buff": "buffs"
+        }
+      }
+    },
+    "combat_buffs": {
+      "links": {
+        "hit_skill_id": "skills",
+        "req_skill_id": "skills",
+        "buff_id": "buffs",
+        "req_buff_id": "buffs"
+      }
+    },
+    "dynamic_unit_modifiers": {
+      "links": {
+        "buff_id": "buffs"
+      }
+    },
+    "passive_buffs": {
+      "links": {
+        "buff_id": "buffs"
+      }
+    },
+    "pcbang_buffs": {
+      "links": {
+        "buff_id": "buffs"
+      }
+    },
+    "priest_buffs": {
+      "links": {
+        "buff_id": "buffs"
+      }
+    },
+    "item_accept_quests": {
+      "links": {
+        "item_id": "items",
+        "quest_id": "quest_contexts"
+      }
+    },
+    "item_accessories": {
+      "links": {
+        "item_id": "items",
+        "mod_set_id": "equip_item_attr_modifiers",
+        "eiset_id": "equip_item_sets",
+        "recharge_buff_id": "buffs"
+      }
+    },
+    "item_armor_assets": {
+      "links": {
+        "armor_asset_id": "armor_assets",
+        "asset_id": "item_assets"
+      }
+    },
+    "item_armors": {
+      "links": {
+        "item_id": "items",
+        "asset_id": {
+          "table": "item_armor_assets",
+          "column": "armor_asset_id",
+          "is_collection": true
+        },
+        "mod_set_id": "equip_item_attr_modifiers",
+        "eiset_id": "equip_item_sets",
+        "recharge_buff_id": "buffs"
+      }
+    },
+    "item_assets": {
+      "links": {
+        "model_id": "models",
+        "more_asset_id": "item_assets"
+      }
+    },
+    "item_backpacks": {
+      "links": {
+        "item_id": "items",
+        "asset_id": "item_assets",
+        "declare_siege_zone_group_id": "zone_groups",
+        "asset2_id": "item_assets"
+      }
+    },
+    "item_bags": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "item_body_parts": {
+      "links": {
+        "item_id": "items",
+        "model_id": "models",
+        "asset_id": "item_assets",
+        "asset_1_id": "item_assets",
+        "asset_2_id": "item_assets",
+        "asset_3_id": "item_assets",
+        "asset_4_id": "item_assets"
+      }
+    },
+    "item_cap_scale_forbids": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "item_categories": {
+      "links": {
+        "item_group_id": "item_groups"
+      }
+    },
+    "item_configs": {},
+    "item_conv_ppack_members": {
+      "links": {
+        "item_conv_id": "item_convs",
+        "item_conv_ppack_id": "item_conv_ppacks"
+      }
+    },
+    "item_conv_ppacks": {},
+    "item_conv_products": {
+      "links": {
+        "item_conv_ppack_id": "item_conv_ppacks",
+        "item_id": "items"
+      }
+    },
+    "item_conv_reagent_filters": {
+      "links": {
+        "item_conv_rpack_id": "item_conv_rpacks",
+        "item_grade_id": "item_grades"
+      }
+    },
+    "item_conv_reagents": {
+      "links": {
+        "item_conv_rpack_id": "item_conv_rpacks",
+        "item_id": "items"
+      }
+    },
+    "item_conv_rpack_members": {
+      "links": {
+        "item_conv_id": "item_convs",
+        "item_conv_rpack_id": "item_conv_rpacks"
+      }
+    },
+    "item_conv_sets": {},
+    "item_convs": {
+      "links": {
+        "item_conv_set_id": "item_conv_sets"
+      }
+    },
+    "item_enchanting_gems": {
+      "links": {
+        "item_id": "items",
+        "equip_slot_group_id": "equip_slot_groups",
+        "gem_visual_effect_id": "gem_visual_effects",
+        "item_grade_id": "item_grades"
+      }
+    },
+    "item_grade_buffs": {
+      "links": {
+        "item_id": "items",
+        "item_grade_id": "item_grades",
+        "buff_id": "buffs"
+      }
+    },
+    "item_grade_distributions": {},
+    "item_grade_enchanting_supports": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "item_grade_skills": {
+      "links": {
+        "item_id": "items",
+        "item_grade_id": "item_grades",
+        "skill_id": "skills"
+      }
+    },
+    "item_grades": {
+      "links": {
+        "icon_id": "icons"
+      }
+    },
+    "item_groups": {},
+    "item_housing_decorations": {
+      "links": {
+        "item_id": "items",
+        "design_id": "housing_decorations"
+      }
+    },
+    "item_housings": {
+      "links": {
+        "item_id": "items",
+        "design_id": "housings"
+      }
+    },
+    "item_look_convert_holdables": {
+      "links": {
+        "item_look_convert_id": "item_look_converts",
+        "holdable_id": "holdables"
+      }
+    },
+    "item_look_convert_required_items": {
+      "links": {
+        "item_look_convert_id": "item_look_converts",
+        "item_id": "items"
+      }
+    },
+    "item_look_convert_wearables": {
+      "links": {
+        "item_look_convert_id": "item_look_converts",
+        "wearable_slot_id": "wearable_slots"
+      }
+    },
+    "item_look_converts": {},
+    "item_open_papers": {
+      "links": {
+        "item_id": "items",
+        "book_page_id": "book_pages",
+        "book_id": "books"
+      }
+    },
+    "item_proc_bindings": {
+      "links": {
+        "item_id": "items",
+        "proc_id": "item_procs"
+      }
+    },
+    "item_procs": {
+      "links": {
+        "skill_id": "skills"
+      }
+    },
+    "item_recipes": {
+      "links": {
+        "item_id": "items",
+        "craft_id": "crafts"
+      }
+    },
+    "item_secure_exceptions": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "item_set_items": {
+      "links": {
+        "item_set_id": "item_sets",
+        "item_id": "items"
+      }
+    },
+    "item_sets": {},
+    "item_shipyards": {
+      "links": {
+        "item_id": "items",
+        "shipyard_id": "shipyards"
+      }
+    },
+    "item_slave_equipments": {
+      "links": {
+        "item_id": "items",
+        "slave_id": "slaves",
+        "doodad_id": "doodad_almighties",
+        "slave_equip_pack_id": "slave_equip_packs"
+      }
+    },
+    "item_socket_chances": {},
+    "item_socket_level_limits": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "item_socket_num_limits": {},
+    "item_sockets": {
+      "links": {
+        "item_id": "items",
+        "equip_slot_group_id": "equip_slot_groups"
+      }
+    },
+    "item_spawn_doodads": {
+      "links": {
+        "item_id": "items",
+        "doodad_id": "doodad_almighties"
+      }
+    },
+    "item_summon_mates": {
+      "links": {
+        "item_id": "items",
+        "npc_id": "npcs"
+      }
+    },
+    "item_summon_slaves": {
+      "links": {
+        "item_id": "items",
+        "slave_id": "slaves"
+      }
+    },
+    "item_tools": {
+      "links": {
+        "item_id": "items",
+        "asset_id": "item_assets"
+      }
+    },
+    "item_weapons": {
+      "links": {
+        "item_id": "items",
+        "asset_id": "item_assets",
+        "holdable_id": "holdables",
+        "mod_set_id": "equip_item_attr_modifiers",
+        "eiset_id": "equip_item_sets",
+        "recharge_buff_id": "buffs"
+      }
+    },
+    "items": {
+      "links": {
+        "category_id": "item_categories",
+        "icon_id": "icons",
+        "use_skill_id": "skills",
+        "buff_id": "buffs",
+        "loot_quest_id": "quest_components",
+        "specialty_zone_id": "zone_groups",
+        "auction_a_category_id": "auction_a_categories",
+        "auction_b_category_id": "auction_b_categories",
+        "auction_c_category_id": "auction_c_categories",
+        "actability_group_id": "actability_groups",
+        "male_icon_id": "icons",
+        "over_icon_id": "icons"
+      }
+    },
+    "armor_assets": {
+      "links": {
+        "default_asset_id": "item_assets"
+      }
+    },
+    "auction_a_categories": {},
+    "auction_b_categories": {
+      "links": {
+        "parent_category_id": "auction_a_categories"
+      }
+    },
+    "auction_c_categories": {
+      "links": {
+        "parent_category_id": "auction_b_categories"
+      }
+    },
+    "bag_expands": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "book_elems": {
+      "links": {
+        "book_page_id": "book_pages"
+      },
+      "polymorphic": {
+        "id_col": "target_id",
+        "type_col": "target_type",
+        "map": {
+          "Book": "books",
+          "BookContent": "book_contents"
+        }
+      }
+    },
+    "book_page_contents": {
+      "links": {
+        "book_page_id": "book_pages"
+      }
+    },
+    "book_pages": {},
+    "books": {},
+    "dyeable_items": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "emblem_patterns": {},
+    "equip_item_attr_modifiers": {},
+    "equip_item_set_bonuses": {
+      "links": {
+        "equip_item_set_id": "equip_item_sets",
+        "buff_id": "buffs"
+      }
+    },
+    "equip_item_sets": {},
+    "equip_pack_cloths": {
+      "links": {
+        "headgear_id": "items",
+        "necklace_id": "items",
+        "shirt_id": "items",
+        "belt_id": "items",
+        "pants_id": "items",
+        "glove_id": "items",
+        "shoes_id": "items",
+        "bracelet_id": "items",
+        "back_id": "items",
+        "cosplay_id": "items",
+        "undershirt_id": "items",
+        "underpants_id": "items"
+      }
+    },
+    "equip_pack_weapons": {
+      "links": {
+        "mainhand_id": "items",
+        "offhand_id": "items",
+        "ranged_id": "items",
+        "musical_id": "items"
+      }
+    },
+    "equip_slot_enchanting_costs": {},
+    "equip_slot_group_maps": {
+      "links": {
+        "equip_slot_group_id": "equip_slot_groups"
+      }
+    },
+    "equip_slot_groups": {},
+    "fish_details": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "gem_visual_effects": {},
+    "holdables": {
+      "links": {
+        "item_proc_id": "item_procs"
+      }
+    },
+    "instrument_sounds": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "music_note_limits": {},
+    "open_portal_inland_reagents": {
+      "links": {
+        "open_portal_effect_id": "open_portal_effects",
+        "item_id": "items"
+      }
+    },
+    "open_portal_outland_reagents": {
+      "links": {
+        "open_portal_effect_id": "open_portal_effects",
+        "item_id": "items"
+      }
+    },
+    "np_passive_buffs": {
+      "links": {
+        "passive_buff_id": "passive_buffs"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Npc": "npcs",
+          "Slave": "slaves"
+        }
+      }
+    },
+    "np_skills": {
+      "links": {
+        "skill_id": "skills"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Npc": "npcs",
+          "Slave": "slaves"
+        }
+      }
+    },
+    "npc_aggro_links": {
+      "links": {
+        "npc_id": "npcs",
+        "aggro_link_id": "aggro_links"
+      }
+    },
+    "npc_ai_params": {},
+    "npc_chat_bubbles": {
+      "links": {
+        "ai_event_id": "ai_events"
+      }
+    },
+    "npc_control_effects": {},
+    "npc_doodad_bindings": {
+      "links": {
+        "doodad_id": "doodad_almighties"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Npc": "npcs"
+        }
+      }
+    },
+    "npc_grade_configs": {},
+    "npc_group_members": {
+      "links": {
+        "npc_group_id": "npc_groups",
+        "npc_id": "npcs"
+      }
+    },
+    "npc_groups": {},
+    "npc_initial_buffs": {
+      "links": {
+        "npc_id": "npcs",
+        "buff_id": "buffs"
+      }
+    },
+    "npc_interaction_sets": {},
+    "npc_interactions": {
+      "links": {
+        "npc_interaction_set_id": "npc_interaction_sets",
+        "skill_id": "skills"
+      }
+    },
+    "npc_mount_skills": {
+      "links": {
+        "npc_id": "npcs",
+        "mount_skill_id": "mount_skills"
+      }
+    },
+    "npc_nicknames": {},
+    "npc_posture_sets": {},
+    "npc_postures": {
+      "links": {
+        "npc_posture_set_id": "npc_posture_sets",
+        "anim_action_id": "anim_actions"
+      }
+    },
+    "npc_spawner_despawn_effects": {
+      "links": {
+        "spawner_id": "npc_spawners"
+      }
+    },
+    "npc_spawner_npcs": {
+      "links": {
+        "npc_spawner_id": "npc_spawners"
+      }
+    },
+    "npc_spawner_spawn_effects": {
+      "links": {
+        "spawner_id": "npc_spawners"
+      }
+    },
+    "npc_spawners": {},
+    "npcs": {
+      "links": {
+        "model_id": "models",
+        "faction_id": "system_factions",
+        "ai_file_id": "ai_files",
+        "npc_nickname_id": "npc_nicknames",
+        "pet_item_id": "items",
+        "base_skill_id": "skills",
+        "npc_ai_param_id": "npc_ai_params",
+        "sound_pack_id": "sound_packs",
+        "specialty_coin_id": "items",
+        "npc_posture_set_id": "npc_posture_sets",
+        "mate_equip_slot_pack_id": "mate_equip_slot_packs",
+        "engage_combat_give_quest_id": "quest_components",
+        "npc_interaction_set_id": "npc_interaction_sets",
+        "total_custom_id": "total_character_customs"
+      }
+    },
+    "mate_equip_pack_groups": {
+      "links": {
+        "npc_id": "npcs",
+        "mate_equip_pack_id": "mate_equip_packs"
+      }
+    },
+    "mate_equip_pack_items": {
+      "links": {
+        "mate_equip_pack_id": "mate_equip_packs",
+        "item_id": "items"
+      }
+    },
+    "mate_equip_packs": {},
+    "mate_equip_slot_packs": {},
+    "total_character_customs": {
+      "links": {
+        "model_id": "models"
+      }
+    },
+    "doodad_almighties": {
+      "links": {
+        "group_id": "doodad_groups",
+        "climate_id": "climates"
+      }
+    },
+    "doodad_bundle_doodads": {
+      "links": {
+        "doodad_id": "doodad_almighties",
+        "doodad_bundle_id": "doodad_bundles"
+      }
+    },
+    "doodad_bundles": {},
+    "doodad_func_animates": {},
+    "doodad_func_area_triggers": {
+      "links": {
+        "npc_id": "npcs"
+      }
+    },
+    "doodad_func_attachments": {},
+    "doodad_func_auction_uis": {},
+    "doodad_func_bank_uis": {},
+    "doodad_func_bindings": {
+      "links": {
+        "district_id": "districts"
+      }
+    },
+    "doodad_func_bubbles": {
+      "links": {
+        "bubble_id": "bubbles"
+      }
+    },
+    "doodad_func_buffs": {
+      "links": {
+        "buff_id": "buffs"
+      }
+    },
+    "doodad_func_buy_fish_items": {
+      "links": {
+        "doodad_func_buy_fish_id": "doodad_func_buy_fishes",
+        "item_id": "items"
+      }
+    },
+    "doodad_func_buy_fish_model_items": {
+      "links": {
+        "doodad_func_buy_fish_model_id": "doodad_func_buy_fish_models",
+        "item_id": "items"
+      }
+    },
+    "doodad_func_buy_fish_models": {},
+    "doodad_func_buy_fishes": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "doodad_func_cleanup_logic_links": {},
+    "doodad_func_climate_reacts": {},
+    "doodad_func_climbs": {},
+    "doodad_func_clout_effects": {
+      "links": {
+        "doodad_func_clout_id": "doodad_func_clouts",
+        "effect_id": "effects"
+      }
+    },
+    "doodad_func_clouts": {
+      "links": {
+        "buff_id": "buffs",
+        "projectile_id": "projectiles",
+        "fx_group_id": "fx_groups",
+        "aoe_shape_id": "aoe_shapes",
+        "target_buff_tag_id": "tags",
+        "target_no_buff_tag_id": "tags"
+      }
+    },
+    "doodad_func_coffer_perms": {},
+    "doodad_func_coffers": {},
+    "doodad_func_conditional_uses": {
+      "links": {
+        "skill_id": "skills",
+        "fake_skill_id": "skills",
+        "quest_id": "quest_components",
+        "item_id": "items"
+      }
+    },
+    "doodad_func_consume_changer_items": {
+      "links": {
+        "doodad_func_consume_changer_id": "doodad_func_consume_changers",
+        "item_id": "items"
+      }
+    },
+    "doodad_func_consume_changer_model_items": {
+      "links": {
+        "doodad_func_consume_changer_model_id": "doodad_func_consume_changer_models",
+        "item_id": "items"
+      }
+    },
+    "doodad_func_consume_changer_models": {},
+    "doodad_func_consume_changers": {},
+    "doodad_func_convert_fish_items": {
+      "links": {
+        "doodad_func_convert_fish_id": "doodad_func_convert_fishes",
+        "item_id": "items",
+        "convert_item_id": "items"
+      }
+    },
+    "doodad_func_convert_fishes": {},
+    "doodad_func_craft_acts": {},
+    "doodad_func_craft_directs": {},
+    "doodad_func_craft_get_items": {},
+    "doodad_func_craft_infos": {},
+    "doodad_func_craft_packs": {
+      "links": {
+        "craft_pack_id": "craft_packs"
+      }
+    },
+    "doodad_func_craft_start_crafts": {
+      "links": {
+        "doodad_func_craft_start_id": "doodad_func_craft_starts",
+        "craft_id": "crafts"
+      }
+    },
+    "doodad_func_craft_starts": {},
+    "doodad_func_cutdownings": {},
+    "doodad_func_declare_sieges": {},
+    "doodad_func_dig_terrains": {},
+    "doodad_func_enter_instances": {
+      "links": {
+        "zone_id": "zones",
+        "item_id": "items"
+      }
+    },
+    "doodad_func_enter_sys_instances": {
+      "links": {
+        "zone_id": "zones"
+      }
+    },
+    "doodad_func_evidence_item_loots": {
+      "links": {
+        "skill_id": "skills"
+      }
+    },
+    "doodad_func_exchange_items": {
+      "links": {
+        "doodad_func_exchange_id": "doodad_func_exchanges",
+        "item_id": "items",
+        "loot_pack_id": {
+          "table": "loots",
+          "column": "loot_pack_id",
+          "is_collection": true
+        }
+      },
+      "xml_links": {
+        "loot_pack_id": "loot_packs"
+      }
+    },
+    "doodad_func_exchanges": {},
+    "doodad_func_exit_induns": {
+      "links": {
+        "return_point_id": "return_points"
+      }
+    },
+    "doodad_func_fake_uses": {
+      "links": {
+        "skill_id": "skills",
+        "fake_skill_id": "skills"
+      }
+    },
+    "doodad_func_finals": {},
+    "doodad_func_fish_schools": {
+      "links": {
+        "npc_spawner_id": "npc_spawners"
+      }
+    },
+    "doodad_func_groups": {
+      "links": {
+        "doodad_almighty_id": "doodad_almighties",
+        "sound_id": "sounds"
+      }
+    },
+    "doodad_func_growths": {},
+    "doodad_func_house_farms": {
+      "links": {
+        "item_category_id": "item_categories"
+      }
+    },
+    "doodad_func_insert_counters": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "doodad_func_livestock_growths": {},
+    "doodad_func_logic_family_providers": {},
+    "doodad_func_logic_family_subscribers": {},
+    "doodad_func_logics": {},
+    "doodad_func_loot_items": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "doodad_func_loot_packs": {
+      "links": {
+        "loot_pack_id": {
+          "table": "loots",
+          "column": "loot_pack_id",
+          "is_collection": true
+        }
+      }
+    },
+    "doodad_func_navi_mark_pos_to_maps": {},
+    "doodad_func_navi_namings": {},
+    "doodad_func_navi_open_mailboxes": {},
+    "doodad_func_navi_open_portals": {},
+    "doodad_func_navi_remove_timers": {},
+    "doodad_func_navi_removes": {},
+    "doodad_func_navi_teleports": {},
+    "doodad_func_open_farm_infos": {
+      "links": {
+        "farm_id": "farm_groups"
+      }
+    },
+    "doodad_func_open_papers": {
+      "links": {
+        "book_page_id": "book_pages",
+        "book_id": "books"
+      }
+    },
+    "doodad_func_parent_infos": {},
+    "doodad_func_parrots": {},
+    "doodad_func_play_flow_graphs": {},
+    "doodad_func_pulse_triggers": {},
+    "doodad_func_pulses": {},
+    "doodad_func_purchases": {
+      "links": {
+        "item_id": "items",
+        "coin_item_id": "items"
+      }
+    },
+    "doodad_func_puzzle_ins": {},
+    "doodad_func_puzzle_outs": {
+      "links": {
+        "projectile_id": "projectiles",
+        "sound_id": "sounds",
+        "loot_pack_id": {
+          "table": "loots",
+          "column": "loot_pack_id",
+          "is_collection": true
+        }
+      },
+      "xml_links": {
+        "loot_pack_id": "loot_packs"
+      }
+    },
+    "doodad_func_puzzle_rolls": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "doodad_func_quests": {
+      "links": {
+        "quest_id": "quest_components"
+      }
+    },
+    "doodad_func_ratio_changes": {},
+    "doodad_func_ratio_respawns": {
+      "links": {
+        "spawn_doodad_id": "doodad_almighties"
+      }
+    },
+    "doodad_func_recover_items": {},
+    "doodad_func_remove_instances": {
+      "links": {
+        "zone_id": "zones"
+      }
+    },
+    "doodad_func_remove_items": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "doodad_func_require_items": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "doodad_func_require_quests": {
+      "links": {
+        "quest_id": "quest_components"
+      }
+    },
+    "doodad_func_respawns": {},
+    "doodad_func_siege_periods": {},
+    "doodad_func_signs": {},
+    "doodad_func_skill_hits": {
+      "links": {
+        "skill_id": "skills"
+      }
+    },
+    "doodad_func_spawn_gimmicks": {
+      "links": {
+        "gimmick_id": "gimmicks"
+      }
+    },
+    "doodad_func_spawn_mgmts": {
+      "links": {
+        "zone_id": "zones"
+      }
+    },
+    "doodad_func_stamp_makers": {
+      "links": {
+        "item_id": "items",
+        "consume_item_id": "items"
+      }
+    },
+    "doodad_func_store_uis": {
+      "links": {
+        "merchant_pack_id": "merchant_packs"
+      }
+    },
+    "doodad_func_timers": {},
+    "doodad_func_tods": {},
+    "doodad_func_ucc_imprints": {},
+    "doodad_func_uses": {
+      "links": {
+        "skill_id": "skills"
+      }
+    },
+    "doodad_func_vegetation_growths": {},
+    "doodad_func_water_volumes": {},
+    "doodad_func_zone_reacts": {
+      "links": {
+        "zone_group_id": "zone_groups"
+      }
+    },
+    "doodad_funcs": {
+      "links": {
+        "doodad_func_group_id": "doodad_func_groups",
+        "sound_id": "sounds",
+        "func_skill_id": "skills"
+      },
+      "actual": {
+        "id_col": "actual_func_id",
+        "type_col": "actual_func_type",
+        "map": {
+          "DoodadFuncLootItem": "doodad_func_loot_items",
+          "DoodadFuncQuest": "doodad_func_quests"
+        }
+      }
+    },
+    "doodad_groups": {},
+    "doodad_modifiers": {
+      "links": {
+        "doodad_id": "doodad_almighties",
+        "tag_id": "tags"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "DoodadAlmighty": "doodad_almighties"
+        }
+      }
+    },
+    "doodad_phase_funcs": {
+      "links": {
+        "doodad_func_group_id": "doodad_func_groups"
+      },
+      "actual": {
+        "id_col": "actual_func_id",
+        "type_col": "actual_func_type",
+        "map": {}
+      }
+    },
+    "doodad_place_skins": {
+      "links": {
+        "doodad_almighty_id": "doodad_almighties"
+      }
+    },
+    "blocked_child_doodads": {
+      "links": {
+        "doodad_id": "doodad_almighties"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "DoodadAlmighty": "doodad_almighties"
+        }
+      }
+    },
+    "gimmicks": {
+      "links": {
+        "skill_id": "skills",
+        "collision_skill_id": "skills"
+      }
+    },
+    "quest_act_check_complete_components": {},
+    "quest_act_check_distances": {
+      "links": {
+        "npc_id": "npcs"
+      }
+    },
+    "quest_act_check_guards": {
+      "links": {
+        "npc_id": "npcs"
+      }
+    },
+    "quest_act_check_spheres": {
+      "links": {
+        "sphere_id": "spheres"
+      }
+    },
+    "quest_act_check_timers": {
+      "links": {
+        "skill_id": "skills",
+        "buff_id": "buffs",
+        "timer_npc_id": "npcs"
+      }
+    },
+    "quest_act_con_accept_buffs": {
+      "links": {
+        "buff_id": "buffs"
+      }
+    },
+    "quest_act_con_accept_components": {
+      "links": {
+        "quest_context_id": "quest_contexts"
+      }
+    },
+    "quest_act_con_accept_doodads": {
+      "links": {
+        "doodad_id": "doodad_almighties"
+      }
+    },
+    "quest_act_con_accept_item_equips": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "quest_act_con_accept_item_gains": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "quest_act_con_accept_items": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "quest_act_con_accept_level_ups": {},
+    "quest_act_con_accept_npc_emotions": {
+      "links": {
+        "npc_id": "npcs"
+      }
+    },
+    "quest_act_con_accept_npc_kills": {
+      "links": {
+        "npc_id": "npcs"
+      }
+    },
+    "quest_act_con_accept_npcs": {
+      "links": {
+        "npc_id": "npcs"
+      }
+    },
+    "quest_act_con_accept_skills": {
+      "links": {
+        "skill_id": "skills"
+      }
+    },
+    "quest_act_con_accept_spheres": {
+      "links": {
+        "sphere_id": "spheres"
+      }
+    },
+    "quest_act_con_auto_completes": {},
+    "quest_act_con_fails": {},
+    "quest_act_con_report_doodads": {
+      "links": {
+        "doodad_id": "doodad_almighties",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_con_report_journals": {},
+    "quest_act_con_report_npcs": {
+      "links": {
+        "npc_id": "npcs",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_etc_item_obtains": {
+      "links": {
+        "item_id": "items",
+        "highlight_doodad_id": "doodad_almighties"
+      }
+    },
+    "quest_act_obj_ability_levels": {
+      "links": {
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_aggros": {
+      "links": {
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_aliases": {},
+    "quest_act_obj_cinemas": {
+      "links": {
+        "cinema_id": "cinemas",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_complete_quests": {
+      "links": {
+        "quest_id": "quest_components",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_conditions": {
+      "links": {
+        "quest_context_id": "quest_contexts",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_crafts": {
+      "links": {
+        "craft_id": "crafts",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases",
+        "highlight_doodad_id": "doodad_almighties"
+      }
+    },
+    "quest_act_obj_distances": {
+      "links": {
+        "npc_id": "npcs",
+        "highlight_doodad_id": "doodad_almighties",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_doodad_phase_checks": {
+      "links": {
+        "doodad_id": "doodad_almighties",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_effect_fires": {
+      "links": {
+        "effect_id": "effects",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_express_fires": {
+      "links": {
+        "npc_group_id": "npc_groups",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_interactions": {
+      "links": {
+        "doodad_id": "doodad_almighties",
+        "highlight_doodad_id": "doodad_almighties",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_item_gathers": {
+      "links": {
+        "item_id": "items",
+        "highlight_doodad_id": "doodad_almighties",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_item_group_gathers": {
+      "links": {
+        "item_group_id": "item_groups",
+        "highlight_doodad_id": "doodad_almighties",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_item_group_uses": {
+      "links": {
+        "item_group_id": "item_groups",
+        "highlight_doodad_id": "doodad_almighties",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_item_uses": {
+      "links": {
+        "item_id": "items",
+        "highlight_doodad_id": "doodad_almighties",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_levels": {
+      "links": {
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_mate_levels": {
+      "links": {
+        "item_id": "items",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_monster_group_hunts": {
+      "links": {
+        "quest_monster_group_id": "quest_monster_groups",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases",
+        "highlight_doodad_id": "doodad_almighties"
+      }
+    },
+    "quest_act_obj_monster_hunts": {
+      "links": {
+        "npc_id": "npcs",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases",
+        "highlight_doodad_id": "doodad_almighties"
+      }
+    },
+    "quest_act_obj_send_mails": {
+      "links": {
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_spheres": {
+      "links": {
+        "sphere_id": "spheres",
+        "npc_id": "npcs",
+        "highlight_doodad_id": "doodad_almighties",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_talk_npc_groups": {
+      "links": {
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_talks": {
+      "links": {
+        "npc_id": "npcs",
+        "item_id": "items",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases",
+        "highlight_doodad_id": "doodad_almighties"
+      }
+    },
+    "quest_act_obj_zone_kills": {
+      "links": {
+        "zone_id": "zones",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_zone_monster_hunts": {
+      "links": {
+        "zone_id": "zones",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_zone_npc_talks": {
+      "links": {
+        "npc_id": "npcs",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_obj_zone_quest_completes": {
+      "links": {
+        "zone_id": "zones",
+        "quest_act_obj_alias_id": "quest_act_obj_aliases"
+      }
+    },
+    "quest_act_supply_aa_points": {},
+    "quest_act_supply_appellations": {
+      "links": {
+        "appellation_id": "appellations"
+      }
+    },
+    "quest_act_supply_coppers": {},
+    "quest_act_supply_crime_points": {},
+    "quest_act_supply_exps": {},
+    "quest_act_supply_honor_points": {},
+    "quest_act_supply_interactions": {},
+    "quest_act_supply_items": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "quest_act_supply_jury_points": {},
+    "quest_act_supply_living_points": {},
+    "quest_act_supply_lps": {},
+    "quest_act_supply_remove_items": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "quest_act_supply_selective_items": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "quest_act_supply_skills": {
+      "links": {
+        "skill_id": "skills"
+      }
+    },
+    "quest_acts": {
+      "links": {
+        "quest_component_id": "quest_components"
+      },
+      "actual": {
+        "id_col": "act_detail_id",
+        "type_col": "act_detail_type",
+        "map": {
+          "QuestActObjMonsterHunt": "quest_act_obj_monster_hunts",
+          "QuestActObjTalk": "quest_act_obj_talks",
+          "QuestActSupplyExp": "quest_act_supply_exps",
+          "QuestActSupplyCopper": "quest_act_supply_coppers"
+        }
+      }
+    },
+    "quest_cameras": {},
+    "quest_categories": {},
+    "quest_chat_bubbles": {
+      "links": {
+        "quest_component_id": "quest_components",
+        "npc_id": "npcs",
+        "sound_id": "sounds",
+        "npc_spawner_id": "npc_spawners",
+        "npc_group_id": "npc_groups",
+        "camera_id": "quest_cameras"
+      }
+    },
+    "quest_component_texts": {
+      "links": {
+        "quest_component_id": "quest_components"
+      }
+    },
+    "quest_components": {
+      "links": {
+        "quest_context_id": "quest_contexts",
+        "npc_id": "npcs",
+        "skill_id": "skills",
+        "sound_id": "sounds",
+        "npc_spawner_id": "npc_spawners",
+        "ai_command_set_id": "ai_command_sets",
+        "cinema_id": "cinemas",
+        "buff_id": "buffs"
+      }
+    },
+    "quest_context_texts": {
+      "links": {
+        "quest_context_id": "quest_contexts"
+      }
+    },
+    "quest_contexts": {
+      "links": {
+        "category_id": "quest_categories",
+        "zone_id": "zones"
+      }
+    },
+    "quest_item_group_items": {
+      "links": {
+        "quest_item_group_id": "quest_item_groups",
+        "item_id": "items"
+      }
+    },
+    "quest_item_groups": {},
+    "quest_mail_attachment_items": {
+      "links": {
+        "quest_mail_attachment_id": "quest_mail_attachments",
+        "item_id": "items"
+      }
+    },
+    "quest_mail_attachments": {},
+    "quest_mail_sends": {
+      "links": {
+        "category_id": "quest_categories",
+        "quest_mail_id": "quest_mails",
+        "actability_group_id": "actability_groups",
+        "quest_id": "quest_components",
+        "sphere_id": "spheres"
+      }
+    },
+    "quest_mails": {
+      "links": {
+        "category_id": "quest_categories",
+        "npc_id": "npcs",
+        "quest_mail_attachment_id": "quest_mail_attachments"
+      }
+    },
+    "quest_monster_groups": {
+      "links": {
+        "category_id": "quest_categories"
+      }
+    },
+    "quest_monster_npcs": {
+      "links": {
+        "quest_monster_group_id": "quest_monster_groups",
+        "npc_id": "npcs"
+      }
+    },
+    "quest_names": {
+      "links": {
+        "quest_context_id": "quest_contexts"
+      }
+    },
+    "quest_supplies": {},
+    "merchant_goods": {
+      "links": {
+        "merchant_pack_id": "merchant_packs",
+        "item_id": "items"
+      }
+    },
+    "merchant_packs": {
+      "links": {
+        "owner_npc_id": "npcs"
+      }
+    },
+    "merchants": {
+      "links": {
+        "npc_id": "npcs",
+        "merchant_pack_id": "merchant_packs"
+      }
+    },
+    "allow_to_equip_slaves": {
+      "links": {
+        "slave_equip_pack_id": "slave_equip_packs",
+        "slave_id": "slaves"
+      }
+    },
+    "allow_to_equip_slots": {
+      "links": {
+        "slave_equipment_equip_slot_pack_id": "slave_equipment_equip_slot_packs"
+      }
+    },
+    "shipyard_rewards": {
+      "links": {
+        "shipyard_id": "shipyards",
+        "doodad_id": "doodad_almighties"
+      }
+    },
+    "shipyard_steps": {
+      "links": {
+        "shipyard_id": "shipyards",
+        "model_id": "models",
+        "skill_id": "skills"
+      }
+    },
+    "shipyards": {
+      "links": {
+        "item_id": "items",
+        "taxation_id": "taxations"
+      }
+    },
+    "slave_bindings": {
+      "links": {
+        "slave_id": "slaves"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "VehicleModel": "vehicle_models"
+        }
+      }
+    },
+    "slave_customizing_equip_slots": {
+      "links": {
+        "slave_customizing_id": "slave_customizings"
+      }
+    },
+    "slave_customizings": {},
+    "slave_doodad_bindings": {
+      "links": {
+        "doodad_id": "doodad_almighties"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Slave": "slaves"
+        }
+      }
+    },
+    "slave_drop_doodads": {
+      "links": {
+        "doodad_id": "doodad_almighties"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Slave": "slaves"
+        }
+      }
+    },
+    "slave_equip_packs": {},
+    "slave_equip_slots": {
+      "links": {
+        "slave_id": "slaves"
+      }
+    },
+    "slave_equipment_equip_slot_packs": {},
+    "slave_healing_point_doodads": {
+      "links": {
+        "doodad_id": "doodad_almighties"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Slave": "slaves"
+        }
+      }
+    },
+    "slave_initial_buffs": {
+      "links": {
+        "slave_id": "slaves",
+        "buff_id": "buffs"
+      }
+    },
+    "slave_initial_item_packs": {},
+    "slave_initial_items": {
+      "links": {
+        "slave_initial_item_pack_id": "slave_initial_item_packs",
+        "item_id": "items"
+      }
+    },
+    "slave_mount_skills": {
+      "links": {
+        "slave_id": "slaves",
+        "mount_skill_id": "mount_skills"
+      }
+    },
+    "slave_passive_buffs": {
+      "links": {
+        "passive_buff_id": "passive_buffs"
+      },
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Slave": "slaves"
+        }
+      }
+    },
+    "slaves": {
+      "links": {
+        "model_id": "models",
+        "slave_initial_item_pack_id": "slave_initial_item_packs",
+        "slave_customizing_id": "slave_customizings"
+      }
+    },
+    "vehicle_models": {
+      "links": {
+        "sound_id": "sounds"
+      }
+    },
+    "unit_attribute_limits": {},
+    "unit_formula_variables": {
+      "links": {
+        "unit_formula_id": "unit_formulas"
+      }
+    },
+    "unit_formulas": {},
+    "unit_modifiers": {
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Item": "items",
+          "Buff": "buffs",
+          "Skill": "skills",
+          "Effect": "effects",
+          "Damage": "damage_effects",
+          "Heal": "heal_effects"
+        }
+      }
+    },
+    "unit_reqs": {
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "Item": "items",
+          "Skill": "skills",
+          "QuestComponent": "quest_components"
+        }
+      }
+    },
+    "wearable_formulas": {},
+    "wearable_kinds": {},
+    "wearable_slots": {},
+    "wearables": {},
+    "tagged_buffs": {
+      "links": {
+        "tag_id": "tags",
+        "buff_id": "buffs"
+      }
+    },
+    "tagged_items": {
+      "links": {
+        "tag_id": "tags",
+        "item_id": "items"
+      }
+    },
+    "tagged_npcs": {
+      "links": {
+        "tag_id": "tags",
+        "npc_id": "npcs"
+      }
+    },
+    "tagged_skills": {
+      "links": {
+        "tag_id": "tags",
+        "skill_id": "skills"
+      }
+    },
+    "tags": {},
+    "blocked_texts": {},
+    "char_records": {},
+    "chat_commands": {},
+    "chat_spam_rule_details": {
+      "links": {
+        "chat_spam_rule_id": "chat_spam_rules"
+      }
+    },
+    "chat_spam_rules": {},
+    "constants": {},
+    "content_configs": {},
+    "currency_configs": {},
+    "custom_font_colors": {},
+    "express_texts": {
+      "links": {
+        "anim_id": "anims"
+      }
+    },
+    "faction_chat_regions": {},
+    "formulas": {},
+    "grammar_tag_none_types": {},
+    "grammar_tags": {},
+    "hotkeys": {},
+    "ignore_texts": {},
+    "premium_configs": {},
+    "premium_grades": {},
+    "ranks": {},
+    "replace_chat_keys": {
+      "links": {
+        "replace_chat_id": "replace_chats"
+      }
+    },
+    "replace_chat_texts": {
+      "links": {
+        "replace_chat_id": "replace_chats"
+      }
+    },
+    "replace_chats": {},
+    "resurrection_waiting_times": {},
+    "slash_commands": {
+      "links": {
+        "skill_id": "skills"
+      }
+    },
+    "slash_functions": {},
+    "system_faction_relations": {},
+    "system_factions": {},
+    "ucc_applicables": {},
+    "ui_texts": {},
+    "wi_details": {},
+    "wi_group_wis": {
+      "links": {
+        "wi_group_id": "wi_groups"
+      }
+    },
+    "wi_groups": {},
+    "icons": {},
+    "localized_texts": {},
+    "specialties": {},
+    "specialty_bundle_items": {
+      "links": {
+        "item_id": "items",
+        "specialty_bundle_id": "specialty_bundles"
+      }
+    },
+    "specialty_bundles": {},
+    "specialty_npcs": {
+      "links": {
+        "npc_id": "npcs",
+        "specialty_bundle_id": "specialty_bundles"
+      }
+    },
+    "actor_models": {},
+    "body_diffuse_maps": {
+      "links": {
+        "model_id": "models"
+      }
+    },
+    "custom_dual_materials": {},
+    "custom_face_presets": {
+      "links": {
+        "model_id": "models",
+        "face_morph_type_id": "models"
+      }
+    },
+    "custom_hair_textures": {},
+    "face_decal_assets": {
+      "links": {
+        "model_id": "models"
+      }
+    },
+    "face_diffuse_maps": {
+      "links": {
+        "model_id": "models"
+      }
+    },
+    "face_eyelash_maps": {
+      "links": {
+        "model_id": "models"
+      }
+    },
+    "face_normal_maps": {
+      "links": {
+        "model_id": "models"
+      }
+    },
+    "model_attach_point_strings": {},
+    "model_bindings": {
+      "polymorphic": {
+        "id_col": "owner_id",
+        "type_col": "owner_type",
+        "map": {
+          "ActorModel": "actor_models",
+          "ShipModel": "ship_models",
+          "VehicleModel": "vehicle_models"
+        }
+      }
+    },
+    "model_quest_cameras": {
+      "links": {
+        "model_id": "models",
+        "quest_camera_id": "quest_cameras"
+      }
+    },
+    "models": {
+      "links": {
+        "sound_pack_id": "sound_packs"
+      }
+    },
+    "mount_attached_skills": {
+      "links": {
+        "mount_skill_id": "mount_skills",
+        "skill_id": "skills"
+      }
+    },
+    "prefab_elements": {
+      "links": {
+        "prefab_model_id": "prefab_models"
+      }
+    },
+    "prefab_models": {},
+    "ship_models": {},
+    "skin_colors": {
+      "links": {
+        "model_id": "models"
+      }
+    },
+    "loot_actability_groups": {
+      "links": {
+        "loot_group_id": "loot_groups",
+        "loot_pack_id": {
+          "table": "loots",
+          "column": "loot_pack_id",
+          "is_collection": true
+        }
+      },
+      "xml_links": {
+        "loot_pack_id": "loot_packs"
+      }
+    },
+    "loot_groups": {
+      "links": {
+        "item_grade_distribution_id": "item_grade_distributions",
+        "pack_id": {
+          "table": "loots",
+          "column": "loot_pack_id",
+          "is_collection": true
+        }
+      },
+      "xml_links": {
+        "pack_id": "loot_packs"
+      }
+    },
+    "loot_pack_dropping_npcs": {
+      "links": {
+        "npc_id": "npcs",
+        "loot_pack_id": {
+          "table": "loots",
+          "column": "loot_pack_id",
+          "is_collection": true
+        }
+      },
+      "xml_links": {
+        "loot_pack_id": "loot_packs"
+      }
+    },
+    "loots": {
+      "links": {
+        "item_id": "items"
+      },
+      "xml_links": {
+        "loot_pack_id": "loot_packs"
+      }
+    },
+    "loot_packs": {
+      "forks": {
+        "id": [
+          {
+            "table": "loots",
+            "target_col": "loot_pack_id",
+            "is_collection": true
+          },
+          {
+            "table": "loot_groups",
+            "target_col": "pack_id",
+            "is_collection": true
+          },
+          {
+            "table": "loot_actability_groups",
+            "target_col": "loot_pack_id",
+            "is_collection": true
+          },
+          {
+            "table": "loot_pack_dropping_npcs",
+            "target_col": "loot_pack_id",
+            "is_collection": true
+          },
+          {
+            "table": "doodad_func_loot_packs",
+            "target_col": "loot_pack_id",
+            "is_collection": true
+          },
+          {
+            "table": "gain_loot_pack_item_effects",
+            "target_col": "loot_pack_id",
+            "is_collection": true
+          },
+          {
+            "table": "zone_groups",
+            "target_col": "fishing_sea_loot_pack_id",
+            "is_collection": true
+          },
+          {
+            "table": "zone_groups",
+            "target_col": "fishing_land_loot_pack_id",
+            "is_collection": true
+          }
+        ]
+      }
+    },
+    "housing_areas": {
+      "links": {
+        "housing_group_id": "housing_groups"
+      }
+    },
+    "housing_binding_doodads": {
+      "links": {
+        "doodad_id": "doodad_almighties",
+        "housing_id": "housings"
+      }
+    },
+    "housing_build_steps": {
+      "links": {
+        "housing_id": "housings",
+        "model_id": "models",
+        "skill_id": "skills"
+      }
+    },
+    "housing_deco_limit_elems": {
+      "links": {
+        "housing_deco_limit_id": "housing_deco_limits",
+        "deco_actability_group_id": "deco_actability_groups"
+      }
+    },
+    "housing_deco_limits": {},
+    "housing_decorations": {
+      "links": {
+        "doodad_id": "doodad_almighties",
+        "actability_group_id": "actability_groups",
+        "deco_actability_group_id": "deco_actability_groups"
+      }
+    },
+    "housing_group_categories": {
+      "links": {
+        "housing_group_id": "housing_groups"
+      }
+    },
+    "housing_groups": {
+      "links": {
+        "doodad_id": "doodad_almighties"
+      }
+    },
+    "housings": {
+      "links": {
+        "taxation_id": "taxations",
+        "guard_tower_setting_id": "guard_tower_settings",
+        "cinema_id": "cinemas",
+        "housing_deco_limit_id": "housing_deco_limits",
+        "demolish_refund_item_id": "items"
+      }
+    },
+    "taxations": {},
+    "game_schedule_doodads": {
+      "links": {
+        "game_schedule_id": "game_schedules",
+        "doodad_id": "doodad_almighties"
+      }
+    },
+    "game_schedule_quests": {
+      "links": {
+        "game_schedule_id": "game_schedules",
+        "quest_id": "quest_components"
+      }
+    },
+    "game_schedule_spawners": {
+      "links": {
+        "game_schedule_id": "game_schedules",
+        "spawner_id": "npc_spawners"
+      }
+    },
+    "game_schedules": {},
+    "schedule_items": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "game_rule_events": {},
+    "game_rule_sets": {},
+    "game_score_rules": {},
+    "game_stances": {
+      "links": {
+        "actor_model_id": "actor_models"
+      }
+    },
+    "siege_items": {},
+    "siege_plans": {
+      "links": {
+        "zone_group_id": "zone_groups"
+      }
+    },
+    "tower_def_prog_kill_targets": {},
+    "tower_def_prog_spawn_targets": {
+      "links": {
+        "tower_def_prog_id": "tower_def_progs"
+      }
+    },
+    "tower_def_progs": {
+      "links": {
+        "tower_def_id": "tower_defs"
+      }
+    },
+    "tower_defs": {},
+    "fx_cam_fovs": {},
+    "fx_cgfs": {},
+    "fx_chrs": {},
+    "fx_group_fx_items": {
+      "links": {
+        "fx_group_id": "fx_groups",
+        "fx_item_id": "fx_items"
+      }
+    },
+    "fx_groups": {},
+    "fx_items": {},
+    "fx_materials": {
+      "links": {
+        "custom_dual_material_id": "custom_dual_materials"
+      }
+    },
+    "fx_motion_blurs": {},
+    "fx_particles": {
+      "links": {
+        "sound_id": "sounds",
+        "sound_pack_id": "sound_packs"
+      }
+    },
+    "fx_ropes": {},
+    "fx_shake_cameras": {},
+    "fx_sounds": {
+      "links": {
+        "sound_id": "sounds"
+      }
+    },
+    "fx_voices": {},
+    "actability_groups": {},
+    "craft_materials": {
+      "links": {
+        "craft_id": "crafts",
+        "item_id": "items"
+      }
+    },
+    "craft_pack_crafts": {
+      "links": {
+        "craft_pack_id": "craft_packs",
+        "craft_id": "crafts"
+      }
+    },
+    "craft_packs": {},
+    "craft_products": {
+      "links": {
+        "craft_id": "crafts",
+        "item_id": "items",
+        "item_grade_id": "item_grades"
+      }
+    },
+    "crafts": {
+      "links": {
+        "skill_id": "skills",
+        "req_doodad_id": "doodad_almighties"
+      }
+    },
+    "expand_expert_limits": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "expert_limits": {},
+    "aggro_links": {},
+    "ai_command_sets": {},
+    "ai_commands": {
+      "links": {
+        "cmd_set_id": "ai_command_sets"
+      }
+    },
+    "ai_events": {
+      "links": {
+        "npc_id": "npcs",
+        "skill_id": "skills"
+      }
+    },
+    "ai_files": {},
+    "bubble_chats": {
+      "links": {
+        "bubble_id": "bubbles",
+        "npc_id": "npcs",
+        "doodad_id": "doodad_almighties",
+        "npc_spawner_id": "npc_spawners",
+        "sound_id": "sounds"
+      }
+    },
+    "bubble_effects": {},
+    "bubbles": {},
+    "achievement_objectives": {
+      "links": {
+        "achievement_id": "achievements",
+        "record_id": "char_records"
+      }
+    },
+    "achievements": {
+      "links": {
+        "parent_achievement_id": "achievements",
+        "item_id": "items",
+        "icon_id": "icons"
+      }
+    },
+    "appellations": {
+      "links": {
+        "buff_id": "buffs"
+      }
+    },
+    "character_equip_packs": {},
+    "character_supplies": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "characters": {
+      "links": {
+        "model_id": "models"
+      }
+    },
+    "default_action_bar_actions": {
+      "links": {
+        "item_id": "items"
+      }
+    },
+    "default_inventory_tab_groups": {
+      "links": {
+        "default_inventory_tab_id": "default_inventory_tabs",
+        "item_group_id": "item_groups"
+      }
+    },
+    "default_inventory_tabs": {},
+    "default_skills": {
+      "links": {
+        "skill_id": "skills"
+      }
+    },
+    "levels": {},
+    "battle_fields": {},
+    "indun_action_change_doodad_phases": {
+      "links": {
+        "doodad_almighty_id": "doodad_almighties",
+        "doodad_func_group_id": "doodad_func_groups"
+      }
+    },
+    "indun_action_remove_tagged_npcs": {
+      "links": {
+        "tag_id": "tags"
+      }
+    },
+    "indun_action_set_room_cleareds": {
+      "links": {
+        "indun_room_id": "indun_rooms"
+      }
+    },
+    "indun_actions": {
+      "links": {
+        "zone_group_id": "zone_groups"
+      }
+    },
+    "indun_event_doodad_spawneds": {
+      "links": {
+        "doodad_almighty_id": "doodad_almighties",
+        "doodad_func_group_id": "doodad_func_groups"
+      }
+    },
+    "indun_event_no_alive_ch_in_rooms": {},
+    "indun_event_npc_combat_endeds": {
+      "links": {
+        "npc_id": "npcs"
+      }
+    },
+    "indun_event_npc_combat_starteds": {
+      "links": {
+        "npc_id": "npcs"
+      }
+    },
+    "indun_event_npc_killeds": {
+      "links": {
+        "npc_id": "npcs"
+      }
+    },
+    "indun_event_npc_spawneds": {
+      "links": {
+        "npc_id": "npcs"
+      }
+    },
+    "indun_events": {
+      "links": {
+        "zone_group_id": "zone_groups"
+      }
+    },
+    "indun_room_spheres": {
+      "links": {
+        "center_doodad_id": "doodad_almighties"
+      }
+    },
+    "indun_rooms": {
+      "links": {
+        "zone_group_id": "zone_groups"
+      }
+    },
+    "indun_zones": {
+      "links": {
+        "zone_group_id": "zone_groups"
+      }
+    },
+    "actability_view_group_elems": {
+      "links": {
+        "actability_group_id": "actability_groups",
+        "actability_view_group_id": "actability_view_groups"
+      }
+    },
+    "battle_field_pick_buffs": {
+      "links": {
+        "battle_field_id": "battle_fields",
+        "buff_id": "buffs"
+      }
+    },
+    "doodad_func_craft_cancels": {}
+  }
+}
