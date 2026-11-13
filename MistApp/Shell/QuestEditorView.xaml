@@ -1,0 +1,99 @@
+<UserControl x:Class="MistApp.Shell.QuestEditorView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:n="https://miroiu.github.io/nodify" xmlns:local="clr-namespace:MistApp.Shell">
+ <UserControl.Resources>
+  <ResourceDictionary>
+   <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="pack://application:,,,/Nodify;component/Themes/Controls.xaml"/></ResourceDictionary.MergedDictionaries>
+   <Pen x:Key="{x:Static n:BaseConnection.FocusVisualPenKey}" Brush="{DynamicResource Theme.Text}" Thickness="1"/>
+   <DataTemplate x:Key="QuestNodeTemplate" DataType="{x:Type local:QuestGraphNode}">
+    <Border Background="{DynamicResource Theme.PanelBackground}" BorderBrush="{DynamicResource Theme.Border}" BorderThickness="1" CornerRadius="6" Width="244" Padding="10">
+     <StackPanel>
+      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextBright}"/>
+      <TextBlock Text="{Binding Subtitle}" TextWrapping="Wrap" Margin="0,5,0,0" Foreground="{DynamicResource Theme.TextDim}"/>
+      <TextBlock Text="{Binding Tags}" TextWrapping="Wrap" Foreground="{DynamicResource Theme.Link}" Margin="0,4,0,5"/>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <ItemsControl ItemsSource="{Binding Inputs}"><ItemsControl.ItemTemplate><DataTemplate>
+        <n:NodeInput Header="{Binding Title}" IsConnected="True" Anchor="{Binding Anchor,Mode=OneWayToSource}" IsEnabled="{Binding CanConnect}"/>
+       </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+       <ItemsControl Grid.Column="1" ItemsSource="{Binding Outputs}" HorizontalAlignment="Right"><ItemsControl.ItemTemplate><DataTemplate>
+        <n:NodeOutput Header="{Binding Title}" IsConnected="True" Anchor="{Binding Anchor,Mode=OneWayToSource}" IsEnabled="{Binding CanConnect}"/>
+       </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+      </Grid>
+     </StackPanel>
+    </Border>
+   </DataTemplate>
+   <DataTemplate x:Key="QuestConnectionTemplate" DataType="{x:Type local:QuestGraphConnection}">
+    <n:Connection Source="{Binding Source.Anchor}" Target="{Binding Target.Anchor}" Stroke="{DynamicResource Theme.Link}" ToolTip="{Binding Label}" DisconnectCommand="{Binding Disconnect}">
+     <n:Connection.Style><Style TargetType="n:Connection"><Style.Triggers>
+      <DataTrigger Binding="{Binding Disabled}" Value="True"><Setter Property="StrokeDashArray" Value="4,3"/><Setter Property="Opacity" Value="0.5"/></DataTrigger>
+      <DataTrigger Binding="{Binding IsEvent}" Value="True"><Setter Property="StrokeDashArray" Value="4,3"/></DataTrigger>
+     </Style.Triggers></Style></n:Connection.Style>
+     <n:Connection.ContextMenu><ContextMenu>
+      <MenuItem Header="Disconnect relationship" IsEnabled="{Binding PlacementTarget.DataContext.Source.CanConnect,RelativeSource={RelativeSource AncestorType=ContextMenu}}" Command="{Binding PlacementTarget.DataContext.Disconnect,RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+      <MenuItem Header="Reconnect completed requirement" IsEnabled="{Binding PlacementTarget.DataContext.Source.CanConnect,RelativeSource={RelativeSource AncestorType=ContextMenu}}" Command="{Binding PlacementTarget.DataContext.Reconnect,RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+     </ContextMenu></n:Connection.ContextMenu>
+    </n:Connection>
+   </DataTemplate>
+   <Style x:Key="QuestGraphStyle" TargetType="n:NodifyEditor" BasedOn="{StaticResource {x:Type n:NodifyEditor}}">
+    <Setter Property="Background" Value="{DynamicResource Theme.BackgroundDeep}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme.Text}"/>
+    <Setter Property="ItemTemplate" Value="{StaticResource QuestNodeTemplate}"/>
+    <Setter Property="ConnectionTemplate" Value="{StaticResource QuestConnectionTemplate}"/>
+    <Setter Property="ItemsSource" Value="{Binding Nodes}"/>
+    <Setter Property="Connections" Value="{Binding Connections}"/>
+    <Setter Property="ItemsDragStartedCommand" Value="{Binding MoveStarted}"/>
+    <Setter Property="ItemsDragCompletedCommand" Value="{Binding MoveCompleted}"/>
+    <Setter Property="ItemContainerStyle"><Setter.Value><Style TargetType="n:ItemContainer" BasedOn="{StaticResource {x:Type n:ItemContainer}}">
+     <Setter Property="Location" Value="{Binding Location,Mode=TwoWay}"/>
+     <Setter Property="IsSelected" Value="{Binding Selected,Mode=TwoWay}"/>
+     <Setter Property="SelectedBrush" Value="{DynamicResource Theme.Accent}"/>
+    </Style></Setter.Value></Setter>
+    <Setter Property="PendingConnectionTemplate"><Setter.Value><DataTemplate><n:PendingConnection AllowOnlyConnectors="True" StartedCommand="{Binding DataContext.Started,RelativeSource={RelativeSource AncestorType=n:NodifyEditor}}" CompletedCommand="{Binding DataContext.Completed,RelativeSource={RelativeSource AncestorType=n:NodifyEditor}}" Stroke="{DynamicResource Theme.Link}"/></DataTemplate></Setter.Value></Setter>
+   </Style>
+  </ResourceDictionary>
+ </UserControl.Resources>
+ <DockPanel Margin="8">
+  <StackPanel DockPanel.Dock="Bottom"><TextBlock x:Name="Status" TextWrapping="Wrap" Margin="3,5"/><TextBlock Text="Right-drag to pan; wheel to zoom. Drag Completed to Requires to add a Start requirement. Alt-click a wire to disconnect. Layout never changes stage execution order." Foreground="{DynamicResource Theme.TextDim}" TextWrapping="Wrap" Margin="3"/></StackPanel>
+  <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+   <Button Content="New quest" Click="New_Click" Margin="0,0,6,0"/>
+   <Button Content="Clone detached" Click="Clone_Click" Margin="0,0,6,0" ToolTip="Copy owned records, remove quest-state prerequisites and Reward auto-accepts. Shared NPC/item/group references stay shared. Other cross-quest objectives are retained."/>
+   <Button Content="Undo" Click="Undo_Click" Margin="0,0,6,0"/><Button Content="Redo" Click="Redo_Click" Margin="0,0,6,0"/>
+   <Button Content="Save workspace" Click="SaveWorkspace_Click" Margin="0,0,6,0"/><Button Content="Open workspace" Click="OpenWorkspace_Click" Margin="0,0,6,0"/>
+   <Button x:Name="ApplyButton" Content="Apply database changes" Click="Apply_Click" Margin="0,0,6,0"/>
+  </WrapPanel>
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="340"/><ColumnDefinition Width="7"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <DockPanel>
+    <StackPanel DockPanel.Dock="Top">
+     <TextBlock Text="Find quests" FontWeight="SemiBold"/><TextBox x:Name="SearchText" Margin="0,6" KeyDown="Search_KeyDown"/>
+     <Button Content="Search" Click="Search_Click"/>
+     <Expander Header="Activity tags" Margin="0,6"><ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="TagChoices"><CheckBox x:Name="MatchAll" Content="Match all selected tags" IsChecked="True" Margin="0,0,0,5"/></StackPanel></ScrollViewer></Expander>
+     <Button Content="Add selected quest / connected set" Click="Include_Click" Margin="0,0,0,6"/>
+     <TextBlock x:Name="SearchCount" Foreground="{DynamicResource Theme.TextDim}" Margin="0,0,0,5"/>
+    </StackPanel>
+    <DataGrid x:Name="SearchResults" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" MouseDoubleClick="Include_Click" ScrollViewer.ScrollChanged="Results_ScrollChanged">
+     <DataGrid.RowStyle><Style TargetType="DataGridRow"><Setter Property="ToolTip" Value="{Binding DiagnosticText}"/></Style></DataGrid.RowStyle>
+     <DataGrid.Columns><DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/><DataGridTextColumn Header="Lv" Binding="{Binding Level}" Width="35"/><DataGridTextColumn Header="Quest" Binding="{Binding Name}" Width="*"/><DataGridTextColumn Header="Tags" Binding="{Binding Tags}" Width="100"/></DataGrid.Columns>
+    </DataGrid>
+   </DockPanel>
+   <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch"/>
+   <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="5,0,0,0">
+     <DockPanel><Button DockPanel.Dock="Right" Content="Fit chain" Click="FitChain_Click"/><TextBlock Text="Quest chain / workspace" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/></DockPanel>
+     <n:NodifyEditor x:Name="ChainCanvas" Style="{StaticResource QuestGraphStyle}" Height="265" Margin="0,7,0,12"/>
+     <TextBlock x:Name="QuestTitle" Text="Select or create a quest" FontSize="19" FontWeight="SemiBold"/>
+     <WrapPanel Margin="0,7">
+      <Button Content="Quest settings" Click="Settings_Click" Margin="0,0,6,0"/><Button Content="Fit quest nodes" Click="FitDetail_Click" Margin="0,0,6,0"/>
+      <ComboBox x:Name="StageChoice" Width="100" DisplayMemberPath="Label" Margin="0,0,6,0"/><Button Content="Add component" Click="Component_Click" Margin="0,0,6,0"/>
+      <ComboBox x:Name="ActChoice" Width="175" DisplayMemberPath="Label" Margin="0,0,6,0"/><Button Content="Add act to component" Click="Act_Click"/>
+     </WrapPanel>
+     <Grid Height="440"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="7"/><ColumnDefinition Width="310"/></Grid.ColumnDefinitions>
+      <n:NodifyEditor x:Name="DetailCanvas" Style="{StaticResource QuestGraphStyle}"/>
+      <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch"/>
+      <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="Inspector" Margin="8,0,2,0"/></ScrollViewer>
+     </Grid>
+     <StackPanel x:Name="Rewards" Margin="0,10,0,0"/>
+    </StackPanel>
+   </ScrollViewer>
+  </Grid>
+ </DockPanel>
+</UserControl>
