@@ -14,3 +14,7 @@ public sealed record GameDbChanged();
 /// the handler during boot.
 /// </summary>
 public sealed record OpenDataWindowRequest(string ModuleId);
+
+/// <summary>Live progress for an independent equipment render job.</summary>
+public sealed record EquipmentRenderProgress(string JobId, string Label, int Processed,
+    int Total, int Rendered, int Reused, int Failed, bool IsRunning, int Warned = 0);

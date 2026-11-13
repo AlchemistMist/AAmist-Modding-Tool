@@ -32,4 +32,10 @@ public interface IModule
     /// this null (the default).
     /// </summary>
     DataWindowDescriptor? DataWindow => null;
+
+    /// <summary>Opt in to the shared map window.</summary>
+    bool UsesMap => false;
+
+    /// <summary>Map workspace modes and instance policy.</summary>
+    MapWindowDescriptor? MapWindow => null;
 }

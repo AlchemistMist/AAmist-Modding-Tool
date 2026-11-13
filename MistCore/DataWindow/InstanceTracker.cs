@@ -72,6 +72,17 @@ public sealed class InstanceTracker
         return true;
     }
 
+    /// <summary>Registers a saved instance and advances its module's numbering.</summary>
+    public void Restore(InstanceInfo info)
+    {
+        ArgumentNullException.ThrowIfNull(info);
+        if (_instances.Any(i => i.InstanceId == info.InstanceId))
+            throw new ArgumentException("Duplicate instance id.", nameof(info));
+        _instances.Add(info);
+        _counters[info.ModuleId] = Math.Max(
+            _counters.GetValueOrDefault(info.ModuleId), info.InstanceNumber);
+    }
+
     /// <summary>Removes all tracked instances.</summary>
     public void CloseAll()
     {

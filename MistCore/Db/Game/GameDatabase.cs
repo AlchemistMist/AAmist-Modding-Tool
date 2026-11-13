@@ -97,6 +97,30 @@ public sealed class GameDatabase : IDatabase, IDisposable
         _connection = null;
     }
 
+    /// <summary>Creates a scoped connection for a query or transaction, including background work.</summary>
+    public SqliteConnection OpenConnection(bool readOnly = true)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        if (!IsOpen) throw new InvalidOperationException("The game database is not loaded.");
+        var connection = new SqliteConnection(new SqliteConnectionStringBuilder
+        {
+            DataSource = FilePath,
+            Mode = readOnly ? SqliteOpenMode.ReadOnly : SqliteOpenMode.ReadWrite,
+            Pooling = false
+        }.ConnectionString);
+        try
+        {
+            connection.Open();
+            if (!readOnly) EnablePragmas(connection);
+            return connection;
+        }
+        catch
+        {
+            connection.Dispose();
+            throw;
+        }
+    }
+
     public void Dispose()
     {
         if (_disposed) return;
