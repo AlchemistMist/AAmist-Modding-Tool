@@ -4,7 +4,7 @@
 
 Reviewed the nested `Mist-Modding-Tool` Git repository. The outer workspace is
 not a Git repository and was not imported. No remote was configured, no push
-was made, and no existing commits were rewritten.
+was made. Historical commit email metadata was subsequently rewritten as requested.
 
 ## Ignore rules
 
@@ -24,9 +24,13 @@ quoted credential assignments, and credential-bearing HTTP URLs. No matches.
 This was a custom pattern scan, not a complete entropy or manual content audit.
 It does not prove that data or binaries contain no sensitive material.
 
-Existing commit metadata includes a non-GitHub author email address. Publishing
-will expose it. New catch-up commits use AAmistAI and the already-configured
-GitHub noreply address. Historical metadata is unchanged. Source also contains
+Historical personal email fields were replaced with the configured GitHub noreply
+address. All 47 original commit trees, messages, dates and ordering were preserved.
+Signatures were removed where rewriting made them invalid. Verified Git bundles
+outside this repository preserve the original history. Those backups and local
+recovery objects/reflogs still contain the old metadata; do not publish them.
+No personal email remains in author or committer fields reachable from refs.
+Source also contains
 local absolute development paths, which are not credentials but reveal local
 folder names. Parent workspace notes and agent configuration remain outside Git.
 
