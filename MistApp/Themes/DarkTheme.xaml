@@ -1,4 +1,4 @@
-<!--
+﻿<!--
   Shared dark theme for the Mist Modding Tool.
 
   Purpose: one place for theme colors instead of hex values scattered
@@ -17,6 +17,49 @@
          named colour literals. -->
     <SolidColorBrush x:Key="Theme.Transparent" Color="Transparent" />
 
+    <SolidColorBrush x:Key="Theme.TextureIssue" Color="#FFE066" />
+    <SolidColorBrush x:Key="Theme.PreviewPending" Color="#FFA640" />
+    <SolidColorBrush x:Key="Theme.PreviewIncluded" Color="#76D68A" />
+
+    <SolidColorBrush x:Key="Theme.ReviewIssue0" Color="#CF6262" />
+    <SolidColorBrush x:Key="Theme.ReviewIssue1" Color="#D69654" />
+    <SolidColorBrush x:Key="Theme.ReviewIssue2" Color="#D0BE59" />
+    <SolidColorBrush x:Key="Theme.ReviewIssue3" Color="#72B878" />
+    <SolidColorBrush x:Key="Theme.ReviewIssue4" Color="#61B7B8" />
+    <SolidColorBrush x:Key="Theme.ReviewIssue5" Color="#779ED2" />
+    <SolidColorBrush x:Key="Theme.ReviewIssue6" Color="#AA86CA" />
+    <SolidColorBrush x:Key="Theme.ReviewIssue7" Color="#C67BA9" />
+    <SolidColorBrush x:Key="Theme.AnnotationScrim" Color="#CC000000" />
+    <!-- Ratio slices indicate proportions, not particular attributes. -->
+    <SolidColorBrush x:Key="Theme.Ratio.Slice1" Color="#70C5E8" />
+    <SolidColorBrush x:Key="Theme.Ratio.Slice2" Color="#E6B877" />
+    <SolidColorBrush x:Key="Theme.Ratio.Slice3" Color="#B69AE8" />
+    <SolidColorBrush x:Key="Theme.Ratio.Slice4" Color="#82C792" />
+    <SolidColorBrush x:Key="Theme.Ratio.Slice5" Color="#E88FA9" />
+    <!-- Equipment attribute colours. -->
+    <SolidColorBrush x:Key="Theme.Attribute.Strength" Color="#FF7373" />
+    <SolidColorBrush x:Key="Theme.Attribute.Dexterity" Color="#B8E34B" />
+    <SolidColorBrush x:Key="Theme.Attribute.Stamina" Color="#E6B877" />
+    <SolidColorBrush x:Key="Theme.Attribute.Intelligence" Color="#79D8F2" />
+    <SolidColorBrush x:Key="Theme.Attribute.Spirit" Color="#C5A0EF" />
+    <!-- NPC outfit race keys and equipment grades. -->
+    <SolidColorBrush x:Key="Theme.OutfitGender.m" Color="#72A9ED" />
+    <SolidColorBrush x:Key="Theme.OutfitGender.f" Color="#E894C4" />
+    <SolidColorBrush x:Key="Theme.OutfitRace.nu" Color="#70B7E3" />
+    <SolidColorBrush x:Key="Theme.OutfitRace.ha" Color="#E3AA70" />
+    <SolidColorBrush x:Key="Theme.OutfitRace.el" Color="#8EC78D" />
+    <SolidColorBrush x:Key="Theme.OutfitRace.dw" Color="#CAA27A" />
+    <SolidColorBrush x:Key="Theme.OutfitRace.fa" Color="#D59DDE" />
+    <SolidColorBrush x:Key="Theme.OutfitRace.fe" Color="#E1CF7A" />
+    <SolidColorBrush x:Key="Theme.OutfitRace.wa" Color="#DC8888" />
+    <SolidColorBrush x:Key="Theme.OutfitRace.da" Color="#83CDC8" />
+    <SolidColorBrush x:Key="Theme.OutfitGrade.0" Color="#AAAAAA" />
+    <SolidColorBrush x:Key="Theme.OutfitGrade.1" Color="#757575" />
+    <SolidColorBrush x:Key="Theme.OutfitGrade.2" Color="#72C486" />
+    <SolidColorBrush x:Key="Theme.OutfitGrade.3" Color="#72A9ED" />
+    <SolidColorBrush x:Key="Theme.OutfitGrade.4" Color="#BC91E7" />
+    <SolidColorBrush x:Key="Theme.OutfitGrade.5" Color="#F2AA65" />
+    <SolidColorBrush x:Key="Theme.OutfitConflict" Color="#F2AA65" />
     <!-- Core palette. Matches the values already used across the app. -->
     <SolidColorBrush x:Key="Theme.Background" Color="#1e1e1e" />
     <SolidColorBrush x:Key="Theme.PanelBackground" Color="#252525" />
@@ -28,6 +71,7 @@
     <SolidColorBrush x:Key="Theme.TextBright" Color="#ffffff" />
     <SolidColorBrush x:Key="Theme.TextDim" Color="#999999" />
     <SolidColorBrush x:Key="Theme.Accent" Color="#0078d4" />
+    <SolidColorBrush x:Key="Theme.Link" Color="#82c7ff" />
     <SolidColorBrush x:Key="Theme.SelectionBackground" Color="#264f78" />
 
     <!-- VP-31: selected layer row highlight in the layers panel. -->
@@ -35,6 +79,7 @@
 
     <!-- Layout backgrounds - AAmistAI -->
     <SolidColorBrush x:Key="Theme.BackgroundDeep" Color="#1a1a1a" />
+    <SolidColorBrush x:Key="Theme.MapCellGrid" Color="#889ca9" Opacity="0.55" />
     <SolidColorBrush x:Key="Theme.StatusBarBackground" Color="#2a2a2a" />
     <SolidColorBrush x:Key="Theme.RowAlternate" Color="#222222" />
 
@@ -58,6 +103,8 @@
     <SolidColorBrush x:Key="Theme.Info" Color="#5bc0de" />
     <SolidColorBrush x:Key="Theme.Error" Color="#d9534f" />
     <SolidColorBrush x:Key="Theme.Warning" Color="#cc9966" />
+
+    <SolidColorBrush x:Key="Theme.QuestDisabled" Color="#F0A040" />
 
     <!-- Action button colours - AAmistAI -->
     <SolidColorBrush x:Key="Theme.ConfirmBackground" Color="#3a6b3a" />

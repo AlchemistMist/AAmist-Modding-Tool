@@ -1,0 +1,40 @@
+<UserControl x:Class="MistApp.Shell.WorkbenchesView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Background="{DynamicResource Theme.PanelBackground}">
+ <Grid Margin="10">
+  <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="340" MinWidth="260"/><ColumnDefinition Width="5"/><ColumnDefinition Width="*" MinWidth="700"/></Grid.ColumnDefinitions>
+  <Grid Margin="0,0,8,0">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <StackPanel>
+    <TextBlock Text="Find a craft pack" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,8"/>
+    <DockPanel><Button x:Name="SearchButton" Content="Search" DockPanel.Dock="Right" Click="Search_Click" Padding="10,5" Margin="6,0,0,0"/><TextBox x:Name="SearchText" KeyDown="Search_KeyDown" Padding="6" ToolTip="Search pack ID/name or a craft ID/title inside a pack"/></DockPanel>
+    <CheckBox x:Name="BenchPacksOnly" Content="Selected workbench's packs only" IsChecked="True" Margin="0,8" Click="Scope_Click"/>
+    <Button x:Name="FindBenchesButton" Content="Find workbenches for selected pack" Click="FindBenches_Click" Padding="8,5" Margin="0,0,0,6" IsEnabled="False"/>
+    <CheckBox x:Name="DetailsToggle" Content="Details" IsChecked="True" Click="Details_Click" Margin="0,4,0,4" ToolTip="Show the crafts in the selected pack"/>
+    <TextBlock x:Name="Count" Margin="0,4,0,8" Foreground="{DynamicResource Theme.TextMuted}"/>
+   </StackPanel>
+   <DataGrid x:Name="Packs" Grid.Row="1" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False"
+             SelectionMode="Single" SelectionUnit="FullRow" EnableRowVirtualization="True" SelectionChanged="PackSelected">
+    <DataGrid.Columns><DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="65"/><DataGridTextColumn Header="Craft pack" Binding="{Binding Name}" Width="*"/><DataGridTextColumn Header="Crafts" Binding="{Binding CraftCount}" Width="55"/></DataGrid.Columns>
+   </DataGrid>
+   <DockPanel x:Name="PackDetails" Grid.Row="2" Height="260" Margin="0,10,0,0">
+    <StackPanel DockPanel.Dock="Top">
+     <TextBlock x:Name="PackTitle" Text="Select a pack to see its crafts" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,4"/>
+     <TextBlock x:Name="MemberCount" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,0,0,6"/>
+    </StackPanel>
+    <DataGrid x:Name="Crafts" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False"
+              SelectionMode="Single" SelectionUnit="FullRow" EnableRowVirtualization="True">
+     <DataGrid.Columns><DataGridTextColumn Header="Row ID" Binding="{Binding MembershipId}" Width="65"/><DataGridTextColumn Header="Craft ID" Binding="{Binding CraftId}" Width="70"/><DataGridTextColumn Header="Craft" Binding="{Binding Title}" Width="*"/></DataGrid.Columns>
+    </DataGrid>
+   </DockPanel>
+  </Grid>
+  <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch"/>
+  <DockPanel Grid.Column="2">
+   <DockPanel DockPanel.Dock="Top" Margin="10,0,10,4"><Button x:Name="AllBenchesButton" DockPanel.Dock="Right" Content="All workbenches" Click="AllBenches_Click" Padding="10,5"/><TextBlock x:Name="WorkbenchScope" Text="Search all crafting workbenches" VerticalAlignment="Center" TextWrapping="Wrap"/></DockPanel>
+   <ContentControl x:Name="EditorHost"/>
+  </DockPanel>
+  <TextBlock x:Name="Status" Grid.Row="1" Grid.ColumnSpan="3" TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,8,0,0"/>
+ </Grid>
+</UserControl>

@@ -6,9 +6,8 @@ namespace MistTests.Architecture;
 // Guard rail: enforce the project reference rules from PRD-001.
 // Parses csproj XML directly - no MSBuild evaluation needed.
 //
-// D-01 provisional (Option B): module projects reference Contracts + MistCore.
-// If D-01 flips to Option A, update the allowed set in
-// ModuleProjects_OnlyReferenceContractsAndMistCore (search "D-01").
+// Module projects reference Contracts, MistCore, and shared WPF infrastructure in MistUi.
+// Feature modules remain isolated from each other and from the application shell.
 //
 // Author: AAmistAI
 public class ProjectReferenceGuardTests
@@ -107,20 +106,17 @@ public class ProjectReferenceGuardTests
     }
 
     // ---------------------------------------------------------------
-    //  Test 3: Module projects only reference Contracts and MistCore
-    //  D-01 provisional (Option B) - if the flip to Option A happens,
-    //  remove "MistCore" from the allowed set below.
+    //  Test 3: Modules reference only contracts, core services and shared UI infrastructure.
     // ---------------------------------------------------------------
 
     [Fact]
-    public void ModuleProjects_OnlyReferenceContractsAndMistCore()
+    public void ModuleProjects_OnlyReferenceContractsCoreAndSharedUi()
     {
-        // D-01 provisional (Option B): modules may reference Contracts + MistCore.
-        // Flip checkpoint: revisit before the first real module PRD.
         var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "MistModules.Contracts",
             "MistCore",
+            "MistUi",
         };
 
         var moduleCsprojs = ProjectTestHelper.EnumerateModuleCsprojs()
@@ -148,8 +144,17 @@ public class ProjectReferenceGuardTests
         }
 
         Assert.True(offenders.Count == 0,
-            "Module projects may only reference MistModules.Contracts and MistCore " +
-            "(D-01 Option B). Offenders:\n" + string.Join("\n", offenders));
+            "Module projects may only reference MistModules.Contracts, MistCore and MistUi. " +
+            "Offenders:\n" + string.Join("\n", offenders));
+    }
+
+    [Fact]
+    public void SharedUi_ReferencesOnlyCoreAndContracts()
+    {
+        var doc = LoadCsproj(Path.Combine(ProjectTestHelper.RepoRoot, "MistUi", "MistUi.csproj"));
+        Assert.All(GetProjectReferenceNames(doc), name =>
+            Assert.Contains(name, new[] { "MistCore", "MistModules.Contracts" }));
+        Assert.Equal("true", doc.Descendants().Single(e => e.Name.LocalName == "UseWPF").Value);
     }
 
     // ---------------------------------------------------------------

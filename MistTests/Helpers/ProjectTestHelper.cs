@@ -48,6 +48,18 @@ public static class ProjectTestHelper
         return EnumerateSourceFiles(MistAppDir, "*.xaml.cs");
     }
 
+    public static IEnumerable<string> EnumerateUiXamlFiles()
+        => EnumerateMistAppXamlFiles().Concat(EnumerateSourceFiles(MistModulesDir, "*.xaml"))
+            .Concat(EnumerateSourceFiles(Path.Combine(RepoRoot, "MistUi"), "*.xaml"))
+            .Where(path => !path.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)
+                && !path.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar));
+
+    public static IEnumerable<string> EnumerateUiCodeBehindFiles()
+        => EnumerateMistAppCodeBehindFiles().Concat(EnumerateSourceFiles(MistModulesDir, "*.xaml.cs"))
+            .Concat(EnumerateSourceFiles(Path.Combine(RepoRoot, "MistUi"), "*.cs"))
+            .Where(path => !path.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)
+                && !path.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar));
+
     /// <summary>
     /// Discovers all MistModules\*\*.csproj files dynamically.
     /// Excludes obj\ and bin\ subdirectories.

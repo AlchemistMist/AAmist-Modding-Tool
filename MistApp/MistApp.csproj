@@ -4,25 +4,48 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assets\mist-logo-ocean.ico</ApplicationIcon>
     <OutputPath>..\MistBin\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\MistModules\Maps\MistModules.Maps.csproj" />
     <ProjectReference Include="..\MistCore\MistCore.csproj" />
+    <ProjectReference Include="..\MistUi\MistUi.csproj" />
     <ProjectReference Include="..\MistModules\Contracts\MistModules.Contracts.csproj" />
+    <ProjectReference Include="..\MistModules\Npcs\MistModules.Npcs.csproj" />
+    <ProjectReference Include="..\MistModules\Vendors\MistModules.Vendors.csproj" />
+    <ProjectReference Include="..\MistModules\Trade\MistModules.Trade.csproj" />
     <!-- Module plugs. Unplug a module = comment out its line. Nothing else references it. -->
-    <ProjectReference Include="..\MistModules\Sample\MistModules.Sample.csproj" />
+    <ProjectReference Include="..\MistModules\Items\MistModules.Items.csproj" />
+    <ProjectReference Include="..\MistModules\Crafts\MistModules.Crafts.csproj" />
+    <ProjectReference Include="..\MistModules\Loot\MistModules.Loot.csproj" />
+    <ProjectReference Include="..\MistModules\Skills\MistModules.Skills.csproj" />
+    <ProjectReference Include="..\MistModules\Buffs\MistModules.Buffs.csproj" />
+    <ProjectReference Include="..\MistModules\Quests\MistModules.Quests.csproj" />
+    <ProjectReference Include="..\MistModules\Simulator\MistModules.Simulator.csproj" />
+    <ProjectReference Include="..\MistModules\Doodads\MistModules.Doodads.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Dirkster.AvalonDock" Version="5.0.0" />
     <PackageReference Include="Dirkster.AvalonDock.Themes.VS2013" Version="5.0.0" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4191.47" />
+    <PackageReference Include="Nodify" Version="7.3.0" />
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="Equipment\node_modules\**" />
+    <EmbeddedResource Remove="Equipment\node_modules\**" />
+    <None Remove="Equipment\node_modules\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\hero_main_text.png" />
+    <Resource Include="Assets\mist-logo-ocean.png" />
+    <Resource Include="Assets\mist-logo-ocean.ico" />
     <Content Include="WebContent\**">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

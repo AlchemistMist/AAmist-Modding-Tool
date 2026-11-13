@@ -58,7 +58,7 @@ public class ThemeGuardTests
         var appDir = ProjectTestHelper.MistAppDir;
         var offenders = new List<string>();
 
-        foreach (var file in ProjectTestHelper.EnumerateMistAppXamlFiles())
+        foreach (var file in ProjectTestHelper.EnumerateUiXamlFiles())
         {
             var relative = Path.GetRelativePath(appDir, file);
 
@@ -92,7 +92,7 @@ public class ThemeGuardTests
         var appDir = ProjectTestHelper.MistAppDir;
         var offenders = new List<string>();
 
-        foreach (var file in ProjectTestHelper.EnumerateMistAppXamlFiles())
+        foreach (var file in ProjectTestHelper.EnumerateUiXamlFiles())
         {
             var relative = Path.GetRelativePath(appDir, file);
 
@@ -145,7 +145,7 @@ public class ThemeGuardTests
         var appDir = ProjectTestHelper.MistAppDir;
         var offenders = new List<string>();
 
-        foreach (var file in ProjectTestHelper.EnumerateMistAppCodeBehindFiles())
+        foreach (var file in ProjectTestHelper.EnumerateUiCodeBehindFiles())
         {
             var relative = Path.GetRelativePath(appDir, file);
 

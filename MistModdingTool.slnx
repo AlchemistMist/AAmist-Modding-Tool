@@ -1,7 +1,20 @@
 <Solution>
+  <Project Path="MistModules/Maps/MistModules.Maps.csproj" />
+  <Project Path="MistUi/MistUi.csproj" />
   <Project Path="MistApp/MistApp.csproj" />
   <Project Path="MistCore/MistCore.csproj" />
   <Project Path="MistModules/Contracts/MistModules.Contracts.csproj" />
   <Project Path="MistModules/Sample/MistModules.Sample.csproj" />
+  <Project Path="MistModules/Items/MistModules.Items.csproj" />
+  <Project Path="MistModules/Crafts/MistModules.Crafts.csproj" />
+  <Project Path="MistModules/Loot/MistModules.Loot.csproj" />
+  <Project Path="MistModules/Skills/MistModules.Skills.csproj" />
+  <Project Path="MistModules/Buffs/MistModules.Buffs.csproj" />
+  <Project Path="MistModules/Quests/MistModules.Quests.csproj" />
+  <Project Path="MistModules/Simulator/MistModules.Simulator.csproj" />
+  <Project Path="MistModules/Doodads/MistModules.Doodads.csproj" />
+  <Project Path="MistModules/Npcs/MistModules.Npcs.csproj" />
+  <Project Path="MistModules/Vendors/MistModules.Vendors.csproj" />
+  <Project Path="MistModules/Trade/MistModules.Trade.csproj" />
   <Project Path="MistTests/MistTests.csproj" />
 </Solution>

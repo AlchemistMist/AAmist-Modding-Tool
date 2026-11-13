@@ -41,7 +41,14 @@ public static class BootPaths
     /// <summary>
     /// Log directory. Tools write timestamped log files here per team convention.
     /// </summary>
+    public static string AhBotData { get; } = Path.Combine(ExeDir, "Mist_game_data", "ahbot");
+
     public static string LogsDir { get; } = Path.Combine(ExeDir, "logs");
+    public static string GameAssetsDir { get; } = Path.GetFullPath(Path.Combine(ExeDir, "..", "game"));
+    public static string MainWorldSourceRoot { get; } =
+        MistModules.Maps.Services.MainWorldLayerGenerator.ReadSavedSource(
+            Path.Combine(ExeDir, "Mist_game_data", "world_map_layers", "main_world"))
+        ?? (Directory.Exists(@"E:\_Mist_Editor\game\worlds\main_world") ? @"E:\_Mist_Editor\game" : GameAssetsDir);
 
     /// <summary>
     /// Raw client database shipped with the game. Lives one level above the

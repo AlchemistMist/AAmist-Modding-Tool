@@ -20,10 +20,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\MistModules\Maps\MistModules.Maps.csproj" />
+    <ProjectReference Include="..\MistUi\MistUi.csproj" />
     <ProjectReference Include="..\MistApp\MistApp.csproj" />
     <ProjectReference Include="..\MistCore\MistCore.csproj" />
     <ProjectReference Include="..\MistModules\Contracts\MistModules.Contracts.csproj" />
     <ProjectReference Include="..\MistModules\Sample\MistModules.Sample.csproj" />
+    <ProjectReference Include="..\MistModules\Items\MistModules.Items.csproj" />
+    <ProjectReference Include="..\MistModules\Crafts\MistModules.Crafts.csproj" />
+    <ProjectReference Include="..\MistModules\Loot\MistModules.Loot.csproj" />
   </ItemGroup>
 
 </Project>

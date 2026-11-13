@@ -1,10 +1,11 @@
-<Window x:Class="MistApp.MainWindow"
+﻿<Window x:Class="MistApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:avalonDock="https://github.com/Dirkster99/AvalonDock"
         xmlns:avalonDockLayout="clr-namespace:AvalonDock.Layout;assembly=AvalonDock"
         xmlns:avalonDockThemes="clr-namespace:AvalonDock.Themes;assembly=AvalonDock.Themes.VS2013"
-        Title="Mist Modding Tool" Width="1200" Height="800">
+        Title="Mist Modding Tool" Width="1200" Height="800"
+        Icon="Assets/mist-logo-ocean.ico">
     <DockPanel>
         <!-- Menu bar - built from ToolCatalog in code-behind -->
         <Menu x:Name="MainMenu" DockPanel.Dock="Top" />
@@ -20,13 +21,29 @@
                 Padding="4,2"
                 Visibility="Collapsed"
                 AutomationProperties.AutomationId="ModuleBar">
-            <StackPanel x:Name="ModuleBarPanel" Orientation="Horizontal" />
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="Map window"
+                        Click="OpenMapWindow_Click" Padding="12,5" Margin="8,0,0,0"
+                        AutomationProperties.AutomationId="MapWindowLauncher" />
+                <Button x:Name="ReloadDbButton" DockPanel.Dock="Right" Content="Reload DB"
+                        Click="ReloadDb_Click" Padding="12,5" Margin="8,0,0,0"
+                        ToolTip="Reopen the game database and refresh module workspaces, preserving drafts"
+                        AutomationProperties.AutomationId="ReloadGameDatabase" />
+                <StackPanel x:Name="ModuleBarPanel" Orientation="Horizontal" />
+            </DockPanel>
         </Border>
 
         <!-- Status bar with game-db status -->
         <StatusBar DockPanel.Dock="Bottom">
             <StatusBarItem>
                 <TextBlock x:Name="StatusText" />
+            </StatusBarItem>
+            <StatusBarItem x:Name="RenderStatusItem" Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal">
+                    <ProgressBar x:Name="RenderProgressBar" Width="180" Height="14" Minimum="0" Maximum="1"
+                                 Margin="8,0,8,0" />
+                    <TextBlock x:Name="RenderProgressText" VerticalAlignment="Center" />
+                </StackPanel>
             </StatusBarItem>
         </StatusBar>
 
@@ -58,15 +75,15 @@
                                       AutomationProperties.Name="Welcome">
                                     <StackPanel VerticalAlignment="Center"
                                                 HorizontalAlignment="Center">
-                                        <TextBlock Text="Mist Modding Tool"
-                                                   FontSize="16" FontWeight="Light"
-                                                   Foreground="{DynamicResource Theme.TextMuted}"
-                                                   HorizontalAlignment="Center" />
-                                        <TextBlock Text="v2"
-                                                   FontSize="12"
-                                                   Foreground="{DynamicResource Theme.TextFaint}"
-                                                   HorizontalAlignment="Center"
-                                                   Margin="0,4,0,0" />
+                                        <Image Source="Assets/hero_main_text.png"
+                                               MaxWidth="800" Stretch="Uniform"
+                                               RenderOptions.BitmapScalingMode="HighQuality"
+                                               Margin="24,0,24,24" />
+                                        <Button x:Name="RestoreSessionButton"
+                                                Content="Restore last session"
+                                                Click="RestoreSession_Click"
+                                                Padding="16,8" HorizontalAlignment="Center"
+                                                AutomationProperties.AutomationId="RestoreSession" />
                                     </StackPanel>
                                 </Grid>
                             </avalonDockLayout:LayoutDocument>

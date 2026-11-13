@@ -21,6 +21,12 @@ These are the versions v1 shipped with. Restore per-project as each project is c
 | Microsoft.NET.Test.Sdk | 17.14.1 | Tests | runner |
 | coverlet.collector | 6.0.4 | Tests | coverage |
 
+## Native editor additions (v2)
+
+| Package | Version | License | Purpose |
+| --- | --- | --- | --- |
+| [Nodify](https://github.com/miroiu/nodify) | 7.3.0 | MIT | WPF quest workspace and component canvases; hosted in data and map windows |
+
 ## npm (MapEditor / viewport)
 
 | Package | Version | Purpose |

@@ -1,4 +1,4 @@
-// Author: AAmistAI
+﻿// Author: AAmistAI
 
 using System.Diagnostics;
 using System.Windows;
@@ -21,6 +21,8 @@ public partial class MainWindow : Window
     private readonly GameDatabase _gameDb;
     private readonly ModuleRegistry _modules;
     private readonly DataWindowContentRegistry _contentRegistry;
+    private readonly MapWindowContentRegistry _mapContentRegistry;
+    private MapWindow? _mapWindow;
     private readonly InstanceTracker _instanceTracker = new();
     private readonly Dictionary<string, LayoutDocument> _instanceDocs = new();
 
@@ -29,7 +31,9 @@ public partial class MainWindow : Window
         GameDatabase gameDb,
         Router router,
         ModuleRegistry modules,
-        DataWindowContentRegistry contentRegistry)
+        DataWindowContentRegistry contentRegistry,
+        string? sessionPath = null,
+        MapWindowContentRegistry? mapContentRegistry = null)
     {
         InitializeComponent();
 
@@ -37,13 +41,18 @@ public partial class MainWindow : Window
         _gameDb = gameDb;
         _modules = modules;
         _contentRegistry = contentRegistry;
+        _mapContentRegistry = mapContentRegistry ?? new MapWindowContentRegistry();
+        _sessionPath = sessionPath ?? System.IO.Path.Combine(BootPaths.ExeDir, "session.json");
 
         BuildMenu();
         PopulateModuleBar();
         UpdateStatus(gameDb);
+        InitializeSession();
 
+        router.Handle<EquipmentRenderProgress>(progress => Dispatcher.Invoke(() => UpdateRenderProgress(progress)));
         router.Handle<GameDbChanged>(_ => Dispatcher.Invoke(() => UpdateStatus(_gameDb)));
         router.Handle<OpenDataWindowRequest>(req => Dispatcher.Invoke(() => OpenOrFocusInstance(req.ModuleId)));
+        router.Handle<OpenEntityEditorRequest>(req => Dispatcher.Invoke(() => OpenEntityEditor(req)));
     }
 
     // ------------------------------------------------------------------
@@ -56,6 +65,19 @@ public partial class MainWindow : Window
     /// </summary>
     private void BuildMenu()
     {
+        var windowsMenu = new MenuItem { Header = "Windows" };
+        var mapMenu = new MenuItem { Header = "Map window" };
+        AutomationProperties.SetAutomationId(mapMenu, "OpenMapWindow");
+        mapMenu.Click += (_, _) => OpenMapWindow();
+        windowsMenu.Items.Add(mapMenu);
+        MainMenu.Items.Add(windowsMenu);
+
+        var assetsMenu = new MenuItem { Header = "Assets" };
+        var updateRelations = new MenuItem { Header = "Update asset relations..." };
+        updateRelations.Click += UpdateAssetRelations_Click;
+        assetsMenu.Items.Add(updateRelations);
+        MainMenu.Items.Add(assetsMenu);
+
         foreach (var tool in _catalog.All)
         {
             var segments = tool.MenuPath.Split('/');
@@ -84,6 +106,24 @@ public partial class MainWindow : Window
             target.Add(leaf);
         }
     }
+
+    public void OpenMapWindow()
+    {
+        if (_mapWindow is null)
+        {
+            _mapWindow = new MapWindow(_modules, _mapContentRegistry) { Owner = this };
+            _mapWindow.Closed += (_, _) => _mapWindow = null;
+            _mapWindow.Show();
+        }
+        else
+        {
+            if (_mapWindow.WindowState == WindowState.Minimized)
+                _mapWindow.WindowState = WindowState.Normal;
+            _mapWindow.Activate();
+        }
+    }
+
+    private void OpenMapWindow_Click(object sender, RoutedEventArgs e) => OpenMapWindow();
 
     private static MenuItem? FindChildMenuItem(ItemCollection items, string header)
     {
@@ -176,16 +216,18 @@ public partial class MainWindow : Window
     /// for single-instance modules. Module bar clicks and Router
     /// OpenDataWindowRequest both route here.
     /// </summary>
-    public void OpenOrFocusInstance(string moduleId)
+    public LayoutDocument? OpenOrFocusInstance(string moduleId)
     {
         var module = _modules.GetById(moduleId);
         if (module?.DataWindow == null)
         {
             StatusText.Text = $"Module '{moduleId}' has no data window descriptor.";
-            return;
+            return null;
         }
 
         var descriptor = module.DataWindow;
+        _sessionStarted = true;
+        RestoreSessionButton.IsEnabled = false;
         var (result, info) = _instanceTracker.Open(
             moduleId, descriptor.DisplayName, descriptor.SingleInstance);
 
@@ -195,8 +237,10 @@ public partial class MainWindow : Window
                 && IsInActiveLayout(existingDoc))
             {
                 existingDoc.IsSelected = true;
+                existingDoc.IsActive = true;
+                return existingDoc;
             }
-            return;
+            return null;
         }
 
         // Create new instance
@@ -214,6 +258,7 @@ public partial class MainWindow : Window
             AutomationProperties.SetName(fe, info.Title);
 
         var capturedId = info.InstanceId;
+        AttachContentCloseGuard(doc);
         doc.Closed += (_, _) =>
         {
             _instanceTracker.Close(capturedId);
@@ -221,13 +266,33 @@ public partial class MainWindow : Window
         };
 
         var pane = GetDocumentPane();
-        if (pane == null) return;
+        if (pane == null) return null;
 
         pane.Children.Add(doc);
         doc.IsSelected = true;
         _instanceDocs[info.InstanceId] = doc;
 
         StatusText.Text = $"Opened {info.Title}";
+        return doc;
+    }
+    private async void OpenEntityEditor(OpenEntityEditorRequest request)
+    {
+        try
+        {
+            if (OpenOrFocusInstance(request.ModuleId)?.Content is IEntityNavigationContent navigation)
+                await navigation.NavigateToAsync(request.Id);
+            else StatusText.Text = "This module does not support opening a definition by ID.";
+        }
+        catch (Exception ex) { StatusText.Text = "Unable to open definition: " + ex.Message; }
+    }
+
+    private static void AttachContentCloseGuard(LayoutDocument doc)
+    {
+        doc.Closing += (_, e) =>
+        {
+            if (doc.Content is IDataWindowSessionContent content && !content.CanClose())
+                e.Cancel = true;
+        };
     }
 
     // ------------------------------------------------------------------
@@ -269,7 +334,7 @@ public partial class MainWindow : Window
 
         try
         {
-            return modeFactory.ViewFactory();
+            return new ModuleModeHost(descriptor, registration);
         }
         catch (Exception ex)
         {
