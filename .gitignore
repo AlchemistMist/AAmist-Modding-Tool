@@ -83,5 +83,32 @@ MistApp/MapEditor/dist/
 /settings.json
 *.exe.WebView2/
 
-# Small, intentional map reference database required by the Maps project
-!MistModules/Maps/Resources/main_world_map_metadata.sqlite3
+# Private project data and game assets belong outside tool version control
+/MistData/*
+!/MistData/README.md
+*.sql
+*.csv
+*.pak
+*.dds
+*.cdf
+*.chr
+*.cgf
+*.cga
+*.skin
+*.mtl
+*.tif
+*.tiff
+*.blend
+*.fbx
+*.png
+*.jpg
+*.jpeg
+*.tga
+*.bmp
+*.ico
+# Tool branding only, not game artwork
+!/MistApp/Assets/hero_main_text.png
+!/MistApp/Assets/mist-logo-ocean.png
+!/MistApp/Assets/mist-logo-ocean.ico
+# Recovery archives must never be published with the tool
+*.bundle

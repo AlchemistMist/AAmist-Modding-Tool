@@ -11,7 +11,7 @@
   <ItemGroup>
     <Content Include="Resources\Generator\*.py;Resources\Generator\*.txt;Resources\Generator\texconv.exe" Link="MapGenerator\%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="Resources\main_world_map_metadata.sqlite3" Link="Mist_game_data\maps\main_world_map_metadata.sqlite3"
+    <Content Condition="Exists('Resources\main_world_map_metadata.sqlite3')" Include="Resources\main_world_map_metadata.sqlite3" Link="Mist_game_data\maps\main_world_map_metadata.sqlite3"
              CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

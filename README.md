@@ -20,12 +20,21 @@ Game-dependent tests need local game data and can fail or skip without the expec
 
 ## What belongs in Git
 
-Track source, tests, package lockfiles, project files, app artwork, curated CSVs,
-and the small Maps reference database required by the project file.
-Do not commit extracted game files, game archives, runtime databases, settings,
-credentials, node_modules, builds, caches, logs, or test output.
-The `.gitignore` has one explicit exception for the bundled Maps database.
-Ignore rules do not remove files already present in history.
+Track source, tests, package lockfiles, project files, tool branding, and required
+third-party tool dependencies. Schema/dispatch JSON files are application mappings,
+not records from the modded game database.
+
+Do not commit SQL patches, databases, game assets, economy CSVs, generated asset
+indexes, extracted game files, game archives, runtime settings, credentials,
+node_modules, builds, caches, logs, or test output. Keep private project data in
+separate private version control and backups. See `MistData/README.md` for the
+optional local data layout. A fresh tool checkout builds without those files;
+data-dependent features require you to supply your local data.
+
+Ignore rules prevent future additions, but cannot remove existing history.
+Previously committed CSVs and the map metadata database were removed from every
+reachable commit, with local copies retained. Recovery bundles and reflogs still
+contain the original data and must stay private.
 
 ## Commit groups
 
@@ -41,7 +50,7 @@ modules, then app wiring and solution integration. Cross-module changes can use
 
 The catch-up commits snapshot existing work by module, not its original chronology.
 Intermediate commits may depend on later integration commits; use the final catch-up
-commit for a full build. Existing history is retained without rewriting it.
+commit for a full build. Module groupings are retained; commit IDs changed during privacy cleanup.
 
 Search examples:
 

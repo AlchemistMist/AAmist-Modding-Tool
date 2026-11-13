@@ -8,7 +8,7 @@
     <ProjectReference Include="..\..\MistCore\MistCore.csproj" />
     <EmbeddedResource Include="Services\item_impl_map.json" />
     <EmbeddedResource Include="Services\relationships.json" />
-    <Content Include="..\..\MistData\asset-relations.csv" Link="Mist_game_data\asset-relations.csv" CopyToOutputDirectory="PreserveNewest" />
+    <Content Condition="Exists('..\..\MistData\asset-relations.csv')" Include="..\..\MistData\asset-relations.csv" Link="Mist_game_data\asset-relations.csv" CopyToOutputDirectory="PreserveNewest" />
   <Content Include="..\..\MistData\ahbot\*.csv" Link="Mist_game_data\ahbot\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
