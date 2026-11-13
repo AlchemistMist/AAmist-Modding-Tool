@@ -44,3 +44,44 @@ logs/
 # Backups and artifacts
 *.bak
 NUL
+
+# Equipment Manager ships its offline web UI and pinned Univer bundle.
+!MistApp/WebContent/
+MistApp/WebContent/*
+!MistApp/WebContent/Equipment/
+
+# Build, publish, test and frontend output (at any depth)
+artifacts/
+TestResults/
+coverage/
+.vs/
+*.trx
+*.coverage
+*.coveragexml
+MistApp/MapEditor/dist/
+
+# Local game databases and SQLite sidecars
+*.db
+*.db3
+*.sqlite
+*.sqlite3
+*-wal
+*-shm
+*-journal
+
+# Local credentials; retain safe environment templates
+*.pfx
+*.p12
+*.key
+*.pem
+!.env.example
+!.env.sample
+!.env.template
+
+# Runtime state outside the normal output directory
+/Mist_game_data/
+/settings.json
+*.exe.WebView2/
+
+# Small, intentional map reference database required by the Maps project
+!MistModules/Maps/Resources/main_world_map_metadata.sqlite3
