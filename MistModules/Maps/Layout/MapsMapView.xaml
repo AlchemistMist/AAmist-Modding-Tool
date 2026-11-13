@@ -1,0 +1,28 @@
+<UserControl x:Class="MistModules.Maps.Layout.MapsMapView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewport="clr-namespace:MistUi.MapViewport;assembly=MistUi">
+    <DockPanel Background="{DynamicResource Theme.BackgroundDeep}">
+        <Border DockPanel.Dock="Top" Background="{DynamicResource Theme.PanelBackground}"
+                BorderBrush="{DynamicResource Theme.BorderSubtle}" BorderThickness="0,0,0,1" Padding="8,5">
+            <WrapPanel>
+                <TextBlock Text="Map" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox x:Name="MapSelector" Width="280" DisplayMemberPath="Name" Margin="0,0,8,0"
+                          SelectionChanged="MapSelector_SelectionChanged"
+                          AutomationProperties.AutomationId="MapTextureSelector" />
+                <Button Content="Open DDS" Click="OpenDds_Click" Padding="10,4" Margin="0,0,6,0" />
+                <Button Content="Game folder" Click="GameFolder_Click" Padding="10,4" Margin="0,0,6,0"
+                        ToolTip="Choose an extracted game folder containing ui/map" />
+                <Button Content="Fit" Click="Fit_Click" Padding="10,4" Margin="0,0,6,0" />
+            </WrapPanel>
+        </Border>
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource Theme.PanelBackground}" Padding="8,5">
+            <StackPanel>
+                <TextBlock x:Name="TextureStatus" Text="Choose a map or open a DDS texture." TextWrapping="Wrap" />
+                <TextBlock x:Name="ZoomStatus" Text="Wheel to zoom. Drag to pan."
+                           Foreground="{DynamicResource Theme.TextMuted}" Margin="0,3,0,0" />
+            </StackPanel>
+        </Border>
+        <viewport:DdsMapViewport x:Name="Viewport" AutomationProperties.AutomationId="DdsMapViewport" />
+    </DockPanel>
+</UserControl>

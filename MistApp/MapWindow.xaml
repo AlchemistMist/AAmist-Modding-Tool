@@ -1,0 +1,25 @@
+<Window x:Class="MistApp.MapWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ad="https://github.com/Dirkster99/AvalonDock"
+        xmlns:layout="clr-namespace:AvalonDock.Layout;assembly=AvalonDock"
+        xmlns:themes="clr-namespace:AvalonDock.Themes;assembly=AvalonDock.Themes.VS2013"
+        Title="Mist Map Window" Width="1200" Height="800" MinWidth="640" MinHeight="420"
+        Icon="Assets/mist-logo-ocean.ico">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{DynamicResource Theme.PanelBackground}"
+                BorderBrush="{DynamicResource Theme.BorderSubtle}" BorderThickness="0,0,0,1" Padding="4,2">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="ModuleBarPanel" Orientation="Horizontal" AutomationProperties.AutomationId="MapModuleBar" />
+            </ScrollViewer>
+        </Border>
+        <StatusBar DockPanel.Dock="Bottom"><TextBlock x:Name="StatusText" Text="Choose a module to open a map workspace." /></StatusBar>
+        <ad:DockingManager x:Name="DockManager">
+            <ad:DockingManager.Theme><themes:Vs2013DarkTheme /></ad:DockingManager.Theme>
+            <ad:DockingManager.DocumentHeaderTemplate>
+                <DataTemplate><TextBlock Text="{Binding Title}" AutomationProperties.Name="{Binding Title}" /></DataTemplate>
+            </ad:DockingManager.DocumentHeaderTemplate>
+            <layout:LayoutRoot><layout:LayoutPanel><layout:LayoutDocumentPane /></layout:LayoutPanel></layout:LayoutRoot>
+        </ad:DockingManager>
+    </DockPanel>
+</Window>

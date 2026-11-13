@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Contracts\MistModules.Contracts.csproj" />
+    <ProjectReference Include="..\..\MistUi\MistUi.csproj" />
+    <ProjectReference Include="..\..\MistCore\MistCore.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\Generator\*.py;Resources\Generator\*.txt;Resources\Generator\texconv.exe" Link="MapGenerator\%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Resources\main_world_map_metadata.sqlite3" Link="Mist_game_data\maps\main_world_map_metadata.sqlite3"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

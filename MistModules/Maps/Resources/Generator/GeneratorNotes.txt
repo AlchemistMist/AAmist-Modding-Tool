@@ -1,0 +1,29 @@
+Author: AAmistAI
+
+Map layer generator
+
+Runtime: Python 3 with NumPy and Pillow (python -m pip install numpy pillow).
+DirectXTex texconv is bundled alongside generate_layers.py. Its license is included.
+
+Original decoding and colour-adjustment scripts were supplied by Alchemist from:
+warehouse/archeage-map-tools/workbench/workbench-minimap-tool
+and its sibling workbench-heightmap/ctc folder.
+
+The CTC shader decoder is vectorized, with reference tests against the original.
+Height and material decoding retain the original workbench logic. Heights retain
+the original 16-bit quantization: round(clip(height / 4096 * 65535, 0, 65535)).
+Materials retain the world surface-ID mapping and a coverage-ranked colour key.
+All output cells are rotated 90 degrees anticlockwise, matching tiled_ready.
+Contours use the original 25-unit minor and 100-unit major intervals with a
+64-unit sector / 1024-unit cell coordinate frame. Coastlines use oceanLevel
+from the selected world.xml. Neighbouring cell samples preserve contour seams.
+
+CTC is generated at 2048 pixels per cell. Other layers are 512 pixels per cell.
+CTC and tiled terrain use BC7 DDS. Heights use R16 DDS. Material and contour
+images use BGRA DDS. Every file contains its complete mip chain. Material mips
+use point filtering to preserve categorical palette colours.
+
+The generator writes only into staging. The C# host validates the completed
+manifest, replaces selected directories, and restores previous files if a move
+fails. Partial --cells runs are for isolated validation and cannot be published.
+The host retains a source-world XML snapshot with the generated DDS cache.
