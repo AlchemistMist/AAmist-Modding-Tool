@@ -1,0 +1,259 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ================================================================
+         THEME-03: Menu, MenuItem, ContextMenu, Separator - AAmistAI
+
+         Stock Aero2 templates hardcode system colours for the dropdown
+         popup background, item highlight, and icon column. Only a full
+         retemplate fixes them. Four templates cover MenuItem's four
+         roles; the implicit style swaps templates via Role triggers.
+         ================================================================ -->
+
+    <!-- Menu (the bar across the top of the window) -->
+    <Style TargetType="{x:Type Menu}">
+        <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+    </Style>
+
+    <!-- ContextMenu: dark popup for right-click menus -->
+    <Style TargetType="{x:Type ContextMenu}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ContextMenu}">
+                    <Border Background="{DynamicResource Theme.ControlBackground}"
+                            BorderBrush="{DynamicResource Theme.Border}"
+                            BorderThickness="1" Padding="0,2"
+                            SnapsToDevicePixels="True">
+                        <ItemsPresenter Grid.IsSharedSizeScope="True" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Separator inside menus. MenuItem.SeparatorStyleKey makes WPF
+         pick this up automatically for Separators inside MenuItems. -->
+    <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="{x:Type Separator}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Separator}">
+                    <Border Background="{StaticResource Theme.BorderSubtle}"
+                            Height="1" Margin="28,4,4,4"
+                            SnapsToDevicePixels="True" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ..............................................................
+         MenuItem role templates
+         .............................................................. -->
+
+    <!-- TopLevelHeader: menu bar item with a dropdown (File, View, etc.)
+         Border for hover highlight, Popup for the dropdown. -->
+    <ControlTemplate x:Key="Theme.MenuItem.TopLevelHeader" TargetType="{x:Type MenuItem}">
+        <Grid>
+            <Border x:Name="Bd" Background="{StaticResource Theme.Transparent}"
+                    Padding="8,4" SnapsToDevicePixels="True">
+                <ContentPresenter ContentSource="Header"
+                                  RecognizesAccessKey="True"
+                                  VerticalAlignment="Center" />
+            </Border>
+            <Popup IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                   Placement="Bottom" AllowsTransparency="True"
+                   Focusable="False" PopupAnimation="None">
+                <Border Background="{StaticResource Theme.ControlBackground}"
+                        BorderBrush="{StaticResource Theme.Border}"
+                        BorderThickness="1" Padding="0,2"
+                        SnapsToDevicePixels="True">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsPresenter Grid.IsSharedSizeScope="True" />
+                    </ScrollViewer>
+                </Border>
+            </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Bd" Property="Background"
+                        Value="{StaticResource Theme.SelectionBackground}" />
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextBright}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextDim}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- TopLevelItem: menu bar item without children (e.g. Settings) -->
+    <ControlTemplate x:Key="Theme.MenuItem.TopLevelItem" TargetType="{x:Type MenuItem}">
+        <Border x:Name="Bd" Background="{StaticResource Theme.Transparent}"
+                Padding="8,4" SnapsToDevicePixels="True">
+            <ContentPresenter ContentSource="Header"
+                              RecognizesAccessKey="True"
+                              VerticalAlignment="Center" />
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Bd" Property="Background"
+                        Value="{StaticResource Theme.SelectionBackground}" />
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextBright}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextDim}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- SubmenuItem: leaf item inside a dropdown popup.
+         Columns: icon/check | header | gesture text | right padding -->
+    <ControlTemplate x:Key="Theme.MenuItem.SubmenuItem" TargetType="{x:Type MenuItem}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" SharedSizeGroup="MistMenuIcon" MinWidth="28" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="MistMenuGesture" />
+                <ColumnDefinition Width="16" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="Bd" Grid.ColumnSpan="4" Background="{StaticResource Theme.Transparent}"
+                    SnapsToDevicePixels="True" />
+            <!-- Icon (hidden when null, replaced by check mark when IsCheckable) -->
+            <ContentPresenter x:Name="IconContent" Grid.Column="0"
+                              Content="{TemplateBinding Icon}"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Center"
+                              Width="16" Height="16" Margin="6,0" />
+            <Path x:Name="CheckMark" Grid.Column="0"
+                  Data="M 0 4 L 3 7 L 8 0"
+                  Stroke="{StaticResource Theme.Text}"
+                  StrokeThickness="1.5"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  Margin="6,0"
+                  Visibility="Collapsed" />
+            <!-- Header text -->
+            <ContentPresenter Grid.Column="1"
+                              ContentSource="Header"
+                              RecognizesAccessKey="True"
+                              VerticalAlignment="Center"
+                              Margin="0,4,8,4" />
+            <!-- Input gesture text (Ctrl+S, etc.) -->
+            <TextBlock x:Name="GestureText" Grid.Column="2"
+                       Text="{TemplateBinding InputGestureText}"
+                       VerticalAlignment="Center"
+                       Foreground="{StaticResource Theme.TextDim}"
+                       Margin="16,4,8,4" />
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="Icon" Value="{x:Null}">
+                <Setter TargetName="IconContent" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="IsCheckable" Value="True">
+                <Setter TargetName="IconContent" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="CheckMark" Property="Visibility" Value="Hidden" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Bd" Property="Background"
+                        Value="{StaticResource Theme.SelectionBackground}" />
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextBright}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextDim}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- SubmenuHeader: dropdown item that opens a nested submenu.
+         Same column layout as SubmenuItem, with an arrow glyph and a Popup. -->
+    <ControlTemplate x:Key="Theme.MenuItem.SubmenuHeader" TargetType="{x:Type MenuItem}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" SharedSizeGroup="MistMenuIcon" MinWidth="28" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="Bd" Grid.ColumnSpan="3" Background="{StaticResource Theme.Transparent}"
+                    SnapsToDevicePixels="True" />
+            <!-- Icon -->
+            <ContentPresenter x:Name="IconContent" Grid.Column="0"
+                              Content="{TemplateBinding Icon}"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Center"
+                              Width="16" Height="16" Margin="6,0" />
+            <!-- Header text -->
+            <ContentPresenter Grid.Column="1"
+                              ContentSource="Header"
+                              RecognizesAccessKey="True"
+                              VerticalAlignment="Center"
+                              Margin="0,4,8,4" />
+            <!-- Right arrow glyph -->
+            <Path Grid.Column="2"
+                  Data="M 0 0 L 4 4 L 0 8 Z"
+                  Fill="{StaticResource Theme.Text}"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  Margin="4,0" />
+            <!-- Nested submenu popup -->
+            <Popup IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                   Placement="Right" AllowsTransparency="True"
+                   Focusable="False" PopupAnimation="None">
+                <Border Background="{StaticResource Theme.ControlBackground}"
+                        BorderBrush="{StaticResource Theme.Border}"
+                        BorderThickness="1" Padding="0,2"
+                        SnapsToDevicePixels="True">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsPresenter Grid.IsSharedSizeScope="True" />
+                    </ScrollViewer>
+                </Border>
+            </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="Icon" Value="{x:Null}">
+                <Setter TargetName="IconContent" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Bd" Property="Background"
+                        Value="{StaticResource Theme.SelectionBackground}" />
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextBright}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground"
+                        Value="{StaticResource Theme.TextDim}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- Implicit MenuItem style: assigns the right template per role.
+         Default template is SubmenuItem; role triggers swap the others in. -->
+    <Style TargetType="{x:Type MenuItem}">
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="Background" Value="{StaticResource Theme.Transparent}" />
+        <Setter Property="Template" Value="{StaticResource Theme.MenuItem.SubmenuItem}" />
+        <Style.Triggers>
+            <Trigger Property="Role" Value="TopLevelHeader">
+                <Setter Property="Template"
+                        Value="{StaticResource Theme.MenuItem.TopLevelHeader}" />
+            </Trigger>
+            <Trigger Property="Role" Value="TopLevelItem">
+                <Setter Property="Template"
+                        Value="{StaticResource Theme.MenuItem.TopLevelItem}" />
+            </Trigger>
+            <Trigger Property="Role" Value="SubmenuHeader">
+                <Setter Property="Template"
+                        Value="{StaticResource Theme.MenuItem.SubmenuHeader}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>

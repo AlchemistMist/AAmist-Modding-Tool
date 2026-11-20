@@ -2,8 +2,11 @@
 using Microsoft.Data.Sqlite;
 using MistCore.Db.Game;
 using MistModules.Quests.Services;
+using MistTests.Helpers;
+
 namespace MistTests.Quests;
 
+[Collection(WpfApplicationTests.Name)]
 public sealed class QuestsServiceTests : IDisposable
 {
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "MistQuests_" + Guid.NewGuid());
@@ -277,14 +280,12 @@ public sealed class QuestsServiceTests : IDisposable
     public void SearchCells_KeepIssueColoursWhenSelected_AndResetForCleanRows()
     {
         Exception? failure = null;
-        var thread = new Thread(() =>
+        WpfTestHost.Run(() =>
         {
             try
             {
-                var app = System.Windows.Application.Current ?? new System.Windows.Application { ShutdownMode = System.Windows.ShutdownMode.OnExplicitShutdown };
+                var app = System.Windows.Application.Current;
                 var host = new System.Windows.Controls.UserControl();
-                app.Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("/MistApp;component/Themes/DarkTheme.xaml", UriKind.Relative) });
-                app.Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("/MistApp;component/Themes/DarkTheme.Controls.xaml", UriKind.Relative) });
                 var editor = new MistApp.Shell.EntityEditorView(_service);
                 host.Content = editor;
                 var grid = (System.Windows.Controls.DataGrid)editor.FindName("Results");
@@ -317,8 +318,7 @@ public sealed class QuestsServiceTests : IDisposable
                 Assert.NotEmpty(Children(grid).OfType<System.Windows.Controls.DataGridCell>());
             }
             catch (Exception ex) { failure = ex; }
-        });
-        thread.SetApartmentState(ApartmentState.STA); thread.Start(); thread.Join();
+        }, 45);
         if (failure is not null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
     }
     public void Dispose() { _db.Dispose(); Directory.Delete(_folder,true); }

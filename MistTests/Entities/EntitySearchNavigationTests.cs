@@ -9,26 +9,26 @@ using MistApp.Shell;
 using MistCore.Db.Game;
 using MistModules.Skills.Services;
 
+using MistTests.Helpers;
+
 namespace MistTests.Entities;
 
+[Collection(WpfApplicationTests.Name)]
 public sealed class EntitySearchNavigationTests
 {
     [Fact]
     public void ArrowUpKeepsItsAnchorAndLoadsLatestSelection()
     {
         Exception? failure = null;
-        var thread = new Thread(() =>
+        WpfTestHost.Run(() =>
         {
-            SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
             var folder = Path.Combine(Path.GetTempPath(), "MistSearchNavigation_" + Guid.NewGuid());
             Directory.CreateDirectory(folder);
             try
             {
                 var path = Path.Combine(folder, "game.sqlite3"); EntityServiceTests.CreateDatabase(path);
                 using var db = new GameDatabase(path); db.Open();
-                var app = Application.Current ?? new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-                app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/MistApp;component/Themes/DarkTheme.xaml", UriKind.Relative) });
-                app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/MistApp;component/Themes/DarkTheme.Controls.xaml", UriKind.Relative) });
+                var app = Application.Current;
                 var view = new EntityEditorView(new SkillsService(db));
                 view.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/MistApp;component/Themes/DarkTheme.xaml", UriKind.Relative) });
                 view.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/MistApp;component/Themes/DarkTheme.Controls.xaml", UriKind.Relative) });
@@ -65,8 +65,7 @@ public sealed class EntitySearchNavigationTests
             }
             catch (Exception ex) { failure = ex; }
             finally { Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools(); Directory.Delete(folder, true); }
-        });
-        thread.SetApartmentState(ApartmentState.STA); thread.Start(); Assert.True(thread.Join(TimeSpan.FromSeconds(45)), "Search navigation test timed out.");
+        }, 45);
         if (failure is not null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
     }
     private static IEnumerable<DependencyObject> Descendants(DependencyObject root)

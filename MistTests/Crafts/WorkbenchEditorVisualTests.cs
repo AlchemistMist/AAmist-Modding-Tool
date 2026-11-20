@@ -13,6 +13,7 @@ using MistUi.MapViewport;
 
 namespace MistTests.Crafts;
 
+[Collection(WpfApplicationTests.Name)]
 public sealed class WorkbenchEditorVisualTests
 {
     [SkippableFact]
@@ -25,14 +26,12 @@ public sealed class WorkbenchEditorVisualTests
         using(var from=new SqliteConnection(new SqliteConnectionStringBuilder { DataSource=source,Mode=SqliteOpenMode.ReadOnly }.ToString()))
         using(var to=new SqliteConnection($"Data Source={path}")){from.Open();to.Open();from.BackupDatabase(to);}
         Exception? failure=null;
-        var thread=new Thread(()=>
+        WpfTestHost.Run(() =>
         {
             WorkbenchEditorWindow? window=null;
             try
             {
-                var app=Application.Current??new Application { ShutdownMode=ShutdownMode.OnExplicitShutdown };
-                app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source=new Uri("/MistApp;component/Themes/DarkTheme.xaml",UriKind.Relative) });
-                app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source=new Uri("/MistApp;component/Themes/DarkTheme.Controls.xaml",UriKind.Relative) });
+                var app=Application.Current;
                 using var db=new GameDatabase(path);db.Open();var service=new CraftService(db);
                 var loader=new IconLoader(Path.Combine(root,"game"));
                 BitmapSource? Icon(string? file)=>loader.Load(file) is { } image?DdsBitmap.Create(image):null;
@@ -50,8 +49,7 @@ public sealed class WorkbenchEditorVisualTests
             }
             catch(Exception ex){failure=ex;}
             finally { window?.Close(); }
-        });
-        thread.SetApartmentState(ApartmentState.STA);thread.Start();Assert.True(thread.Join(TimeSpan.FromSeconds(60)));SqliteConnection.ClearAllPools();File.Delete(path);
+        }, 60);SqliteConnection.ClearAllPools();File.Delete(path);
         if(failure is not null)System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
     }
     [SkippableFact]
@@ -63,18 +61,12 @@ public sealed class WorkbenchEditorVisualTests
         using(var from=new SqliteConnection(new SqliteConnectionStringBuilder { DataSource=source,Mode=SqliteOpenMode.ReadOnly }.ToString()))
         using(var to=new SqliteConnection($"Data Source={path}")){from.Open();to.Open();from.BackupDatabase(to);}
         Exception? failure=null;
-        var thread=new Thread(()=>
+        WpfTestHost.Run(() =>
         {
             Window? window=null;
             try
             {
                 var rendering=Environment.GetEnvironmentVariable("MIST_RECIPE_INFO_RENDER")=="1";
-                if(rendering)
-                {
-                    var app=Application.Current??new Application { ShutdownMode=ShutdownMode.OnExplicitShutdown };
-                    app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source=new Uri("/MistApp;component/Themes/DarkTheme.xaml",UriKind.Relative) });
-                    app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source=new Uri("/MistApp;component/Themes/DarkTheme.Controls.xaml",UriKind.Relative) });
-                }
                 using var db=new GameDatabase(path);db.Open();var service=new CraftService(db);
                 var loader=new IconLoader(Path.Combine(root,"game"));BitmapSource? Icon(string? file)=>loader.Load(file) is { } image?DdsBitmap.Create(image):null;
                 var membership=service.GetCraftPackIds(12540);service.ApplyWorkbenchMembership(12540,membership,membership.Append(16L).ToHashSet()); // Snapshot only: exercise more than five benches.
@@ -117,8 +109,7 @@ public sealed class WorkbenchEditorVisualTests
             }
             catch(Exception ex){failure=ex;}
             finally{window?.Close();}
-        });
-        thread.SetApartmentState(ApartmentState.STA);thread.Start();Assert.True(thread.Join(TimeSpan.FromSeconds(60)));SqliteConnection.ClearAllPools();Directory.Delete(folder,true);
+        }, 60);SqliteConnection.ClearAllPools();Directory.Delete(folder,true);
         if(failure is not null)System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
     }
     [SkippableFact]
@@ -129,14 +120,12 @@ public sealed class WorkbenchEditorVisualTests
         var path=Path.Combine(Path.GetTempPath(),"MistCategoryVisual_"+Guid.NewGuid()+".sqlite3");
         using(var from=new SqliteConnection(new SqliteConnectionStringBuilder { DataSource=source,Mode=SqliteOpenMode.ReadOnly }.ToString()))
         using(var to=new SqliteConnection($"Data Source={path}")){from.Open();to.Open();from.BackupDatabase(to);}
-        Exception? failure=null;var thread=new Thread(()=>
+        Exception? failure=null;WpfTestHost.Run(() =>
         {
             CategoryEditorWindow? window=null;
             try
             {
-                var app=Application.Current??new Application { ShutdownMode=ShutdownMode.OnExplicitShutdown };
-                app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source=new Uri("/MistApp;component/Themes/DarkTheme.xaml",UriKind.Relative) });
-                app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source=new Uri("/MistApp;component/Themes/DarkTheme.Controls.xaml",UriKind.Relative) });
+                var app=Application.Current;
                 using var db=new GameDatabase(path);db.Open();var service=new CraftService(db);var loader=new IconLoader(Path.Combine(root,"game"));BitmapSource? Icon(string? file)=>loader.Load(file) is { } image?DdsBitmap.Create(image):null;
                 window=new(service,Icon,12540,61504,service.GetRecipeCategoryAssignment(12540),_=>{});window.Background=(Brush)app.FindResource("Theme.Background");window.Foreground=(Brush)app.FindResource("Theme.Text");window.ShowInTaskbar=false;window.ShowActivated=false;window.Left=-10000;window.Top=-10000;window.WindowStartupLocation=WindowStartupLocation.Manual;window.Show();window.UpdateLayout();
                 var categories=Descendants(window).OfType<ListView>().Single(l=>l.Name=="CategoryCResults");categories.SelectedIndex=0;window.UpdateLayout();
@@ -145,7 +134,7 @@ public sealed class WorkbenchEditorVisualTests
             }
             catch(Exception ex){failure=ex;}
             finally{window?.Close();}
-        });thread.SetApartmentState(ApartmentState.STA);thread.Start();Assert.True(thread.Join(TimeSpan.FromSeconds(60)));SqliteConnection.ClearAllPools();File.Delete(path);if(failure is not null)System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
+        }, 60);SqliteConnection.ClearAllPools();File.Delete(path);if(failure is not null)System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
     }
     private static IEnumerable<DependencyObject> Descendants(DependencyObject root)
     {

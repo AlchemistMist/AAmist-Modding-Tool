@@ -66,9 +66,33 @@ public sealed class EquipmentSessionTests
  }
  [Fact]public async Task SessionCommandsRunOffCallerAndRejectStaleDialogRevisions()
  {
-  using var f=new Fixture();var s=f.Store;var revision=s.Revision;using var started=new ManualResetEventSlim();using var finish=new ManualResetEventSlim();
-  var command=s.RunSessionCommandAsync(revision,()=>{started.Set();finish.Wait(TimeSpan.FromSeconds(3));s.SetComment("family",s.Rows[0].RowId,"First","");});Assert.True(started.Wait(TimeSpan.FromSeconds(1)));Assert.False(command.IsCompleted);Assert.True(s.IsSessionBusy);finish.Set();var result=await command;Assert.True(result.Changed);Assert.False(s.IsSessionBusy);
-  await Assert.ThrowsAsync<InvalidOperationException>(()=>s.RunSessionCommandAsync(revision,()=>s.SetComment("family",s.Rows[0].RowId,"Stale","")));Assert.Equal("First",s.ReadComment("family",s.Rows[0].RowId).Note);
+  using var fixture = new Fixture();
+  var store = fixture.Store;
+  var revision = store.Revision;
+  var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+  var finish = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+  var command = store.RunSessionCommandAsync(revision, () =>
+  {
+   started.SetResult();
+   finish.Task.GetAwaiter().GetResult();
+   store.SetComment("family", store.Rows[0].RowId, "First", "");
+  });
+  try
+  {
+   await started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+   Assert.False(command.IsCompleted);
+   Assert.True(store.IsSessionBusy);
+  }
+  finally
+  {
+   finish.SetResult();
+   await command.WaitAsync(TimeSpan.FromSeconds(10));
+  }
+  Assert.True((await command).Changed);
+  Assert.False(store.IsSessionBusy);
+  await Assert.ThrowsAsync<InvalidOperationException>(() => store.RunSessionCommandAsync(revision,
+   () => store.SetComment("family", store.Rows[0].RowId, "Stale", "")));
+  Assert.Equal("First", store.ReadComment("family", store.Rows[0].RowId).Note);
  }
  [Fact]public void ChrOwnerPlanSupportsTransferUndoRedoResetSaveAndFamilyRenameWithoutMovingFiles()
  {

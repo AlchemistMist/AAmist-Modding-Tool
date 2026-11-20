@@ -2,6 +2,7 @@
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.EQUIPMENT_CHROMIUM||undefined});
+ try {
  const theme=':root{'+[...fs.readFileSync(path.join(__dirname,'../Themes/DarkTheme.xaml'),'utf8').matchAll(/x:Key="Theme\.([^"]+)" Color="([^"]+)"/g)].map(m=>'--'+m[1]+':'+m[2]).join(';')+'}';
  const errors=[];const catalogue={races:[{code:'nu',name:'Nuian'},{code:'el',name:'Elf'}],families:[{id:'sets__blue',entries:[{id:'blue',name:'Blue set',cells:{nu_m:{parts:[{part:'ar',cdf:'objects/nu_m_ar_blue.cdf'},{part:'bo',cdf:'objects/nu_m_bo_blue.cdf'}]}}}]},{id:'sets__red',entries:[{id:'red',name:'Red gloves',cells:{nu_m:{parts:[{part:'gv',cdf:'objects/nu_m_gv_red.cdf'}]},nu_f:{parts:[{part:'gv',cdf:'objects/nu_f_gv_red.cdf'}]},el_f:{parts:[{part:'gv',cdf:'objects/el_f_gv_red.cdf'}]}}}]}]};
  const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+c6foAAAAASUVORK5CYII=';
@@ -31,5 +32,6 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
  await page.click('#edit-cancel');await page.waitForFunction(()=>window.messages.findLast(m=>m.kind==='viewportLayout')?.visible===true);
  await page.setViewportSize({width:1250,height:740});await page.waitForFunction(width=>window.messages.findLast(m=>m.kind==='viewportLayout')?.width!==width,initial.width);
  await page.click('#clear-set');await page.waitForFunction(()=>window.messages.findLast(m=>m.kind==='viewportLayout')?.visible===false);
- if(errors.length)throw Error(errors.join('\n'));console.log('PASS: direct native viewport bounds, resize, modal hide/restore, clear, and no screenshot camera bridge.');await browser.close();
+ if(errors.length)throw Error(errors.join('\n'));console.log('PASS: direct native viewport bounds, resize, modal hide/restore, clear, and no screenshot camera bridge.');
+ } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exit(1);});

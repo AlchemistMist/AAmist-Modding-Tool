@@ -1,7 +1,8 @@
 // Author: AAmistAI
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 (async()=>{
- const browser=await chromium.launch({headless:true,executablePath:process.env.EQUIPMENT_CHROMIUM||undefined});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const browser=await chromium.launch({headless:true,executablePath:process.env.EQUIPMENT_CHROMIUM||undefined});
+ try {const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  let revision='rev1';const catalogue={races:[{code:'nu',name:'Nuian'}],families:[{id:'sets__blue',entries:[{id:'blue01',name:'blue01',rowId:'row-blue',cells:{nu_m:{parts:[{part:'ar',cdf:'objects/nu_m_ar_blue01.cdf'},{part:'gv',cdf:'objects/nu_m_gv_blue01.cdf'}]}}},{id:'red01',name:'red01',rowId:'row-red',cells:{nu_m:{parts:[{part:'gv',cdf:'objects/nu_m_gv_red01.cdf'}]}}}]}]};
  const assetPlan=[{AssetId:'asset-chest',SourceToken:'ar_blue01',RowId:'row-blue',Family:'blue01',PlannedName:'ar_blue01'},{AssetId:'asset-gloves',SourceToken:'gv_blue01',RowId:'row-blue',Family:'blue01',PlannedName:'gv_blue01'},{AssetId:'asset-red',SourceToken:'gv_red01',RowId:'row-red',Family:'red01',PlannedName:'gv_red01'}];
  await page.addInitScript(()=>{window.messages=[];window.listeners=[];window.chrome={webview:{postMessage:m=>window.messages.push(m),addEventListener:(name,cb)=>window.listeners.push(cb)}};});
@@ -21,5 +22,6 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
  const count=await page.evaluate(()=>window.messages.filter(m=>m.kind==='organize').length);await page.getByRole('button',{name:'Chest: elite09 (Male)',exact:true}).locator('..').dispatchEvent('drop',{dataTransfer:transfer});if(await page.evaluate(()=>window.messages.filter(m=>m.kind==='organize').length)!==count)throw Error('Cross-slot drop should be blocked');
  await page.click('#show-changes');await page.evaluate(()=>window.listeners.forEach(cb=>cb({data:{kind:'sessionHistory',entries:[{Description:'Moved / swapped piece',CreatedUtc:'2026-11-08'}]}})));
  const text=await page.locator('#changes-list').textContent();if(!text.includes('Moved / swapped piece'))throw Error('Session history record missing');
- if(errors.length)throw Error(errors.join('\n'));console.log('PASS: visual rename/index editing, stable source/planned names, revision-protected commands, same-slot drag/swap, cross-slot rejection and session-history display.');await browser.close();
+ if(errors.length)throw Error(errors.join('\n'));console.log('PASS: visual rename/index editing, stable source/planned names, revision-protected commands, same-slot drag/swap, cross-slot rejection and session-history display.');
+ } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exit(1);});

@@ -8,8 +8,11 @@ using MistCore.Db.Game;
 using MistModules.Crafts.Layout;
 using MistModules.Crafts.Services;
 
+using MistTests.Helpers;
+
 namespace MistTests.Crafts;
 
+[Collection(WpfApplicationTests.Name)]
 public sealed class WorkbenchEditorTests : IDisposable
 {
     private readonly string _path=Path.Combine(Path.GetTempPath(),"MistWorkbenchEditor_"+Guid.NewGuid()+".sqlite3");
@@ -65,17 +68,11 @@ public sealed class WorkbenchEditorTests : IDisposable
     public void WorkbenchEditorUsesIndependentListsAndSavesOnlyMembership()
     {
         Exception? error=null;
-        var thread=new Thread(()=>
+        WpfTestHost.Run(() =>
         {
             WorkbenchEditorWindow? window=null;
             try
             {
-                if(Environment.GetEnvironmentVariable("MIST_WORKBENCH_RENDER")=="1")
-                {
-                    var app=Application.Current??new Application { ShutdownMode=ShutdownMode.OnExplicitShutdown };
-                    app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source=new Uri("/MistApp;component/Themes/DarkTheme.xaml",UriKind.Relative) });
-                    app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source=new Uri("/MistApp;component/Themes/DarkTheme.Controls.xaml",UriKind.Relative) });
-                }
                 var original=_service.Load(30);
                 window=new(_service,_=>null,30,1,100,"Test item",null,[],()=>{});
                 window.Resources.MergedDictionaries.Add(new ResourceDictionary { Source=new Uri("/MistApp;component/Themes/DarkTheme.xaml",UriKind.Relative) });
@@ -125,8 +122,8 @@ public sealed class WorkbenchEditorTests : IDisposable
                 var imagePath=Path.Combine(MistTests.Helpers.ProjectTestHelper.RepoRoot,"artifacts","workbench-editor-review.png");using var output=File.Create(imagePath);encoder.Save(output);
             }
             catch(Exception ex){error=ex;}
-            finally{if(error is null)window?.Close();System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown();}
-        });thread.SetApartmentState(ApartmentState.STA);thread.Start();Assert.True(thread.Join(TimeSpan.FromSeconds(45)));if(error is not null)System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error).Throw();
+            finally{if(error is null)window?.Close();}
+        }, 45);if(error is not null)System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error).Throw();
     }
     private static IEnumerable<DependencyObject> Descendants(DependencyObject root)
     {

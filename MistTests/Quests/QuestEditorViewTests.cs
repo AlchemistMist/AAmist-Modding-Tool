@@ -3,25 +3,24 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using MistApp;
 using MistApp.Shell;
 using MistModules.Quests.Services;
 using MistTests.Helpers;
 
 namespace MistTests.Quests;
 
+[Collection(WpfApplicationTests.Name)]
 public sealed class QuestEditorViewTests
 {
     [Fact]
     public void NativeCanvas_RendersConnectsCancelsDisconnectsAndKeepsPositions()
     {
         Exception? failure = null;
-        var thread = new Thread(() =>
+        WpfTestHost.Run(() =>
         {
-            App? app = null; Window? window = null;
+            Window? window = null;
             try
             {
-                app = new App { ShutdownMode = ShutdownMode.OnExplicitShutdown }; app.InitializeComponent();
                 using var fixture = new QuestWorkspaceTests();
                 var state = new QuestWorkspace(); fixture.Service.IncludeChain(state, 1); fixture.Service.IncludeChain(state, 2); fixture.Service.Draft(state, 1); state.SelectedId = 1;
                 var view = new QuestEditorView(fixture.Service); view.RestoreState(state.Serialize());
@@ -55,9 +54,8 @@ public sealed class QuestEditorViewTests
                 window.Content = null;
             }
             catch (Exception ex) { failure = ex; }
-            finally { window?.Close(); app?.Shutdown(); }
-        });
-        thread.SetApartmentState(ApartmentState.STA); thread.Start(); Assert.True(thread.Join(TimeSpan.FromSeconds(60)), "Native canvas test timed out.");
+            finally { window?.Close(); }
+        }, 60);
         if (failure != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
     }
     private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject

@@ -1,6 +1,7 @@
 // Author: AAmistAI
 using System.Reflection;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Threading;
 using MistApp.Equipment;
 using MistApp.Shell;
@@ -25,7 +26,11 @@ public sealed class EquipmentStartupTests
                 }));
                 window=new Window{Content=host,Width=900,Height=300,ShowInTaskbar=false};window.Show();
                 workspace.Dispatcher.Invoke(()=>{},DispatcherPriority.ApplicationIdle);
-                typeof(ModuleModeHost).GetMethod("Switch",BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(host,[EquipmentModule.ArmourMode]);
+                var root = Assert.IsType<DockPanel>(host.Content);
+                var armourButton = Assert.Single(root.Children.OfType<WrapPanel>()
+                    .SelectMany(panel => panel.Children.OfType<Button>()),
+                    button => Equals(button.Content, EquipmentModule.ArmourMode));
+                armourButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 workspace.Dispatcher.Invoke(()=>{},DispatcherPriority.ApplicationIdle);
                 Assert.IsType<ArmourAssetManagerMode>(host.ActiveContent);
                 Assert.Same(workspace,host.GetCreatedModeContent("Manage"));

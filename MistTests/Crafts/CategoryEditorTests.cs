@@ -8,7 +8,10 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 
+using MistTests.Helpers;
+
 namespace MistTests.Crafts;
+[Collection(WpfApplicationTests.Name)]
 public sealed class CategoryEditorTests : IDisposable
 {
     private readonly string _path=Path.Combine(Path.GetTempPath(),"MistCategoryEditor_"+Guid.NewGuid()+".sqlite3");
@@ -90,17 +93,11 @@ public sealed class CategoryEditorTests : IDisposable
     [Fact]
     public void CategoryBrowseHighlightsFamilyWithoutHidingSiblingsAndSavesNewChild()
     {
-        Exception? failure=null;var thread=new Thread(()=>
+        Exception? failure=null;WpfTestHost.Run(() =>
         {
             CategoryEditorWindow? window=null;
             try
             {
-                if(Environment.GetEnvironmentVariable("MIST_CATEGORY_RENDER")=="1")
-                {
-                    var app=Application.Current??new Application { ShutdownMode=ShutdownMode.OnExplicitShutdown };
-                    app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source=new Uri("/MistApp;component/Themes/DarkTheme.xaml",UriKind.Relative) });
-                    app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source=new Uri("/MistApp;component/Themes/DarkTheme.Controls.xaml",UriKind.Relative) });
-                }
                 window=new(_service,_=>null,10,1,_service.GetRecipeCategoryAssignment(10),_=>{});
                 window.Resources.MergedDictionaries.Add(new ResourceDictionary { Source=new Uri("/MistApp;component/Themes/DarkTheme.xaml",UriKind.Relative) });
                 window.Background=(Brush)window.FindResource("Theme.Background");window.Foreground=(Brush)window.FindResource("Theme.Text");window.ShowInTaskbar=false;window.ShowActivated=false;window.Left=-10000;window.Top=-10000;window.WindowStartupLocation=WindowStartupLocation.Manual;window.Show();window.UpdateLayout();
@@ -125,7 +122,7 @@ public sealed class CategoryEditorTests : IDisposable
             }
             catch(Exception ex){failure=ex;}
             finally { if(failure is null)window?.Close(); }
-        });thread.SetApartmentState(ApartmentState.STA);thread.Start();Assert.True(thread.Join(TimeSpan.FromSeconds(45)));if(failure is not null)System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
+        }, 45);if(failure is not null)System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
     }
     private static IEnumerable<DependencyObject> Descendants(DependencyObject root)
     {

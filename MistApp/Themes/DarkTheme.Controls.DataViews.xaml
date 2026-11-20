@@ -1,0 +1,354 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ================================================================
+         THEME-07: DataGrid, ListBox, ListView - AAmistAI
+
+         DataGrid: setter-only implicit style for the grid itself.
+         DataGridColumnHeader: retemplated for dark hover, sort arrows,
+             and resize grippers. The three existing grids (TableBrowser,
+             ItemSearchTab, CsvImportValidationDialog) all set inline
+             ColumnHeaderStyle which replaces this implicit style entirely.
+         DataGridRow: minimal retemplate so the IsSelected trigger can
+             override RowBackground (a local value set by DataGrid
+             internals, which would beat a style trigger). Row headers
+             and details presenter are omitted - add them if needed.
+         DataGridCell: setter-only with IsSelected trigger and no focus
+             border. TableBrowser and ItemSearchTab have inline CellStyle
+             that replaces this. CsvImportValidationDialog has none,
+             so this implicit style applies there (dark selection).
+         ListBox / ListBoxItem: dark background and retemplated items
+             for dark hover/selection (stock uses SystemColors).
+             TableBrowser's ListBox has local property values that beat
+             the implicit ListBox setters; its items get this implicit
+             ListBoxItem style (dark selection replaces stock blue).
+         ListView / ListViewItem / GridViewColumnHeader: future-proofing
+             only, no live instances in the codebase.
+         ================================================================ -->
+
+    <!-- DataGrid: setter-only. Local property values on existing grids
+         (Background, Foreground, RowBackground, etc.) beat these. -->
+    <Style TargetType="{x:Type DataGrid}">
+        <Setter Property="Background" Value="{DynamicResource Theme.Background}" />
+        <Setter Property="RowBackground" Value="{DynamicResource Theme.Background}" />
+        <Setter Property="AlternatingRowBackground" Value="{DynamicResource Theme.RowAlternate}" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+        <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+    </Style>
+
+    <!-- Transparent thumb used by DataGridColumnHeader resize grippers -->
+    <Style x:Key="Theme.DataGrid.HeaderGripper" TargetType="{x:Type Thumb}">
+        <Setter Property="Width" Value="4" />
+        <Setter Property="Background" Value="{StaticResource Theme.Transparent}" />
+        <Setter Property="Cursor" Value="SizeWE" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <Border Background="{StaticResource Theme.Transparent}" Width="{TemplateBinding Width}" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- DataGridColumnHeader: retemplated for dark hover, press states,
+         sort direction arrows, and column resize grippers (PART_Left/
+         RightHeaderGripper). Existing grids override via inline
+         ColumnHeaderStyle and keep the stock Aero2 template. -->
+    <Style TargetType="{x:Type DataGridColumnHeader}">
+        <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.TextSemiBright}" />
+        <Setter Property="Padding" Value="6,4" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                    <Grid>
+                        <Border x:Name="HeaderBd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="0,0,1,1"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter Grid.Column="0"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="Center"
+                                                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                <Path x:Name="SortArrow" Grid.Column="1"
+                                      Visibility="Collapsed"
+                                      Margin="4,0,0,0"
+                                      VerticalAlignment="Center"
+                                      Fill="{DynamicResource Theme.TextDim}" />
+                            </Grid>
+                        </Border>
+                        <Thumb x:Name="PART_LeftHeaderGripper"
+                               HorizontalAlignment="Left"
+                               Style="{StaticResource Theme.DataGrid.HeaderGripper}" />
+                        <Thumb x:Name="PART_RightHeaderGripper"
+                               HorizontalAlignment="Right"
+                               Style="{StaticResource Theme.DataGrid.HeaderGripper}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="HeaderBd" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="HeaderBd" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                        </Trigger>
+                        <Trigger Property="SortDirection" Value="Ascending">
+                            <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="SortArrow" Property="Data" Value="M 0 4 L 4 0 L 8 4 Z" />
+                        </Trigger>
+                        <Trigger Property="SortDirection" Value="Descending">
+                            <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="SortArrow" Property="Data" Value="M 0 0 L 4 4 L 8 0 Z" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- DataGridRow: retemplated so the IsSelected trigger can override
+         RowBackground (which DataGrid sets as a local value on each row,
+         beating any style-level trigger). Template trigger on the named
+         Border works because it targets the element directly.
+         Row headers and details presenter are omitted for simplicity.
+         Grids needing those features can provide a local RowStyle. -->
+    <Style TargetType="{x:Type DataGridRow}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DataGridRow}">
+                    <Border x:Name="DGR_Border"
+                            Background="{TemplateBinding Background}"
+                            SnapsToDevicePixels="True">
+                        <DataGridCellsPresenter
+                            ItemsPanel="{TemplateBinding ItemsPanel}"
+                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="DGR_Border" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- DataGridCell: setter-only. BorderThickness 0 and null
+         FocusVisualStyle remove the stock dotted focus rectangle.
+         IsSelected trigger provides selection feedback at cell level. -->
+    <Style TargetType="{x:Type DataGridCell}">
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource Theme.SelectionBackground}" />
+                <Setter Property="Foreground" Value="{StaticResource Theme.TextBright}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ListBox: setter-only dark background and border -->
+    <Style TargetType="{x:Type ListBox}">
+        <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+    </Style>
+
+    <!-- ListBoxItem: retemplated because stock selection triggers use
+         SystemColors (blue highlight on dark background looks wrong).
+         TableBrowser's ListBox has no ItemContainerStyle, so this
+         implicit style applies to its items - an improvement over
+         the stock blue selection on a dark background. -->
+    <Style TargetType="{x:Type ListBoxItem}">
+        <Setter Property="Background" Value="{StaticResource Theme.Transparent}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.TextBright}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ............................................................
+         ListView / ListViewItem / GridViewColumnHeader
+         Future-proofing: no live instances in the codebase today.
+         ............................................................. -->
+
+    <!-- ListView: setter-only, same palette as ListBox -->
+    <Style TargetType="{x:Type ListView}">
+        <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+    </Style>
+
+    <!-- ListViewItem: separate from ListBoxItem because WPF implicit
+         styles match exact type (ListViewItem.DefaultStyleKey is
+         typeof(ListViewItem), not typeof(ListBoxItem)).
+         Uses ContentPresenter rather than GridViewRowPresenter so
+         the template works whether or not a GridView is the View.
+         ListView+GridView users who need column layout should set
+         an explicit ItemContainerStyle with GridViewRowPresenter. -->
+    <Style TargetType="{x:Type ListViewItem}">
+        <Setter Property="Background" Value="{StaticResource Theme.Transparent}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListViewItem}">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource Theme.TextBright}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Table groups keep rows aligned with column headers, without the stock indentation. -->
+    <Style x:Key="Theme.ColumnListGroup" TargetType="{x:Type GroupItem}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type GroupItem}">
+                    <StackPanel>
+                        <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                        <ItemsPresenter />
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Column result rows need a presenter that uses the owning GridView's columns. -->
+    <Style x:Key="Theme.ColumnListItem" TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource {x:Type ListViewItem}}">
+        <Setter Property="Padding" Value="2,1" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListViewItem}">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <GridViewRowPresenter Content="{TemplateBinding Content}"
+                            Columns="{Binding View.Columns, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource Theme.SelectionBackground}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- GridViewColumnHeader: retemplated for dark chrome with hover
+         and sort click feedback. PART_HeaderGripper preserved for
+         column resizing. Stock template uses gradient light chrome
+         that cannot be fixed with setters alone. -->
+    <Style TargetType="{x:Type GridViewColumnHeader}">
+        <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.TextSemiBright}" />
+        <Setter Property="Padding" Value="6,4" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.BorderSubtle}" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
+                    <Grid>
+                        <Border x:Name="HeaderBd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="0,0,1,1"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="Center"
+                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </Border>
+                        <Thumb x:Name="PART_HeaderGripper"
+                               HorizontalAlignment="Right"
+                               Width="4"
+                               Background="{StaticResource Theme.Transparent}"
+                               Cursor="SizeWE">
+                            <Thumb.Template>
+                                <ControlTemplate TargetType="{x:Type Thumb}">
+                                    <Border Background="{StaticResource Theme.Transparent}"
+                                            Width="{TemplateBinding Width}" />
+                                </ControlTemplate>
+                            </Thumb.Template>
+                        </Thumb>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="HeaderBd" Property="Background"
+                                    Value="{StaticResource Theme.ControlBackgroundHover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="HeaderBd" Property="Background"
+                                    Value="{StaticResource Theme.SelectionBackground}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

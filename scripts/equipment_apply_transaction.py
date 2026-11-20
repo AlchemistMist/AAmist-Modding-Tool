@@ -13,8 +13,8 @@ from pathlib import Path
 import shutil
 import sqlite3
 
-from equipment_asset_migration import inside, migration_lock, write_json
-from equipment_apply_plan import sha, seal, snapshot
+from equipment_apply_io import migration_lock, seal, sha, snapshot, write_json
+from equipment_apply_paths import inside
 from equipment_apply_state import quote, read_table, sort_rows
 from equipment_apply_progress import report
 

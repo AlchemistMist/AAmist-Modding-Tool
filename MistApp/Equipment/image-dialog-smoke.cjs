@@ -1,7 +1,8 @@
 // Author: AAmistAI
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 (async()=>{
- const browser=await chromium.launch({headless:true,executablePath:process.env.EQUIPMENT_CHROMIUM||undefined});const page=await browser.newPage({viewport:{width:1400,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const browser=await chromium.launch({headless:true,executablePath:process.env.EQUIPMENT_CHROMIUM||undefined});
+ try {const page=await browser.newPage({viewport:{width:1400,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const entry={id:'cape_test01',name:'cape_test01',cells:{nu_m:{image:'images/test.png',parts:[{part:'cp',cdf:'objects/nu_m_cp_cape_test01.cdf'}]}}};
  const catalogue={races:[{code:'nu',name:'Nuian'}],families:[{id:'capes__test',name:'Test cape',entries:[entry]}]};
  await page.route('http://equipment.test/**',async route=>{
@@ -27,5 +28,6 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
  const area=await viewport.boundingBox();await page.mouse.move(area.x+area.width/2,area.y+area.height/2);await page.mouse.down();await page.mouse.move(4,4,{steps:8});await page.mouse.up();
  if(!await page.locator('#zoom').evaluate(d=>d.open))throw Error('Dragging outside must not count as a backdrop click');
  await page.keyboard.press('Escape');if(errors.length)throw Error(errors.join('\n'));
- console.log('PASS: popup filename metadata, missing texture labels, wheel zoom, pointer drag, Fit, Escape, outside close, inside-click retention and keyboard opening.');await browser.close();
+ console.log('PASS: popup filename metadata, missing texture labels, wheel zoom, pointer drag, Fit, Escape, outside close, inside-click retention and keyboard opening.');
+ } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exit(1);});

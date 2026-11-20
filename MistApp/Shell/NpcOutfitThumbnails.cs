@@ -4,7 +4,9 @@ using System.Text.Json;
 using System.Windows.Media.Imaging;
 using MistCore.Blender;
 using MistModules.Npcs.Services;
-namespace MistApp.Equipment;
+using MistApp.Equipment;
+
+namespace MistApp.Shell;
 
 /// <summary>Shares the equipment piece cache and renders NPC-specific missing pieces with the same worker.</summary>
 public sealed class NpcOutfitThumbnails

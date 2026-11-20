@@ -3,7 +3,6 @@ import base64
 import copy
 import csv
 from contextlib import closing
-import hashlib
 import html
 import io
 import json
@@ -11,9 +10,8 @@ from pathlib import Path, PurePosixPath
 import re
 import sqlite3
 
-from equipment_apply_plan import sha
-from setup_cdf_materials import key
-from equipment_asset_migration import inside
+from equipment_apply_io import sha
+from equipment_apply_paths import family_folder, inside, key
 
 
 def quote(name):
@@ -165,7 +163,6 @@ def add_state(planner, plan):
     # Empty new families can create their destination directory without moving
     # unrelated unsorted files or inventing source paths for missing items.
     known = {r['family'] for r in snapshots['equipment_baseline']['rows']}
-    from equipment_apply_plan import family_folder
     for row in edited:
         if row['family'] not in known and not any(p['RowId'] == row['row_id'] and p['SourceFiles'] for p in planner.request['assets']):
             folder = 'objects/characters/wearables/sets/' + family_folder(row['family'])

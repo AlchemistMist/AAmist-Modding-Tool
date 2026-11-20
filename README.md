@@ -16,6 +16,8 @@ dotnet test MistTests/MistTests.csproj
 The map frontend sources are in `MistApp/MapEditor` (`npm ci`, `npm run build`).
 The equipment frontend sources are in `MistApp/Equipment` (`npm ci`, `npm run build`).
 The offline Equipment web content and third-party notices are intentionally tracked.
+Run the Equipment browser scenarios there with `npm run test:equipment`.
+Install Playwright Chromium, or set `EQUIPMENT_CHROMIUM` to an existing Chromium-based browser executable.
 Game-dependent tests need local game data and can fail or skip without the expected dataset.
 
 ## What belongs in Git

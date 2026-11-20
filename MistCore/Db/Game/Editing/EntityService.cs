@@ -5,7 +5,7 @@ using MistModules.Contracts;
 namespace MistCore.Db.Game.Editing;
 
 /// <summary>Schema-driven editing of a module's explicit, typed relationship graph.</summary>
-public class EntityService(GameDatabase database, EntityProfile profile)
+public partial class EntityService(GameDatabase database, EntityProfile profile)
 {
     public EntityProfile Profile { get; } = profile;
     public virtual IReadOnlyDictionary<string, FieldDefinition> FieldDefinitions => new Dictionary<string, FieldDefinition>();
@@ -157,8 +157,7 @@ public class EntityService(GameDatabase database, EntityProfile profile)
         if (column.Name == "owner_type" || column.Name == "owner_id") return true;
         if (Profile.Edges.Any(e => e.Target == row.Table && e.TargetColumn == column.Name && e.TargetColumn != "id")) return true;
         if (Profile.Dispatches.Any(d => d.Source == row.Table && (d.IdColumn == column.Name || d.TypeColumn == column.Name))) return true;
-        // Behavior identities remain attached to the rows shown by this editor.
-        return row.Table == "skill_effects" && column.Name == "effect_id";
+        return IsGameIdentity(row, column);
     }
     public static bool SameSnapshot(EntityDetail a, EntityDetail b) => a.Id == b.Id && a.Records.Count == b.Records.Count
         && a.Records.All(row => b.Records.FirstOrDefault(r => r.Key == row.Key) is { } other
@@ -197,31 +196,14 @@ public class EntityService(GameDatabase database, EntityProfile profile)
                 check.Parameters.AddWithValue("$id", refId);
                 if ((long)check.ExecuteScalar()! == 0) throw new ArgumentException($"{edge.SourceColumn} references missing {edge.Target} #{refId}.");
             }
-            if (draft.Table == "doodad_funcs" && changes.TryGetValue("next_phase", out var phase) && Convert.ToInt64(phase) > 0
-                && !current.Records.Any(r => r.Table == "doodad_func_groups" && r.Id == Convert.ToInt64(phase)))
-                throw new ArgumentException("Next phase must belong to this doodad's function groups.");
+            ValidateDoodadPhase(draft, changes, current);
             using var cmd = Command(c, tx, $"UPDATE {Q(draft.Table)} SET "
                 + string.Join(",", changes.Keys.Select((key, i) => $"{Q(key)}=$v{i}")) + " WHERE id=$id");
             cmd.Parameters.AddWithValue("$id", draft.Id);
             var index = 0; foreach (var value in changes.Values) cmd.Parameters.AddWithValue($"$v{index++}", value ?? DBNull.Value);
             if (cmd.ExecuteNonQuery() != 1) throw new InvalidOperationException("The edited record no longer exists.");
         }
-        if (Profile.Root == "skills")
-        {
-            var editedNames = new List<object?>();
-            foreach (var draft in edited)
-            {
-                var before = current.Records.Single(row => row.Key == draft.Key);
-                var column = draft.Table == "skills" && draft.Id == original.Id ? "name"
-                    : draft.Table == "localized_texts"
-                      && EntityValue.Format(before.Values.GetValueOrDefault("tbl_name")) == "skills"
-                      && EntityValue.Format(before.Values.GetValueOrDefault("tbl_column_name")) == "name"
-                      && EntityValue.Number(before, "idx") == original.Id ? "en_us" : null;
-                if (column is not null && draft.Values.TryGetValue(column, out var value)
-                    && !Same(value, before.Values.GetValueOrDefault(column))) editedNames.Add(value);
-            }
-            NameSynchronization.Apply(c, tx, "skills", original.Id, editedNames);
-        }
+        SyncSkillNames(c, tx, original, edited, current);
         return Load(c, tx, original.Id);
     }
 }

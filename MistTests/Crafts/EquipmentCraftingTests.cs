@@ -5,6 +5,7 @@ using MistTests.Helpers;
 
 namespace MistTests.Crafts;
 
+[Collection(WpfApplicationTests.Name)]
 public sealed class EquipmentCraftingTests : IDisposable
 {
     private const string CraftCategoryJoinsForTest = " LEFT JOIN craft_d_categories cat_d ON cat_d.id=c.craft_d_category_id LEFT JOIN craft_c_categories cat_c ON cat_c.id=COALESCE(cat_d.craft_c_category_id,NULLIF(c.craft_c_category_id,0)) LEFT JOIN craft_b_categories cat_b ON cat_b.id=cat_c.craft_b_category_id LEFT JOIN craft_a_categories cat_a ON cat_a.id=cat_b.craft_a_category_id ";
@@ -98,7 +99,7 @@ public sealed class EquipmentCraftingTests : IDisposable
         var path = Path.Combine(ProjectTestHelper.RepoRoot, "MistBin", "Mist_game_data", "db", "mist_compact.sqlite3");
         Skip.IfNot(File.Exists(path), "Real game database absent.");
         Exception? failure = null;
-        var thread = new Thread(() =>
+        WpfTestHost.Run(() =>
         {
             try
             {
@@ -149,12 +150,6 @@ public sealed class EquipmentCraftingTests : IDisposable
                 var draft = new MistModules.Crafts.Layout.EquipmentCraftingView.Draft(product, original, records);
                 var workspace = new MistModules.Crafts.Layout.EquipmentCraftingView.Workspace("{}", "", [draft], [], product.CraftId, 2, 0, 0, EquipmentSlot: 3);
                 var rendering = Environment.GetEnvironmentVariable("MIST_EQUIPMENT_RENDER") == "1";
-                var renderApp = rendering ? new System.Windows.Application { ShutdownMode = System.Windows.ShutdownMode.OnExplicitShutdown } : null;
-                if (renderApp is not null)
-                {
-                renderApp.Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("/MistApp;component/Themes/DarkTheme.xaml", UriKind.Relative) });
-                renderApp.Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("/MistApp;component/Themes/DarkTheme.Controls.xaml", UriKind.Relative) });
-                }
                 var view = new MistModules.Crafts.Layout.EquipmentCraftingView(service, new ItemContext(), _ => null,
                     new EquipmentCraftSetStore(Path.Combine(_root, "editor.sqlite3")));
                 view.Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("/MistApp;component/Themes/DarkTheme.xaml", UriKind.Relative) });
@@ -417,8 +412,7 @@ public sealed class EquipmentCraftingTests : IDisposable
                 renderHost?.Close();
             }
             catch (Exception ex) { failure = ex; }
-        });
-        thread.SetApartmentState(ApartmentState.STA); thread.Start(); Assert.True(thread.Join(TimeSpan.FromSeconds(45)), "Editor layout check timed out.");
+        }, 45);
         if (failure is not null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
     }
     public void Dispose() { Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools(); if (Directory.Exists(_root)) Directory.Delete(_root, true); }

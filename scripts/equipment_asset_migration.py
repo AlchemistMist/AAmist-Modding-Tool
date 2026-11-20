@@ -18,55 +18,12 @@ import sys
 import uuid
 import xml.etree.ElementTree as ET
 
+from equipment_apply_io import migration_lock, write_json
+from equipment_apply_paths import inside
+
 
 def key(value):
     return value.replace('\\', '/').lower()
-
-
-def inside(root, relative):
-    relative = relative.replace('\\', '/')
-    parts = PurePosixPath(relative)
-    reserved = re.compile(r'^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)', re.I)
-    if (parts.is_absolute() or '..' in parts.parts or not relative or
-            re.search(r'[<>:"|?*\x00-\x1f]', relative) or
-            any(p.endswith((' ', '.')) or reserved.match(p) for p in parts.parts)):
-        raise ValueError('Unsafe game-relative path: ' + relative)
-    result = root.joinpath(*parts.parts)
-    if not result.resolve().is_relative_to(root.resolve()):
-        raise ValueError('Path escapes game root: ' + relative)
-    return result
-
-
-def write_json(path, value):
-    temp = path.with_suffix('.tmp')
-    with temp.open('w', encoding='utf-8') as stream:
-        json.dump(value, stream, indent=2)
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.replace(temp, path)
-
-
-@contextlib.contextmanager
-def migration_lock(root):
-    folder = root / '.mist-equipment-migrations'
-    folder.mkdir(exist_ok=True)
-    with (folder / 'lock').open('a+b') as stream:
-        stream.seek(0)
-        stream.write(b'0')
-        stream.flush()
-        stream.seek(0)
-        if os.name == 'nt':
-            import msvcrt
-            msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
-        else:
-            import fcntl
-            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        try:
-            yield folder
-        finally:
-            if os.name == 'nt':
-                stream.seek(0)
-                msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 @contextlib.contextmanager

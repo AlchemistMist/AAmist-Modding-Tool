@@ -2,6 +2,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.EQUIPMENT_CHROMIUM||undefined});
+ try {
  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+c6foAAAAASUVORK5CYII=','base64');
  const entries=Array.from({length:1600},(_,i)=>({id:'family_'+String(i).padStart(4,'0'),name:'family_'+String(i).padStart(4,'0'),cells:{nu_m:{image:'images/set-'+i+'.png',parts:['hm','ar','gv','pt','bo'].map(part=>({part,cdf:'objects/nu_m_'+part+'_family_'+i+'.cdf'}))},nu_f:{parts:['hm','ar','gv','pt','bo'].map(part=>({part,cdf:'objects/nu_f_'+part+'_family_'+i+'.cdf'}))}}}));
  const pieceImages=Object.fromEntries(entries.flatMap(e=>e.cells.nu_m.parts.map(p=>['nu_m|'+p.cdf,{image:'images/'+p.part+'-'+e.id+'.png',warnings:[]}])));
@@ -90,5 +91,6 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
  if(assets.stats().maxActive>2)throw Error('Asset thumbnails exceeded request budget');
  if(custom.errors.length||assets.errors.length)throw Error([...custom.errors,...assets.errors].join('\n'));
  console.log('PASS: large catalogues keep custom row DOM bounded, retain selections, reserve the full asset scroll range for direct jumps, prepare shells in 500-result batches, retire offscreen asset grids, and limit thumbnail requests to two per window.');
- await browser.close();
+
+ } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exit(1);});

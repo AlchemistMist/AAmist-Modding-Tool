@@ -1,16 +1,13 @@
 """Read-only, exact-snapshot Equipment Apply planning. Author: AAmistAI."""
 import base64
 import copy
-import hashlib
 import html
-import json
-import os
 from pathlib import Path, PurePosixPath
 import re
 import uuid
 
-from equipment_asset_migration import inside, write_json
-from setup_cdf_materials import inventory, resolve, parse, key, ATTRIBUTE
+from equipment_apply_io import seal, sha, snapshot, write_json
+from equipment_apply_paths import ATTRIBUTE, family_folder, inside, inventory, key, parse, resolve
 from equipment_binary_materials import material_fields, rewrite_materials
 from equipment_apply_progress import report
 
@@ -41,33 +38,6 @@ def has_moved_reference(raw, tokens):
                 if has_moved_reference(value.decode(encoding).encode(), tokens):
                     return True
     return False
-
-
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
-
-
-def snapshot(root):
-    result = {}
-    for directory, folders, names in os.walk(root):
-        folders[:] = [n for n in folders if n not in ('.mist-equipment-migrations', 'db')]
-        prefix = Path(directory).relative_to(root).as_posix()
-        prefix = '' if prefix == '.' else prefix + '/'
-        # On Windows DirEntry.stat uses the directory listing's cached file
-        # information. Path.stat would reopen every one of the game files.
-        with os.scandir(directory) as entries:
-            for entry in entries:
-                if not entry.is_file():
-                    continue
-                stat = entry.stat()
-                result[prefix + entry.name] = [stat.st_size, stat.st_mtime_ns]
-    return result
-
-
-def family_folder(family):
-    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_]*', family):
-        raise ValueError('Invalid family name: ' + family)
-    return re.sub(r'[0-9]+[a-z]?$', '', family, flags=re.I) or family
 
 
 def target_cdf(source, piece):
@@ -406,10 +376,6 @@ class Planner:
         plan['blockers'] = list(dict.fromkeys(plan['blockers']))
         plan['warnings'] = list(dict.fromkeys(plan['warnings']))
         return plan
-
-
-def seal(plan):
-    return sha(json.dumps({k: v for k, v in plan.items() if k != 'seal'}, sort_keys=True, separators=(',', ':')).encode())
 
 
 def save_plan(request, output):

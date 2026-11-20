@@ -2,7 +2,8 @@
 const { chromium } = require('playwright');
 const fs=require('fs'); const path=require('path');
 (async()=>{
-const browser=await chromium.launch({headless:true, executablePath:process.env.EQUIPMENT_CHROMIUM || undefined}); const page=await browser.newPage(); const errors=[];
+const browser=await chromium.launch({headless:true, executablePath:process.env.EQUIPMENT_CHROMIUM || undefined});
+ try { const page=await browser.newPage(); const errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 const catalogue={races:[{code:'nu',name:'Nuian'},{code:'ha',name:'Harani'}],families:[{id:'capes__cape_bow',name:'Cape Bow',entries:Array.from({length:501},(_,i)=>({id:i===0?'cape_bow02':'fixture_'+i,name:i===0?'cape_bow02':'fixture_'+i,cells:{nu_m:{parts:[{part:'cp',cdf:'objects/nu_m_cp_'+(i===0?'cape_bow02':'fixture_'+i)+'.cdf'}]},nu_f:{parts:[{part:'cp',cdf:'objects/nu_f_cp_'+(i===0?'cape_bow02':'fixture_'+i)+'.cdf'}]}}}))}]};
 const keys=['Family','SetName','Ilvl','Head','Chest','Gloves','Legs','Feet','Comment','AgentComment','Action'];
@@ -48,6 +49,7 @@ if(await page.locator('#families th').count()!==catalogue.races.length)throw Err
 if(await page.locator('.gender').count()!==2)throw Error('Gender overlays missing');
 if(!await page.locator('#families summary').textContent().then(s=>s.includes('Mist merchant cape')))throw Error('Item names missing');
 if(errors.length)throw Error(errors.join('\n'));
-console.log('PASS: Univer loads offline, sheet values round-trip, viewer batches 500, search clear/focus, default Show all, lazy previews, category button placement, show/hide, expand/collapse, item names/race rows/gender overlays.');await browser.close();
+console.log('PASS: Univer loads offline, sheet values round-trip, viewer batches 500, search clear/focus, default Show all, lazy previews, category button placement, show/hide, expand/collapse, item names/race rows/gender overlays.');
+ } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exit(1);});
 

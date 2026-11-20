@@ -10,67 +10,20 @@ import html
 import json
 import os
 from pathlib import Path, PurePosixPath
-import posixpath
 import re
 import sys
 import uuid
-import xml.etree.ElementTree as ET
 
-from equipment_asset_migration import inside, migration_lock, write_json
-
-
-def key(path):
-    return posixpath.normpath(path.replace('\\', '/')).lower()
+from equipment_apply_io import migration_lock, write_json
+from equipment_apply_paths import ATTRIBUTE, inside, inventory, key, parse, resolve
 
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def parse(data):
-    # Match the application's existing handling of interior UTF-8 BOMs.
-    return ET.fromstring(data.decode('utf-8-sig').replace('\ufeff', ''))
-
-
-def inventory(root):
-    result = {}
-    for base in ('objects', 'textures'):
-        for directory, _, names in os.walk(root / base):
-            prefix = Path(directory).relative_to(root).as_posix() + '/'
-            for name in names:
-                relative = prefix + name
-                if key(relative) in result:
-                    raise ValueError('Case-ambiguous source: ' + relative)
-                result[key(relative)] = relative
-    return result
-
-
-def resolve(files, reference, consumer, model=None, material=False):
-    ref = reference.strip().replace('\\', '/')
-    if not ref or ref.startswith('$'):
-        return None
-    if material and not ref.lower().endswith('.mtl'):
-        ref += '.mtl'
-    virtual = ref.lstrip('/')
-    if virtual.lower().startswith('game/'):
-        virtual = virtual[5:]
-    if virtual.lower().startswith(('objects/', 'object/', 'textures/')):
-        candidates = [virtual]
-        if virtual.lower().startswith('object/'):
-            candidates.append('objects/' + virtual[7:])
-    else:
-        candidates = [str(PurePosixPath(consumer).parent / virtual)]
-        if model:
-            candidates.append(str(PurePosixPath(model).parent / virtual))
-        candidates.append(virtual)
-    return next((files[key(c)] for c in candidates if key(c) in files), None)
-
-
 MODEL = re.compile(rb'<Model\b[^>]*>', re.DOTALL)
 MATERIAL = re.compile(rb'''\bMaterial\s*=\s*(["'])(.*?)\1''', re.DOTALL)
-ATTRIBUTE = re.compile(rb'''(\b[\w:.-]+\s*=\s*)(["'])(.*?)\2''', re.DOTALL)
-
-
 def cdf_content(raw, destination):
     models = list(MODEL.finditer(raw))
     if len(models) != 1:
