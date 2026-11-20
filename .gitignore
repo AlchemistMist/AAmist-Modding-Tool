@@ -49,6 +49,9 @@ NUL
 !MistApp/WebContent/
 MistApp/WebContent/*
 !MistApp/WebContent/Equipment/
+!MistApp/WebContent/Spreadsheets/
+MistApp/WebContent/Spreadsheets/*
+!MistApp/WebContent/Spreadsheets/index.html
 
 # Build, publish, test and frontend output (at any depth)
 artifacts/
@@ -112,3 +115,6 @@ MistApp/MapEditor/dist/
 !/MistApp/Assets/mist-logo-ocean.ico
 # Recovery archives must never be published with the tool
 *.bundle
+
+# Generated reports contain local game DB records.
+/scripts/sql/*_audit.json

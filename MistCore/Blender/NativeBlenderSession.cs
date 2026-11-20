@@ -19,16 +19,17 @@ public sealed class NativeBlenderSession : IDisposable
     private CancellationTokenSource lifetime=new();
     public string ViewportMetricsPath=>Path.Combine(scratch.DirectoryPath,"viewport-metrics.json");
     public long LastSceneGeneration {get;private set;}
+    public bool HasVisibleGeometry {get;private set;}
     public int? ProcessId{get{lock(lifecycle)return IsOpen?process!.Id:null;}}
     public bool IsOpen{get{lock(lifecycle)return process is {HasExited:false};}}
-    public async Task<string> UpdateAsync(string blender,string gameRoot,IReadOnlyList<BlenderAsset> parts,bool fit,Action<string[]> warnings,bool snapshot=true)
+    public async Task<string> UpdateAsync(string blender,string gameRoot,IReadOnlyList<BlenderAsset> parts,bool fit,Action<string[]> warnings,bool snapshot=true,bool stableOrbit=false)
     {
         await serial.WaitAsync().ConfigureAwait(false);
         try
         {
             ObjectDisposedException.ThrowIf(disposed,this);
             await EnsureStartedAsync(blender).ConfigureAwait(false);
-            return await RequestAsync(new{gameRoot,fit,snapshot,parts=parts.Select(p=>new{part=p.Key,cdf=p.Path})},warnings).ConfigureAwait(false);
+            return await RequestAsync(new{gameRoot,fit,snapshot,stableOrbit,parts=parts.Select(p=>new{part=p.Key,cdf=p.Path})},warnings).ConfigureAwait(false);
         }
         catch(Exception ex)when(ex is IOException or TimeoutException){if(!disposed)Stop();throw;}
         finally{serial.Release();}
@@ -99,7 +100,7 @@ public sealed class NativeBlenderSession : IDisposable
         var response=Path.Combine(scratch.DirectoryPath,"response-"+id+".json");await WaitFile(response,TimeSpan.FromMinutes(2),token).ConfigureAwait(false);
         using var result=JsonDocument.Parse(await File.ReadAllTextAsync(response,token).ConfigureAwait(false));File.Delete(response);
         if(!result.RootElement.GetProperty("ok").GetBoolean())throw new InvalidOperationException(result.RootElement.GetProperty("error").GetString());
-        lock(lifecycle){token.ThrowIfCancellationRequested();if(result.RootElement.TryGetProperty("generation",out var generation))LastSceneGeneration=generation.GetInt64();}
+        lock(lifecycle){token.ThrowIfCancellationRequested();if(result.RootElement.TryGetProperty("generation",out var generation))LastSceneGeneration=generation.GetInt64();if(result.RootElement.TryGetProperty("hasGeometry",out var geometry))HasVisibleGeometry=geometry.GetBoolean();}
         return result.RootElement.Clone();
     }
     private async Task WaitFile(string path,TimeSpan timeout,CancellationToken token)
@@ -114,7 +115,7 @@ public sealed class NativeBlenderSession : IDisposable
         lifetime.Cancel();lifetime.Dispose();lifetime=new CancellationTokenSource();
         heartbeat?.Dispose();heartbeat=null;
         try{if(process is {HasExited:false}){process.Kill(true);process.WaitForExit(2000);}}catch(InvalidOperationException){}
-        process?.Dispose();process=null;WindowHandle=IntPtr.Zero;Frames.ResetFrame();
+        process?.Dispose();process=null;WindowHandle=IntPtr.Zero;HasVisibleGeometry=false;LastSceneGeneration=0;Frames.ResetFrame();
         if(Directory.Exists(scratch.DirectoryPath))foreach(var file in Directory.EnumerateFiles(scratch.DirectoryPath))if(Path.GetFileName(file)!=".mist-blender-session")try{File.Delete(file);}catch(IOException){}
     }
     public void Dispose(){lock(lifecycle){if(disposed)return;disposed=true;StopLocked();lifetime.Dispose();Frames.Dispose();scratch.Dispose();}}

@@ -381,7 +381,7 @@ public sealed partial class CraftService(GameDatabase database)
             && now.Table == r.Table && now.Exists == r.Exists && now.Values.Count == r.Values.Count
             && r.Values.All(v => now.Values.TryGetValue(v.Key, out var value) && SameValue(v.Value, value)));
 
-    public long Apply(CraftDetail original, IReadOnlyList<CraftRecord> edited)
+    public long Apply(CraftDetail original, IReadOnlyList<CraftRecord> edited, IEnumerable<long>? addToPacks = null)
     {
         using var connection = database.OpenConnection(readOnly: false);
         using var transaction = connection.BeginTransaction();
@@ -493,6 +493,7 @@ public sealed partial class CraftService(GameDatabase database)
             }
             if (command.ExecuteNonQuery() != 1) throw new InvalidOperationException("The craft record could not be saved.");
         }
+        AddPackMemberships(connection, transaction, original.Id, addToPacks ?? []);
         transaction.Commit();
         return original.Id;
     }

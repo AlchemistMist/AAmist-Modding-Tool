@@ -1,0 +1,8 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="sheet.bundle.css">
+<style>
+html,body{height:100%;margin:0;background:var(--Background);color:var(--Text);font:14px Segoe UI}
+header{height:52px;display:flex;gap:12px;align-items:center;padding:0 12px}
+button,input{background:var(--ControlBackground);color:var(--Text);border:1px solid var(--Border);padding:6px}
+#sheet{height:calc(100% - 52px)}
+</style></head><body><header><label>Workbook <input id="name" aria-label="Workbook name"></label><button id="save" disabled>Save now</button><button id="export">Export native workbook</button><span id="status">Loading...</span></header><div id="sheet"></div><script src="sheet.bundle.js"></script></body></html>

@@ -27,12 +27,14 @@ public sealed class EquipmentRow
 
 public sealed partial class EquipmentStore
 {
+    public SharedAssetFamilies SharedAssets { get; } = new();
     public string Root { get; }
     public string GameRoot { get; }
     private readonly EquipmentDatabase edits;
     private readonly JsonDocument sourceCatalogue;
     public JsonDocument Catalogue { get; private set; }
     public List<EquipmentRow> Rows { get; }
+    public Dictionary<string, HashSet<string>> AssetItemNames { get; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, string[]> ItemNames { get; } = new(StringComparer.OrdinalIgnoreCase);
     public EquipmentStore(string gameRoot, GameDatabase database, string appDatabasePath)
     {
@@ -45,6 +47,7 @@ public sealed partial class EquipmentStore
         var items = new Dictionary<string, Dictionary<long, (string Name, string Level)>>(StringComparer.OrdinalIgnoreCase);
         // The application database can still contain the pre-restructure filenames.
         // Use the asset index's proved consumer links, not fuzzy name matching.
+        var assetAliases = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
         var aliases = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
         var indexPath = Path.GetFullPath(Path.Combine(Root, "..", "..", "asset-index", "wearable-assets.sqlite3"));
         if (File.Exists(indexPath))
@@ -60,6 +63,8 @@ public sealed partial class EquipmentStore
                 var source = Path.GetFileName(mapped.GetString(0));
                 if (!aliases.TryGetValue(source, out var targets)) aliases[source] = targets = new(StringComparer.OrdinalIgnoreCase);
                 targets.Add(FamilyOf(mapped.GetString(1)));
+                if(!assetAliases.TryGetValue(source,out var files))assetAliases[source]=files=new(StringComparer.OrdinalIgnoreCase);
+                files.Add(Path.GetFileName(mapped.GetString(1).Replace('\\','/')));
             }
         }
         if (database.IsOpen)
@@ -84,6 +89,12 @@ public sealed partial class EquipmentStore
             while (reader.Read())
             {
                 var path = reader.GetString(3);
+                var filename=Path.GetFileName(path.Replace('\\','/'));
+                foreach(var asset in (assetAliases.TryGetValue(filename,out var mappedFiles)?mappedFiles:[]).Append(filename))
+                {
+                    if(!AssetItemNames.TryGetValue(asset,out var linked))AssetItemNames[asset]=linked=new(StringComparer.OrdinalIgnoreCase);
+                    linked.Add(reader.GetString(1));
+                }
                 var keys = aliases.TryGetValue(Path.GetFileName(path.Replace('\\','/')), out var targets)
                     ? targets : new HashSet<string> { FamilyOf(path) };
                 foreach (var key in keys)
@@ -128,7 +139,7 @@ public sealed partial class EquipmentStore
         ? Regex.Replace(name, @"^(?:ar|hm|gv|pt|bo|bt|cp|sh|ac|eb)_", "") : "";
     public static string StripSlot(string name) => Regex.Replace(name,
         @"\s+(?:hood|cap|hat|helm|helmet|headdress|shirt|chestpiece|jerkin|cuirass|robe|robes|tunic|gloves|gauntlets|fists|sleeves|pants|trousers|breeches|greaves|chausses|shoes|boots|sabatons)$", "", RegexOptions.IgnoreCase);
-    public string Revision{get{lock(sessionGate)return currentRevision??=Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(SnapshotRows()+SnapshotComments())));}}
+    public string Revision{get{lock(sessionGate)return currentRevision??=Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(SnapshotRows()+SnapshotComments()+SnapshotOwners())));}}
     public void AssertRevision(string? revision){if(revision!=Revision)throw new InvalidOperationException("Equipment changed in another view. Reopen this view before saving so its edits are not overwritten.");}
     public List<EquipmentAssetPlan> AssetPlan(){lock(sessionGate)return cachedPlan??=EquipmentAssetPlanning.Create(Rows,BaselineRows,SourceIndex);}
     public List<EquipmentChange> Changes(long before=long.MaxValue)=>edits.Changes(before);
@@ -198,6 +209,6 @@ public sealed partial class EquipmentStore
     public event Action? Saved;
     public void Save()
     {
-        lock(sessionGate){foreach(var row in Rows)if(string.IsNullOrEmpty(row.RowId))row.RowId=Guid.NewGuid().ToString("N");EquipmentAssetPlanning.Validate(Rows,BaselineRows,SourceIndex);var prepared=EquipmentCatalogue.Compose(Rows,sourceCatalogue,GameRoot,Root,ThumbnailSummary());try{edits.SaveEdited(Rows,true);}catch{prepared.Dispose();throw;}PublishCatalogue(prepared);InitializeSession(false);Saved?.Invoke();}
+        lock(sessionGate){foreach(var row in Rows)if(string.IsNullOrEmpty(row.RowId))row.RowId=Guid.NewGuid().ToString("N");EquipmentAssetPlanning.Validate(Rows,BaselineRows,SourceIndex);var prepared=EquipmentCatalogue.Compose(Rows,sourceCatalogue,GameRoot,Root,ThumbnailSummary());try{edits.SaveEdited(Rows,true,owners:chrOwners);}catch{prepared.Dispose();throw;}PublishCatalogue(prepared);InitializeSession(false);Saved?.Invoke();}
     }
 }

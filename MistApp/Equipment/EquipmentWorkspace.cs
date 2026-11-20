@@ -11,7 +11,7 @@ using MistCore.Db.Game;
 using MistModules.Contracts;
 
 namespace MistApp.Equipment;
-public sealed class EquipmentWorkspace : UserControl, IDataWindowSessionContent
+public sealed partial class EquipmentWorkspace : UserControl, IDataWindowSessionContent
 {
     private readonly GameDatabase gameDb;
     private readonly Router router;
@@ -33,20 +33,20 @@ public sealed class EquipmentWorkspace : UserControl, IDataWindowSessionContent
     private BlenderRenderJob? renderer;
     private bool generating;
     private Window? mainWindow;
-    public bool IsBusy=>store?.IsSessionBusy==true||generating||setPreviews.Any(w=>w.IsRendering);
+    public bool IsBusy=>applyingAssets||store?.IsSessionBusy==true||generating||setPreviews.Any(w=>w.IsRendering);
     public EquipmentWorkspace(GameDatabase gameDb,Router router)
     {
         this.gameDb=gameDb;this.router=router;
+        assetApply.Progress+=message=>Dispatcher.BeginInvoke(new Action(()=>{if(applyingAssets&&reportingAssetProgress)status.Text=message;}));
         var root=new DockPanel();var bar=new WrapPanel{Margin=new Thickness(8)};DockPanel.SetDock(bar,Dock.Top);
-        Add("Asset viewer",()=>Open(false));Add("Equipment sheet",()=>Open(true));Add("New set preview",OpenSetPreview);Add("Texture review",OpenTextures);Add("Refresh compact baseline",Refresh);Add("Generate thumbnails now",()=>Generate(false));Add("Generate pieces",()=>Generate(true));Add("Cancel generation",()=>renderer?.Cancel());
+        Add("Asset viewer",()=>Open(false));Add("Equipment sheet",()=>Open(true));Add("Texture review",OpenTextures);Add("Apply to game assets",ApplyGameAssets);Add("Recover interrupted Apply",RecoverGameAssets);Add("Refresh compact baseline",Refresh);Add("Generate thumbnails now",()=>Generate(false));Add("Generate pieces",()=>Generate(true));Add("Cancel generation",()=>renderer?.Cancel());
         void Add(string label,Action action){var b=new Button{Content=label,Padding=new Thickness(12,6,12,6),Margin=new Thickness(0,0,6,0)};b.Click+=(_,_)=>action();bar.Children.Add(b);}
         bar.Children.Add(new TextBlock{Text="Blender workers",VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(8,0,0,0)});
         bar.Children.Add(workerCount);
         root.Children.Add(bar);status.Text="Equipment baseline and edits are stored in app.sqlite3. Open the viewer or sheet to begin. Game source: "+BootPaths.GameAssetsDir;var footer=new StatusBar();DockPanel.SetDock(footer,Dock.Bottom);footer.Items.Add(progressBar);footer.Items.Add(processingCount);root.Children.Add(footer);root.Children.Add(status);Content=root;
-        Loaded+=async(_,_)=>
+        Loaded+=(_,_)=>
         {
             closing=false;AttachMainWindow();
-            await WarmBlender();
         };
     }
     private Task WarmBlender()=>blenderStartup??=StartBlender();
@@ -55,17 +55,19 @@ public sealed class EquipmentWorkspace : UserControl, IDataWindowSessionContent
         try
         {
             blenderExecutable??=BlenderExecutablePicker.SelectExecutable();
-            if(blenderExecutable==null){status.Text="Blender was not selected. Open a set preview to select it later.";return;}
+            if(blenderExecutable==null){status.Text="Blender was not selected. Open Armour Asset Manager to select it later.";return;}
             blenderSessions??=new BlenderSessionPool();
             status.Text="Starting the shared Blender preview service...";
             await blenderSessions.WarmAsync(blenderExecutable);
-            if(!closing&&!generating)status.Text="Blender is ready. Open a set preview to assemble native assets. Equipment edits save to app.sqlite3 only.";
+            if(!closing&&!generating)status.Text="Blender is ready for Armour Asset Manager. Equipment edits save to app.sqlite3 only.";
         }
         catch(Exception ex){if(!closing)status.Text="Blender startup: "+ex.Message;}
     }
     private void EnsureStore()
     {
         if(store!=null)return;
+        var interrupted=EquipmentApplyService.FindInterrupted(BootPaths.GameAssetsDir);
+        if(interrupted!=null)throw new InvalidOperationException("Recover the interrupted asset operation before opening equipment views: "+interrupted);
         store=new EquipmentStore(BootPaths.GameAssetsDir,gameDb,BootPaths.AppDatabase);
         EquipmentPreviewCleanup.Run(store.Root);
         host=new EquipmentHost(store,this);
@@ -85,21 +87,29 @@ public sealed class EquipmentWorkspace : UserControl, IDataWindowSessionContent
             status.Text=$"{store!.Rows.Count} families. Edits save to app.sqlite3, not compact. Generate thumbnails after saving part changes.";
         }catch(Exception ex){status.Text=ex.Message;}
     }
-    private void AttachMainWindow()
+    private void AttachMainWindow(Window? owner=null)
     {
-        if(mainWindow!=null)return;mainWindow=Window.GetWindow(this);
+        if(mainWindow!=null)return;mainWindow=Window.GetWindow(this)??owner;
         if(mainWindow!=null)mainWindow.Closing+=MainWindowClosing;
     }
-    private async void OpenSetPreview()
+    public Task OpenArmourAssetManagerAsync(Window? owner=null)
+    {
+        AttachMainWindow(owner);
+        if(setPreviews.FirstOrDefault() is {} existing){existing.WindowState=WindowState.Normal;existing.Activate();return Task.CompletedTask;}
+        return OpenAssetWindowAsync(null);
+    }
+    private void OpenSetPreview()=>_ = OpenAssetWindowAsync(null);
+    private void OpenSetPreview(SharedFamilyFilter? filter)=>_ = OpenAssetWindowAsync(filter);
+    private async Task OpenAssetWindowAsync(SharedFamilyFilter? filter)
     {
         try
         {
             await WarmBlender();if(closing)return;
-            blenderExecutable??=BlenderExecutablePicker.SelectExecutable();if(blenderExecutable==null)return;
+            if(blenderExecutable==null){blenderStartup=null;return;}
             blenderSessions??=new BlenderSessionPool();
             EnsureStore();AttachMainWindow();
-            var window=new SetPreviewWindow(store!,host!,router,++nextPreview,blenderSessions,blenderExecutable);setPreviews.Add(window);window.NewPreviewRequested+=OpenSetPreview;
-            window.Closed+=(_,_)=>setPreviews.Remove(window);window.Show();
+            var window=new SetPreviewWindow(store!,host!,router,++nextPreview,blenderSessions,blenderExecutable,filter);setPreviews.Add(window);window.NewPreviewRequested+=OpenSetPreview;window.RelatedPreviewRequested+=filter=>OpenSetPreview(filter);
+            window.ApplyAssetsRequested+=ApplyGameAssets;window.Closed+=(_,_)=>setPreviews.Remove(window);window.Show();
         }catch(Exception ex){status.Text=ex.Message;}
     }
     private async void OpenTextures()

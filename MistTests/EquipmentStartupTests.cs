@@ -1,0 +1,41 @@
+// Author: AAmistAI
+using System.Reflection;
+using System.Windows;
+using System.Windows.Threading;
+using MistApp.Equipment;
+using MistApp.Shell;
+using MistModules.Contracts;
+namespace MistTests;
+public sealed class EquipmentStartupTests
+{
+    [Fact]
+    public void LoadingManageDoesNotSelectOrStartBlender()
+    {
+        Exception? failure=null;
+        var thread=new Thread(()=>
+        {
+            Window? window=null;
+            try
+            {
+                var workspace=new EquipmentWorkspace(null!,null!);
+                var host=new ModuleModeHost(new EquipmentModule().DataWindow,new DataWindowContentRegistration(new()
+                {
+                    ["Manage"]=new DataWindowModeFactory{ViewFactory=()=>workspace},
+                    [EquipmentModule.ArmourMode]=new DataWindowModeFactory{ViewFactory=()=>new ArmourAssetManagerMode()}
+                }));
+                window=new Window{Content=host,Width=900,Height=300,ShowInTaskbar=false};window.Show();
+                workspace.Dispatcher.Invoke(()=>{},DispatcherPriority.ApplicationIdle);
+                typeof(ModuleModeHost).GetMethod("Switch",BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(host,[EquipmentModule.ArmourMode]);
+                workspace.Dispatcher.Invoke(()=>{},DispatcherPriority.ApplicationIdle);
+                Assert.IsType<ArmourAssetManagerMode>(host.ActiveContent);
+                Assert.Same(workspace,host.GetCreatedModeContent("Manage"));
+                foreach(var name in new[]{"blenderStartup","blenderSessions","blenderExecutable","store"})
+                    Assert.Null(typeof(EquipmentWorkspace).GetField(name,BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(workspace));
+                Assert.True(workspace.CanClose());
+            }
+            catch(Exception error){failure=error;}
+            finally{window?.Close();Dispatcher.CurrentDispatcher.InvokeShutdown();}
+        });
+        thread.SetApartmentState(ApartmentState.STA);thread.Start();Assert.True(thread.Join(TimeSpan.FromSeconds(15)));if(failure!=null)throw failure;
+    }
+}

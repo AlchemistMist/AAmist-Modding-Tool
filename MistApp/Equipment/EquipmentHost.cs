@@ -22,7 +22,7 @@ public sealed class EquipmentHost : IDisposable
     {
         this.store = store;
         var colors = new Dictionary<string,string>();
-        foreach (var key in new[] { "Background", "PanelBackground", "ControlBackground", "Border", "Text", "Accent", "Link", "PreviewPending", "PreviewIncluded" })
+        foreach (var key in new[] { "Background", "PanelBackground", "ControlBackground", "Border", "Text", "Accent", "Link", "Error", "PreviewPending", "PreviewIncluded" })
             if (owner.TryFindResource("Theme." + key) is SolidColorBrush brush)
                 colors[key] = $"rgb({brush.Color.R},{brush.Color.G},{brush.Color.B})";
         theme = ":root{" + string.Join(";", colors.Select(p => "--" + p.Key + ":" + p.Value)) + "}";

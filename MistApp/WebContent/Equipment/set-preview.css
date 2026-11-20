@@ -29,3 +29,22 @@ html{height:100%}body{margin:0;padding:8px;box-sizing:border-box;height:100vh;ov
 .session-tools{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;margin-left:8px}#session-state{font-size:11px;white-space:nowrap}#session-save{border-color:var(--Accent)}
 #comment-editor{width:420px}#comment-form{display:flex;flex-direction:column;gap:8px}#comment-form label{display:flex;flex-direction:column;gap:4px}#comment-form textarea{width:100%;box-sizing:border-box;background:var(--ControlBackground);color:var(--Text);border:1px solid var(--Border);padding:6px}#comment-form p{font-size:12px}
 .piece{position:relative}.comment-dots{display:inline-flex;gap:3px;flex-shrink:0;align-items:center}.piece>.comment-dots{position:absolute;top:4px;right:4px}.comment-dot{display:inline-block;width:7px;height:7px;border-radius:50%}.comment-dot.note{background:var(--PreviewIncluded)}.comment-dot.action{background:var(--Link)}
+
+#asset-tooltip{pointer-events:none;position:fixed;z-index:1000;box-sizing:border-box;width:max-content;padding:10px 12px;background:var(--PanelBackground);color:var(--Text);border:1px solid var(--Border);font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;user-select:none;text-align:left}#asset-tooltip[hidden]{display:none}
+
+.shared-filter{padding:8px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--PanelBackground);border-bottom:1px solid var(--Border);font-size:12px}.shared-filter[hidden]{display:none}.piece.shared-match{outline:2px solid var(--Accent);outline-offset:-3px}
+
+.family-menu hr{width:100%;box-sizing:border-box;margin:4px 0;border:0;border-top:1px solid var(--Border)}
+
+/* Icon sizing and race availability do not change saved sorting assignments. */
+.piece-tools{flex-wrap:wrap}.icon-size-control{display:inline-flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap}.icon-size-control input{width:78px;min-width:0;margin:0}.icon-size-control output{min-width:40px}
+#piece-grid .piece,#piece-grid .missing-piece{width:var(--piece-height,80px);height:var(--piece-height,80px);min-height:0;flex-shrink:0;box-sizing:border-box}
+.gender-assets{display:flex;flex-direction:column;align-items:center}.missing-race-slot{outline:2px solid var(--Error);outline-offset:-2px}.missing-piece{display:flex;align-items:center;justify-content:center;margin:1px;padding:3px;border:0;line-height:11px;font-size:10px;white-space:normal;background:var(--ControlBackground);color:var(--Text)}
+.ownership-mark{position:absolute;left:3px;bottom:3px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1px var(--PanelBackground);pointer-events:none}.ownership-mark.both{background:var(--PreviewIncluded)}.ownership-mark.diffuse{background:var(--Link)}.ownership-mark.chr{background:var(--Error)}
+
+/* Both gender groups always share a row. Narrow windows scroll at the minimum icon size. */
+#piece-grid{min-width:calc(195px + var(--slot-count) * 80px)}
+.set-layout{grid-template-columns:minmax(0,60%) minmax(260px,1fr)}
+@media(max-width:1000px){.set-layout{grid-template-columns:minmax(0,60%) minmax(220px,1fr)}}
+
+#piece-head>tr>th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

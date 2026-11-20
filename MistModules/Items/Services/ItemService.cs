@@ -319,6 +319,11 @@ public sealed class ItemService
             }
             if (command.ExecuteNonQuery() != 1) throw new InvalidOperationException("The item record could not be saved.");
         }
+        var editedNames = changes.Where(change =>
+                (change.RecordKey == "items" && change.Column == "name")
+                || (change.RecordKey == "localized:name" && change.Column == "en_us"))
+            .Select(change => change.Value).ToList();
+        MistCore.Db.Game.Editing.NameSynchronization.Apply(connection, transaction, "items", original.Id, editedNames);
         transaction.Commit();
     }
 

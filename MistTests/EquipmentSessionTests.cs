@@ -1,4 +1,4 @@
-﻿// Author: AAmistAI
+// Author: AAmistAI
 using Microsoft.Data.Sqlite;
 using MistApp.Equipment;
 using MistCore.Db.Game;
@@ -50,8 +50,11 @@ public sealed class EquipmentSessionTests
   var first=s.SorterUiData("nu");Assert.Same(first,s.SorterUiData("nu"));
   var row=s.Rows.Single(r=>r.Family=="cloth01").RowId;s.SetComment("family",row,"Note","");
   using var changed=System.Text.Json.JsonDocument.Parse(s.SorterUiData("nu"));Assert.NotEqual(full.RootElement.GetProperty("revision").GetString(),changed.RootElement.GetProperty("revision").GetString());Assert.True(changed.RootElement.GetProperty("session").GetProperty("dirty").GetBoolean());
-  using var other=System.Text.Json.JsonDocument.Parse(s.SorterUiData("el"));Assert.Empty(other.RootElement.GetProperty("assetPlan").EnumerateArray());
-  Assert.All(other.RootElement.GetProperty("catalogue").GetProperty("families").EnumerateArray().SelectMany(g=>g.GetProperty("entries").EnumerateArray()),entry=>{Assert.False(entry.GetProperty("empty").GetBoolean());Assert.Empty(entry.GetProperty("cells").EnumerateObject());});
+  using var other=System.Text.Json.JsonDocument.Parse(s.SorterUiData("el"));Assert.Equal(full.RootElement.GetProperty("assetPlan").GetArrayLength(),other.RootElement.GetProperty("assetPlan").GetArrayLength());
+  Assert.All(other.RootElement.GetProperty("catalogue").GetProperty("families").EnumerateArray().SelectMany(g=>g.GetProperty("entries").EnumerateArray()),entry=>{Assert.False(entry.GetProperty("empty").GetBoolean());Assert.Empty(entry.GetProperty("cells").EnumerateObject());Assert.NotEmpty(entry.GetProperty("availability").EnumerateObject());});
+  using var daru=System.Text.Json.JsonDocument.Parse(s.SorterUiData("da"));
+  Assert.Empty(daru.RootElement.GetProperty("assetPlan").EnumerateArray());
+  Assert.All(daru.RootElement.GetProperty("catalogue").GetProperty("families").EnumerateArray().SelectMany(g=>g.GetProperty("entries").EnumerateArray()),entry=>Assert.Empty(entry.GetProperty("availability").EnumerateObject()));
   Assert.Throws<ArgumentException>(()=>s.SorterUiData("invalid"));
  }
  [Fact]public void CachedSourceIndexMatchesUncachedAndExactGenderPathStaysScoped()
@@ -67,4 +70,24 @@ public sealed class EquipmentSessionTests
   var command=s.RunSessionCommandAsync(revision,()=>{started.Set();finish.Wait(TimeSpan.FromSeconds(3));s.SetComment("family",s.Rows[0].RowId,"First","");});Assert.True(started.Wait(TimeSpan.FromSeconds(1)));Assert.False(command.IsCompleted);Assert.True(s.IsSessionBusy);finish.Set();var result=await command;Assert.True(result.Changed);Assert.False(s.IsSessionBusy);
   await Assert.ThrowsAsync<InvalidOperationException>(()=>s.RunSessionCommandAsync(revision,()=>s.SetComment("family",s.Rows[0].RowId,"Stale","")));Assert.Equal("First",s.ReadComment("family",s.Rows[0].RowId).Note);
  }
+ [Fact]public void ChrOwnerPlanSupportsTransferUndoRedoResetSaveAndFamilyRenameWithoutMovingFiles()
+ {
+  using var fixture=new Fixture();var store=fixture.Store;var folder=Path.Combine(fixture.Root,"game","objects");Directory.CreateDirectory(folder);
+  File.WriteAllBytes(Path.Combine(folder,"body.chr"),[1,2,3]);File.WriteAllBytes(Path.Combine(folder,"cloth.dds"),[]);
+  File.WriteAllText(Path.Combine(folder,"cloth.mtl"),"<Material><Textures><Texture Map='Diffuse' File='cloth.dds'/></Textures></Material>");
+  foreach(var name in new[]{"nu_m_ar_cloth01.cdf","nu_m_ar_cloth02.cdf"})File.WriteAllText(Path.Combine(folder,name),"<CharacterDefinition><Model File='body.chr' Material='cloth.mtl'/></CharacterDefinition>");
+  var first=store.AssetPlan().Single(p=>p.Family=="cloth01"&&p.Gender=="m"&&p.Slot=="ar");var second=store.AssetPlan().Single(p=>p.Family=="cloth02"&&p.Gender=="m"&&p.Slot=="ar");
+  var revision=store.Revision;store.MakeChrOwner(first.AssetId,"objects/nu_m_ar_cloth01.cdf");
+  Assert.NotEqual(revision,store.Revision);Assert.True(store.HasUnsavedChanges);Assert.Equal("nu_m_ar_cloth01.chr",Assert.Single(store.ChrOwnershipPlans()).PlannedFileName);
+  store.MakeChrOwner(second.AssetId,"objects/nu_m_ar_cloth02.cdf");Assert.Equal(second.AssetId,Assert.Single(store.ChrOwnershipPlans()).OwnerAssetId);
+  store.UndoSession();Assert.Equal(first.AssetId,Assert.Single(store.ChrOwnershipPlans()).OwnerAssetId);
+  store.RedoSession();Assert.Equal(second.AssetId,Assert.Single(store.ChrOwnershipPlans()).OwnerAssetId);
+  store.ResetSession();Assert.Empty(store.ChrOwnershipPlans());Assert.False(store.HasUnsavedChanges);
+  store.MakeChrOwner(first.AssetId,"objects/nu_m_ar_cloth01.cdf");store.SaveChanges();Assert.False(store.HasUnsavedChanges);
+  var reopened=fixture.Reopen();Assert.Equal(first.AssetId,Assert.Single(reopened.ChrOwnershipPlans()).OwnerAssetId);
+  reopened.Organize("renameSet",first.RowId,null,null,"renamed01",false);Assert.Equal("nu_m_ar_renamed01.chr",Assert.Single(reopened.ChrOwnershipPlans()).PlannedFileName);
+  Assert.Equal(new byte[]{1,2,3},File.ReadAllBytes(Path.Combine(folder,"body.chr")));Assert.False(File.Exists(Path.Combine(folder,"nu_m_ar_cloth01.chr")));
+  Assert.Throws<ArgumentException>(()=>store.MakeChrOwner(first.AssetId,"objects/nu_m_ar_cloth02.cdf"));
+ }
+
 }

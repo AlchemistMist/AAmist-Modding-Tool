@@ -49,6 +49,41 @@ public sealed class ItemServiceTests : IDisposable
         command.ExecuteNonQuery();
     }
 
+    [Theory]
+    [InlineData(1, false)]
+    [InlineData(1, true)]
+    [InlineData(3, false)]
+    [InlineData(3, true)]
+    public void RenameSynchronizesBaseAndEnglish(long id, bool editBase)
+    {
+        _service.Apply(_service.Load(id), [new(editBase ? "items" : "localized:name",
+            editBase ? "name" : "en_us", "Docker's Hood")]);
+        var saved = _service.Load(id);
+        Assert.Equal("Docker's Hood", saved.Records.Single(r => r.Key == "items").Values["name"]);
+        Assert.Equal("Docker's Hood", saved.Records.Single(r => r.Key == "localized:name").Values["en_us"]);
+        if (id == 1) Assert.Equal("sword ko", saved.Records.Single(r => r.Key == "localized:name").Values["ko"]);
+    }
+
+    [Fact]
+    public void NonEnglishEditDoesNotRenameItem()
+    {
+        _service.Apply(_service.Load(1), [new("localized:name", "ko", "Changed Korean")]);
+        var saved = _service.Load(1);
+        Assert.Equal("raw sword", saved.Records.Single(r => r.Key == "items").Values["name"]);
+        Assert.Equal("Iron Sword", saved.Name);
+    }
+
+    [Fact]
+    public void ConflictingNamesRollBackAllChanges()
+    {
+        Assert.Throws<ArgumentException>(() => _service.Apply(_service.Load(1),
+            [new("items", "level", "9"), new("items", "name", "Base"), new("localized:name", "en_us", "English")]));
+        var saved = _service.Load(1);
+        Assert.Equal(5L, saved.Records.Single(r => r.Key == "items").Values["level"]);
+        Assert.Equal("raw sword", saved.Records.Single(r => r.Key == "items").Values["name"]);
+        Assert.Equal("Iron Sword", saved.Name);
+    }
+
     [Fact]
     public void Search_LocalizedNameIdTypeAndPaging()
     {

@@ -22,6 +22,15 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
  }
  const custom=await open('set-preview.html'),p=custom.page;await p.waitForSelector('.piece');
  if(await p.locator('#piece-list tr[data-index]').count()>40)throw Error('Custom grid mounts too many rows');
+ const fullRange=await p.locator('#piece-scroll').evaluate(e=>e.scrollHeight);
+ const rowHeight=await p.locator('.family-row').first().evaluate(e=>e.getBoundingClientRect().height);
+ if(fullRange<1600*rowHeight)throw Error('Sorter scrollbar must reserve all 1600 rows immediately');
+ if(await p.locator('#piece-scroll').getAttribute('data-loaded')!=='500')throw Error('Initial preparation must stay at 500 rows');
+ for(const fraction of [.5,1,0]){
+  await p.locator('#piece-scroll').evaluate((e,f)=>e.scrollTop=(e.scrollHeight-e.clientHeight)*f,fraction);
+  await p.waitForFunction(f=>{const rows=[...document.querySelectorAll('#piece-list tr[data-index]')].map(e=>Number(e.dataset.index));return f===1?rows.includes(1599):f===0?rows.includes(0):rows.some(i=>i>700&&i<900);},fraction);
+  if(Math.abs(await p.locator('#piece-scroll').evaluate(e=>e.scrollHeight)-fullRange)>2)throw Error('Loading another batch changed sorter scrollbar range');
+ }
  await p.waitForFunction(()=>document.querySelector('.piece img')?.complete&&document.querySelector('.piece img')?.naturalWidth>0);
  await p.locator('.piece img').first().evaluate(img=>window.retainedImage=img);
  const chosen=await p.locator('.piece').first().getAttribute('aria-label');await p.locator('.piece').first().click();
@@ -42,7 +51,7 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
  if(custom.stats().maxActive>2)throw Error('Piece thumbnails exceeded request budget');
  // Context switches must retain a deep position beyond the first result batch.
  const contextView=await open('set-preview.html',true),c=contextView.page;await c.waitForSelector('.piece');
- for(let batch=0;batch<2;batch++){const loaded=await c.locator('#piece-scroll').getAttribute('data-loaded');await c.locator('#piece-scroll').evaluate(e=>e.scrollTop=e.scrollHeight);await c.waitForFunction(old=>Number(document.getElementById('piece-scroll').dataset.loaded)>Number(old),loaded);}
+ await c.locator('#piece-scroll').evaluate(e=>e.scrollTop=e.scrollHeight);await c.waitForFunction(()=>Number(document.getElementById('piece-scroll').dataset.loaded)===1600);
  await c.locator('#piece-scroll').evaluate(e=>e.scrollTop=e.scrollHeight*.65);await c.waitForTimeout(100);
  const position=()=>c.locator('#piece-scroll').evaluate(e=>({top:e.scrollTop,loaded:Number(e.dataset.loaded)}));
  const beforeContext=await position();if(beforeContext.loaded<1500)throw Error('Context test did not reach later result batches');
@@ -52,6 +61,7 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
  }
  if(await c.locator('#piece-list tr[data-index]').count()>40)throw Error('Context restoration broke virtualization');
  if(contextView.errors.length)throw Error(contextView.errors.join('\n'));
+ console.log('PASS: full sorter scrollbar range is stable from first load and direct jumps reach the middle and final rows.');
  console.log('PASS: Male/Female switches retain deep scroll position beyond the first 500 results in both directions.');
  // Move a real fixture piece between visible rows, then deliver the saved-plan refresh.
  await c.check("#organize-mode");await c.waitForTimeout(100);

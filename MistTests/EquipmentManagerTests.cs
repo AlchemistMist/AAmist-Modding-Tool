@@ -29,5 +29,5 @@ public sealed class EquipmentManagerTests
     public void FamilyParsingRemovesContextAndSlot(string path,string expected)=>Assert.Equal(expected,EquipmentStore.FamilyOf(path));
     [Fact]
     public void ModuleIsSingleInstanceWithManageContext()
-    {var module=new EquipmentModule();Assert.Equal("equipment",module.ModuleId);Assert.True(module.DataWindow.SingleInstance);Assert.Equal("Manage",Assert.Single(module.DataWindow.Modes).Name);}
+    {var module=new EquipmentModule();Assert.Equal("equipment",module.ModuleId);Assert.True(module.DataWindow.SingleInstance);Assert.Equal(new[]{"Manage",EquipmentModule.ArmourMode},module.DataWindow.Modes.Select(m=>m.Name));}
 }

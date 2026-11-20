@@ -1,4 +1,4 @@
-// Author: AAmistAI
+﻿// Author: AAmistAI
 using Microsoft.Data.Sqlite;
 using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
@@ -61,6 +61,31 @@ public sealed class CraftingSkillsTests : IDisposable
         Assert.Equal(2, _crafts.Search("", skillId: 1).Total);
         Assert.All(_crafts.Search("", skillId: 1).Rows, r => Assert.Contains(r.Id, new long[] { 10, 30 }));
     }
+    [Fact]
+    public void GenericSkillTag_MakesUnassignedSkillsSelectableWithoutDummyRecipes()
+    {
+        Sql("""
+            CREATE TABLE tags (id INTEGER PRIMARY KEY,name TEXT);
+            CREATE TABLE tagged_skills (id INTEGER PRIMARY KEY,tag_id INTEGER,skill_id INTEGER);
+            INSERT INTO tags VALUES(900,'Mist: Generic Craft Skills'),(901,'Other skills');
+            INSERT INTO actability_groups VALUES(9,'Exploration');
+            INSERT INTO skills VALUES(5,'Crafting: Exploration','Generic',9,250,0);
+            INSERT INTO tagged_skills VALUES(900,900,3),(901,900,5),(902,901,4);
+            """);
+        Assert.Equal(3, Assert.Single(_skills.Search("Unreferenced").Rows).Id);
+        var choice = Assert.Single(_crafts.SearchCraftSkills("Exploration"));
+        Assert.Equal(5, choice.Id); Assert.Equal(250, choice.Labor); Assert.Contains("250 labor", choice.Display);
+        Assert.Contains(_skills.GetActabilities(), a => a.Id == 9);
+        _skills.Filter = new(9); Assert.Equal(5, Assert.Single(_skills.Search("").Rows).Id);
+        _skills.Filter = new(9, new(A: 1)); Assert.Empty(_skills.Search("").Rows);
+        _skills.Filter = new();
+        Sql("INSERT INTO tagged_skills VALUES(903,900,1)");
+        Assert.Single(_skills.Search("furniture").Rows);
+        Assert.Single(_crafts.SearchCraftSkills("furniture"));
+        Assert.Empty(_crafts.SearchCraftSkills("Unreferenced", after: 3));
+        Assert.Equal(0, _crafts.Search("", skillId: 5).Total);
+    }
+
     [Fact]
     public void Filters_UseSkillsActability_AndCategoriesOnTheSameReferencedRecipe()
     {

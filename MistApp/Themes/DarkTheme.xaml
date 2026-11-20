@@ -70,6 +70,7 @@
     <SolidColorBrush x:Key="Theme.Text" Color="#cccccc" />
     <SolidColorBrush x:Key="Theme.TextBright" Color="#ffffff" />
     <SolidColorBrush x:Key="Theme.TextDim" Color="#999999" />
+    <SolidColorBrush x:Key="Theme.FilterSelectedOutline" Color="#80C4FF" />
     <SolidColorBrush x:Key="Theme.Accent" Color="#0078d4" />
     <SolidColorBrush x:Key="Theme.Link" Color="#82c7ff" />
     <SolidColorBrush x:Key="Theme.SelectionBackground" Color="#264f78" />

@@ -1,4 +1,4 @@
-// Author: AAmistAI
+﻿// Author: AAmistAI
 using MistCore.Db.Game;
 using MistModules.Crafts.Services;
 using MistTests.Helpers;
@@ -315,15 +315,89 @@ public sealed class EquipmentCraftingTests : IDisposable
                 Assert.Contains(service.Load(linked.CraftId).Records, r => r.Table == "craft_products" && CraftField.Format(r.Values["item_id"]) == "60000");
                 Assert.False(board.HasChanges);
                 board.AddCraft(60000); board.UpdateLayout();
+                var newRecipe = board.Capture().Entries.Last(e => e.Slot.ItemId == 60000);
+                var newCraft = Assert.Single(newRecipe.Records, r => r.Table == "crafts");
+                Assert.Equal("1000", CraftField.Format(newCraft.Values["cast_delay"]));
+                Assert.Equal("0", CraftField.Format(newCraft.Values["skill_id"]));
+                Assert.Equal("0", CraftField.Format(newCraft.Values["cost"]));
+                Assert.Equal("t", CraftField.Format(newCraft.Values["enable"]));
+                var newProduct = Assert.Single(newRecipe.Records, r => r.Table == "craft_products");
+                Assert.Equal("60000", CraftField.Format(newProduct.Values["item_id"]));
+                Assert.Equal("1", CraftField.Format(newProduct.Values["amount"]));
+                Assert.Equal("100", CraftField.Format(newProduct.Values["rate"]));
                 Assert.Equal(2,board.Capture().Entries.Count(e=>e.Slot.ItemId==60000));
                 if(rendering) { renderHost!.Content=board; Render("item-craft-tabs",board); }
                 board.SelectItem(60000); board.AddMaterialToSelected(materialId); board.UpdateLayout();
                 var secondApply=Descendants(board).OfType<System.Windows.Controls.Button>().First(b=>b.Content as string=="Apply" && b.DataContext is long id && id==60000);
                 secondApply.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
                 Assert.Equal(2,service.GetItemRecipes(60000).Count);
+                var created = service.Load(service.GetItemRecipes(60000).Max(p => p.CraftId));
+                var savedProduct = Assert.Single(created.Records, r => r.Table == "craft_products");
+                var firstProduct=Assert.Single(service.Load(linked.CraftId).Records,r=>r.Table=="craft_products");
+                Assert.NotEqual(CraftField.Format(firstProduct.Values["id"]),CraftField.Format(savedProduct.Values["id"]));
+                Assert.Equal("1",CraftField.Format(firstProduct.Values["amount"]));
+                Assert.Equal(created.Id.ToString(), CraftField.Format(savedProduct.Values["craft_id"]));
+                Assert.Equal("60000", CraftField.Format(savedProduct.Values["item_id"]));
+                Assert.Equal("1", CraftField.Format(savedProduct.Values["amount"]));
+                Assert.Equal("100", CraftField.Format(savedProduct.Values["rate"]));
                 var reopenedBoard=new MistModules.Crafts.Layout.EquipmentSetEditor(boardSet,boardStore,service,_=>null,(_,_)=>{});
                 Assert.Equal(2,reopenedBoard.Capture().Entries.Count(e=>e.Slot.ItemId==60000));
                 Assert.Equal(3,boardStore.LoadItems(boardSet.Id).Count);
+                board.AddCraft(60000); board.UpdateLayout();
+                var emptyApply = Descendants(board).OfType<System.Windows.Controls.Button>().First(b => b.Content as string == "Apply" && b.DataContext is long id && id == 60000);
+                Assert.True(emptyApply.IsEnabled);
+                var feeBox = Descendants(board).OfType<System.Windows.Controls.TextBox>().First(t => t.ToolTip as string == "Craft fee in gold. Saved in the database as copper." && t.DataContext is long id && id == 60000);
+                feeBox.Text = "0.0001";
+                var enabledBox = Descendants(board).OfType<System.Windows.Controls.CheckBox>().First(c => c.Content as string == "Enabled" && c.DataContext is long id && id == 60000);
+                enabledBox.IsChecked = false; enabledBox.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)); board.UpdateLayout();
+                var categoryChoice = service.GetRecipeCategories().First(c => c.D is not null);
+                var categoryPath = service.GetRecipeCategoryPaths().First(p => p.D == categoryChoice.D);
+                Exception? pickerFailure = null;
+                System.Windows.Threading.Dispatcher.CurrentDispatcher.BeginInvoke(new Action(() =>
+                {
+                    var dialog = System.Windows.PresentationSource.CurrentSources.OfType<System.Windows.Interop.HwndSource>()
+                        .Select(s => s.RootVisual).OfType<System.Windows.Window>().First(w => w.Title == "Edit recipe categories");
+                    try
+                    {
+                        Descendants(dialog).OfType<System.Windows.Controls.Button>().First(b=>b.Content as string=="All").RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                        var lists = Descendants(dialog).OfType<System.Windows.Controls.ListBox>().Where(l=>l.Name.StartsWith("Category")&&l.Name.EndsWith("Results")&&l.Name!="CategoryCraftResults").ToArray();
+                        Assert.Equal(4, lists.Length);
+                        for (int level = 0; level < 4; level++)
+                            lists[level].SelectedItem = lists[level].Items.Cast<MistModules.Crafts.Layout.CategoryEditorRow>().First(r => r.Id == categoryPath.At(level));
+                        foreach(var text in new[]{"Use category","Apply","Close"}) Descendants(dialog).OfType<System.Windows.Controls.Button>().First(b=>b.Content as string==text)
+                            .RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                    }
+                    catch (Exception ex) { pickerFailure = ex; dialog.Close(); }
+                }));
+                Descendants(board).OfType<System.Windows.Controls.Button>().First(b => b.Content as string == "Edit category" && b.DataContext is long id && id == 60000)
+                    .RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                if (pickerFailure is not null) throw pickerFailure;
+                board.UpdateLayout();
+                emptyApply = Descendants(board).OfType<System.Windows.Controls.Button>().First(b => b.Content as string == "Apply" && b.DataContext is long id && id == 60000);
+                emptyApply.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+                Assert.Equal(3, service.GetItemRecipes(60000).Count);
+                var emptySaved = service.Load(service.GetItemRecipes(60000).Max(p => p.CraftId));
+                Assert.DoesNotContain(emptySaved.Records, r => r.Table == "craft_materials");
+                Assert.Single(emptySaved.Records, r => r.Table == "craft_products");
+                var emptyCraft = emptySaved.Records.Single(r => r.Table == "crafts");
+                Assert.Equal("1", CraftField.Format(emptyCraft.Values["cost"]));
+                Assert.Equal("f", CraftField.Format(emptyCraft.Values["enable"]));
+                Assert.Equal(categoryChoice.C.ToString(), CraftField.Format(emptyCraft.Values["craft_c_category_id"]));
+                Assert.Equal(categoryChoice.D.ToString(), CraftField.Format(emptyCraft.Values["craft_d_category_id"]));
+                board.UpdateLayout();
+                feeBox = Descendants(board).OfType<System.Windows.Controls.TextBox>().First(t => t.ToolTip as string == "Craft fee in gold. Saved in the database as copper." && t.DataContext is long id && id == 60000);
+                Assert.Equal("0.0001", feeBox.Text);
+                feeBox.Text = "0.01";
+                var feeDraft = board.Capture().Entries.Single(e => !e.Original.IsNew && e.Original.Id == emptySaved.Id);
+                Assert.Equal("1", CraftField.Format(feeDraft.Original.Records.Single(r => r.Table == "crafts").Values["cost"]));
+                Assert.Equal("100", CraftField.Format(feeDraft.Records.Single(r => r.Table == "crafts").Values["cost"]));
+                var existingApply = Descendants(board).OfType<System.Windows.Controls.Button>().First(b => b.Content as string == "Apply" && b.DataContext is long id && id == 60000);
+                Assert.True(existingApply.IsEnabled); existingApply.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+                Assert.Equal("100", CraftField.Format(service.Load(emptySaved.Id).Records.Single(r => r.Table == "crafts").Values["cost"]));
+                Assert.NotEmpty(service.SearchCraftSkills(""));
+                var skillOption = service.SearchCraftSkills("").First();
+                Assert.Contains(service.SearchCraftSkills(skillOption.Id.ToString()), s => s.Id == skillOption.Id);
+                Assert.Contains(service.GetRecipeSkillInfo(skillOption.Id), r => r.Table == "skills");
                 var fastPicker = new MistModules.Items.Layout.ItemsView(new MistModules.Items.Services.ItemService(db), detailsVisible: false, selectionOnly: true);
                 var fastResults = (System.Windows.Controls.DataGrid)fastPicker.FindName("Results");
                 var fastRow = new MistModules.Items.Layout.ItemsView.SearchRow(new MistModules.Items.Services.ItemRow(materialId, "Material", 0, 0, 1, null), null);

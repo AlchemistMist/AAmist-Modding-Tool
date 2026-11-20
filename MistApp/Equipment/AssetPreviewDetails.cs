@@ -4,7 +4,7 @@ using System.Xml;
 using System.Xml.Linq;
 namespace MistApp.Equipment;
 public sealed record PreviewTextureFile(string Map,string Name,bool Missing){public string Path{get;init;}="";public long MaterialFlags{get;init;}public string Shader{get;init;}="";public string MaterialName{get;init;}="";}
-public sealed record PreviewAssetFiles(string SourceFile,string SourceKind,string Model,string Material,bool ModelMissing,bool MaterialMissing,IReadOnlyList<PreviewTextureFile> Textures,IReadOnlyList<string> Warnings){public string ModelPath{get;init;}="";}
+public sealed record PreviewAssetFiles(string SourceFile,string SourceKind,string Model,string Material,bool ModelMissing,bool MaterialMissing,IReadOnlyList<PreviewTextureFile> Textures,IReadOnlyList<string> Warnings){public string ModelPath{get;init;}="";public string MaterialPath{get;init;}="";}
 public static class AssetPreviewDetails
 {
     public static IReadOnlyList<PreviewAssetFiles> Read(string gameRoot,IEnumerable<string> assets)=>assets.Distinct(StringComparer.OrdinalIgnoreCase).Select(path=>ReadOne(Path.TrimEndingDirectorySeparator(Path.GetFullPath(gameRoot)),path)).ToArray();
@@ -41,7 +41,7 @@ public static class AssetPreviewDetails
     }
     private static PreviewAssetFiles ReadOne(string root,string relative)
     {
-        var warnings=new List<string>();var textures=new List<PreviewTextureFile>();var model="";var material="";var resolvedModel="";bool modelMissing=false,materialMissing=false;
+        var warnings=new List<string>();var textures=new List<PreviewTextureFile>();var model="";var material="";var resolvedModel="";var resolvedMaterial="";bool modelMissing=false,materialMissing=false;
         var sourceName=Name(relative);var kind=Path.GetExtension(relative).TrimStart('.').ToUpperInvariant();
         try
         {
@@ -58,6 +58,7 @@ public static class AssetPreviewDetails
             if(!materialRef.EndsWith(".mtl",StringComparison.OrdinalIgnoreCase))materialRef+=".mtl";
             material=Name(materialRef);
             var materialPath=Resolve(root,materialRef,Path.GetDirectoryName(source)!,modelPath==null?null:Path.GetDirectoryName(modelPath));
+            resolvedMaterial=materialPath==null?"":Path.GetRelativePath(root,materialPath);
             materialMissing=materialPath==null;if(materialMissing){warnings.Add("Missing material: "+material);return Result();}
             material=Name(materialPath!);
             foreach(var texture in Xml(materialPath!).Descendants().Where(e=>e.Name.LocalName=="Texture"))
@@ -72,6 +73,6 @@ public static class AssetPreviewDetails
         catch(Exception ex)when(ex is IOException or UnauthorizedAccessException or XmlException or ArgumentException or NotSupportedException)
         {warnings.Add("Could not read the CDF or MTL for "+sourceName+".");}
         return Result();
-        PreviewAssetFiles Result()=>new(sourceName,kind,model,material,modelMissing,materialMissing,textures,warnings){ModelPath=resolvedModel};
+        PreviewAssetFiles Result()=>new(sourceName,kind,model,material,modelMissing,materialMissing,textures,warnings){ModelPath=resolvedModel,MaterialPath=resolvedMaterial};
     }
 }

@@ -206,6 +206,22 @@ public class EntityService(GameDatabase database, EntityProfile profile)
             var index = 0; foreach (var value in changes.Values) cmd.Parameters.AddWithValue($"$v{index++}", value ?? DBNull.Value);
             if (cmd.ExecuteNonQuery() != 1) throw new InvalidOperationException("The edited record no longer exists.");
         }
+        if (Profile.Root == "skills")
+        {
+            var editedNames = new List<object?>();
+            foreach (var draft in edited)
+            {
+                var before = current.Records.Single(row => row.Key == draft.Key);
+                var column = draft.Table == "skills" && draft.Id == original.Id ? "name"
+                    : draft.Table == "localized_texts"
+                      && EntityValue.Format(before.Values.GetValueOrDefault("tbl_name")) == "skills"
+                      && EntityValue.Format(before.Values.GetValueOrDefault("tbl_column_name")) == "name"
+                      && EntityValue.Number(before, "idx") == original.Id ? "en_us" : null;
+                if (column is not null && draft.Values.TryGetValue(column, out var value)
+                    && !Same(value, before.Values.GetValueOrDefault(column))) editedNames.Add(value);
+            }
+            NameSynchronization.Apply(c, tx, "skills", original.Id, editedNames);
+        }
         return Load(c, tx, original.Id);
     }
 }

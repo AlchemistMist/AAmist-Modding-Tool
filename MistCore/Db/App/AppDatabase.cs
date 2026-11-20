@@ -126,6 +126,37 @@ public sealed class AppDatabase : IDatabase, IDisposable
         Close();
     }
 
+    public IReadOnlyDictionary<long, SummonModelAnnotation> ReadSummonModelAnnotations()
+    {
+        EnsureOpen();
+        using var cmd = _connection!.CreateCommand();
+        cmd.CommandText = "SELECT model_id, group_name, notes FROM summon_model_annotations";
+        using var reader = cmd.ExecuteReader();
+        var annotations = new Dictionary<long, SummonModelAnnotation>();
+        while (reader.Read()) annotations.Add(reader.GetInt64(0), new(reader.GetString(1), reader.GetString(2)));
+        return annotations;
+    }
+
+    public void WriteSummonModelAnnotation(long modelId, SummonModelAnnotation value)
+    {
+        EnsureOpen();
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(modelId);
+        using var cmd = _connection!.CreateCommand();
+        cmd.CommandText = value == SummonModelAnnotation.Empty
+            ? "DELETE FROM summon_model_annotations WHERE model_id = $id"
+            : """
+              INSERT INTO summon_model_annotations(model_id, group_name, notes) VALUES ($id, $group, $notes)
+              ON CONFLICT(model_id) DO UPDATE SET group_name = $group, notes = $notes
+              """;
+        cmd.Parameters.AddWithValue("$id", modelId);
+        if (value != SummonModelAnnotation.Empty)
+        {
+            cmd.Parameters.AddWithValue("$group", value.Group);
+            cmd.Parameters.AddWithValue("$notes", value.Notes);
+        }
+        cmd.ExecuteNonQuery();
+    }
+
     // ------------------------------------------------------------------
     // Internal helpers
     // ------------------------------------------------------------------
@@ -154,7 +185,17 @@ public sealed class AppDatabase : IDatabase, IDisposable
                 key   TEXT PRIMARY KEY,
                 value TEXT
             );
+            CREATE TABLE IF NOT EXISTS summon_model_annotations (
+                model_id INTEGER PRIMARY KEY,
+                group_name TEXT NOT NULL,
+                notes TEXT NOT NULL
+            );
             """;
         cmd.ExecuteNonQuery();
     }
+}
+
+public sealed record SummonModelAnnotation(string Group, string Notes)
+{
+    public static SummonModelAnnotation Empty { get; } = new("", "");
 }

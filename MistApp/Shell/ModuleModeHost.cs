@@ -16,6 +16,8 @@ public sealed class ModuleModeHost : UserControl, IDataWindowSessionContent, IEn
     private readonly ContentControl _content = new();
     private string _active = "";
     public FrameworkElement ActiveContent => (FrameworkElement)_content.Content;
+    /// <summary>Read an existing sibling workspace without changing modes or creating another session.</summary>
+    public FrameworkElement? GetCreatedModeContent(string name) => _views.GetValueOrDefault(name);
     public bool IsBusy => _views.Values.OfType<IDataWindowSessionContent>().Any(c => c.IsBusy);
     public ModuleModeHost(DataWindowDescriptor descriptor, DataWindowContentRegistration registration)
     {

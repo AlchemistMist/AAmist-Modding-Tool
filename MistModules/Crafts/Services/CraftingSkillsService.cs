@@ -1,4 +1,4 @@
-// Author: AAmistAI
+﻿// Author: AAmistAI
 using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
 
@@ -28,6 +28,12 @@ public sealed class CraftingSkillsService : EntityService
             if (category != -1) parameters[$"$category{level}"] = category;
         }
         where += ")";
+        // Unassigned generic craft skills have no recipe category yet. Keep category filters recipe-based.
+        if (!Enumerable.Range(0, 4).Any(level => selected.Categories?.At(level) is not null))
+        {
+            using var connection = _database.OpenConnection();
+            where = " AND (" + where[5..] + " OR " + CraftService.GenericCraftSkillPredicate(connection, "p") + ")";
+        }
         if (selected.Actability is { } actability)
         {
             where += actability == -1 ? " AND p.actability_group_id IS NULL" : " AND p.actability_group_id=$actability";
@@ -49,13 +55,14 @@ public sealed class CraftingSkillsService : EntityService
             hasNames = false;
             while (r.Read()) if (r.GetString(1) == "name") hasNames = true;
         }
-        cmd.CommandText = hasNames ? """
+        var generic = CraftService.GenericCraftSkillPredicate(c, "s", tx);
+        cmd.CommandText = hasNames ? $"""
             WITH names AS MATERIALIZED (SELECT idx,MAX(NULLIF(en_us,'')) AS name FROM localized_texts
                 WHERE tbl_name='actability_groups' AND tbl_column_name='name' GROUP BY idx)
             SELECT DISTINCT s.actability_group_id,COALESCE(n.name,a.name,'')
             FROM skills s LEFT JOIN actability_groups a ON a.id=s.actability_group_id LEFT JOIN names n ON n.idx=a.id
-            WHERE s.id IN (SELECT skill_id FROM crafts) ORDER BY s.actability_group_id
-            """ : "SELECT DISTINCT actability_group_id,'' FROM skills WHERE id IN (SELECT skill_id FROM crafts) ORDER BY actability_group_id";
+            WHERE (s.id IN (SELECT skill_id FROM crafts) OR {generic}) ORDER BY s.actability_group_id
+            """ : $"SELECT DISTINCT s.actability_group_id,'' FROM skills s WHERE s.id IN (SELECT skill_id FROM crafts) OR {generic} ORDER BY s.actability_group_id";
         var options = new List<CraftingActability> { new(null, "All actabilities") };
         using (var reader = cmd.ExecuteReader())
         while (reader.Read())

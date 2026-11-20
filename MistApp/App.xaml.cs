@@ -103,6 +103,7 @@ public partial class App : Application
         modules.Register(new MistModules.Maps.MapsModule());
         modules.Register(new MistModules.Items.ItemsModule());
         modules.Register(new MistApp.Equipment.EquipmentModule());
+        modules.Register(new MistApp.Spreadsheets.SpreadsheetModule());
         modules.Register(new MistModules.Crafts.CraftsModule());
         modules.Register(new MistModules.Loot.LootModule());
         modules.Register(new MistModules.Skills.SkillsModule());
@@ -124,9 +125,14 @@ public partial class App : Application
 
         // 8. Create DataWindowContentRegistry (modules register content at boot)
         var contentRegistry = new DataWindowContentRegistry();
+        contentRegistry.Register("spreadsheets", new DataWindowContentRegistration(new()
+        {
+            ["Library"] = new DataWindowModeFactory { ViewFactory = () => new MistApp.Spreadsheets.SpreadsheetWorkspace(BootPaths.AppDatabase) }
+        }));
         contentRegistry.Register("equipment", new DataWindowContentRegistration(new()
         {
-            ["Manage"] = new DataWindowModeFactory { ViewFactory = () => new MistApp.Equipment.EquipmentWorkspace(gameDb, router) }
+            ["Manage"] = new DataWindowModeFactory { ViewFactory = () => new MistApp.Equipment.EquipmentWorkspace(gameDb, router) },
+            [MistApp.Equipment.EquipmentModule.ArmourMode] = new DataWindowModeFactory { ViewFactory = () => new MistApp.Equipment.ArmourAssetManagerMode() }
         }));
         var ahBotPrices = new MistModules.Items.Services.AhBotService(BootPaths.AhBotData);
         var itemService = new MistModules.Items.Services.ItemService(gameDb);
@@ -157,6 +163,11 @@ public partial class App : Application
                         listColumns: ["Icon", "Id", "Name"]),
                     iconFactory: filename => itemIcons.Load(filename) is { } image
                         ? MistModules.Items.Layout.DdsBitmap.Create(image) : null)
+            },
+            ["Folio"] = new DataWindowModeFactory
+            {
+                ViewFactory = () => new MistModules.Crafts.Layout.FolioView(craftService,
+                    filename => itemIcons.Load(filename) is { } image ? MistModules.Items.Layout.DdsBitmap.Create(image) : null)
             },
             ["Equipment crafting"] = new DataWindowModeFactory
             {
@@ -232,6 +243,7 @@ public partial class App : Application
         contentRegistry.Register("npcs", new DataWindowContentRegistration(new()
         {
             ["Browse"] = new DataWindowModeFactory { ViewFactory = () => new EntityEditorView(npcsService) },
+            ["Summons"] = new DataWindowModeFactory { ViewFactory = () => new SummonsView(new(gameDb), appDb, itemIcons) },
             ["NPC Outfit"] = new DataWindowModeFactory { ViewFactory = () => new NpcOutfitView(gameDb, new MistModules.Npcs.Services.NpcSpawnersService(gameDb, BootPaths.MainWorldSourceRoot), itemIcons) },
             ["Weapon Packs"] = new DataWindowModeFactory { ViewFactory = () => new NpcOutfitView(gameDb, new MistModules.Npcs.Services.NpcSpawnersService(gameDb, BootPaths.MainWorldSourceRoot), itemIcons, weapons: true) },
             ["NPC Spawners"] = new DataWindowModeFactory { ViewFactory = () => new NpcSpawnersView(new MistModules.Npcs.Services.NpcSpawnersService(gameDb, BootPaths.MainWorldSourceRoot)) },

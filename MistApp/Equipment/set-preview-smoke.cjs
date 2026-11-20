@@ -49,5 +49,13 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
  if(await first.locator('#selected-pieces .selected-piece').count())throw Error('Clear lost selection state');
  await first.waitForFunction(()=>window.messages.filter(m=>m.kind==='viewportLayout').at(-1)?.visible===false);
  await first.click('#gender-female');await first.selectOption('#race','el');await first.getByRole('button',{name:'Gloves: Red gloves (Female)',exact:true}).click();request=await waitCount(6);if(request.context!=='el_f')throw Error('Race/gender context not applied');await ready(request);
+ // A worker can report a successful update with no geometry, for missing CDF/CHR files.
+ await first.click('#reset-view');request=await waitCount(7);
+ await dispatch({kind:'previewReady',requestId:request.requestId,native:true,hasGeometry:false,warnings:['Skipped missing model']});
+ await first.waitForFunction(()=>window.messages.filter(m=>m.kind==='viewportLayout').at(-1)?.visible===false);
+ if(await first.locator('#selected-pieces .included').count())throw Error('Missing geometry must not be shown as included');
+ if(!await first.locator('#viewport-empty').textContent().then(t=>t.includes('No previewable geometry')))throw Error('Empty preview needs a clear explanation');
+ await first.click('#reset-view');request=await waitCount(8);await ready(request);
+ await first.waitForFunction(()=>window.messages.filter(m=>m.kind==='viewportLayout').at(-1)?.visible===true);
  if(errors.length)throw Error(errors.join('\n'));console.log('PASS: automatic/coalesced selection, native viewport layout, warning previews, Reset bottom-right, clear, race/gender and independent windows.');await browser.close();
 })().catch(e=>{console.error(e);process.exit(1);});

@@ -84,6 +84,47 @@ public sealed class EntityServiceTests : IDisposable
     private static List<EntityRecord> Edit(EntityDetail original, string key, string column, object? value) => original.Records
         .Select(row => row with { Values = row.Values.ToDictionary(v => v.Key, v => row.Key == key && v.Key == column ? value : v.Value) }).ToList();
     [Theory]
+    [InlineData(1, false)]
+    [InlineData(1, true)]
+    [InlineData(2, true)]
+    public void SkillRenameSynchronizesBaseAndEnglish(long id, bool editBase)
+    {
+        var service = new SkillsService(_db);
+        var original = service.Load(id);
+        var key = editBase ? $"skills:{id}" : "localized_texts:1";
+        var saved = service.Apply(original, Edit(original, key, editBase ? "name" : "en_us", "Alchemist's Skill"));
+        Assert.Equal("Alchemist's Skill", saved.Name);
+        Assert.Equal("Alchemist's Skill", saved.Records.Single(r => r.Key == $"skills:{id}").Values["name"]);
+        var names = saved.Records.Where(r => r.Table == "localized_texts"
+            && EntityValue.Format(r.Values["tbl_column_name"]) == "name").ToList();
+        Assert.NotEmpty(names);
+        Assert.All(names, row => Assert.Equal("Alchemist's Skill", row.Values["en_us"]));
+        if (id == 1) Assert.Equal("raw skill", names.Single(r => r.Id == 1).Values["ko"]);
+    }
+
+    [Fact]
+    public void NonNameSkillEditDoesNotSynchronizeExistingMismatch()
+    {
+        var service = new SkillsService(_db);
+        var original = service.Load(1);
+        var saved = service.Apply(original, Edit(original, "skills:1", "mana_cost", 25L));
+        Assert.Equal("raw skill", saved.Records.Single(r => r.Key == "skills:1").Values["name"]);
+        Assert.Equal("Fireball", saved.Name);
+    }
+
+    [Fact]
+    public void ConflictingSkillNamesRollBack()
+    {
+        var service = new SkillsService(_db);
+        var original = service.Load(1);
+        var edited = Edit(original, "skills:1", "name", "Base");
+        edited.Single(r => r.Key == "localized_texts:1").Values["en_us"] = "English";
+        Assert.Throws<ArgumentException>(() => service.Apply(original, edited));
+        Assert.Equal("Fireball", service.Load(1).Name);
+        Assert.Equal("raw skill", service.Load(1).Records.Single(r => r.Key == "skills:1").Values["name"]);
+    }
+
+    [Theory]
     [InlineData(false, "Fireball", "100%_skill")]
     [InlineData(true, "Oak tree", "100%_doodad")]
     public void SearchUsesNamesIdsLiteralTextAndUniqueCursorResults(bool doodads, string name, string raw)

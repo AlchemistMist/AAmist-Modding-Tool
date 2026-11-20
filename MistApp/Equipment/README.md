@@ -6,6 +6,37 @@ Open **Equipment Manager** on the module bar. Its **Manage** context contains:
 - **Refresh compact baseline**: rescan compact paths and local wearable files.
 - **Generate thumbnails now**: scan saved draft parts and render changed inputs with Blender.
 - **Cancel generation**: stop the Blender process without changing source game assets.
+- **Apply to game assets**: review saved sorting changes before applying file and compact DB updates.
+- **Recover interrupted Apply**: recover an unfinished migration without overwriting later conflicting edits.
+
+## Apply to game assets
+
+The Apply button is available in Set Preview and the manager. Save the sorting
+plan first, finish pending work, and close texture reviews. Apply closes asset
+views and stops their Blender sessions before generating a read-only review.
+
+The popup lists every planned file move/rename, folder, reference rewrite, DB
+value, and review-data change with full before/after values. Blockers disable
+Confirm Apply. Cancel makes no migration changes. Confirmation approves only
+the exact reviewed plan; changed files or saved data require a fresh review.
+
+The engine updates `item_assets.path` in mist_compact without replacing IDs or
+other item fields. Private MTLs follow CDFs. Matching textures move with their
+owners and every supported local consumer follows their paths. Validated CHR
+material-name fields are patched without altering geometry or chunk offsets.
+Saved sorter paths, stable notes and texture-review annotations are rebased.
+
+Backups and a recovery journal cover affected files and both databases.
+Interrupted operations block further equipment access until recovered. The
+recovery action refuses conflicting later edits, notifies the user, and does
+not replace whole live databases with old copies.
+
+The app builds cleanly. Targeted equipment regressions, isolated WPF review
+checks (600 rows, scrolling, Cancel, blockers and stale confirmation), and the
+packaged C#-to-Python fixture bridge pass. No real Apply was performed during
+these checks. Python 3.11 or later is required. Test-client deployment remains
+undecided.
+See [migration rules and checks](../../scripts/equipment_asset_migration.README.md).
 
 ## Persistence
 
@@ -17,9 +48,10 @@ Only previously unseen baseline rows are seeded into the edited table.
 An internal stable row ID follows each row through renames and spreadsheet sorting.
 Concurrent changes to the edited table block a stale save.
 
-The app does not load or write equipment CSVs. Compact DB and game files remain
-read-only. Levels, slot assignments, new families, comments, and actions remain
-plans. The viewer assembles previews from saved edited slot assignments.
+The app does not load or write equipment CSVs. Ordinary sorting and Save changes
+do not modify compact or game files. Levels, slot assignments, new families,
+comments, and actions remain plans until the separate Apply review is confirmed.
+The viewer assembles previews from saved edited slot assignments.
 Tokens in slot cells accept semicolon-separated slot asset names, contextual asset
 names, or exact game-relative CDF/CHR/CGF paths. Wrong slots and unresolved tokens
 are reported. Non-sheet slots such as capes retain their original source links.
@@ -62,8 +94,8 @@ buttons are inside each collapsible family-button group.
 
 ## Costume set previews and progress
 
-Press **New set preview** in the Equipment Manager context area. Each click opens
-an independent, non-topmost window. Select a race/gender and use the piece grid;
+Select the **Armour Asset Manager** mode in Equipment Manager. Use its new-window
+button for additional independent, non-topmost windows. Select a race/gender and use the piece grid;
 each family has one row with its available slots across the row. Search and slot
 filters retain the other slots in each matching family. Results load 500 families
 at a time as the piece grid scrolls.
@@ -204,8 +236,8 @@ also remain unchanged during set renames. The equipment_changes table appends
 transactional before/after records for rows and logical pieces, including source
 filenames, original family and planned name. Swap records share a batch ID.
 **Change record** displays current original-to-planned names plus history, loaded
-500 records at a time while scrolling. Nothing in this feature applies the plans
-to compact or renames game files yet.
+500 records at a time while scrolling. These editing commands save plans only;
+the separate Apply review controls compact updates and game-file renames.
 
 Sheet saves carry a workspace revision. A sheet left open before a visual edit
 cannot silently overwrite newer plans; reopen it first. Successful visual edits
@@ -222,8 +254,8 @@ checks. EquipmentOrganizingTests cover persistence and untouched compact paths.
 
 ## Shared Blender infrastructure
 
-Opening Equipment Manager warms one native Blender session asynchronously, before
-an asset is selected. The first set preview leases that process. Simultaneous
+Opening Armour Asset Manager warms one native Blender session asynchronously, before
+an asset is selected. Manage mode does not warm Blender. The first preview leases that process. Simultaneous
 previews use separate sessions, so their models and cameras stay independent.
 Closing a preview returns one detached session to the pool; extra idle sessions
 are stopped. Closing the manager stops all sessions owned by that manager.
@@ -342,8 +374,9 @@ are retained and must be reopened against the latest saved session revision.
 
 ## Two-window sorting
 
-Use **New sorter window** in a preview, or press **New set preview** again in
-Equipment Manager. Each window leases its own Blender worker, frame surface,
+Use **New Armour Asset Manager window** inside Armour Asset Manager.
+Select the **Armour Asset Manager** mode, then press **Open Armour Asset Manager**
+to open or focus its window. Selecting the mode alone does not start Blender. Each window leases its own Blender worker, frame surface,
 camera and selection. Searches and scroll positions remain independent.
 
 Enable **Edit mode** in both windows. Drag a piece from the source window onto
@@ -353,3 +386,48 @@ resetting their search or scroll position. Source and destination revisions are
 checked at the drop, so edits in another window cannot silently overwrite them.
 The drag includes a tagged text fallback for transfers between WebView2 controls.
 Original game assets are unchanged.
+
+
+## Planned CHR ownership
+
+Right-click a sorter piece and choose **Make owner** to designate it as the owner of
+its referenced CHR. This is a session edit: Undo, Redo, Reset session, and Save
+changes apply. Saving stores ownership in `equipment_chr_owners` in app.sqlite3,
+not in game files. Only one piece can own each source CHR; selecting another
+consumer replaces the planned owner. Ownership follows the stable asset identity
+when families are renamed or pieces are moved. The tooltip shows the planned
+owner and CHR filename.
+
+`EquipmentStore.ChrOwnershipPlans()` exposes the source CHR, stable owner asset ID,
+owner CDF, current family, and planned CHR filename for the Apply planner.
+The output filename uses the owner CDF race/gender and current planned piece name.
+Apply puts the CHR in the migrated owner's `chr` subfolder, checks collisions,
+revalidates ownership, and updates supported CHR consumers across the local
+game tree, not just families visible in the sorter. A unique same-name or
+exclusive consuming CDF can supply an owner when no explicit choice is saved.
+Ambiguous ownership blocks Apply instead of selecting a consumer arbitrarily.
+No CHR is moved, renamed, or rewritten by Make owner or Save changes.
+
+## Armour Asset Manager
+
+Neither Manage mode nor selecting Armour Asset Manager mode starts Blender.
+Opening an Armour Asset Manager window starts the shared preview service on demand. Thumbnail and piece generation start their own
+background Blender workers and do not require opening this mode first.
+
+Families remain visible when the selected race has no pieces. Red slot outlines
+identify slots where the selected race is missing a piece or other non-Daru
+races are missing it. Hover lists available or missing races for that gender
+and slot, alongside the normal asset details.
+Daru remains separate. Icons resize with the window, up to the persisted Max icons setting (32 to 128 px).
+Male and female always share one row; narrow windows scroll horizontally at the
+minimum icon size.
+
+Bottom-left dots report current referenced-file ownership by family entry, slot,
+gender and race where encoded in the filename. Omitted prefixes are unrestricted: a
+race-only diffuse can belong to both genders, and a prefix-free diffuse can belong
+to all matching family/slot entries that reference it. Explicit prefixes must match. Green means CHR and diffuse,
+blue diffuse only, red CHR only. Race-less gender-prefixed files can belong to
+the matching entry in multiple races. A matching outfit diffuse counts even if
+other material textures are external consumers. Folders do not establish ownership.
+Saved Make owner choices remain planned migration overrides in the tooltip,
+not current ownership dots. Comment dots remain in the top-right corner.

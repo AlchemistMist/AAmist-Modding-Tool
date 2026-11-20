@@ -63,7 +63,8 @@ def main():
                     if cell.get('selectionErrors'): raise ValueError('; '.join(cell['selectionErrors']))
                     inputs = [safe(root / p['cdf']) for p in cell['parts']]
                     if not inputs: raise ValueError('No parts selected')
-                    if any(not p.is_file() for p in inputs): raise FileNotFoundError('Missing game asset: ' + ', '.join(str(p.relative_to(root)) for p in inputs if not p.is_file()))
+                    available = [p for p in inputs if p.is_file()]
+                    if not available: raise FileNotFoundError('Missing game asset: ' + ', '.join(str(p.relative_to(root)) for p in inputs))
                     if old.get('identity') == identity and old.get('renderer') == renderer_stamp and old.get('image'):
                         if all(file_hash(safe(p)) == h for p, h in old.get('dependencies', {}).items()) and old.get('dependencies') and digest(output / old['image']) == old.get('imageHash'):
                             counts['reused'] += 1
@@ -71,12 +72,22 @@ def main():
                             continue
                     bpy.ops.wm.read_factory_settings(use_empty=True)
                     dependencies = set(inputs)
-                    warnings = []
-                    for path in inputs:
-                        prepared = addon.prepare_asset(str(path), str(root), preview_only=True)
-                        dependencies.add(safe(prepared['path']))
-                        if prepared.get('material_override'): dependencies.add(safe(prepared['material_override']))
-                        addon.build_asset(prepared)
+                    warnings = ['Skipped missing game asset: ' + str(p.relative_to(root)) for p in inputs if not p.is_file()]
+                    for path in available:
+                        before = set(bpy.data.collections)
+                        try:
+                            prepared = addon.prepare_asset(str(path), str(root), preview_only=True)
+                            dependencies.add(safe(prepared['path']))
+                            if prepared.get('material_override'): dependencies.add(safe(prepared['material_override']))
+                            addon.build_asset(prepared)
+                        except FileNotFoundError as exc:
+                            for collection in list(bpy.data.collections):
+                                if collection not in before:
+                                    for obj in list(collection.all_objects): bpy.data.objects.remove(obj, do_unlink=True)
+                                    bpy.data.collections.remove(collection)
+                            # Watch the missing dependency so a restored file invalidates this preview.
+                            if exc.filename: dependencies.add(safe(exc.filename))
+                            warnings.append(f'Skipped {path.name}: missing file {exc.filename or exc}')
                     meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH' and not o.hide_render]
                     if not meshes: raise ValueError('Importer produced no visible mesh')
                     for obj in meshes:

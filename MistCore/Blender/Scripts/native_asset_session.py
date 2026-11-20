@@ -12,6 +12,7 @@ SESSION.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(Path(bpy.utils.user_resource('SCRIPTS'))/'addons'))
 import io_scene_archeage as addon
 loaded={}; generation=0; framed=False; last_command=time.monotonic();input_events=0;last_metrics=None;frame_stream=None;next_command_scan=0;frame_clock=None;next_frame_retry=0;last_frame_error=None
+orbit_initialized=False
 
 def write(path,value):
     temp=path.with_suffix('.tmp');temp.write_text(json.dumps(value),encoding='utf-8');temp.replace(path)
@@ -70,7 +71,7 @@ def view_state():
     return dict(ok=True,warnings=[],image='',pid=os.getpid(),viewRotation=list(rv.view_rotation),viewLocation=list(rv.view_location),viewDistance=rv.view_distance,inputEvents=input_events,region=dict(x=view[2].x,y=view[2].y,width=view[2].width,height=view[2].height))
 
 def process(command):
-    global generation,framed
+    global generation,framed,orbit_initialized
     root=Path(command['gameRoot']).resolve(); requested={}
     for part in command['parts']:
         path=(root/part['cdf']).resolve()
@@ -80,12 +81,17 @@ def process(command):
     if not requested:
         for _,collection in list(loaded.values()):remove(collection)
         loaded.clear();framed=False;generation+=1
-        return view_state()
+        result=view_state();result.update(hasGeometry=False,generation=generation,loaded=0,imported=0)
+        return result
     # Prepare all imports before replacing the current scene. Unchanged pieces stay loaded.
     current_signatures={key:signature(value[0]) for key,value in loaded.items()}
-    prepared={}
+    prepared={};warnings=[];missing=set()
     for key,path in requested.items():
-        if key not in loaded or loaded[key][0]!=current_signatures[key]:prepared[key]=addon.prepare_asset(str(path),str(root),preview_only=True)
+        if key not in loaded or loaded[key][0]!=current_signatures[key]:
+            try:prepared[key]=addon.prepare_asset(str(path),str(root),preview_only=True)
+            except FileNotFoundError as exc:
+                missing.add(key)
+                warnings.append(f'Skipped {path.name}: missing file {exc.filename or exc}')
     # Refresh an already loaded image if its backing texture changed on disk.
     if prepared:
         changed_paths={path for key,old in loaded.items() for path,stamp in old[0].items() if current_signatures[key].get(path)!=stamp}
@@ -98,7 +104,16 @@ def process(command):
         for key,data in prepared.items():
             for linked in [data['path'],data.get('material_override')]:
                 if linked and not Path(linked).resolve().is_relative_to(root):raise ValueError('Linked model/material is outside the game root')
-            collection=addon.build_asset(data);dependencies={data['requested'],data['path']}
+            part_before=set(bpy.data.collections)
+            try:collection=addon.build_asset(data)
+            except FileNotFoundError as exc:
+                # Remove only this piece's partial import, not successful outfit pieces.
+                for partial in list(bpy.data.collections):
+                    if partial not in part_before:remove(partial)
+                missing.add(key)
+                warnings.append(f'Skipped {Path(key).name}: missing file {exc.filename or exc}')
+                continue
+            dependencies={data['requested'],data['path']}
             if data.get('material_override'):dependencies.add(data['material_override'])
             for obj in collection.all_objects:
                 info=json.loads(obj.get('mist_textures','{}'))
@@ -111,21 +126,27 @@ def process(command):
             if collection not in before:remove(collection)
         raise
     for key,(_,collection) in list(loaded.items()):
-        if key not in requested or key in built:remove(collection);del loaded[key]
+        if key not in requested or key in built or key in missing:remove(collection);del loaded[key]
     loaded.update(built)
     # Bound importer leftovers between swaps without discarding the loaded scene.
     for group in (bpy.data.meshes,bpy.data.armatures,bpy.data.materials,bpy.data.images,bpy.data.texts):
         for block in list(group):
             if block.users==0:group.remove(block)
-    warnings=[]
     for _,collection in loaded.values():
         for obj in collection.all_objects:
             obj.hide_select=True
             if obj.get('mist_textures'):warnings.extend(json.loads(obj['mist_textures']).get('warnings',[]))
     bpy.context.view_layer.update();meshes=[o for o in bpy.context.scene.objects if o.type=='MESH' and not o.hide_render]
-    if not meshes:raise ValueError('No visible geometry was imported')
+    if not meshes:
+        if not warnings:raise ValueError('No visible geometry was imported')
+        framed=False;generation+=1
+        result=view_state()
+        result.update(warnings=sorted(set(warnings)),hasGeometry=False,generation=generation,loaded=len(loaded),imported=len(built))
+        return result
     points=[o.matrix_world@Vector(c) for o in meshes for c in o.bound_box]
     lo=Vector(tuple(min(p[i] for p in points) for i in range(3)));hi=Vector(tuple(max(p[i] for p in points) for i in range(3)));center=(lo+hi)/2
+    stable_orbit=command.get('stableOrbit',False)
+    if frame_stream:frame_stream.orbit_bounds=(center,(hi-lo).length/2) if stable_orbit else None
     scene=bpy.context.scene;scene.render.engine='BLENDER_WORKBENCH';scene.display.shading.light='STUDIO';scene.display.shading.color_type='TEXTURE';scene.display.shading.show_shadows=False
     scene.render.resolution_x=800;scene.render.resolution_y=1200;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGBA';scene.render.film_transparent=True
     view=viewport()
@@ -137,7 +158,10 @@ def process(command):
         # Recenter the orbit on every composition update, without resetting angle or zoom.
         space.region_3d.view_location=center
         if not framed or command.get('fit'):
-            space.region_3d.view_location=center;space.region_3d.view_distance=max(hi.z-lo.z,(hi.x-lo.x)*1.5,.2)*.9;space.region_3d.view_perspective='ORTHO';space.region_3d.view_rotation=(Vector((0,5,.05))).to_track_quat('Z','Y')
+            space.region_3d.view_distance=max(hi.z-lo.z,(hi.x-lo.x)*1.5,.2)*.9;space.region_3d.view_perspective='ORTHO'
+            if not stable_orbit or not orbit_initialized:
+                space.region_3d.view_rotation=(Vector((0,5,.05))).to_track_quat('Z','Y')
+        orbit_initialized=True
     if not scene.camera:
         camera=bpy.data.cameras.new('Mist preview camera');camera.type='ORTHO';obj=bpy.data.objects.new('Mist preview camera',camera);scene.collection.objects.link(obj);scene.camera=obj
     if not framed or command.get('fit'):
@@ -145,7 +169,7 @@ def process(command):
     if view:view[1].tag_redraw()
     framed=True;generation+=1
     image=snapshot(command) if command.get('snapshot',True) else ''
-    return dict(ok=True,image=image,warnings=sorted(set(warnings)),generation=generation,loaded=len(loaded),imported=len(built),pid=os.getpid(),viewRotation=list(view[1].spaces.active.region_3d.view_rotation) if view else [],viewLocation=list(view[1].spaces.active.region_3d.view_location) if view else [],viewDistance=view[1].spaces.active.region_3d.view_distance if view else 0)
+    return dict(ok=True,image=image,warnings=sorted(set(warnings)),hasGeometry=True,generation=generation,loaded=len(loaded),imported=len(built),pid=os.getpid(),viewRotation=list(view[1].spaces.active.region_3d.view_rotation) if view else [],viewLocation=list(view[1].spaces.active.region_3d.view_location) if view else [],viewDistance=view[1].spaces.active.region_3d.view_distance if view else 0)
 
 
 def read_uvs(command):

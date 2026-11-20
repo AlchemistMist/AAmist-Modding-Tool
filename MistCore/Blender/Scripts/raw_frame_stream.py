@@ -8,6 +8,7 @@ class RawFrameStream:
     def __init__(self,name,session,viewport):
         self.memory=mmap.mmap(-1,self.SIZE,tagname=name)
         self.session=session;self.viewport=viewport;self.offscreen=None;self.size=None;self.sequence=0
+        self.orbit_bounds=None
         self.previous=(0,0,0,0,0);self.dirty=True;self.last_generation=-1;self.last_size=None;self.last_motion=-1000
     def control(self):
         m=self.memory;seq=struct.unpack_from('<q',m,128)[0]
@@ -45,7 +46,12 @@ class RawFrameStream:
         if camera is None:return
         # Use the actual viewport pivot/angle, independent of the hidden OS window geometry.
         camera.matrix_world=rv.view_rotation.to_matrix().to_4x4()
-        camera.location=rv.view_location+rv.view_rotation@Vector((0,0,rv.view_distance))
+        axis=rv.view_rotation@Vector((0,0,1));distance=rv.view_distance
+        if self.orbit_bounds:
+            # Orthographic zoom controls scale, not proximity. Keep the near plane in front of the model.
+            center,radius=self.orbit_bounds
+            distance=max(distance,(center-rv.view_location).dot(axis)+radius+camera.data.clip_start+.01)
+        camera.location=rv.view_location+axis*distance
         camera.data.type='ORTHO';camera.data.ortho_scale=rv.view_distance*2
         bpy.context.view_layer.update()
         window,area,region=view;space=area.spaces.active

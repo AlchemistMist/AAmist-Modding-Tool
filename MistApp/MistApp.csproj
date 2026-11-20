@@ -30,6 +30,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
     <PackageReference Include="Dirkster.AvalonDock" Version="5.0.0" />
     <PackageReference Include="Dirkster.AvalonDock.Themes.VS2013" Version="5.0.0" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4191.47" />
@@ -47,6 +48,10 @@
     <Resource Include="Assets\mist-logo-ocean.png" />
     <Resource Include="Assets\mist-logo-ocean.ico" />
     <Content Include="WebContent\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\scripts\equipment_apply*.py;..\scripts\equipment_binary_materials.py;..\scripts\equipment_asset_migration.py;..\scripts\setup_cdf_materials.py">
+      <Link>EquipmentMigration\%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

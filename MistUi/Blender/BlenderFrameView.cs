@@ -30,7 +30,12 @@ public sealed class BlenderFrameView : UserControl,IDisposable
         PreviewMouseWheel+=(_,e)=>{channel?.Move(0,0,0,0,-e.Delta*.001);e.Handled=true;};
         PreviewKeyDown+=(_,e)=>{var dx=e.Key==Key.Right?.035:e.Key==Key.Left?-.035:0;var dy=e.Key==Key.Down?.035:e.Key==Key.Up?-.035:0;var z=e.Key is Key.Add or Key.OemPlus?-.12:e.Key is Key.Subtract or Key.OemMinus?.12:0;if(dx==0&&dy==0&&z==0)return;var p=Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);channel?.Move(p?0:dx,p?0:dy,p?dx:0,p?dy:0,z);e.Handled=true;};
     }
-    public void Attach(BlenderFrameChannel frames){if(channel==frames)return;channel=frames;sequence=0;Configure();}
+    public void Attach(BlenderFrameChannel? frames)
+    {
+        if(channel==frames)return;
+        channel?.Configure(64,64,false);
+        channel=frames;sequence=0;bitmap=null;image.Source=null;PresentedGeneration=0;Configure();
+    }
     public void PrepareFrame(){preparing=true;Configure(true);}
     public void FinishFrame(){preparing=false;Configure();}
     private void Configure(bool? enabled=null)

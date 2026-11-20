@@ -26,6 +26,8 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
     private bool _customDetailContent;
     private EntityDetail? _detail;
     private bool _busy, _loadingMore, _hasMore, _editing, _setting, _conflicted, _searched;
+    private bool _loadingSelection;
+    private long? _pendingSelection;
     private long _total;
     private string _query = "", _selectedRecord = "";
     private int _version;
@@ -90,7 +92,10 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
     private void Update()
     {
         if (_browseOnly) _editing = false;
-        SearchButton.IsEnabled = SearchText.IsEnabled = Results.IsEnabled = !_busy;
+        SearchButton.IsEnabled = SearchText.IsEnabled = !_busy;
+        // Keep keyboard focus/current-cell navigation intact while a selected row loads.
+        // Disabling the grid from SelectionChanged interrupts DataGrid.OnKeyDown.
+        Results.IsEnabled = !_busy || _loadingSelection;
         Records.IsEnabled = !_busy;
         Count.Text = _searched ? $"{_results.Count:N0} of {_total:N0} results" + (_loadingMore ? " - loading..." : "") : "No search yet";
         EditToggle.IsEnabled = !_busy && !_conflicted && _detail is not null;
@@ -189,12 +194,37 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
     }
     private async void Results_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_setting || _busy || Results.SelectedItem is not SearchResult row) return;
+        if (_setting || (_busy && !_loadingSelection) || Results.SelectedItem is not SearchResult row) return;
         if (!CanLeave())
         {
             _setting = true; Results.SelectedItem = _results.FirstOrDefault(r => r.Id == _detail?.Id); _setting = false; return;
         }
-        await LoadAsync(row.Id);
+        _pendingSelection = row.Id;
+        if (_loadingSelection) return;
+        _loadingSelection = _busy = true; Update();
+        try
+        {
+            while (_pendingSelection is { } id)
+            {
+                _pendingSelection = null;
+                Status.Text = "Loading related definitions...";
+                try
+                {
+                    var detail = await LoadForViewAsync(id);
+                    // Arrow keys may have moved again while the database was reading.
+                    // Only display the latest selection; do not refocus an older row.
+                    if (_pendingSelection is not null) continue;
+                    Show(detail);
+                    Status.Text = _customDetailContent ? "Quest information. Reload to refresh." : _browseOnly ? "Select a related definition to inspect its fields." : "View mode. Choose Edit to change values.";
+                }
+                catch (Exception ex)
+                {
+                    if (_pendingSelection is not null) continue;
+                    Show(null); Status.Text = ex.Message;
+                }
+            }
+        }
+        finally { _loadingSelection = _busy = false; Update(); }
     }
     private async Task LoadAsync(long id)
     {

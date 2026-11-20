@@ -8,6 +8,7 @@ public sealed class EquipmentDatabase
 {
     private readonly string path;
     private string baseline = "";
+    private string? ownersBaseline;
     public EquipmentDatabase(string path)
     {
         this.path = path;
@@ -15,6 +16,7 @@ public sealed class EquipmentDatabase
         using(var history=db.CreateCommand())
         {
             history.CommandText="CREATE TABLE IF NOT EXISTS equipment_changes (sequence INTEGER PRIMARY KEY AUTOINCREMENT,batch_id TEXT NOT NULL,entity_id TEXT NOT NULL,entity_kind TEXT NOT NULL,operation TEXT NOT NULL,before_json TEXT NOT NULL,after_json TEXT NOT NULL,created_utc TEXT NOT NULL)";history.ExecuteNonQuery();
+            history.CommandText="CREATE TABLE IF NOT EXISTS equipment_chr_owners(chr_path TEXT PRIMARY KEY,owner_json TEXT NOT NULL)";history.ExecuteNonQuery();
             history.CommandText="CREATE TABLE IF NOT EXISTS equipment_annotations(subject_key TEXT PRIMARY KEY,note TEXT NOT NULL,action TEXT NOT NULL)";history.ExecuteNonQuery();
         }
         foreach (var table in new[] { "equipment_baseline", "equipment_edited" })
@@ -40,6 +42,18 @@ public sealed class EquipmentDatabase
     public Dictionary<string,EquipmentComment> LoadComments()
     {
         using var db=Open();using var cmd=db.CreateCommand();cmd.CommandText="SELECT subject_key,note,action FROM equipment_annotations";using var r=cmd.ExecuteReader();var result=new Dictionary<string,EquipmentComment>();while(r.Read())result[r.GetString(0)]=new(r.GetString(1),r.GetString(2));return result;
+    }
+    private static string OwnersSnapshot(IReadOnlyDictionary<string,ChrOwnership> owners)=>JsonSerializer.Serialize(owners.OrderBy(p=>p.Key,StringComparer.Ordinal).ToDictionary(p=>p.Key,p=>p.Value));
+    public Dictionary<string,ChrOwnership> LoadChrOwners()
+    {
+        using var db=Open();var owners=ReadChrOwners(db);ownersBaseline=OwnersSnapshot(owners);return owners;
+    }
+    private static Dictionary<string,ChrOwnership> ReadChrOwners(SqliteConnection db,SqliteTransaction? transaction=null)
+    {
+        using var cmd=db.CreateCommand();cmd.Transaction=transaction;cmd.CommandText="SELECT chr_path,owner_json FROM equipment_chr_owners";
+        using var reader=cmd.ExecuteReader();var owners=new Dictionary<string,ChrOwnership>(StringComparer.OrdinalIgnoreCase);
+        while(reader.Read())owners[reader.GetString(0)]=JsonSerializer.Deserialize<ChrOwnership>(reader.GetString(1))!;
+        return owners;
     }
     private SqliteConnection Open()
     {
@@ -82,11 +96,13 @@ public sealed class EquipmentDatabase
     {
         using var db=Open();var rows=Read(db,"equipment_edited");baseline=JsonSerializer.Serialize(rows);return rows;
     }
-    public void SaveEdited(List<EquipmentRow> rows,bool trustedSourceParts=false,bool recordHistory=false,IReadOnlyDictionary<string,EquipmentComment>? comments=null)
+    public void SaveEdited(List<EquipmentRow> rows,bool trustedSourceParts=false,bool recordHistory=false,IReadOnlyDictionary<string,EquipmentComment>? comments=null,IReadOnlyDictionary<string,ChrOwnership>? owners=null)
     {
         using var db=Open();using var tx=db.BeginTransaction();
         if(JsonSerializer.Serialize(Read(db,"equipment_edited",tx))!=baseline)
             throw new InvalidOperationException("Equipment edits changed in another window. Reopen the module before saving.");
+        if(owners!=null&&ownersBaseline!=null&&OwnersSnapshot(ReadChrOwners(db,tx))!=ownersBaseline)
+            throw new InvalidOperationException("CHR ownership changed in another manager. Reopen the module before saving.");
         var known=Read(db,"equipment_edited",tx).ToDictionary(r=>r.RowId);
         foreach(var row in rows)
         {
@@ -113,6 +129,11 @@ public sealed class EquipmentDatabase
         using var clear=db.CreateCommand();clear.Transaction=tx;clear.CommandText="DELETE FROM equipment_edited";clear.ExecuteNonQuery();
         foreach(var row in rows)Insert(db,tx,"equipment_edited",row);
         if(comments!=null){using var notes=db.CreateCommand();notes.Transaction=tx;notes.CommandText="DELETE FROM equipment_annotations";notes.ExecuteNonQuery();foreach(var pair in comments){notes.Parameters.Clear();notes.CommandText="INSERT INTO equipment_annotations VALUES($key,$note,$action)";notes.Parameters.AddWithValue("$key",pair.Key);notes.Parameters.AddWithValue("$note",pair.Value.Note);notes.Parameters.AddWithValue("$action",pair.Value.Action);notes.ExecuteNonQuery();}}
-        tx.Commit();baseline=JsonSerializer.Serialize(rows.OrderBy(r=>r.RowId,StringComparer.Ordinal).ToList());
+        if(owners!=null)
+        {
+            using var owner=db.CreateCommand();owner.Transaction=tx;owner.CommandText="DELETE FROM equipment_chr_owners";owner.ExecuteNonQuery();
+            foreach(var pair in owners){owner.Parameters.Clear();owner.CommandText="INSERT INTO equipment_chr_owners VALUES($chr,$owner)";owner.Parameters.AddWithValue("$chr",pair.Key);owner.Parameters.AddWithValue("$owner",JsonSerializer.Serialize(pair.Value));owner.ExecuteNonQuery();}
+        }
+        tx.Commit();if(owners!=null)ownersBaseline=OwnersSnapshot(owners);baseline=JsonSerializer.Serialize(rows.OrderBy(r=>r.RowId,StringComparer.Ordinal).ToList());
     }
 }

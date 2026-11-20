@@ -16,6 +16,7 @@ public sealed class SetPreviewWindow : Window
     private bool viewportVisible;
     private readonly string id=Guid.NewGuid().ToString("N");
     private readonly EquipmentStore store;
+    private readonly AssetHoverDetailsCache modelReferences=new();
     private readonly EquipmentHost host;
     private readonly Router router;
     private readonly BlenderSessionPool blenderSessions;
@@ -30,13 +31,15 @@ public sealed class SetPreviewWindow : Window
     private bool closed;
     public bool IsRendering=>rendering;
     public event Action? NewPreviewRequested;
+    public event Action? ApplyAssetsRequested;
+    public event Action<SharedFamilyFilter>? RelatedPreviewRequested;
     public void RefreshOrganization()=>Post(new{kind="organizationUpdated"});
     public void RefreshPieceCache()=>Post(new{kind="pieceCacheUpdated"});
-    public SetPreviewWindow(EquipmentStore store,EquipmentHost host,Router router,int number,BlenderSessionPool? sessions=null,string? executable=null)
+    public SetPreviewWindow(EquipmentStore store,EquipmentHost host,Router router,int number,BlenderSessionPool? sessions=null,string? executable=null,SharedFamilyFilter? sharedFilter=null)
     {
         this.store=store;this.host=host;this.router=router;
         ownsBlenderSessions=sessions==null;blenderSessions=sessions??new BlenderSessionPool();blenderLease=blenderSessions.Acquire();blenderExecutable=executable;
-        Title=$"Equipment Manager - Set preview {number}";Width=1350;Height=900;Topmost=false;
+        Title=$"Armour Asset Manager - {number}"+(sharedFilter==null?"":sharedFilter.IncludeDiffuse?" - Shared CHR + diffuse":" - Shared CHR");Width=1350;Height=900;Topmost=false;
         var root=new Grid();root.Children.Add(web);viewportLayer.Children.Add(viewport);root.Children.Add(viewportLayer);Content=root;
         Loaded+=async(_,_)=>
         {
@@ -53,13 +56,36 @@ public sealed class SetPreviewWindow : Window
                     {
                         using var doc=JsonDocument.Parse(e.WebMessageAsJson);var message=doc.RootElement;
                         var kind=message.GetProperty("kind").GetString();
+                        if(kind is "openSharedFamilies" or "findSharedFamilies")
+                        {
+                            var filter=new SharedFamilyFilter(message.GetProperty("cdf").GetString()!,message.GetProperty("context").GetString()!,message.GetProperty("family").GetString()!,message.GetProperty("includeDiffuse").GetBoolean());
+                            if(kind=="openSharedFamilies"){RelatedPreviewRequested?.Invoke(filter);return;}
+                            try
+                            {
+                                var matches=await Task.Run(()=>
+                                {
+                                    using var snapshot=store.CatalogueSnapshot();
+                                    return store.SharedAssets.Find(store.GameRoot,snapshot.RootElement,filter);
+                                });
+                                Post(new{kind="sharedFamilies",matches,revision=message.GetProperty("revision").GetString()});
+                            }
+                            catch(Exception ex){Post(new{kind="sharedFamiliesError",message=ex.Message});}
+                            return;
+                        }
+                        if(kind=="getAssetHoverDetails")
+                        {
+                            var cdf=message.GetProperty("cdf").GetString()!;
+                            var reference=await Task.Run(()=>modelReferences.Read(store.GameRoot,cdf));
+                            Post(new{kind="assetHoverDetails",cdf,reference,ownership=store.CurrentOwnership(cdf,reference),owner=store.PlannedChrOwner(reference.ChrKey),revision=message.TryGetProperty("revision",out var hoverRevision)?hoverRevision.GetString():null});return;
+                        }
                         if(kind=="newSetPreview"){NewPreviewRequested?.Invoke();return;}
+                        if(kind=="applyGameAssets"){ApplyAssetsRequested?.Invoke();return;}
                         if(kind=="getChanges")
                         {organizing=true;
                             Post(new{kind="changes",changes=store.Changes(message.TryGetProperty("before",out var before)?before.GetInt64():long.MaxValue)});return;
                         }
                         if(kind=="getSessionHistory"){Post(new{kind="sessionHistory",entries=await Task.Run(store.SessionHistory)});return;}
-                        if(kind is "organize" or "saveSession" or "resetSession" or "undoSession" or "redoSession" or "comment")
+                        if(kind is "organize" or "saveSession" or "resetSession" or "undoSession" or "redoSession" or "comment" or "makeChrOwner")
                         {organizing=true;
                             string? Value(string name)=>message.TryGetProperty(name,out var value)&&value.ValueKind!=JsonValueKind.Null?value.GetString():null;
                             var expected=Value("revision");
@@ -67,7 +93,7 @@ public sealed class SetPreviewWindow : Window
                                 if(kind=="organize"){
                                     if(message.TryGetProperty("dragRevision",out var dragRevision)){if(Value("dragWorkspace")!=host.Url.TrimEnd('/'))throw new ArgumentException("Use sorter windows from the same Equipment Manager.");store.AssertRevision(dragRevision.GetString());}
                                     store.Organize(Value("operation")??"",Value("rowId")??"",Value("assetId"),Value("targetRowId"),Value("name"),message.TryGetProperty("swap",out var swap)&&swap.GetBoolean(),Value("gender"),Value("placement"));
-                                }else if(kind=="saveSession")store.SaveChanges();else if(kind=="resetSession")store.ResetSession();else if(kind=="undoSession")store.UndoSession();else if(kind=="redoSession")store.RedoSession();else store.SetComment(Value("subjectKind")??"",Value("subjectId")??"",Value("note")??"",Value("action")??"");
+                                }else if(kind=="makeChrOwner")store.MakeChrOwner(Value("assetId")??"",Value("cdf")??"");else if(kind=="saveSession")store.SaveChanges();else if(kind=="resetSession")store.ResetSession();else if(kind=="undoSession")store.UndoSession();else if(kind=="redoSession")store.RedoSession();else store.SetComment(Value("subjectKind")??"",Value("subjectId")??"",Value("note")??"",Value("action")??"");
                             });
                             Post(new{kind="sessionCommandAccepted",command=kind,requestId=Value("requestId")});if(!outcome.Changed)Post(new{kind="organizationUpdated"});return;
                         }
@@ -78,7 +104,7 @@ public sealed class SetPreviewWindow : Window
                             Canvas.SetLeft(viewport,Bound("x",ActualWidth));Canvas.SetTop(viewport,Bound("y",ActualHeight));
                             viewport.Width=Bound("width",ActualWidth);viewport.Height=Bound("height",ActualHeight);
                             viewportVisible=message.GetProperty("visible").GetBoolean();
-                            viewport.Visibility=viewportVisible&&viewport.IsAttached?Visibility.Visible:Visibility.Hidden;
+                            viewport.Visibility=viewportVisible&&native.HasVisibleGeometry&&viewport.IsAttached?Visibility.Visible:Visibility.Hidden;
                             UpdateBrowserClip();
                             return;
                         }
@@ -93,7 +119,8 @@ public sealed class SetPreviewWindow : Window
                     }
                     catch(Exception ex){Post(new{kind=organizing?"organizationError":"previewError",message=ex.Message});}
                 };
-                web.Source=new Uri(host.Url+"set-preview.html");
+                var query=sharedFilter==null?"":"?relatedCdf="+Uri.EscapeDataString(sharedFilter.Cdf)+"&relatedContext="+Uri.EscapeDataString(sharedFilter.Context)+"&relatedFamily="+Uri.EscapeDataString(sharedFilter.Family)+"&relatedDiffuse="+sharedFilter.IncludeDiffuse.ToString().ToLowerInvariant();
+                web.Source=new Uri(host.Url+"set-preview.html"+query);
             }catch(Exception ex){if(!closed)MessageBox.Show(ex.Message,"Set preview");}
         };
         Closed+=(_,_)=>{closed=true;renderCancellation?.Cancel();if(rendering)native.Stop();viewport.Dispose();blenderLease.Dispose();if(ownsBlenderSessions)blenderSessions.Dispose();web.Dispose();};
@@ -128,11 +155,12 @@ public sealed class SetPreviewWindow : Window
             cancellation.Token.ThrowIfCancellationRequested();
             string[] warnings=[];viewport.PrepareFrame();
             await native.UpdateAsync(blender,store.GameRoot,parts.Select(p=>new BlenderAsset(p.Cdf,p.Part)).ToArray(),fit||firstUpdate,value=>warnings=value,snapshot:false);
-            if(parts.Count>0)firstUpdate=false;
+            if(native.HasVisibleGeometry)firstUpdate=false;
             if(closed)return;
-            if(parts.Count>0)await native.Frames.WaitForGenerationAsync(native.LastSceneGeneration,TimeSpan.FromSeconds(15),cancellation.Token,()=>native.IsOpen);
-            viewport.Visibility=viewportVisible?Visibility.Visible:Visibility.Hidden;UpdateBrowserClip();
-            Post(new{kind="previewReady",requestId,native=true,warnings});succeeded=true;
+            // Empty/missing outfits deliberately publish no frame. Do not time out and kill a healthy worker.
+            if(native.HasVisibleGeometry)await native.Frames.WaitForGenerationAsync(native.LastSceneGeneration,TimeSpan.FromSeconds(15),cancellation.Token,()=>native.IsOpen);
+            viewport.Visibility=viewportVisible&&native.HasVisibleGeometry?Visibility.Visible:Visibility.Hidden;UpdateBrowserClip();
+            Post(new{kind="previewReady",requestId,native=true,hasGeometry=native.HasVisibleGeometry,warnings});succeeded=true;
         }
         catch(TimeoutException ex){native.Stop();Post(new{kind="previewError",requestId,message=ex.Message});}
         catch(OperationCanceledException){Post(new{kind="previewError",requestId,message="Preview update cancelled."});}
