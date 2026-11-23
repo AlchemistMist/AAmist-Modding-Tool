@@ -178,6 +178,7 @@ public sealed class PromptContextTests
             var prompt = Assert.IsType<MenuItem>(menu.Items[2]);
             Assert.Equal(PromptFields.MenuLabel, prompt.Header);
             Assert.True(prompt.IsEnabled);
+            Assert.Same(Application.Current.TryFindResource(typeof(MenuItem)), prompt.Style);
             Assert.Same(stockAction, menu.Items[0]);
             menu.RaiseEvent(new RoutedEventArgs(ContextMenu.ClosedEvent));
         }, 15);

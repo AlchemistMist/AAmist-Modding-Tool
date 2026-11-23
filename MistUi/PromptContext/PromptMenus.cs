@@ -90,10 +90,23 @@ public static class PromptMenus
     private static void Add(ContextMenu menu, DependencyObject source)
     {
         if (menu.ItemsSource is not null) return;
+        // WPF's generated text-editor menu is an internal subclass. Its stock
+        // style bypasses our implicit ContextMenu style and draws a white popup.
+        if (menu.GetType() != typeof(ContextMenu) && menu.GetType().Assembly == typeof(ContextMenu).Assembly)
+        {
+            if (Application.Current?.TryFindResource(typeof(ContextMenu)) is Style menuStyle)
+                menu.Style = menuStyle;
+            if (Application.Current?.TryFindResource(typeof(MenuItem)) is Style commandStyle)
+                foreach (var command in menu.Items.OfType<MenuItem>()) command.Style = commandStyle;
+        }
         (menu.GetValue(AdditionProperty) as Action)?.Invoke();
         // A virtualized row can change between showing the menu and selecting Copy.
         var text = PromptContext.Describe(source);
-        var item = new MenuItem { Header = PromptFields.MenuLabel };
+        var item = new MenuItem { Header = PromptFields.MenuLabel, IsEnabled = true };
+        // The text editor menu's local resources must not make this command look
+        // disabled when the textbox has no selection. Copy needs only UI identity.
+        if (Application.Current?.TryFindResource(typeof(MenuItem)) is Style itemStyle)
+            item.Style = itemStyle;
         var separator = menu.Items.Count > 0 ? new Separator() : null;
         if (separator is not null) menu.Items.Add(separator);
         menu.Items.Add(item);
