@@ -58,6 +58,7 @@ public partial class ItemsView : UserControl, IItemContextContent
         IReadOnlyList<string>? listColumns = null, bool detailsVisible = true, bool assetLookup = false, bool selectionOnly = false)
     {
         InitializeComponent();
+        InstallPromptContext();
         _assetLookup = assetLookup; _selectionOnly = selectionOnly;
         if (selectionOnly) DetailsToggle.Visibility = Visibility.Collapsed;
         if (assetLookup)
@@ -160,7 +161,7 @@ public partial class ItemsView : UserControl, IItemContextContent
 
     private async void Search_Click(object sender, RoutedEventArgs e)
     {
-        if (!CanLeaveItem()) return;
+        if (_busy || !_filtersReady || !CanLeaveItem()) return;
         _query = SearchText.Text;
         SetBusy(true);
         try
@@ -420,7 +421,9 @@ public partial class ItemsView : UserControl, IItemContextContent
     private void UpdateControls()
     {
         SearchButton.IsEnabled = !_busy && _filtersReady;
-        TypeFilter.IsEnabled = CategoryFilter.IsEnabled = SearchText.IsEnabled = Results.IsEnabled = PinnedResults.IsEnabled = !_busy;
+        // Keep text selection and its context menu available during a search.
+        // The in-flight request uses _query, not edits to the visible text box.
+        TypeFilter.IsEnabled = CategoryFilter.IsEnabled = Results.IsEnabled = PinnedResults.IsEnabled = !_busy;
         SearchCount.Text = !_hasSearched ? "No search yet" : $"{_results.Count:N0} of {_total:N0} items" + (_loadingMore ? " - loading..." : "");
         UpdateItemCommand();
         ModeToggle.IsEnabled = !_busy && _detail is not null;

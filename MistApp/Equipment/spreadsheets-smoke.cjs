@@ -3,10 +3,12 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const assert = require('node:assert/strict');
+const { installPromptBridge } = require('./prompt-menu-smoke.cjs');
 (async () => {
     const browser = await chromium.launch({ headless: true, channel: 'msedge' });
     try {
         const page = await browser.newPage();
+        await installPromptBridge(page);
         const errors = []; page.on('pageerror', e => errors.push(e.message));
         await page.route('https://mist-spreadsheets.local/**', route => {
             const relative = new URL(route.request().url()).pathname.slice(1);
@@ -33,6 +35,13 @@ const assert = require('node:assert/strict');
         });
         await page.goto('https://mist-spreadsheets.local/Spreadsheets/index.html');
         await page.waitForFunction(() => !document.getElementById('save').disabled);
+        const canvas = page.locator('canvas[id^="univer-sheet-main-canvas_"]');
+        await canvas.click({ button: 'right', position: { x: 88, y: 30 } });
+        await page.getByText('Copy for Prompt', { exact: true }).click();
+        const prompt = await page.evaluate(() => window.messages.find(m => m.kind === 'mist.copyForPrompt'));
+        assert.deepEqual(Object.fromEntries(prompt.fields), {
+            Control: 'Spreadsheet grid', Sheet: 'Armour', Selection: 'A1', A1: 'Moonstone'
+        });
         await page.locator('#name').fill('Changed title');
         await page.locator('#save').click();
         const saved = await page.evaluate(() => window.messages.find(m => m.kind === 'save'));
@@ -45,7 +54,7 @@ const assert = require('node:assert/strict');
         assert.equal(exported.snapshot.name, 'Changed title');
         assert.equal(exported.snapshot.styles.heading.bl, 1);
         const before = await page.evaluate(() => window.messages.filter(m => m.kind === 'save').length);
-        await page.locator('canvas').last().click({ position: { x: 100, y: 40 } });
+        await canvas.click({ position: { x: 100, y: 40 } });
         await page.keyboard.press('F2');
         await page.keyboard.type(' autosave cell', { delay: 60 });
         await page.waitForTimeout(1700);

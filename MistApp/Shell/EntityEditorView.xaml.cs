@@ -64,6 +64,7 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
         Func<IReadOnlyList<long>, IReadOnlyDictionary<long, ImageSource?>>? searchIcons = null, bool browseOnly = false)
     {
         InitializeComponent(); _service = service; _searchIcons = searchIcons; _browseOnly = browseOnly; _compactColumns = compactColumns;
+        InstallPromptContext();
         if (browseOnly)
         {
             EditToggle.Visibility = ApplyButton.Visibility = Visibility.Collapsed;
@@ -287,6 +288,7 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
             view.Filter = item => item is FieldEditor f && f.Name.Contains(FieldFilter.Text, StringComparison.OrdinalIgnoreCase);
             _fieldViews.Add(row.Key, view);
             var grid = (DataGrid)((DataTemplate)FindResource("RecordFieldsTemplate")).LoadContent();
+            InstallRecordPromptContext(grid, row);
             grid.ItemsSource = view;
             if (_compactColumns)
             {

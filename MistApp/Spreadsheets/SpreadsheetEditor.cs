@@ -29,6 +29,7 @@ public sealed class SpreadsheetEditor : Window
             {
                 await web.EnsureCoreWebView2Async();
                 const string origin = "https://mist-spreadsheets.local/";
+                await MistApp.PromptContext.WebPromptMenus.InstallAsync(web.CoreWebView2, this, origin);
                 web.CoreWebView2.SetVirtualHostNameToFolderMapping("mist-spreadsheets.local", Path.Combine(AppContext.BaseDirectory, "WebContent"), CoreWebView2HostResourceAccessKind.DenyCors);
                 web.CoreWebView2.NavigationStarting += (_, e) => { if (!e.Uri.StartsWith(origin, StringComparison.Ordinal)) e.Cancel = true; };
                 web.CoreWebView2.NewWindowRequested += (_, e) => e.Handled = true;
@@ -37,6 +38,7 @@ public sealed class SpreadsheetEditor : Window
                     try
                     {
                         using var doc = JsonDocument.Parse(e.WebMessageAsJson); var message = doc.RootElement; var kind = message.GetProperty("kind").GetString();
+                        if (kind == "mist.copyForPrompt" && MistApp.PromptContext.WebPromptMenus.TryCopy(kind, message, this, e.Source, origin)) return;
                         if (kind == "ready")
                         {
                             var theme = new Dictionary<string, string>();

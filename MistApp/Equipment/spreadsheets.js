@@ -4,6 +4,7 @@ import { UniverSheetsCorePreset } from '@univerjs/preset-sheets-core';
 import enUS from '@univerjs/preset-sheets-core/locales/en-US';
 import '@univerjs/preset-sheets-core/lib/index.css';
 import { createAutosave } from './spreadsheet-autosave.mjs';
+import { installSheetPromptContext } from './sheet-prompt-context.mjs';
 
 const status = document.getElementById('status');
 const name = document.getElementById('name');
@@ -25,6 +26,7 @@ window.chrome.webview.addEventListener('message', event => {
             for (const [key, value] of Object.entries(data.theme)) document.documentElement.style.setProperty('--' + key, value);
             ({ univerAPI: api } = createUniver({ locale: LocaleType.EN_US, locales: { [LocaleType.EN_US]: mergeLocales(enUS) }, darkMode: true, presets: [UniverSheetsCorePreset({ container: 'sheet' })] }));
             workbook = api.createWorkbook(data.snapshot || {});
+            installSheetPromptContext(api, workbook);
             name.value = data.snapshot?.name || 'Untitled workbook';
             // Ignore document-editor keystrokes and view-only commands. Cell values are
             // committed through sheet mutations; formatting and tab edits count too.

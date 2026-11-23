@@ -107,6 +107,7 @@ public sealed class EquipmentWindow : Window
             try
             {
                 await web.EnsureCoreWebView2Async();
+                await MistApp.PromptContext.WebPromptMenus.InstallAsync(web.CoreWebView2, this, host.Url);
                 web.CoreWebView2.NavigationStarting += (_, e) => { if (!e.Uri.StartsWith(host.Url, StringComparison.Ordinal)) e.Cancel = true; };
                 web.CoreWebView2.WebMessageReceived += async (_, e) =>
                 {
@@ -115,6 +116,7 @@ public sealed class EquipmentWindow : Window
                         using var doc = JsonDocument.Parse(e.WebMessageAsJson);
                         var message = doc.RootElement;
                         var kind = message.GetProperty("kind").GetString();
+                        if (MistApp.PromptContext.WebPromptMenus.TryCopy(kind, message, this, e.Source, host.Url)) return;
                         if (kind == "dirty") { dirty = true;editGeneration++; return; }
                         if (kind != "save") return;
                         var rows=message.GetProperty("rows").Deserialize<List<EquipmentRow>>()!;

@@ -126,7 +126,7 @@
                 </DataGrid>
             </DockPanel>
             <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Center" VerticalAlignment="Stretch" />
-            <DockPanel Grid.Column="2" Margin="8,0,0,0">
+            <DockPanel x:Name="RecipePanel" Grid.Column="2" Margin="8,0,0,0">
                 <StackPanel DockPanel.Dock="Top">
                     <Border Background="{DynamicResource Theme.PanelBackground}" Padding="8" Margin="0,0,0,10">
                         <WrapPanel>

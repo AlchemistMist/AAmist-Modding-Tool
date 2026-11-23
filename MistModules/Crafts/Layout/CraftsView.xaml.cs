@@ -68,6 +68,7 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
         Func<string?, BitmapSource?>? iconFactory = null, ITextClipboard? clipboard = null)
     {
         InitializeComponent();
+        InstallPromptContext();
         _service = service;
         _iconFactory = iconFactory;
         _clipboard = clipboard ?? new WindowsTextClipboard();

@@ -13,7 +13,8 @@ public sealed class BlenderFrameView : UserControl,IDisposable
     private readonly Image image=new(){Stretch=Stretch.Uniform};
     private BlenderFrameChannel? channel;
     private WriteableBitmap? bitmap;
-    private long sequence;private bool dragging,pan,disposed,preparing;private int epoch;private Point last;
+    private long sequence;private bool dragging,pan,disposed,preparing,rightDragMoved;private int epoch;private Point last,dragStart;
+    private MouseButton dragButton;
     public long FramesPresented{get;private set;}
     public double LastRenderMilliseconds{get;private set;}
     public long PresentedGeneration{get;private set;}
@@ -24,9 +25,28 @@ public sealed class BlenderFrameView : UserControl,IDisposable
         Loaded+=(_,_)=>CompositionTarget.Rendering+=Present;
         Unloaded+=(_,_)=>CompositionTarget.Rendering-=Present;
         SizeChanged+=(_,_)=>Configure();IsVisibleChanged+=(_,_)=>Configure();
-        PreviewMouseDown+=(_,e)=>{if(channel==null)return;Focus();pan=e.ChangedButton!=MouseButton.Left||Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);dragging=true;last=e.GetPosition(this);CaptureMouse();e.Handled=true;};
-        PreviewMouseMove+=(_,e)=>{if(!dragging)return;var point=e.GetPosition(this);var dx=(point.X-last.X)/Math.Max(1,ActualWidth);var dy=(point.Y-last.Y)/Math.Max(1,ActualHeight);last=point;channel?.Move(pan?0:dx,pan?0:dy,pan?dx:0,pan?dy:0,0);e.Handled=true;};
-        PreviewMouseUp+=(_,e)=>{dragging=false;ReleaseMouseCapture();e.Handled=true;};LostMouseCapture+=(_,_)=>dragging=false;
+        PreviewMouseDown+=(_,e)=>{if(channel==null||dragging)return;Focus();dragButton=e.ChangedButton;pan=dragButton!=MouseButton.Left||Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);dragging=true;rightDragMoved=false;dragStart=last=e.GetPosition(this);CaptureMouse();e.Handled=true;};
+        PreviewMouseMove+=(_,e)=>
+        {
+            if(!dragging)return;
+            var point=e.GetPosition(this);
+            e.Handled=true;
+            if(dragButton==MouseButton.Right&&!rightDragMoved)
+            {
+                rightDragMoved=Math.Abs(point.X-dragStart.X)>=SystemParameters.MinimumHorizontalDragDistance||
+                    Math.Abs(point.Y-dragStart.Y)>=SystemParameters.MinimumVerticalDragDistance;
+                if(!rightDragMoved)return;
+            }
+            var dx=(point.X-last.X)/Math.Max(1,ActualWidth);var dy=(point.Y-last.Y)/Math.Max(1,ActualHeight);
+            last=point;channel?.Move(pan?0:dx,pan?0:dy,pan?dx:0,pan?dy:0,0);
+        };
+        PreviewMouseUp+=(_,e)=>
+        {
+            if(!dragging||e.ChangedButton!=dragButton)return;
+            e.Handled=dragButton!=MouseButton.Right||rightDragMoved;
+            dragging=false;ReleaseMouseCapture();
+        };
+        LostMouseCapture+=(_,_)=>dragging=false;
         PreviewMouseWheel+=(_,e)=>{channel?.Move(0,0,0,0,-e.Delta*.001);e.Handled=true;};
         PreviewKeyDown+=(_,e)=>{var dx=e.Key==Key.Right?.035:e.Key==Key.Left?-.035:0;var dy=e.Key==Key.Down?.035:e.Key==Key.Up?-.035:0;var z=e.Key is Key.Add or Key.OemPlus?-.12:e.Key is Key.Subtract or Key.OemMinus?.12:0;if(dx==0&&dy==0&&z==0)return;var p=Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);channel?.Move(p?0:dx,p?0:dy,p?dx:0,p?dy:0,z);e.Handled=true;};
     }

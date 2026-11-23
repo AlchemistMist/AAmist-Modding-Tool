@@ -166,6 +166,10 @@
    const button=make('button',label);button.type='button';button.setAttribute('role','menuitem');button.disabled=!enabled;
    button.onclick=()=>{rowMenu.hidden=true;run();};rowMenu.append(button);return button;
   }
+  // Snapshot the clicked record before the virtualized row can change.
+  const promptFields=[['Page','Armour Asset Manager'],['Race',$('race').value],['Family',row.name],['Family row ID',row.rowId],['Gender',sex]];
+  if(piece)promptFields.push(['Slot',slotNames[slotKey(piece.part)]||piece.part],['CDF',piece.cdf],['Game items',piece.itemNames],['Asset ID',piece.plan?.AssetId??''],['Source',piece.plan?.SourceToken??'']);
+  action('Copy for Prompt',()=>window.mistPromptContext?.copy(promptFields));
   // Keep the original row actions first for both family and piece right-clicks.
   for(const placement of ['above','below'])action('Insert row '+placement,()=>sendOrganization({operation:'insertRow',rowId:row.rowId,placement}),editable);
   action('Note / Action',()=>piece?.plan?editComment('asset',piece.plan.AssetId,piece.family+' - '+slotNames[slotKey(piece.part)]):editComment('family',row.rowId,row.name),editable);

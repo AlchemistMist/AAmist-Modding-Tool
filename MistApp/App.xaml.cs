@@ -10,6 +10,7 @@ using MistCore.Db.Game;
 using MistCore.Tools;
 using MistCore.Tools.GameDb;
 using MistModules.Contracts;
+using MistUi.PromptContext;
 
 namespace MistApp;
 
@@ -21,6 +22,7 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        PromptMenus.Install();
 
         // THEME-02: make the implicit Window style (Background/Foreground)
         // apply to every Window subclass, not just plain Window instances.

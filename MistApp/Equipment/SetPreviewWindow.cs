@@ -48,6 +48,8 @@ public sealed class SetPreviewWindow : Window
                 // Warm on opening the preview as well, including a second independent window.
                 viewport.Attach(native.Frames);blenderStartup=StartBlender();
                 await web.EnsureCoreWebView2Async();if(closed)return;
+                await MistApp.PromptContext.WebPromptMenus.InstallAsync(web.CoreWebView2,this,host.Url);
+                if(closed)return;
                 web.CoreWebView2.NavigationStarting+=(_,e)=>{if(!e.Uri.StartsWith(host.Url,StringComparison.Ordinal))e.Cancel=true;};
                 web.CoreWebView2.WebMessageReceived+=async(_,e)=>
                 {
@@ -56,6 +58,7 @@ public sealed class SetPreviewWindow : Window
                     {
                         using var doc=JsonDocument.Parse(e.WebMessageAsJson);var message=doc.RootElement;
                         var kind=message.GetProperty("kind").GetString();
+                        if(MistApp.PromptContext.WebPromptMenus.TryCopy(kind,message,this,e.Source,host.Url))return;
                         if(kind is "openSharedFamilies" or "findSharedFamilies")
                         {
                             var filter=new SharedFamilyFilter(message.GetProperty("cdf").GetString()!,message.GetProperty("context").GetString()!,message.GetProperty("family").GetString()!,message.GetProperty("includeDiffuse").GetBoolean());

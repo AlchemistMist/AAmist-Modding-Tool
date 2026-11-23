@@ -6,6 +6,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Contracts\MistModules.Contracts.csproj" />
     <ProjectReference Include="..\..\MistCore\MistCore.csproj" />
+    <ProjectReference Include="..\..\MistUi\MistUi.csproj" />
     <EmbeddedResource Include="Services\item_impl_map.json" />
     <EmbeddedResource Include="Services\relationships.json" />
     <Content Condition="Exists('..\..\MistData\asset-relations.csv')" Include="..\..\MistData\asset-relations.csv" Link="Mist_game_data\asset-relations.csv" CopyToOutputDirectory="PreserveNewest" />

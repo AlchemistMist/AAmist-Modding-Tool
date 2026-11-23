@@ -3,6 +3,7 @@ import { createUniver, LocaleType, mergeLocales } from '@univerjs/presets';
 import { UniverSheetsCorePreset } from '@univerjs/preset-sheets-core';
 import enUS from '@univerjs/preset-sheets-core/locales/en-US';
 import '@univerjs/preset-sheets-core/lib/index.css';
+import { installSheetPromptContext } from './sheet-prompt-context.mjs';
 
 (async()=>{
 let {rows,revision}=await fetch('data').then(r=>r.json());
@@ -13,6 +14,7 @@ rows.forEach((row,r)=>{cellData[r+1]=Object.fromEntries(keys.map((k,c)=>[c,{v:ro
 const {univerAPI}=createUniver({locale:LocaleType.EN_US,locales:{[LocaleType.EN_US]:mergeLocales(enUS)},darkMode:true,presets:[UniverSheetsCorePreset({container:'sheet'})]});
 const workbook=univerAPI.createWorkbook({id:'equipment',name:'Equipment Manager',sheetOrder:['equipment'],sheets:{equipment:{id:'equipment',name:'Equipment',rowCount:Math.max(2000,rows.length+501),columnCount:12,cellData,columnData:Object.fromEntries(keys.map((k,i)=>[i,{hd:i===11?1:0,w:i===0||i===1?230:i>=8?300:160}])),freeze:{startRow:1,startColumn:1,xSplit:1,ySplit:1}}}});
 let changed=false;
+installSheetPromptContext(univerAPI,workbook);
 univerAPI.addEvent(univerAPI.Event.CommandExecuted,command=>{if(command.type===2){changed=true;window.chrome.webview.postMessage({kind:'dirty'});document.getElementById('status').textContent='Unsaved changes';}});
 document.getElementById('save').onclick=()=>{
 try {
