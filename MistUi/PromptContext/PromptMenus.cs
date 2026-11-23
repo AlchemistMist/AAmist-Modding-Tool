@@ -20,6 +20,9 @@ public static class PromptMenus
     private static readonly DependencyProperty PendingPointerProperty = DependencyProperty.RegisterAttached(
         "PendingPointer", typeof(Point?), typeof(PromptMenus));
 
+    private static readonly DependencyProperty SnapshotProperty = DependencyProperty.RegisterAttached(
+        "Snapshot", typeof(string), typeof(PromptMenus));
+
     public static void Install()
     {
         if (_installed) return;
@@ -67,7 +70,19 @@ public static class PromptMenus
         };
         RememberHit(menu, source, e);
         e.Handled = true;
-        menu.IsOpen = true;
+        var option = path.OfType<ComboBoxItem>().FirstOrDefault();
+        if (option is not null && ItemsControl.ItemsControlFromItemContainer(option) is ComboBox combo)
+        {
+            // A ContextMenu takes mouse capture from ComboBox. That closes its
+            // dropdown, so anchoring to PopupRoot destroys the new menu as well.
+            // Snapshot before detaching the option and open from the stable owner.
+            menu.SetValue(SnapshotProperty, PromptContext.Describe(source,
+                e.CursorLeft >= 0 && source is IInputElement input ? Mouse.GetPosition(input) : null));
+            menu.PlacementTarget = combo;
+            combo.SetCurrentValue(ComboBox.IsDropDownOpenProperty, false);
+            menu.Dispatcher.BeginInvoke(DispatcherPriority.Input, () => menu.IsOpen = true);
+        }
+        else menu.IsOpen = true;
     }
 
     private static void OnOpened(object sender, RoutedEventArgs e)
@@ -112,7 +127,8 @@ public static class PromptMenus
         }
         (menu.GetValue(AdditionProperty) as Action)?.Invoke();
         // A virtualized row can change between showing the menu and selecting Copy.
-        var text = PromptContext.Describe(source, pointer);
+        var text = menu.GetValue(SnapshotProperty) as string ?? PromptContext.Describe(source, pointer);
+        menu.ClearValue(SnapshotProperty);
         var item = new MenuItem { Header = PromptFields.MenuLabel, IsEnabled = true };
         // The text editor menu's local resources must not make this command look
         // disabled when the textbox has no selection. Copy needs only UI identity.

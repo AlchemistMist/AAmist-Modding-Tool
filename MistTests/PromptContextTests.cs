@@ -147,6 +147,49 @@ public sealed class PromptContextTests
     }
 
     [Fact]
+    public void ComboBoxOptionPromptSurvivesDropdownClosingWithoutChangingSelection()
+    {
+        WpfTestHost.Run(() =>
+        {
+            PromptMenus.Install();
+            var combo = new ComboBox { Items = { "All abilities", "1 - fight" }, SelectedIndex = 0 };
+            var window = new Window { Content = combo, Width = 400, Height = 250,
+                ShowActivated = false, ShowInTaskbar = false, Left = -10000, Top = -10000 };
+            ContextMenu? menu = null;
+            try
+            {
+                window.Show(); combo.IsDropDownOpen = true; combo.UpdateLayout();
+                var option = Assert.IsType<ComboBoxItem>(combo.ItemContainerGenerator.ContainerFromIndex(1));
+                var opening = (ContextMenuEventArgs)Activator.CreateInstance(
+                    typeof(ContextMenuEventArgs), BindingFlags.Instance | BindingFlags.NonPublic,
+                    null, [option, true], null)!;
+                option.RaiseEvent(opening);
+                combo.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
+                Assert.True(opening.Handled);
+                Assert.False(combo.IsDropDownOpen);
+                Assert.Equal(0, combo.SelectedIndex);
+                menu = PresentationSource.CurrentSources.Cast<PresentationSource>()
+                    .SelectMany(source => Visuals(source.RootVisual)).OfType<ContextMenu>()
+                    .Single(m => m.IsOpen);
+                var copy = Assert.IsType<MenuItem>(Assert.Single(menu.Items));
+                Assert.Equal(PromptFields.MenuLabel, copy.Header);
+                copy.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                Assert.Contains("1 - fight", Clipboard.GetText());
+                Assert.Equal(0, combo.SelectedIndex);
+            }
+            finally { if (menu is not null) menu.IsOpen = false; window.Close(); }
+        }, 15);
+
+        static IEnumerable<DependencyObject> Visuals(DependencyObject? node)
+        {
+            if (node is null) yield break;
+            yield return node;
+            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++)
+                foreach (var child in Visuals(VisualTreeHelper.GetChild(node, i))) yield return child;
+        }
+    }
+
+    [Fact]
     public void ItemsSearchReportsTextAndFilterSelectionWhileTheSearchIsBusy()
     {
         WpfTestHost.Run(() =>
