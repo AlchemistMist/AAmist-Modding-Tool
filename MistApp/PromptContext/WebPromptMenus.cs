@@ -28,8 +28,12 @@ internal static class WebPromptMenus
         web.ContextMenuRequested += async (_, request) =>
         {
             currentActions.Clear();
-            if (!request.ContextMenuTarget.IsRequestedForMainFrame ||
-                !request.ContextMenuTarget.PageUri.StartsWith(origin, StringComparison.Ordinal)) return;
+            var target = request.ContextMenuTarget;
+            // Some runtimes report false for an editable element in the top document.
+            // Accept its exact page URI as the fallback, never an unrelated frame.
+            // Only the top document can prepare the single-use JS context.
+            if (!target.PageUri.StartsWith(origin, StringComparison.Ordinal) ||
+                (!target.IsRequestedForMainFrame && !string.Equals(target.FrameUri, target.PageUri, StringComparison.Ordinal))) return;
 
             using var deferral = request.GetDeferral();
             try
