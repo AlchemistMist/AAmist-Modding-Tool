@@ -28,6 +28,22 @@ public sealed class WorldMapViewport : FrameworkElement, IDisposable
 
     public WorldMapViewport()
     {
+        MistUi.PromptContext.PromptContext.SetProvider(this, (target, fields) =>
+        {
+            fields.Add("Map surface", "World map");
+            fields.AddValue("Zoom", Zoom);
+            fields.AddValue("Grid visible", ShowGrid);
+            if (_scene is null) { fields.Add("Scene", "No map loaded"); return; }
+            fields.Add("World bounds", _scene.WorldBounds.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            fields.AddValue("Cell size", _scene.CellSize);
+            fields.Add("Visible layers", string.Join(", ", _scene.Layers.Where(layer => layer.IsVisible).Take(8).Select(layer => layer.Name)));
+            if (target.PointerPosition is { } point)
+            {
+                var world = ViewToWorld(point);
+                fields.AddValue("World X", world.X);
+                fields.AddValue("World Y", world.Y);
+            }
+        });
         Focusable = true;
         ClipToBounds = true;
         RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.HighQuality);

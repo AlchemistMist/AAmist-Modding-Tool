@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Threading;
 using System.Windows.Media;
+using System.Windows.Input;
 
 namespace MistUi.PromptContext;
 
@@ -15,6 +16,9 @@ public static class PromptMenus
         "Addition", typeof(Action), typeof(PromptMenus));
     private static readonly DependencyProperty PendingHitProperty = DependencyProperty.RegisterAttached(
         "PendingHit", typeof(WeakReference<DependencyObject>), typeof(PromptMenus));
+
+    private static readonly DependencyProperty PendingPointerProperty = DependencyProperty.RegisterAttached(
+        "PendingPointer", typeof(Point?), typeof(PromptMenus));
 
     public static void Install()
     {
@@ -47,7 +51,7 @@ public static class PromptMenus
                 (node is UIElement { IsEnabled: false } or ContentElement { IsEnabled: false } &&
                  !ContextMenuService.GetShowOnDisabled(node))) continue;
             if (ContextMenuService.GetContextMenu(node) is not { } existing) continue;
-            RememberHit(existing, source);
+            RememberHit(existing, source, e);
             return;
         }
 
@@ -61,7 +65,7 @@ public static class PromptMenus
             PlacementTarget = target ?? sender as UIElement,
             Placement = keyboard ? PlacementMode.Bottom : PlacementMode.MousePoint
         };
-        RememberHit(menu, source);
+        RememberHit(menu, source, e);
         e.Handled = true;
         menu.IsOpen = true;
     }
@@ -73,21 +77,28 @@ public static class PromptMenus
         if (menu.GetValue(PendingHitProperty) is WeakReference<DependencyObject> hit &&
             hit.TryGetTarget(out var original)) source = original;
         menu.ClearValue(PendingHitProperty);
-        if (source is not null && !PromptContext.IsExcluded(PromptContext.Ancestors(source))) Add(menu, source);
+        var pointer = menu.GetValue(PendingPointerProperty) as Point?;
+        menu.ClearValue(PendingPointerProperty);
+        if (source is not null && !PromptContext.IsExcluded(PromptContext.Ancestors(source))) Add(menu, source, pointer);
     }
 
-    private static void RememberHit(ContextMenu menu, DependencyObject source)
+    private static void RememberHit(ContextMenu menu, DependencyObject source, ContextMenuEventArgs e)
     {
         var hit = new WeakReference<DependencyObject>(source);
         menu.SetValue(PendingHitProperty, hit);
+        menu.SetValue(PendingPointerProperty, e.CursorLeft >= 0 && source is IInputElement input ? Mouse.GetPosition(input) : null);
         // If a later handler cancels WPF's menu, discard the unused hit.
         menu.Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
         {
-            if (ReferenceEquals(menu.GetValue(PendingHitProperty), hit)) menu.ClearValue(PendingHitProperty);
+            if (ReferenceEquals(menu.GetValue(PendingHitProperty), hit))
+            {
+                menu.ClearValue(PendingHitProperty);
+                menu.ClearValue(PendingPointerProperty);
+            }
         });
     }
 
-    private static void Add(ContextMenu menu, DependencyObject source)
+    private static void Add(ContextMenu menu, DependencyObject source, Point? pointer)
     {
         if (menu.ItemsSource is not null) return;
         // WPF's generated text-editor menu is an internal subclass. Its stock
@@ -101,7 +112,7 @@ public static class PromptMenus
         }
         (menu.GetValue(AdditionProperty) as Action)?.Invoke();
         // A virtualized row can change between showing the menu and selecting Copy.
-        var text = PromptContext.Describe(source);
+        var text = PromptContext.Describe(source, pointer);
         var item = new MenuItem { Header = PromptFields.MenuLabel, IsEnabled = true };
         // The text editor menu's local resources must not make this command look
         // disabled when the textbox has no selection. Copy needs only UI identity.

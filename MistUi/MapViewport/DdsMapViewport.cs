@@ -24,6 +24,21 @@ public sealed class DdsMapViewport : FrameworkElement, IDisposable
 
     public DdsMapViewport()
     {
+        MistUi.PromptContext.PromptContext.SetProvider(this, (target, fields) =>
+        {
+            fields.Add("Map surface", "DDS texture");
+            fields.AddValue("Zoom", CurrentZoom);
+            if (_texture is null) { fields.Add("Texture", "No texture loaded"); return; }
+            fields.AddValue("Texture width", _texture.Width);
+            fields.AddValue("Texture height", _texture.Height);
+            fields.AddValue("Mip level", CurrentMipLevel);
+            if (target.PointerPosition is { } point)
+            {
+                var pixel = ViewToTexture(point);
+                fields.AddValue("Texture X", pixel.X);
+                fields.AddValue("Texture Y", pixel.Y);
+            }
+        });
         Focusable = true;
         ClipToBounds = true;
         RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.HighQuality);

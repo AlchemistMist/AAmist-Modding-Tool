@@ -13,7 +13,7 @@ namespace MistUi.PromptContext;
 // Providers run only when the context menu opens. A nearer provider can replace the module's game data
 // without changing UI identification or another module.
 public delegate void PromptProvider(PromptTarget target, PromptFields fields);
-public sealed record PromptTarget(FrameworkElement Element, object? Data, DataGridRow? Row)
+public sealed record PromptTarget(FrameworkElement Element, object? Data, DataGridRow? Row, Point? PointerPosition = null)
 {
     public T? FindData<T>() where T : class => Data as T ??
         PromptContext.Ancestors(Element).OfType<FrameworkElement>()
@@ -48,7 +48,7 @@ public static class PromptContext
     internal static bool IsExcluded(IEnumerable<DependencyObject> path) =>
         path.Any(e => e is PasswordBox || GetExclude(e));
 
-    public static string Describe(DependencyObject source)
+    public static string Describe(DependencyObject source, Point? pointerPosition = null)
     {
         var path = Ancestors(source).ToArray();
         var fields = new PromptFields();
@@ -104,16 +104,39 @@ public static class PromptContext
         var provider = elements.Select(GetProvider).FirstOrDefault(p => p is not null);
         if (provider is not null)
         {
-            try { provider(new PromptTarget(element, data, row), fields); }
+            try { var pointer = pointerPosition;
+                if (pointer is not null && source is Visual origin && !ReferenceEquals(source, element))
+                    pointer = origin.TransformToAncestor(element).Transform(pointer.Value);
+                provider(new PromptTarget(element, data, row, pointer), fields); }
             catch (Exception error) { Trace.TraceWarning($"Copy for Prompt provider failed: {error.GetType().Name}"); }
         }
         else
         {
             if (data is not null and not DependencyObject) fields.Add("Data type", data.GetType().FullName);
             if (row is not null) AddVisibleCells(fields, row);
-            else if (data is not null) fields.AddValue("Bound value", data);
+            else
+            {
+                if (data is not null) fields.AddValue("Bound value", data);
+                if (elements.OfType<ListBoxItem>().FirstOrDefault() is { } listItem)
+                {
+                    var owner = ItemsControl.ItemsControlFromItemContainer(listItem);
+                    if (owner is not null) fields.AddValue("Row index (zero-based)", owner.ItemContainerGenerator.IndexFromContainer(listItem));
+                    var visited = 0;
+                    AddVisibleListText(listItem, fields, ref visited);
+                }
+            }
         }
         return fields.ToString();
+    }
+
+    private static void AddVisibleListText(DependencyObject node, PromptFields fields, ref int visited)
+    {
+        if (++visited > 100 || GetExclude(node) || node is PasswordBox ||
+            node is UIElement { Visibility: not Visibility.Visible }) return;
+        if (node is TextBlock text) { fields.Add("Row text", text.Text); return; }
+        if (node is TextBox { IsReadOnly: true } box) { fields.Add("Row text", box.Text); return; }
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(node) && visited < 100; i++)
+            AddVisibleListText(VisualTreeHelper.GetChild(node, i), fields, ref visited);
     }
 
     private static bool IsNamedAppElement(FrameworkElement e) =>

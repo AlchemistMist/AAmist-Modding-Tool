@@ -185,6 +185,51 @@ public sealed class PromptContextTests
     }
 
     [Fact]
+    public void MapContextReportsLoadedLayersAndOnlyExplicitPointerCoordinates()
+    {
+        WpfTestHost.Run(() =>
+        {
+            using var map = new MistUi.MapViewport.WorldMapViewport();
+            map.SetScene(new(new Rect(0, 0, 100, 100), 10,
+                [new("Terrain", []), new("Hidden", []) { IsVisible = false }]));
+            var keyboard = PromptContext.Describe(map);
+            Assert.Contains("Visible layers: Terrain", keyboard);
+            Assert.DoesNotContain("Hidden", keyboard);
+            Assert.DoesNotContain("World X:", keyboard);
+            var pointer = PromptContext.Describe(map, new Point(12, 34));
+            Assert.Contains("World X: 12", pointer);
+            Assert.Contains("World Y: -34", pointer);
+            using var texture = new MistUi.MapViewport.DdsMapViewport();
+            Assert.Contains("Texture: No texture loaded", PromptContext.Describe(texture));
+            Assert.DoesNotContain("Texture X:", PromptContext.Describe(texture, new Point(12, 34)));
+        }, 15);
+    }
+
+    [Fact]
+    public void ListViewContextIncludesRealizedVisibleValuesWithoutReadingHiddenText()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var name = new TextBlock { Text = "Moonstone" };
+            var secret = new TextBlock { Text = "Hidden note" };
+            PromptContext.SetExclude(secret, true);
+            var item = new ListViewItem { Content = new StackPanel { Children = { name, secret } } };
+            var list = new ListView { Items = { item } };
+            var window = new Window { Content = list, Width = 400, Height = 250,
+                ShowActivated = false, ShowInTaskbar = false, Left = -10000, Top = -10000 };
+            try
+            {
+                window.Show(); list.UpdateLayout();
+                var payload = PromptContext.Describe(name);
+                Assert.Contains("Row text: Moonstone", payload);
+                Assert.Contains("Row index (zero-based): 0", payload);
+                Assert.DoesNotContain("Hidden note", payload);
+            }
+            finally { window.Close(); }
+        }, 15);
+    }
+
+    [Fact]
     public void GenericGridCopyOmitsExcludedCellContent()
     {
         WpfTestHost.Run(() =>
