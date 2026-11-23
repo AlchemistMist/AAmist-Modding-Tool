@@ -3,6 +3,13 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.EQUIPMENT_CHROMIUM||undefined});
  try {const page=await browser.newPage({viewport:{width:1400,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await require('./prompt-menu-smoke.cjs').installPromptBridge(page);
+ await page.addInitScript(()=>{window.chrome??={};window.chrome.webview={postMessage:message=>window.lastPrompt=message};});
+ async function copyAsset(target,id) {
+  await target.click({button:'right'});await page.getByRole('menuitem',{name:'Copy for Prompt'}).click();
+  const msg=await page.evaluate(()=>window.lastPrompt);
+  if(msg?.kind!=='mist.copyForPrompt'||!msg.fields.some(([k,v])=>k==='Entry'&&v===id))throw Error('Wrong asset context: '+JSON.stringify(msg));
+ }
  const entry={id:'cape_test01',name:'cape_test01',cells:{nu_m:{image:'images/test.png',parts:[{part:'cp',cdf:'objects/nu_m_cp_cape_test01.cdf'}]}}};
  const catalogue={races:[{code:'nu',name:'Nuian'}],families:[{id:'capes__test',name:'Test cape',entries:[entry]}]};
  await page.route('http://equipment.test/**',async route=>{
@@ -14,7 +21,8 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
   return route.fulfill({path:path.join(__dirname,'../WebContent/Equipment',name)});
  });
  await page.goto('http://equipment.test/viewer.html');await page.waitForFunction(()=>document.querySelector('#families .grid img')?.naturalWidth>0);
- const opener=page.locator('#families .grid img').first();await opener.click();await page.locator('#zoom[open]').waitFor();await page.waitForFunction(()=>document.getElementById('parts').textContent.includes('cape_test01.chr'));
+ const opener=page.locator('#families .grid img').first();await copyAsset(page.locator('#families summary').first(),entry.id);await opener.click();await page.locator('#zoom[open]').waitFor();await page.waitForFunction(()=>document.getElementById('parts').textContent.includes('cape_test01.chr'));
+ await page.evaluate(()=>window.lastPrompt=null);await copyAsset(page.locator('#zoom-title'),entry.id);
  const details=await page.locator('#parts').textContent();if(details.includes('objects/')||!details.includes('cape_test01.mtl')||!details.includes('cape_test01_df.dds')||!details.includes('(missing)'))throw Error('Filename details are incorrect');
  const viewport=page.locator('#zoom-viewport');const initial=await page.locator('#zoom-level').textContent();await viewport.hover();await page.mouse.wheel(0,-400);await page.waitForFunction(v=>document.getElementById('zoom-level').textContent!==v,initial);
  const bounds=await viewport.boundingBox();const before=await page.locator('#large').getAttribute('style');

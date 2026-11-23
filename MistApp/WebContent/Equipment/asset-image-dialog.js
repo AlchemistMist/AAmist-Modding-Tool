@@ -54,6 +54,10 @@ window.MistAssetImageDialog=class {
  }
  async open(entry,race,gender,cell,opener){
   this.abort?.abort();this.abort=new AbortController();const version=++this.version;this.opener=opener;this.fitScale=null;this.x=0;this.y=0;
+  window.mistPromptContext?.provide(this.dialog,add=>{
+   add('Entry',entry.id);add('Asset name',entry.name);add('Race',race.name);add('Gender',gender);
+   for(const part of (cell.parts||[]).slice(0,6))add('CDF',part.cdf);
+  });
   document.getElementById('zoom-title').textContent=entry.name+' - '+race.name+' '+(gender==='m'?'Male':'Female');
   document.getElementById('zoom-warning').textContent=cell.warnings?.length?'This rendered preview has warnings.':'';
   this.details.textContent='Reading CDF and material files...';this.image.style.transform='';

@@ -1,5 +1,7 @@
 // Author: AAmistAI
 (async()=>{
+// Asset tiles get the same deterministic page menu as the armour sorter.
+window.mistPromptContext?.usePageMenu('Asset context');
 const {catalogue:data,names}=await fetch('data').then(r=>r.json());
 const $=id=>document.getElementById(id), make=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
 const thumbnails=new MistThumbnailLoader();
@@ -13,7 +15,7 @@ for(const [name,families] of groups){
  toggle.setAttribute('aria-label','Hide '+name+' entries');toggle.setAttribute('aria-pressed','true');
  toggle.onclick=event=>{event.preventDefault();event.stopPropagation();hiddenGroups.has(name)?hiddenGroups.delete(name):hiddenGroups.add(name);filter();};
  group.append(summary,toggle);groupButtons.set(name,toggle);
- for(const f of families){const b=make('button',f.name);b.dataset.family=f.id;b.onclick=()=>{hiddenGroups.delete(name);selected.has(f.id)?selected.delete(f.id):selected.add(f.id);filter();};group.append(b);}
+ for(const f of families){const b=make('button',f.name);b.dataset.family=f.id;b.onclick=()=>{hiddenGroups.delete(name);selected.has(f.id)?selected.delete(f.id):selected.add(f.id);filter();};window.mistPromptContext?.provide(b,add=>{add('Family',f.id);add('Family name',f.name);});group.append(b);}
  $('filters').append(group);
 }
 function grid(entry){const wrap=make('div');wrap.className='grid';const table=make('table'),head=make('tr');for(const r of data.races)head.append(make('th',r.name));table.append(head);for(const [code,gender] of [['m','Male'],['f','Female']]){const tr=make('tr');data.races.forEach((race,index)=>{const td=make('td'),cell=entry.cells[race.code+'_'+code];if(cell?.image){const img=make('img');thumbnails.watch(img,cell.image);img.alt=race.name+' '+gender;img.tabIndex=0;img.onclick=()=>imageDialog.open(entry,race,code,cell,img);img.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();imageDialog.open(entry,race,code,cell,img);}};td.append(img);}else{const missing=make('div',cell?'Preview unavailable':'No CDF');missing.className='missing';missing.title=(cell?.warnings||[]).join('\n');td.append(missing);if(cell?.warnings?.length)td.append(make('small',cell.warnings.join(' ')));}if(index===0){const label=make('span',gender);label.className='gender';td.append(label);}tr.append(td);});table.append(tr);}wrap.append(table);return wrap;}
@@ -53,8 +55,9 @@ function releasePreview(state){
  previewSizes.unobserve(state.preview);thumbnails.release(state.preview);state.preview.replaceChildren('Loading preview...');
  state.preview.classList.add('preview-pending');state.preview.style.minHeight=Math.max(490,state.height||490)+'px';state.built=false;
 }
-function addEntry(e){
+function addEntry(e,f){
  const details=make('details'),title=make('summary',e.name),items=make('span',(names[e.id]||[]).join(' / '));
+ window.mistPromptContext?.provide(details,add=>{add('Family',f.id);add('Entry',e.id);add('Asset name',e.name);});
  details.dataset.entry=e.id;items.className='items';title.append(items);details.append(title);
  if(e.warnings?.length)details.append(make('p',e.warnings.join(' ')));
  const preview=make('div','Loading preview...');preview.className='entry-preview preview-pending';details.append(preview);
@@ -70,7 +73,7 @@ function more(){
  function step(){
   if(current!==generation)return;
   const start=performance.now();let count=0;
-  while(loaded<end&&count<12&&performance.now()-start<8){addEntry(matches[loaded++].e);count++;}
+  while(loaded<end&&count<12&&performance.now()-start<8){const {e,f}=matches[loaded++];addEntry(e,f);count++;}
   reserveRange();
   if(loaded<end){setTimeout(step,0);return;}
   loading=false;$('sentinel').hidden=loaded>=matches.length;

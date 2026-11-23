@@ -6,7 +6,7 @@
   const documentId = Date.now() + ':' + Math.random();
   window.mistPromptContext = {
     provide(element, describe) { providers.set(element, describe); },
-    usePageMenu() { pageMenu = true; },
+    usePageMenu(label = 'Armour context') { pageMenu = label; },
     copy(fields) {
       window.chrome.webview.postMessage({
         kind: 'mist.copyForPrompt',
@@ -39,7 +39,7 @@
     const menu = document.createElement('div');
     menu.className = 'mist-page-context-menu';
     menu.setAttribute('role', 'menu');
-    menu.setAttribute('aria-label', 'Armour context');
+    menu.setAttribute('aria-label', pageMenu);
     const addItem = (label, run, enabled = true) => {
       const item = document.createElement('button');
       item.type = 'button';
@@ -51,7 +51,7 @@
     };
     addItem('Copy for Prompt', () => window.mistPromptContext.copy(fields));
     for (const action of actions) addItem(action.label, action.run, action.enabled);
-    document.body.append(menu);
+    (trigger.closest('dialog[open]') ?? document.body).append(menu);
     openMenu = { menu, trigger };
     const box = trigger.getBoundingClientRect();
     const pointer = event.button === 2;
