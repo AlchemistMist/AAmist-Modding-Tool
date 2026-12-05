@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Text.Json;
@@ -38,14 +39,14 @@ public static partial class MainWorldCellLayers
                     if (!match.Success || match.Groups[3].Value != suffix ||
                         (folder == "tiled_ready") != Path.GetFileName(path).StartsWith("main_world_", StringComparison.OrdinalIgnoreCase))
                     {
-                        warnings.Add($"Unrecognized cell DDS: {path}");
+                        warnings.Add(UiText.Format("Maps.UnknownCellDdsFormat", path));
                         continue;
                     }
                     var x = int.Parse(match.Groups[1].Value);
                     var y = int.Parse(match.Groups[2].Value);
                     if (x >= world.CellXCount || y >= world.CellYCount)
                     {
-                        warnings.Add($"Cell DDS outside main-world grid: {path}");
+                        warnings.Add(UiText.Format("Maps.CellDdsOutsideGridFormat", path));
                         continue;
                     }
                     if (!seen.Add((x, y))) continue;

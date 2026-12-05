@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Globalization;
 using System.IO;
 using System.Windows;
@@ -32,13 +33,13 @@ public sealed record MainWorldDefinition(int CellXCount, int CellYCount, IReadOn
 
     public static MainWorldDefinition Read(Stream stream)
     {
-        var root = XDocument.Load(stream).Root ?? throw new InvalidDataException("world.xml has no root element.");
+        var root = XDocument.Load(stream).Root ?? throw new InvalidDataException(UiText.Get("Maps.WorldXmlRootMissing"));
         if (root.Name != "World" || (string?)root.Attribute("name") != "main_world")
-            throw new InvalidDataException("This mode requires main_world/world.xml.");
+            throw new InvalidDataException(UiText.Get("Maps.MainWorldXmlRequired"));
         var width = Integer(root, "cellXCount");
         var height = Integer(root, "cellYCount");
         if (width <= 0 || height <= 0 || width > 4096 || height > 4096)
-            throw new InvalidDataException("Invalid main-world cell dimensions.");
+            throw new InvalidDataException(UiText.Get("Maps.InvalidCellDimensions"));
         var zones = new List<MainWorldZone>();
         foreach (var zone in root.Element("ZoneList")?.Elements("Zone") ?? [])
         {
@@ -49,21 +50,21 @@ public sealed record MainWorldDefinition(int CellXCount, int CellYCount, IReadOn
                 var x = Integer(cell, "x");
                 var y = Integer(cell, "y");
                 if (x < 0 || y < 0 || x >= width || y >= height)
-                    throw new InvalidDataException($"Cell ({x}, {y}) is outside the world grid.");
+                    throw new InvalidDataException(UiText.Format("Maps.CellOutsideWorldGridFormat", x, y));
                 var sectorList = cell.Element("sectorList")
-                    ?? throw new InvalidDataException("A world cell has no sector ownership list.");
+                    ?? throw new InvalidDataException(UiText.Get("Maps.CellSectorOwnershipMissing"));
                 foreach (var sector in sectorList.Elements("sector"))
                 {
                     var sx = Integer(sector, "x");
                     var sy = Integer(sector, "y");
                     if (sx < 0 || sy < 0 || sx >= SectorsPerCell || sy >= SectorsPerCell)
-                        throw new InvalidDataException("Invalid sector coordinates in world.xml.");
+                        throw new InvalidDataException(UiText.Get("Maps.SectorCoordinatesInvalid"));
                     sectors.Add((x * SectorsPerCell + sx, y * SectorsPerCell + sy));
                 }
             }
             zones.Add(new(Integer(zone, "id"), sectors) { Name = (string?)zone.Attribute("name") ?? "" });
         }
-        if (zones.Count == 0) throw new InvalidDataException("world.xml has no zones.");
+        if (zones.Count == 0) throw new InvalidDataException(UiText.Get("Maps.WorldXmlHasNoZones"));
         return new(width, height, zones);
     }
 
@@ -88,5 +89,5 @@ public sealed record MainWorldDefinition(int CellXCount, int CellYCount, IReadOn
 
     private static int Integer(XElement element, string name)
         => int.TryParse((string?)element.Attribute(name), NumberStyles.Integer, CultureInfo.InvariantCulture, out var value)
-            ? value : throw new InvalidDataException($"Missing or invalid {name} in world.xml.");
+            ? value : throw new InvalidDataException(UiText.Format("Maps.MissingOrInvalidXmlFieldFormat", name));
 }

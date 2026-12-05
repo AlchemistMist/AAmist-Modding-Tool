@@ -11,6 +11,7 @@ from functools import lru_cache
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import struct
@@ -34,6 +35,17 @@ LAYERS = {
 }
 
 
+# The WPF host supplies the selected UI language. Standalone CLI usage stays English.
+try:
+    UI_TEXT = json.loads(os.environ.get("MIST_MAP_GENERATOR_UI_TEXT", "{}"))
+except (TypeError, ValueError):
+    UI_TEXT = {}
+
+
+def ui_text(key, english, *args):
+    return UI_TEXT.get(key, english).format(*args)
+
+
 def progress(message):
     print(message, flush=True)
 
@@ -42,7 +54,7 @@ def fast_dxt1(data, lut):
     """Vectorized version of the workbench BC1 terrain shader decoder."""
     side = math.isqrt(len(data) * 2)
     if side * side != len(data) * 2 or side % 4:
-        raise ValueError("Invalid CTC BC1 tile size")
+        raise ValueError(ui_text("GeneratorInvalidCtcTile", "Invalid CTC BC1 tile size"))
     blocks = np.frombuffer(data, dtype=np.dtype([("a", "<u2"), ("b", "<u2"), ("codes", "<u4")]))
     endpoints = np.asarray(lut, dtype=np.int32)
     a, b = endpoints[blocks["a"]], endpoints[blocks["b"]]
@@ -90,27 +102,27 @@ def verify_dds(path, format_name, width):
     with path.open("rb") as stream:
         header = stream.read(148)
     if header[:4] != b"DDS " or len(header) < 128:
-        raise ValueError(f"Invalid DDS: {path}")
+        raise ValueError(ui_text("GeneratorInvalidDdsFormat", "Invalid DDS: {0}", path))
     values = struct.unpack("<31I", header[4:128])
     height, actual_width, mips = values[2], values[3], values[6]
     if values[0] != 124 or values[18] != 32 or height != width or actual_width != width or mips != width.bit_length():
-        raise ValueError(f"Invalid DDS dimensions/mips: {path}")
+        raise ValueError(ui_text("GeneratorInvalidDdsDimensionsFormat", "Invalid DDS dimensions/mips: {0}", path))
     dx10 = header[84:88] == b"DX10"
     if format_name == "BC7_UNORM":
         if not dx10 or struct.unpack_from("<I", header, 128)[0] != 98:
-            raise ValueError(f"Invalid BC7 DDS: {path}")
+            raise ValueError(ui_text("GeneratorInvalidBc7Format", "Invalid BC7 DDS: {0}", path))
         size = lambda w: max(1, (w+3)//4)**2*16
     elif format_name == "R16_UNORM":
         if dx10 or values[19] != 0x20000 or values[21:26] != (16, 65535, 0, 0, 0):
-            raise ValueError(f"Invalid height DDS: {path}")
+            raise ValueError(ui_text("GeneratorInvalidHeightDdsFormat", "Invalid height DDS: {0}", path))
         size = lambda w: w*w*2
     else:
         if dx10 or values[21:26] != (32, 16711680, 65280, 255, 4278190080):
-            raise ValueError(f"Invalid colour DDS: {path}")
+            raise ValueError(ui_text("GeneratorInvalidColourDdsFormat", "Invalid colour DDS: {0}", path))
         size = lambda w: w*w*4
     expected = (148 if dx10 else 128) + sum(size(max(1, width >> level)) for level in range(mips))
     if path.stat().st_size != expected:
-        raise ValueError(f"Truncated DDS: {path}")
+        raise ValueError(ui_text("GeneratorTruncatedDdsFormat", "Truncated DDS: {0}", path))
 
 
 def generate(source, stage, selected, texconv, brightness=70, contrast=52, overlay="both", only_cells=None):
@@ -120,16 +132,16 @@ def generate(source, stage, selected, texconv, brightness=70, contrast=52, overl
     xml_bytes = (world / "world.xml").read_bytes()
     definition = ET.fromstring(xml_bytes)
     if definition.tag != "World" or definition.get("name") != "main_world":
-        raise ValueError("The selected folder must contain main_world/world.xml")
+        raise ValueError(ui_text("GeneratorWorldXmlRequired", "The selected folder must contain main_world/world.xml"))
     nx, ny = int(definition.get("cellXCount")), int(definition.get("cellYCount"))
     if not (0 < nx <= 4096 and 0 < ny <= 4096):
-        raise ValueError("Invalid world dimensions")
+        raise ValueError(ui_text("GeneratorWorldDimensionsInvalid", "Invalid world dimensions"))
     if not selected or any(layer not in LAYERS for layer in selected):
-        raise ValueError("Select at least one supported layer")
+        raise ValueError(ui_text("GeneratorLayerRequired", "Select at least one supported layer"))
     if stage == source or source in stage.parents or stage in source.parents:
-        raise ValueError("Staging output must be separate from source game files")
+        raise ValueError(ui_text("GeneratorStagingSeparate", "Staging output must be separate from source game files"))
     if not stage.is_dir() or any(stage.iterdir()):
-        raise ValueError("Staging output must be an existing empty directory")
+        raise ValueError(ui_text("GeneratorStagingEmptyRequired", "Staging output must be an existing empty directory"))
     cells = {}
     for path in sorted((world / "cells").iterdir()):
         if not path.is_dir() or not material_fullres.CELL_RE.fullmatch(path.name):
@@ -137,10 +149,10 @@ def generate(source, stage, selected, texconv, brightness=70, contrast=52, overl
         x, y = map(int, path.name.split("_"))
         if 0 <= x < nx and 0 <= y < ny:
             if (x, y) in cells:
-                raise ValueError(f"Duplicate cell coordinates: {path.name}")
+                raise ValueError(ui_text("GeneratorDuplicateCellFormat", "Duplicate cell coordinates: {0}", path.name))
             cells[x, y] = path / "client" / "terrain"
     if not cells:
-        raise ValueError("No main_world cell data found")
+        raise ValueError(ui_text("GeneratorNoCells", "No main_world cell data found"))
     def signature(path):
         if not path.is_file(): return None
         info = path.stat()
@@ -152,7 +164,7 @@ def generate(source, stage, selected, texconv, brightness=70, contrast=52, overl
     if only_cells is not None:
         targets = [xy for xy in targets if f"{xy[0]:03}_{xy[1]:03}" in only_cells]
         if not targets:
-            raise ValueError("No requested test cells found")
+            raise ValueError(ui_text("GeneratorNoTestCells", "No requested test cells found"))
     warnings = []
 
     @lru_cache(maxsize=24)
@@ -163,7 +175,7 @@ def generate(source, stage, selected, texconv, brightness=70, contrast=52, overl
             return np.zeros((512, 512), dtype=np.uint16)
         data = hmap_fullres.decode_hmap(str(path))
         if data is None:
-            raise ValueError(f"No leaf height sectors in {path}")
+            raise ValueError(ui_text("GeneratorMissingHeightSectorsFormat", "No leaf height sectors in {0}", path))
         return data
 
     def halo(x, y):
@@ -177,19 +189,19 @@ def generate(source, stage, selected, texconv, brightness=70, contrast=52, overl
     palette = None
     if "material_cells" in selected:
         if not (world / "surface.xml").is_file():
-            raise ValueError("Materials require main_world/surface.xml")
-        progress("Reading world material coverage...")
+            raise ValueError(ui_text("GeneratorMaterialSurfaceXmlRequired", "Materials require main_world/surface.xml"))
+        progress(ui_text("GeneratorReadingMaterialCoverage", "Reading world material coverage..."))
         coverage = Counter()
         for i, (xy, terrain) in enumerate(cells.items()):
             path = terrain / "heightmap.dat"
             if not path.is_file(): continue
             data, _, _ = material_fullres.decode_material(str(path))
-            if data is None: raise ValueError(f"No material sectors in {path}")
+            if data is None: raise ValueError(ui_text("GeneratorMissingMaterialSectorsFormat", "No material sectors in {0}", path))
             ids, counts = np.unique(data, return_counts=True)
             coverage.update(dict(zip(ids.tolist(), counts.tolist())))
-            if (i+1) % 100 == 0: progress(f"Material coverage {i+1}/{len(cells)}")
+            if (i+1) % 100 == 0: progress(ui_text("GeneratorMaterialCoverageFormat", "Material coverage {0}/{1}", i+1, len(cells)))
         ranked = sorted(coverage, key=lambda wid: (-coverage[wid], wid))
-        if not ranked: raise ValueError("No material data found")
+        if not ranked: raise ValueError(ui_text("GeneratorNoMaterialData", "No material data found"))
         palette = material_fullres.make_palette(ranked)
         names = material_fullres.load_names(str(world))
         (stage / "material_cells").mkdir()
@@ -215,7 +227,7 @@ def generate(source, stage, selected, texconv, brightness=70, contrast=52, overl
         result = subprocess.run(command, capture_output=True, text=True, errors="replace",
                                 creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0)
         if result.returncode:
-            raise RuntimeError(f"DDS conversion failed: {result.stdout[-1600:]} {result.stderr[-800:]}")
+            raise RuntimeError(ui_text("GeneratorDdsConversionFailedFormat", "DDS conversion failed: {0} {1}", result.stdout[-1600:], result.stderr[-800:]))
         for png in files:
             with Image.open(png) as image: width = image.width
             verify_dds(stage / layer / (png.stem+".dds"), fmt, width)
@@ -231,7 +243,7 @@ def generate(source, stage, selected, texconv, brightness=70, contrast=52, overl
         queues[layer].append(path)
         if len(queues[layer]) >= 16: flush(layer)
 
-    progress(f"Generating {len(targets)} cells from {source}")
+    progress(ui_text("GeneratorCellsFromSourceFormat", "Generating {0} cells from {1}", len(targets), source))
     for i, (x, y) in enumerate(targets):
         stem = f"{x:03}_{y:03}"
         terrain = cells[x, y]
@@ -253,7 +265,7 @@ def generate(source, stage, selected, texconv, brightness=70, contrast=52, overl
             cover = terrain / "cover.ctc"
             if cover.is_file():
                 image = ctc_fullres.decode_cell(str(cover), 2048, lut)
-                if image is None: raise ValueError(f"Cannot decode {cover}")
+                if image is None: raise ValueError(ui_text("GeneratorDecodeFailedFormat", "Cannot decode {0}", cover))
                 image = image.transpose(Image.Transpose.ROTATE_90)
                 if "ctc_cells" in selected:
                     emit("ctc_cells", stem, paintnet_brightness_contrast(np.array(image), brightness, contrast))
@@ -266,29 +278,29 @@ def generate(source, stage, selected, texconv, brightness=70, contrast=52, overl
                     if contours is not None and overlay in ("contour", "both"):
                         tiled = alpha_blend(tiled, contours)
                     if overlay != "none" and not has_height:
-                        raise ValueError(f"Tiled overlays need heightmap.dat for {stem}")
+                        raise ValueError(ui_text("GeneratorOverlayNeedsHeightmapFormat", "Tiled overlays need heightmap.dat for {0}", stem))
                     emit("tiled_ready", "main_world_"+stem, tiled)
             else:
-                warnings.append(f"{stem}: cover.ctc missing, terrain colour skipped")
+                warnings.append(ui_text("GeneratorColourSkippedFormat", "{0}: cover.ctc missing, terrain colour skipped", stem))
         if not has_height and any(layer in selected for layer in ("heightmap", "material_cells", "contour_cells")):
-            warnings.append(f"{stem}: heightmap.dat missing, height-based layers skipped")
-        if (i+1) % 10 == 0 or i+1 == len(targets): progress(f"Cells {i+1}/{len(targets)}")
+            warnings.append(ui_text("GeneratorHeightLayersSkippedFormat", "{0}: heightmap.dat missing, height-based layers skipped", stem))
+        if (i+1) % 10 == 0 or i+1 == len(targets): progress(ui_text("GeneratorCellsProgressFormat", "Cells {0}/{1}", i+1, len(targets)))
     for layer in selected:
         flush(layer)
-        if counts[layer] == 0: raise ValueError(f"No DDS cells generated for {layer}")
+        if counts[layer] == 0: raise ValueError(ui_text("GeneratorNoDdsForLayerFormat", "No DDS cells generated for {0}", layer))
     # If the world changed while generating, require a fresh run rather than mixing ownership.
     if (world / "world.xml").read_bytes() != xml_bytes:
-        raise ValueError("world.xml changed during generation; run again")
+        raise ValueError(ui_text("GeneratorWorldXmlChanged", "world.xml changed during generation; run again"))
     for path, before in signatures.items():
         if signature(path) != before:
-            raise ValueError(f"Source file changed during generation; run again: {path}")
+            raise ValueError(ui_text("GeneratorSourceFileChangedFormat", "Source file changed during generation; run again: {0}", path))
     (stage / "world.xml").write_bytes(xml_bytes)
     manifest = {"author": "AAmistAI", "source_root": str(source), "world_xml_sha256": hashlib.sha256(xml_bytes).hexdigest(),
                 "orientation": "north-up, raw cell pixels rotated 90 degrees anticlockwise", "counts": counts,
                 "brightness": brightness, "contrast": contrast, "tiled_overlay": overlay, "warnings": warnings,
                 "test_cells": only_cells, "completed": True}
     (stage / "generation_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    progress("DDS generation and validation complete")
+    progress(ui_text("GeneratorValidationComplete", "DDS generation and validation complete"))
     return manifest
 
 
@@ -309,5 +321,5 @@ def main():
 if __name__ == "__main__":
     try: main()
     except Exception as error:
-        print(f"Generation failed: {error}", file=sys.stderr, flush=True)
+        print(ui_text("GeneratorFailedFormat", "Generation failed: {0}", error), file=sys.stderr, flush=True)
         sys.exit(1)

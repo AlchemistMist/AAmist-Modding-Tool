@@ -1,60 +1,60 @@
 <Window x:Class="MistModules.Maps.Layout.GenerateMapLayersDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Generate map layers" Width="620" Height="720" MinWidth="520" MinHeight="560"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:loc="clr-namespace:MistUi.Localisation;assembly=MistUi"
+        Title="{loc:Text Maps.GenerateLayersDialogTitle}" Width="620" Height="720" MinWidth="520" MinHeight="560"
         WindowStartupLocation="CenterOwner" Background="{DynamicResource Theme.BackgroundDeep}"
         Foreground="{DynamicResource Theme.Text}" Closing="Window_Closing">
     <DockPanel Margin="18">
         <StackPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
-            <TextBlock x:Name="Status" Text="Choose layers to regenerate from the current game files."
+            <TextBlock x:Name="Status" Text="{loc:Text Maps.SelectLayersIntro}"
                        TextWrapping="Wrap" Margin="0,0,0,8" />
             <ProgressBar x:Name="Progress" Height="5" Visibility="Collapsed" IsIndeterminate="True" Margin="0,0,0,12" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button x:Name="GenerateButton" Content="Generate selected layers" Click="Generate_Click"
+                <Button x:Name="GenerateButton" Content="{loc:Text Maps.GenerateSelectedLayersAction}" Click="Generate_Click"
                         Padding="14,6" Margin="0,0,8,0" AutomationProperties.AutomationId="GenerateSelectedMapLayers" />
-                <Button x:Name="CancelButton" Content="Cancel" Click="Cancel_Click" Padding="14,6" />
+                <Button x:Name="CancelButton" Content="{loc:Text Common.Cancel}" Click="Cancel_Click" Padding="14,6" />
             </StackPanel>
         </StackPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel x:Name="OptionsPanel">
-                <TextBlock Text="Source game folder" FontSize="16" Margin="0,0,0,6" />
+                <TextBlock Text="{loc:Text Maps.SourceGameFolderLabel}" FontSize="16" Margin="0,0,0,6" />
                 <DockPanel Margin="0,0,0,8">
-                    <Button DockPanel.Dock="Right" Content="Browse" Click="Browse_Click" Padding="10,4" Margin="8,0,0,0" />
+                    <Button DockPanel.Dock="Right" Content="{loc:Text Maps.BrowseForGameFolderAction}" Click="Browse_Click" Padding="10,4" Margin="8,0,0,0" />
                     <TextBox x:Name="SourceFolder" IsReadOnly="True" VerticalContentAlignment="Center" />
                 </DockPanel>
-                <TextBlock Text="Reads worlds/main_world from this folder. Generated cells use its current positions and zone ownership."
+                <TextBlock Text="{loc:Text Maps.SourceGameFolderHint}"
                            TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,0,0,16" />
-                <TextBlock Text="Layers" FontSize="16" Margin="0,0,0,8" />
-                <CheckBox x:Name="TerrainColour" Content="Terrain colour (CTC)" IsChecked="True" Margin="0,0,0,8" />
-                <CheckBox x:Name="Heightmap" Content="Heightmap" IsChecked="True" Margin="0,0,0,8" />
-                <CheckBox x:Name="Materials" Content="Materials" IsChecked="True" Margin="0,0,0,8" />
-                <CheckBox x:Name="Contours" Content="Contours" IsChecked="True" Margin="0,0,0,8" />
-                <CheckBox x:Name="TiledTerrain" Content="Tiled terrain (composite)" IsChecked="False" Margin="0,0,0,16" />
-                <TextBlock Text="Terrain brightness and contrast" FontSize="16" Margin="0,0,0,8" />
-                <TextBlock Text="Applied to CTC and tiled terrain. CTC keeps shadows and contours as separate layers."
+                <TextBlock Text="{loc:Text Maps.LayersHeading}" FontSize="16" Margin="0,0,0,8" />
+                <CheckBox x:Name="TerrainColour" Content="{loc:Text Maps.TerrainColourOption}" IsChecked="True" Margin="0,0,0,8" />
+                <CheckBox x:Name="Heightmap" Content="{loc:Text Maps.HeightmapLayer}" IsChecked="True" Margin="0,0,0,8" />
+                <CheckBox x:Name="Materials" Content="{loc:Text Maps.MaterialsLayer}" IsChecked="True" Margin="0,0,0,8" />
+                <CheckBox x:Name="Contours" Content="{loc:Text Maps.ContoursLayer}" IsChecked="True" Margin="0,0,0,8" />
+                <CheckBox x:Name="TiledTerrain" Content="{loc:Text Maps.TiledTerrainOption}" IsChecked="False" Margin="0,0,0,16" />
+                <TextBlock Text="{loc:Text Maps.TerrainBrightnessContrastHeading}" FontSize="16" Margin="0,0,0,8" />
+                <TextBlock Text="{loc:Text Maps.TerrainAdjustmentsHint}"
                            TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,0,0,8" />
                 <DockPanel Margin="0,0,0,8">
-                    <TextBlock Text="Brightness" Width="85" VerticalAlignment="Center" />
+                    <TextBlock Text="{loc:Text Maps.BrightnessLabel}" Width="85" VerticalAlignment="Center" />
                     <TextBlock DockPanel.Dock="Right" Width="40" TextAlignment="Right" VerticalAlignment="Center"
                                Text="{Binding Value, ElementName=Brightness, StringFormat={}{0:0}}" />
                     <Slider x:Name="Brightness" Minimum="-100" Maximum="100" Value="70" TickFrequency="1" IsSnapToTickEnabled="True" />
                 </DockPanel>
                 <DockPanel Margin="0,0,0,16">
-                    <TextBlock Text="Contrast" Width="85" VerticalAlignment="Center" />
+                    <TextBlock Text="{loc:Text Maps.ContrastLabel}" Width="85" VerticalAlignment="Center" />
                     <TextBlock DockPanel.Dock="Right" Width="40" TextAlignment="Right" VerticalAlignment="Center"
                                Text="{Binding Value, ElementName=Contrast, StringFormat={}{0:0}}" />
                     <Slider x:Name="Contrast" Minimum="-100" Maximum="100" Value="52" TickFrequency="1" IsSnapToTickEnabled="True" />
                 </DockPanel>
                 <StackPanel IsEnabled="{Binding IsChecked, ElementName=TiledTerrain}">
-                    <TextBlock Text="Tiled terrain overlays" Margin="0,0,0,6" />
+                    <TextBlock Text="{loc:Text Maps.TiledTerrainOverlaysLabel}" Margin="0,0,0,6" />
                     <ComboBox x:Name="Overlay" SelectedIndex="3" Margin="0,0,0,16">
-                        <ComboBoxItem Content="None" Tag="none" />
-                        <ComboBoxItem Content="Height shadow" Tag="shadow" />
-                        <ComboBoxItem Content="Contours" Tag="contour" />
-                        <ComboBoxItem Content="Height shadow and contours" Tag="both" />
+                        <ComboBoxItem Content="{loc:Text Maps.NoOverlayOption}" Tag="none" />
+                        <ComboBoxItem Content="{loc:Text Maps.HeightShadowLayer}" Tag="shadow" />
+                        <ComboBoxItem Content="{loc:Text Maps.ContoursLayer}" Tag="contour" />
+                        <ComboBoxItem Content="{loc:Text Maps.HeightShadowAndContoursOption}" Tag="both" />
                     </ComboBox>
                 </StackPanel>
-                <TextBlock Text="Selected layers are replaced only after generation succeeds. Old cells are removed from those layers. Other layers are kept."
+                <TextBlock Text="{loc:Text Maps.GenerationReplacementHint}"
                            TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,0,0,8" />
                 <TextBlock x:Name="OutputFolder" TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" />
             </StackPanel>

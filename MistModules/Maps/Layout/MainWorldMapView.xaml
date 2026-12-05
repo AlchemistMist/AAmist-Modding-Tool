@@ -1,25 +1,25 @@
 <UserControl x:Class="MistModules.Maps.Layout.MainWorldMapView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:loc="clr-namespace:MistUi.Localisation;assembly=MistUi"
              xmlns:viewport="clr-namespace:MistUi.MapViewport;assembly=MistUi">
     <DockPanel Background="{DynamicResource Theme.BackgroundDeep}">
         <Border DockPanel.Dock="Top" Background="{DynamicResource Theme.PanelBackground}"
                 BorderBrush="{DynamicResource Theme.BorderSubtle}" BorderThickness="0,0,0,1" Padding="8,5">
             <WrapPanel>
-                <TextBlock Text="Main world" VerticalAlignment="Center" Margin="0,0,16,0" />
-                <Button Content="Fit world" Click="Fit_Click" Padding="10,4" Margin="0,0,6,0" />
-                <Button Content="Reload maps" Click="Reload_Click" Padding="10,4" Margin="0,0,6,0" />
-                <Button Content="Generate map layers" Click="GenerateLayers_Click" Padding="10,4" Margin="0,0,6,0"
+                <TextBlock Text="{loc:Text Maps.MainWorldModeLabel}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                <Button Content="{loc:Text Maps.FitWorldAction}" Click="Fit_Click" Padding="10,4" Margin="0,0,6,0" />
+                <Button Content="{loc:Text Maps.ReloadMapsAction}" Click="Reload_Click" Padding="10,4" Margin="0,0,6,0" />
+                <Button Content="{loc:Text Maps.GenerateLayersDialogTitle}" Click="GenerateLayers_Click" Padding="10,4" Margin="0,0,6,0"
                         AutomationProperties.AutomationId="OpenMapLayerGenerator" />
-                <Button Content="Game folder" Click="GameFolder_Click" Padding="10,4" />
-                <Button Content="Map database" Click="MapDatabase_Click" Padding="10,4" Margin="6,0,0,0"
-                        ToolTip="Choose a database whose map rectangles match the extracted main_world assets" />
+                <Button Content="{loc:Text Maps.GameFolderAction}" Click="GameFolder_Click" Padding="10,4" />
+                <Button Content="{loc:Text Maps.MapDatabaseAction}" Click="MapDatabase_Click" Padding="10,4" Margin="6,0,0,0"
+                        ToolTip="{loc:Text Maps.MapDatabasePickerHint}" />
             </WrapPanel>
         </Border>
         <Border DockPanel.Dock="Bottom" Background="{DynamicResource Theme.PanelBackground}" Padding="8,5">
             <StackPanel>
-                <TextBlock x:Name="MapStatus" Text="Loading main world..." TextWrapping="Wrap" />
-                <TextBlock x:Name="CameraStatus" Text="Wheel to zoom. Drag to pan." TextWrapping="Wrap"
+                <TextBlock x:Name="MapStatus" Text="{loc:Text Maps.LoadingMainWorldStatus}" TextWrapping="Wrap" />
+                <TextBlock x:Name="CameraStatus" Text="{loc:Text Maps.WheelZoomDragPanHint}" TextWrapping="Wrap"
                            Foreground="{DynamicResource Theme.TextMuted}" Margin="0,3,0,0" />
             </StackPanel>
         </Border>
@@ -27,8 +27,8 @@
                 BorderBrush="{DynamicResource Theme.BorderSubtle}" BorderThickness="1,0,0,0" Padding="12">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel>
-                    <TextBlock Text="Layers" FontSize="16" Margin="0,0,0,6" />
-                    <TextBlock Text="Layers at the top draw above those below. Toggle cell layers to inspect terrain, heights, materials, and contours."
+                    <TextBlock Text="{loc:Text Maps.LayersHeading}" FontSize="16" Margin="0,0,0,6" />
+                    <TextBlock Text="{loc:Text Maps.MainWorldLayerOrderHint}"
                                TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,0,0,12" />
                     <ItemsControl x:Name="LayerList" AutomationProperties.AutomationId="MainWorldLayers">
                         <ItemsControl.ItemTemplate>
@@ -42,16 +42,16 @@
                                         <TextBlock DockPanel.Dock="Right" Text="{Binding LayerOpacity, StringFormat={}{0:P0}}"
                                                    Width="40" TextAlignment="Right" VerticalAlignment="Center" />
                                         <Slider Minimum="0" Maximum="1" Value="{Binding LayerOpacity, Mode=TwoWay}"
-                                                IsEnabled="{Binding HasImages}" ToolTip="Layer opacity" />
+                                                IsEnabled="{Binding HasImages}" ToolTip="{loc:Text Maps.LayerOpacityHint}" />
                                     </DockPanel>
                                 </StackPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                     <Separator Margin="0,0,0,12" />
-                    <CheckBox x:Name="GridToggle" Content="Cell grid" IsChecked="True"
+                    <CheckBox x:Name="GridToggle" Content="{loc:Text Maps.ShowCellGridOption}" IsChecked="True"
                               Checked="GridToggle_Changed" Unchecked="GridToggle_Changed" />
-                    <TextBlock x:Name="GridInfo" Text="Cells are 1,024 world units."
+                    <TextBlock x:Name="GridInfo" Text="{loc:Text Maps.WorldUnitsPerCellHint}"
                                TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,6,0,12" />
                     <TextBlock x:Name="Warnings" TextWrapping="Wrap" Foreground="{DynamicResource Theme.Warning}" />
                 </StackPanel>

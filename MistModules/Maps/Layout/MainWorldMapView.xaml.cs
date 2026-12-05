@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -34,7 +35,7 @@ public partial class MainWorldMapView : UserControl, IDisposable
         var load = _load = new CancellationTokenSource();
         var token = load.Token;
         var settings = LayerList.Items.OfType<MainWorldLayerControl>().ToDictionary(l => l.Name, l => (l.IsVisible, l.LayerOpacity));
-        MapStatus.Text = "Loading main-world map placements and ownership...";
+        MapStatus.Text = UiText.Get("Maps.LoadingMainWorldPlacementsStatus");
         try
         {
             var result = await Task.Run(() => _service.Load(token), token);
@@ -46,16 +47,16 @@ public partial class MainWorldMapView : UserControl, IDisposable
             Viewport.SetScene(result.Scene);
             var columns = result.Scene.WorldBounds.Width / result.Scene.CellSize;
             var rows = result.Scene.WorldBounds.Height / result.Scene.CellSize;
-            GridInfo.Text = $"{columns:0} x {rows:0} cells\n1,024 world units per cell.";
-            MapStatus.Text = $"main_world | {columns:0} x {rows:0} cells | {result.Scene.Layers.Sum(l => l.Images.Count)} map images";
-            MapStatus.ToolTip = $"World XML: {result.WorldXmlPath}\nMap database: {result.DatabasePath}";
+            GridInfo.Text = UiText.Format("Maps.GridSizeFormat", columns, rows);
+            MapStatus.Text = UiText.Format("Maps.MainWorldLoadedStatusFormat", columns, rows, result.Scene.Layers.Sum(l => l.Images.Count));
+            MapStatus.ToolTip = UiText.Format("Maps.WorldFileSourcesHintFormat", result.WorldXmlPath, result.DatabasePath);
             UpdateCameraStatus();
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             if (_disposed || token.IsCancellationRequested) return;
-            MapStatus.Text = $"Could not load main world: {ex.Message}" + (_result is null ? "" : " | Previous map remains visible.");
+            MapStatus.Text = UiText.Format("Maps.LoadMainWorldFailedFormat", ex.Message) + (_result is null ? "" : " | " + UiText.Get("Maps.PreviousMapRemainsStatus"));
         }
     }
 
@@ -65,13 +66,13 @@ public partial class MainWorldMapView : UserControl, IDisposable
         var zones = position is { } cursor ? _result?.WorldDefinition?.ZonesAt(cursor) ?? [] : [];
         var zoneText = zones.Count > 0
             ? string.Join(", ", zones.Select(z => string.IsNullOrWhiteSpace(z.Name) ? $"{z.ZoneKey}" : $"{z.Name} ({z.ZoneKey})"))
-            : "Unassigned";
-        CameraStatus.Text = $"Zoom {Viewport.Zoom:0.0000} | {Viewport.LoadedTextureCount} DDS loaded" +
-            (Viewport.PendingTextureCount > 0 ? $", {Viewport.PendingTextureCount} loading" : "") + " | " +
-            (position is { } p ? $"X {p.X:0}, Y {p.Y:0} | Cell {Math.Floor(p.X / 1024):0}, {Math.Floor(p.Y / 1024):0} | Zone {zoneText} | " : "") +
-            "Wheel to zoom. Drag to pan.";
+            : UiText.Get("Maps.UnassignedZoneLabel");
+        CameraStatus.Text = UiText.Format("Maps.MainWorldZoomAndTexturesFormat", Viewport.Zoom, Viewport.LoadedTextureCount) +
+            (Viewport.PendingTextureCount > 0 ? ", " + UiText.Format("Maps.PendingTexturesFormat", Viewport.PendingTextureCount) : "") + " | " +
+            (position is { } p ? UiText.Format("Maps.MainWorldCoordinatesFormat", p.X, p.Y, Math.Floor(p.X / 1024), Math.Floor(p.Y / 1024), zoneText) + " | " : "") +
+            UiText.Get("Maps.WheelZoomDragPanHint");
         var warnings = (_result?.Warnings ?? []).Concat(Viewport.TextureErrors).ToArray();
-        Warnings.Text = warnings.Length == 0 ? "" : $"{warnings.Length} map warning{(warnings.Length == 1 ? "" : "s")}. Hover for details.";
+        Warnings.Text = warnings.Length == 0 ? "" : UiText.Format(warnings.Length == 1 ? "Maps.MapWarningSingularFormat" : "Maps.MapWarningsPluralFormat", warnings.Length);
         Warnings.ToolTip = warnings.Length == 0 ? null : string.Join("\n", warnings);
     }
 
@@ -79,14 +80,14 @@ public partial class MainWorldMapView : UserControl, IDisposable
     private async void Reload_Click(object sender, RoutedEventArgs e) => await ReloadAsync();
     private async void GameFolder_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new OpenFolderDialog { Title = "Choose extracted game folder containing worlds/main_world/world.xml" };
+        var dialog = new OpenFolderDialog { Title = UiText.Get("Maps.ChooseMainWorldGameFolderDialogTitle") };
         if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
         _service = _service.WithGameRoot(dialog.FolderName);
         await ReloadAsync();
     }
     private async void MapDatabase_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new OpenFileDialog { Title = "Choose map database matching the extracted main_world", Filter = "SQLite databases|*.sqlite3;*.sqlite;*.db|All files|*.*" };
+        var dialog = new OpenFileDialog { Title = UiText.Get("Maps.ChooseMainWorldDatabaseDialogTitle"), Filter = UiText.Get("Maps.SqliteFileFilter") };
         if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
         _service = _service.WithDatabase(dialog.FileName);
         await ReloadAsync();
@@ -101,14 +102,14 @@ public partial class MainWorldMapView : UserControl, IDisposable
         {
             foreach (var layer in LayerList.Items.OfType<MainWorldLayerControl>())
             {
-                if (layer.Name == "Terrain colour") layer.IsVisible = true;
-                if (layer.Name == "Tiled terrain") layer.IsVisible = false;
+                if (layer.StableName == "Terrain colour") layer.IsVisible = true;
+                if (layer.StableName == "Tiled terrain") layer.IsVisible = false;
             }
         }
-        MapStatus.Text += $" | Generated {result.Counts.Values.Sum()} DDS cells";
+        MapStatus.Text += " | " + UiText.Format("Maps.GeneratedDdsCountFormat", result.Counts.Values.Sum());
         if (result.Warnings.Count > 0)
         {
-            MapStatus.Text += $" | {result.Warnings.Count} source warning(s)";
+            MapStatus.Text += " | " + UiText.Format("Maps.SourceWarningCountFormat", result.Warnings.Count);
             MapStatus.ToolTip += "\n" + string.Join("\n", result.Warnings);
         }
     }

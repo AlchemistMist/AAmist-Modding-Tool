@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using System.Windows;
 using Microsoft.Data.Sqlite;
@@ -27,12 +28,12 @@ public sealed class MainWorldMapService(string preferredDatabase, params string[
         var xmlPath = _roots.Take(1).Select(r => Path.Combine(r, "worlds", "main_world", "world.xml"))
             .Concat(_roots.Select(r => Path.Combine(r, "world_map_layers", "main_world", "world.xml")))
             .Concat(_roots.Skip(1).Select(r => Path.Combine(r, "worlds", "main_world", "world.xml")))
-            .FirstOrDefault(File.Exists) ?? throw new FileNotFoundException("main_world/world.xml was not found. Choose the extracted game folder.");
+            .FirstOrDefault(File.Exists) ?? throw new FileNotFoundException(UiText.Get("Maps.MainWorldXmlNotFound"));
         using var xml = File.OpenRead(xmlPath);
         var world = MainWorldDefinition.Read(xml);
         cancellationToken.ThrowIfCancellationRequested();
         var database = new[] { PreferredDatabase }.Concat(_roots.Select(r => Path.Combine(r, "db", "compact.sqlite3")))
-            .FirstOrDefault(File.Exists) ?? throw new FileNotFoundException("A game database is required for map image positions.");
+            .FirstOrDefault(File.Exists) ?? throw new FileNotFoundException(UiText.Get("Maps.MapDatabaseRequired"));
         using var connection = new SqliteConnection(new SqliteConnectionStringBuilder
         { DataSource = database, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ConnectionString);
         connection.Open();
@@ -51,7 +52,7 @@ public sealed class MainWorldMapService(string preferredDatabase, params string[
         {
             if (!byZone.TryGetValue(zone.ZoneKey, out var mapping))
             {
-                warnings.Add($"XML zone {zone.ZoneKey} has no database group mapping.");
+                warnings.Add(UiText.Format("Maps.XmlZoneGroupMissingFormat", zone.ZoneKey));
                 continue;
             }
             Add(groupSectors, mapping.Group, zone.Sectors);
@@ -81,7 +82,7 @@ public sealed class MainWorldMapService(string preferredDatabase, params string[
                     var mask = MainWorldDefinition.BuildMask(sectors);
                     AddImage(continents, rows.GetString(0), bounds, mask, warnings);
                 }
-                else warnings.Add($"Continent {rows.GetString(0)} has no XML ownership mask.");
+                else warnings.Add(UiText.Format("Maps.ContinentMaskMissingFormat", rows.GetString(0)));
             }
         }
         using (var command = connection.CreateCommand())
@@ -116,7 +117,7 @@ public sealed class MainWorldMapService(string preferredDatabase, params string[
         {
             var area = mask.Sum(r => r.Width * r.Height);
             var overlap = mask.Select(r => Rect.Intersect(r, bounds)).Where(r => !r.IsEmpty).Sum(r => r.Width * r.Height);
-            if (overlap / area < 0.5) warnings.Add($"Map {folder}: database image bounds cover only {overlap / area:P0} of XML ownership. Check the selected map database.");
+            if (overlap / area < 0.5) warnings.Add(UiText.Format("Maps.MapBoundsOverlapWarningFormat", folder, overlap / area));
             if (overlap == 0) return;
         }
         foreach (var root in _roots)
@@ -131,7 +132,7 @@ public sealed class MainWorldMapService(string preferredDatabase, params string[
                 return;
             }
         }
-        warnings.Add($"Map DDS missing: {folder}");
+        warnings.Add(UiText.Format("Maps.MapDdsMissingFormat", folder));
     }
 
     private static Rect Bounds(SqliteDataReader reader, int offset)
@@ -139,7 +140,7 @@ public sealed class MainWorldMapService(string preferredDatabase, params string[
         var x = reader.GetDouble(offset); var y = reader.GetDouble(offset + 1);
         var w = reader.GetDouble(offset + 2); var h = reader.GetDouble(offset + 3);
         if (!double.IsFinite(x) || !double.IsFinite(y) || !double.IsFinite(w) || !double.IsFinite(h) || w <= 0 || h <= 0)
-            throw new InvalidDataException("A map rectangle has invalid coordinates.");
+            throw new InvalidDataException(UiText.Get("Maps.InvalidMapRectangleCoordinates"));
         return new(x, y, w, h);
     }
 

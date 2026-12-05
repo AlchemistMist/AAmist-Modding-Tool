@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -29,12 +30,12 @@ public partial class MapsMapView : UserControl, IDisposable
         {
             MapSelector.ItemsSource = _catalog.FindMaps();
             TextureStatus.Text = MapSelector.Items.Count == 0
-                ? "No map DDS files found. Choose an extracted game folder or use Open DDS."
-                : "Choose a map. Each instance keeps its own texture and zoom.";
+                ? UiText.Get("Maps.NoMapDdsFoundStatus")
+                : UiText.Get("Maps.PickMapTextureWithZoomHint");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            TextureStatus.Text = $"Could not scan the game folder: {ex.Message}";
+            TextureStatus.Text = UiText.Format("Maps.ScanMapFolderFailedFormat", ex.Message);
         }
     }
 
@@ -47,28 +48,28 @@ public partial class MapsMapView : UserControl, IDisposable
     {
         if (_disposed) return;
         var version = ++_loadVersion;
-        TextureStatus.Text = $"Loading {Path.GetFileName(path)}...";
+        TextureStatus.Text = UiText.Format("Maps.LoadingMapDdsFormat", Path.GetFileName(path));
         try
         {
             var image = await Task.Run(() => _catalog.Load(path));
             if (_disposed || version != _loadVersion) return;
             Viewport.SetTexture(image);
             _loadedPath = path;
-            TextureStatus.Text = $"{path} | {image.Width} x {image.Height} | {image.MipLevels.Count + 1} stored mip levels";
+            TextureStatus.Text = UiText.Format("Maps.LoadedMapDdsInfoFormat", path, image.Width, image.Height, image.MipLevels.Count + 1);
             UpdateZoomStatus();
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             if (_disposed || version != _loadVersion) return;
             // Keep the previous successful texture available when a file fails.
-            TextureStatus.Text = $"Could not load DDS: {ex.Message}" +
-                (_loadedPath is null ? "" : $" | Still showing {Path.GetFileName(_loadedPath)}");
+            TextureStatus.Text = UiText.Format("Maps.LoadMapDdsFailedFormat", ex.Message) +
+                (_loadedPath is null ? "" : " | " + UiText.Format("Maps.StillShowingMapDdsFormat", Path.GetFileName(_loadedPath)));
         }
     }
 
     private async void OpenDds_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new OpenFileDialog { Title = "Open map DDS", Filter = "DDS textures (*.dds)|*.dds" };
+        var dialog = new OpenFileDialog { Title = UiText.Get("Maps.OpenMapDdsDialogTitle"), Filter = UiText.Get("Maps.DdsFileFilter") };
         if (dialog.ShowDialog(Window.GetWindow(this)) == true)
         {
             MapSelector.SelectedItem = null;
@@ -78,7 +79,7 @@ public partial class MapsMapView : UserControl, IDisposable
 
     private void GameFolder_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new OpenFolderDialog { Title = "Choose extracted game folder" };
+        var dialog = new OpenFolderDialog { Title = UiText.Get("Maps.ChooseExtractedGameFolderDialogTitle") };
         if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
         ++_loadVersion;
         _catalog = new MapTextureCatalog(dialog.FolderName);
@@ -88,7 +89,7 @@ public partial class MapsMapView : UserControl, IDisposable
     private void Fit_Click(object sender, RoutedEventArgs e) => Viewport.Fit();
 
     private void UpdateZoomStatus()
-        => ZoomStatus.Text = $"Zoom {Viewport.CurrentZoom:P0} | Mip {Viewport.CurrentMipLevel} | Wheel to zoom. Drag to pan.";
+        => ZoomStatus.Text = UiText.Format("Maps.TextureZoomMipStatusFormat", Viewport.CurrentZoom, Viewport.CurrentMipLevel, UiText.Get("Maps.WheelZoomDragPanHint"));
 
     public void Dispose()
     {

@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -19,12 +20,12 @@ public partial class GenerateMapLayersDialog : Window
         InitializeComponent();
         _generator = generator;
         SourceFolder.Text = sourceRoot;
-        OutputFolder.Text = $"DDS output: {generator.OutputRoot}";
+        OutputFolder.Text = UiText.Format("Maps.DdsOutputFolderFormat", generator.OutputRoot);
     }
 
     private void Browse_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new OpenFolderDialog { Title = "Choose the Mist game folder containing worlds/main_world", InitialDirectory = SourceFolder.Text };
+        var picker = new OpenFolderDialog { Title = UiText.Get("Maps.ChooseGeneratorGameFolderDialogTitle"), InitialDirectory = SourceFolder.Text };
         if (picker.ShowDialog(this) == true) SourceFolder.Text = picker.FolderName;
     }
 
@@ -35,18 +36,18 @@ public partial class GenerateMapLayersDialog : Window
         foreach (var (control, key) in new[] { (TerrainColour, "ctc_cells"), (Heightmap, "heightmap"),
             (Materials, "material_cells"), (Contours, "contour_cells"), (TiledTerrain, "tiled_ready") })
             if (control.IsChecked == true) layers.Add(key);
-        if (layers.Count == 0) { Status.Text = "Select at least one layer."; return; }
+        if (layers.Count == 0) { Status.Text = UiText.Get("Maps.SelectAtLeastOneLayer"); return; }
         var overlay = (string)((ComboBoxItem)Overlay.SelectedItem).Tag;
         using var cancellation = _generation = new CancellationTokenSource();
         OptionsPanel.IsEnabled = GenerateButton.IsEnabled = false;
         Progress.Visibility = Visibility.Visible;
-        Status.Text = "Starting map generation...";
+        Status.Text = UiText.Get("Maps.GenerationStartingStatus");
         try
         {
             Result = await _generator.GenerateAsync(new(SourceFolder.Text, layers, (int)Brightness.Value, (int)Contrast.Value, overlay),
                 new Progress<string>(message => Status.Text = message), cancellation.Token);
         }
-        catch (OperationCanceledException) { Status.Text = "Generation cancelled. Existing DDS layers were kept."; }
+        catch (OperationCanceledException) { Status.Text = UiText.Get("Maps.GenerationCancelledStatus"); }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             Status.Text = ex.Message;
@@ -57,7 +58,7 @@ public partial class GenerateMapLayersDialog : Window
             _generation = null;
             OptionsPanel.IsEnabled = GenerateButton.IsEnabled = true;
             Progress.Visibility = Visibility.Collapsed;
-            CancelButton.Content = "Cancel";
+            CancelButton.Content = UiText.Get("Common.Cancel");
         }
         if (Result is not null) DialogResult = true;
         else if (_closeRequested) Close();
@@ -67,7 +68,7 @@ public partial class GenerateMapLayersDialog : Window
     {
         if (_generation is null) { Close(); return; }
         _closeRequested = true;
-        CancelButton.Content = "Cancelling...";
+        CancelButton.Content = UiText.Get("Maps.CancellingGenerationAction");
         _generation.Cancel();
     }
 
@@ -77,6 +78,6 @@ public partial class GenerateMapLayersDialog : Window
         e.Cancel = true;
         _closeRequested = true;
         _generation.Cancel();
-        Status.Text = "Cancelling map generation...";
+        Status.Text = UiText.Get("Maps.GenerationCancellingStatus");
     }
 }
