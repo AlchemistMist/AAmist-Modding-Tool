@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -12,7 +13,7 @@ public static class EquipmentCatalogue
     private static readonly Regex Pattern = new(@"^(nu|ha|el|fe|dw|wa|wb|fa|da)_([mf])_(ar|hm|gv|pt|bo|bt|cp|sh|ac|eb)_(.+)$",RegexOptions.IgnoreCase);
     public static JsonDocument Scan(GameDatabase database,string gameRoot)
     {
-        if(!database.IsOpen)throw new InvalidOperationException("Load mist_compact before opening Equipment Manager.");
+        if(!database.IsOpen)throw new InvalidOperationException(UiText.Get("Equipment.Manager.LoadCompactBeforeOpeningError"));
         var paths=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         using(var db=database.OpenConnection())using(var cmd=db.CreateCommand())
         { cmd.CommandText="SELECT path FROM item_assets WHERE path IS NOT NULL";using var r=cmd.ExecuteReader();while(r.Read())paths.Add(r.GetString(0).Replace('\\','/')); }
@@ -71,14 +72,14 @@ public static class EquipmentCatalogue
                 var found=lookup.TryGetValue(token,out var resolved)?resolved.ToList():new List<string>();
                 // An explicit game-relative asset can be new and not indexed yet.
                 if(found.Count==0 && token.Contains('/') && new[]{".cdf",".chr",".cgf"}.Contains(Path.GetExtension(token).ToLowerInvariant()))found.Add(token);
-                if(found.Count==0){failures.Add("Unresolved asset token: "+token);continue;}
+                if(found.Count==0){failures.Add(UiText.Format("Equipment.Catalogue.UnresolvedAssetTokenError",token));continue;}
                 if(gender.Length>0)found=found.Where(p=>EquipmentAssetPlanning.PathGender(p)==gender).ToList();
                 foreach(var path in found)
                 {
                     var absolute=Path.GetFullPath(Path.Combine(gameRoot,path));
-                    if(!absolute.StartsWith(Path.GetFullPath(gameRoot)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Asset path must stay inside game: "+path);
+                    if(!absolute.StartsWith(Path.GetFullPath(gameRoot)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException(UiText.Format("Equipment.Catalogue.AssetPathOutsideGameError",path));
                     var match=Pattern.Match(Path.GetFileNameWithoutExtension(path));
-                    if(!match.Success || (match.Groups[3].Value!=slot && !(slot=="bo" && match.Groups[3].Value=="bt"))){failures.Add("Wrong slot: "+token);continue;}
+                    if(!match.Success || (match.Groups[3].Value!=slot && !(slot=="bo" && match.Groups[3].Value=="bt"))){failures.Add(UiText.Format("Equipment.Catalogue.AssetInWrongSlotError",token));continue;}
                     var context=match.Groups[1].Value.Replace("wb","wa")+"_"+match.Groups[2].Value;
                     if(cells[context] is not JsonObject cell)cells[context]=cell=new JsonObject{["parts"]=new JsonArray()};
                     var parts=(JsonArray)cell["parts"]!;
@@ -91,7 +92,7 @@ public static class EquipmentCatalogue
                 var signature=parts.ToJsonString();var key=row.RowId+"/"+pair.Key;
                 if(thumbs?[key] is JsonObject thumb && thumb["parts"]?.GetValue<string>()==signature && JsonNode.Parse(thumb["identity"]?.GetValue<string>() ?? "[]")?[0]?.GetValue<string>()==row.Family)
                 {foreach(var field in new[]{"image","status","warnings"})if(thumb[field]!=null)cell[field]=thumb[field]!.DeepClone();}
-                else {cell["status"]="pending";cell["warnings"]=new JsonArray("Generate thumbnails now to preview these saved parts.");}
+                else {cell["status"]="pending";cell["warnings"]=new JsonArray(UiText.Get("Equipment.Thumbnails.GenerateForSavedPartsHint"));}
                 if(failures.Count>0){cell["selectionErrors"]=new JsonArray(failures.Select(f=>(JsonNode)JsonValue.Create(f)!).ToArray());cell["image"]="";cell["warnings"]=new JsonArray(failures.Select(f=>(JsonNode)JsonValue.Create(f)!).ToArray());cell["status"]="error";}
                 cell["jobKey"]=key;
             }

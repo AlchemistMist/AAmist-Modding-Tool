@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -121,11 +122,11 @@ public sealed partial class EquipmentStore
                 .OrderByDescending(g => g.Count()).ThenBy(g => g.Key).FirstOrDefault()?.Key ?? "";
             var levels = matches.Select(m => m.Level).Distinct().ToArray();
             row.Ilvl = levels.Length > 1 ? "mixed" : levels.FirstOrDefault() ?? "";
-            if (matches.Length == 0) row.AgentComment = "No linked non-NPC item found in the loaded database and available asset-index mappings.";
+            if (matches.Length == 0) row.AgentComment = UiText.Get("Equipment.Sorter.NoLinkedNonNpcItemHint");
             Rows.Add(row);
         }
-        edits.RefreshBaseline(Rows);
-        Rows = edits.LoadEdited();
+        // Keep an independent reference for previews. It comes from this scan, not the app DB.
+        BaselineRows = JsonSerializer.Deserialize<List<EquipmentRow>>(JsonSerializer.Serialize(Rows))!;
         RefreshCatalogue();InitializeSession();
     }
     public void RefreshCatalogue()
@@ -140,14 +141,14 @@ public sealed partial class EquipmentStore
     public static string StripSlot(string name) => Regex.Replace(name,
         @"\s+(?:hood|cap|hat|helm|helmet|headdress|shirt|chestpiece|jerkin|cuirass|robe|robes|tunic|gloves|gauntlets|fists|sleeves|pants|trousers|breeches|greaves|chausses|shoes|boots|sabatons)$", "", RegexOptions.IgnoreCase);
     public string Revision{get{lock(sessionGate)return currentRevision??=Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(SnapshotRows()+SnapshotComments()+SnapshotOwners())));}}
-    public void AssertRevision(string? revision){if(revision!=Revision)throw new InvalidOperationException("Equipment changed in another view. Reopen this view before saving so its edits are not overwritten.");}
+    public void AssertRevision(string? revision){if(revision!=Revision)throw new InvalidOperationException(UiText.Get("Equipment.Sorter.ConcurrentChangesReopenViewError"));}
     public List<EquipmentAssetPlan> AssetPlan(){lock(sessionGate)return cachedPlan??=EquipmentAssetPlanning.Create(Rows,BaselineRows,SourceIndex);}
     public List<EquipmentChange> Changes(long before=long.MaxValue)=>edits.Changes(before);
     public void Organize(string operation,string rowId,string? assetId,string? targetRowId,string? name,bool swap,string? gender=null,string? placement=null)
     {
         lock(sessionGate){
         var before=SnapshotRows();var next=JsonSerializer.Deserialize<List<EquipmentRow>>(before)!;
-        EquipmentRow Row(string id)=>next.FirstOrDefault(r=>r.RowId==id)??throw new ArgumentException("That family no longer exists. Reload the grid.");
+        EquipmentRow Row(string id)=>next.FirstOrDefault(r=>r.RowId==id)??throw new ArgumentException(UiText.Get("Equipment.Sorter.FamilyMissingReloadGridError"));
         if(operation is "movePiece" or "moveVariant" or "renamePiece")MaterializeGenderTokens(next,next.Where(r=>r.RowId==rowId||r.RowId==targetRowId||r.Family.Equals(name,StringComparison.OrdinalIgnoreCase)));
         if(operation=="insertRow")InsertFamilyRow(next,Row(rowId),placement);
         else if(operation=="reorderFamily")ReorderGenderFamily(next,Row(rowId),Row(targetRowId??""),gender,placement);
@@ -156,12 +157,12 @@ public sealed partial class EquipmentStore
         else if(operation=="renameSet")
         {
             var row=Row(rowId);var target=next.FirstOrDefault(r=>r.RowId!=row.RowId&&r.Family.Equals(name,StringComparison.OrdinalIgnoreCase));
-            if(target!=null){if(!swap)throw new ArgumentException("That set name already exists. Choose Swap occupied names to reorder both sets.");target.Family=row.Family;}
+            if(target!=null){if(!swap)throw new ArgumentException(UiText.Get("Equipment.Sorter.ReorderDuplicateSetWithSwapError"));target.Family=row.Family;}
             row.Family=name??"";
         }
         else
         {
-            var plan=EquipmentAssetPlanning.Create(next,BaselineRows,SourceIndex);var asset=plan.FirstOrDefault(p=>p.AssetId==assetId&&p.RowId==rowId&&(gender==null||p.Gender==gender))??throw new ArgumentException("That source piece is no longer in this family.");
+            var plan=EquipmentAssetPlanning.Create(next,BaselineRows,SourceIndex);var asset=plan.FirstOrDefault(p=>p.AssetId==assetId&&p.RowId==rowId&&(gender==null||p.Gender==gender))??throw new ArgumentException(UiText.Get("Equipment.Sorter.SourcePieceMovedError"));
             var source=Row(rowId);EquipmentRow target;
             if(operation=="renamePiece")
             {
@@ -169,11 +170,11 @@ public sealed partial class EquipmentStore
                 if(target==null){target=new(){RowId=Guid.NewGuid().ToString("N"),Family=name??""};next.Add(target);}
             }
             else if(operation is "movePiece" or "moveVariant")target=Row(targetRowId??"");
-            else throw new ArgumentException("Unknown organization operation.");
+            else throw new ArgumentException(UiText.Get("Equipment.Sorter.UnknownOrganizationOperationError"));
             if(source.RowId==target.RowId){Saved?.Invoke();return;}
             var occupants=operation=="moveVariant"?Array.Empty<EquipmentAssetPlan>():plan.Where(p=>p.RowId==target.RowId&&p.Slot==asset.Slot&&p.Gender==asset.Gender).ToArray();
-            if(occupants.Length>1)throw new ArgumentException("The target contains multiple variants. Hold Shift while dropping to add a variant instead of swapping.");
-            if(occupants.Length>0&&!swap)throw new ArgumentException("The target slot is occupied. Use Swap occupied names or drag-and-drop to swap the pieces.");
+            if(occupants.Length>1)throw new ArgumentException(UiText.Get("Equipment.Sorter.MultipleTargetVariantsUseShiftHint"));
+            if(occupants.Length>0&&!swap)throw new ArgumentException(UiText.Get("Equipment.Sorter.OccupiedTargetSlotUseSwapHint"));
             var taken=Take(source,asset.SourceToken,asset.Gender);
             (string Token,List<(string Context,JsonNode Part)> Extra)? other=occupants.Length==0?null:Take(target,occupants[0].SourceToken,occupants[0].Gender);
             Put(target,taken);if(other is {} value)Put(source,value);
@@ -181,7 +182,7 @@ public sealed partial class EquipmentStore
         EquipmentAssetPlanning.Validate(next,BaselineRows,SourceIndex);CommitSession(before,next,operation);
         }
     }
-    private static System.Reflection.PropertyInfo? Property(string slot)=>typeof(EquipmentRow).GetProperty(slot switch{"hm"=>"Head","ar"=>"Chest","gv"=>"Gloves","pt"=>"Legs","bo"=>"Feet",_=>""});
+    private static System.Reflection.PropertyInfo? Property(string slot)=>typeof(EquipmentRow).GetProperty(slot switch{"hm"=>UiText.Get("Equipment.AssetBrowser.ApparelHeadSlot"),"ar"=>UiText.Get("Equipment.AssetBrowser.ApparelChestSlot"),"gv"=>UiText.Get("Equipment.AssetBrowser.ApparelGlovesSlot"),"pt"=>UiText.Get("Equipment.AssetBrowser.ApparelLegsSlot"),"bo"=>UiText.Get("Equipment.AssetBrowser.ApparelFeetSlot"),_=>""});
     private static (string Token,List<(string Context,JsonNode Part)> Extra) Take(EquipmentRow row,string token,string gender)
     {
         var property=Property(EquipmentAssetPlanning.Slot(token));var extra=new List<(string,JsonNode)>();
@@ -207,8 +208,5 @@ public sealed partial class EquipmentStore
         row.SourceParts=cells.ToJsonString();
     }
     public event Action? Saved;
-    public void Save()
-    {
-        lock(sessionGate){foreach(var row in Rows)if(string.IsNullOrEmpty(row.RowId))row.RowId=Guid.NewGuid().ToString("N");EquipmentAssetPlanning.Validate(Rows,BaselineRows,SourceIndex);var prepared=EquipmentCatalogue.Compose(Rows,sourceCatalogue,GameRoot,Root,ThumbnailSummary());try{edits.SaveEdited(Rows,true,owners:chrOwners);}catch{prepared.Dispose();throw;}PublishCatalogue(prepared);InitializeSession(false);Saved?.Invoke();}
-    }
+    public void Save() => edits.SaveEdited();
 }

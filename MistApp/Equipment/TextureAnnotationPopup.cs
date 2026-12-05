@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -10,7 +11,7 @@ using MistCore.Review;
 namespace MistApp.Equipment;
 public sealed class TextureAnnotationPopup:Grid
 {
- private readonly Canvas surface=new(){HorizontalAlignment=HorizontalAlignment.Left,VerticalAlignment=VerticalAlignment.Top},marksLayer=new();private readonly Border viewport=new(){ClipToBounds=true};private readonly TextBox text=new(){Width=220,Text="Note"};private readonly TextBlock status=new();
+ private readonly Canvas surface=new(){HorizontalAlignment=HorizontalAlignment.Left,VerticalAlignment=VerticalAlignment.Top},marksLayer=new();private readonly Border viewport=new(){ClipToBounds=true};private readonly TextBox text=new(){Width=220,Text=UiText.Get("Equipment.TextureReview.DefaultAnnotationText")};private readonly TextBlock status=new();
  private readonly List<ReviewMark> marks;private readonly BitmapSource bitmap;private readonly ReviewSubject subject;private readonly ReviewStore reviews;private readonly Action close;
  private string mode="Pan";private Point start,last;private bool dragging,dirty;private double scale=1,x,y;private Ellipse? draft;
  public TextureAnnotationPopup(BitmapSource bitmap,ReviewSubject subject,ReviewStore reviews,bool editable,Action close,Geometry? uvGeometry=null)
@@ -19,8 +20,8 @@ public sealed class TextureAnnotationPopup:Grid
   Background=Brush("Theme.AnnotationScrim");Focusable=true;var panel=new DockPanel{Margin=new Thickness(24),Background=Brush("Theme.PanelBackground")};Children.Add(panel);
   var tools=new WrapPanel{Margin=new Thickness(6)};DockPanel.SetDock(tools,Dock.Top);panel.Children.Add(tools);
   void Button(string label,Action action,bool enabled=true){var b=new Button{Content=label,Margin=new Thickness(3),IsEnabled=enabled};b.Click+=(_,_)=>action();tools.Children.Add(b);}
-  Button("Pan",()=>mode="Pan");Button("Circle",()=>mode="Circle",editable);Button("Text",()=>mode="Text",editable);tools.Children.Add(text);Button("Undo",()=>{if(marks.Count>0){marks.RemoveAt(marks.Count-1);dirty=true;Draw();}},editable);Button("Save SVG",Save,editable);Button("Fit",Fit);Button("Close",ClosePopup);
-  status.Text=editable?"Wheel: zoom. Pan: drag. Circle: drag. Text: type above, then click. Annotations save on close.":"Wheel: zoom. Drag: pan. Enable Edit mode to annotate.";status.Margin=new Thickness(6);DockPanel.SetDock(status,Dock.Bottom);panel.Children.Add(status);
+  Button(UiText.Get("Equipment.Annotation.PanTool"),()=>mode="Pan");Button(UiText.Get("Equipment.Annotation.CircleTool"),()=>mode="Circle",editable);Button(UiText.Get("Equipment.Annotation.TextTool"),()=>mode="Text",editable);tools.Children.Add(text);Button(UiText.Get("Equipment.Annotation.UndoButton"),()=>{if(marks.Count>0){marks.RemoveAt(marks.Count-1);dirty=true;Draw();}},editable);Button(UiText.Get("Equipment.Annotation.SaveSvgButton"),Save,editable);Button(UiText.Get("Equipment.Annotation.FitViewButton"),Fit);Button(UiText.Get("Common.Close"),ClosePopup);
+  status.Text=editable?UiText.Get("Equipment.Annotation.EditInteractionHint"):UiText.Get("Equipment.Annotation.ReadOnlyInteractionHint");status.Margin=new Thickness(6);DockPanel.SetDock(status,Dock.Bottom);panel.Children.Add(status);
   surface.Width=bitmap.PixelWidth;surface.Height=bitmap.PixelHeight;surface.ClipToBounds=true;surface.Children.Add(new Image{Source=bitmap,Width=surface.Width,Height=surface.Height,IsHitTestVisible=false});marksLayer.Width=surface.Width;marksLayer.Height=surface.Height;marksLayer.IsHitTestVisible=false;if(uvGeometry!=null){var wire=new System.Windows.Shapes.Path{Data=uvGeometry,Stroke=Brush("Theme.Accent"),StrokeThickness=Math.Max(1,bitmap.PixelWidth/1024.0),IsHitTestVisible=false};surface.Children.Add(wire);var toggle=new CheckBox{Content="UV",IsChecked=true,Margin=new Thickness(5)};toggle.Checked+=(_,_)=>wire.Visibility=Visibility.Visible;toggle.Unchecked+=(_,_)=>wire.Visibility=Visibility.Hidden;tools.Children.Add(toggle);}surface.Children.Add(marksLayer);viewport.Child=surface;viewport.Background=Brush("Theme.Background");panel.Children.Add(viewport);
   viewport.MouseWheel+=(_,e)=>{var p=e.GetPosition(viewport);var next=Math.Clamp(scale*(e.Delta>0?1.15:1/1.15),.02,40);x=p.X-(p.X-x)*next/scale;y=p.Y-(p.Y-y)*next/scale;scale=next;Transform();e.Handled=true;};
   viewport.MouseLeftButtonDown+=(_,e)=>{var p=e.GetPosition(surface);if(mode=="Text"){marks.Add(new("text",p.X,p.Y,0,0,text.Text));dirty=true;Draw();return;}dragging=true;start=p;last=e.GetPosition(viewport);viewport.CaptureMouse();if(mode=="Circle"){draft=new Ellipse{Stroke=Brush("Theme.PreviewPending"),StrokeThickness=StrokeWidth};marksLayer.Children.Add(draft);}e.Handled=true;};
@@ -40,7 +41,7 @@ public sealed class TextureAnnotationPopup:Grid
   var encoder=new PngBitmapEncoder();encoder.Frames.Add(BitmapFrame.Create(bitmap));using var stream=new MemoryStream();encoder.Save(stream);
   var color=((SolidColorBrush)Brush("Theme.PreviewPending")!).Color;var rgb=$"#{color.R:X2}{color.G:X2}{color.B:X2}";
   ReviewAnnotations.Save(reviews.ExportDirectory,new(subject.Id,subject.Path,bitmap.PixelWidth,bitmap.PixelHeight,marks),stream.ToArray(),rgb);
-  var old=reviews.Read(subject.Id);reviews.Save(subject,old.Comment,old.Flags);dirty=false;status.Text="Saved SVG with embedded texture and JSON annotations for agent review.";
+  var old=reviews.Read(subject.Id);reviews.Save(subject,old.Comment,old.Flags);dirty=false;status.Text=UiText.Get("Equipment.Annotation.SavedSvgForReviewStatus");
  }
- private void ClosePopup(){try{Save();close();}catch(Exception ex){status.Text="Could not save annotations: "+ex.Message;}}
+ private void ClosePopup(){try{Save();close();}catch(Exception ex){status.Text=UiText.Format("Equipment.Annotation.SaveAnnotationsError", ex.Message);}}
 }

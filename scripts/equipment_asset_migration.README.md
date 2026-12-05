@@ -2,6 +2,8 @@
 
 Author: AAmistAI.
 
+**Historical workflow:** Saved-sorter export and new legacy Apply plans are disabled. Recovery of previously interrupted operations is still available. Live family draft previews remain read-only.
+
 Implementation is connected to Equipment Manager and Set Preview. The app
 build passes with no warnings or errors. Targeted equipment tests, isolated
 WPF popup checks and the packaged C#-to-Python fixture bridge pass. Migration

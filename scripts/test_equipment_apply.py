@@ -1,7 +1,5 @@
 # Author: AAmistAI
-import base64
 from contextlib import closing
-import copy
 import json
 from pathlib import Path
 import sqlite3
@@ -10,8 +8,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from equipment_apply_plan import Planner, seal, sha, save_plan, has_moved_reference
+from equipment_apply_plan import Planner, seal, sha, has_moved_reference
+from equipment_apply_state import RETIRED, read_table, sort_rows
 from equipment_apply_transaction import execute_plan, recover_run, read_plan, validate
 from equipment_binary_materials import material_fields, rewrite_materials
 
@@ -70,7 +70,30 @@ class ApplyTests(unittest.TestCase):
         path.write_bytes(content)
 
     def plan(self):
-        plan = Planner(self.request).build()
+        # Transaction/recovery tests model pre-retirement journals with explicit
+        # before/after rows. Production preflight no longer builds this state.
+        def fixture_state(planner, plan):
+            def add(db, area, name, update):
+                before = read_table(db, name)
+                after = sort_rows([update(dict(row)) for row in before['rows']])
+                plan['tables'].append(dict(area=area, table=name, columns=before['columns'],
+                                           schema=before['schema'], before=before['rows'], after=after))
+                plan['changes'].append(dict(Action='Saved data', Subject=f'{area}.{name}[7]'))
+            def mapped(path):
+                return planner.moves.get(path.lower(), {}).get('target', path)
+            def edited(row):
+                if row['row_id'] == 'stable-row':
+                    row.update(chest='m:ar_b01', source_parts=row['source_parts'].replace(self.cdf, self.new_cdf))
+                return row
+            with closing(sqlite3.connect(self.compact)) as db:
+                add(db, 'game', 'item_assets', lambda row: dict(row, path=mapped(row['path'])))
+            with closing(sqlite3.connect(self.app)) as db:
+                add(db, 'app', 'equipment_edited', edited)
+                add(db, 'app', 'equipment_annotations',
+                    lambda row: dict(row, subject_key='asset:' + sha(b'ar_b01|m')))
+
+        with patch('equipment_apply_state.add_state', fixture_state):
+            plan = Planner(self.request).build()
         plan['seal'] = seal(plan)
         return plan
 
@@ -89,6 +112,42 @@ class ApplyTests(unittest.TestCase):
         actions = {r['Action'] for r in plan['changes']}
         self.assertTrue({'Move / rename', 'Reference', 'Binary reference', 'Saved data', 'Create folder'} <= actions)
         self.assertTrue(any(r['Subject'].startswith('game.item_assets[7]') for r in plan['changes']))
+
+    def test_live_preview_keeps_game_root_links_and_reports_moved_cdf_users(self):
+        folder_only = self.cdf.replace('/sets/a/', '/sets/b/')
+        other = self.cdf.replace('a01.cdf', 'a02.cdf')
+        self.write(other, ('<CharacterDefinition><Model File="' + self.chr + '" Material="' + self.mtl +
+                          '"/><AttachmentList><Attachment Binding="' + self.cdf + '"/></AttachmentList></CharacterDefinition>').encode())
+        self.request.update(kind='live-family-preview',
+                            draftMoves=[dict(source=self.cdf, target=folder_only, status='linked', assetIds=[7])])
+        before = self.original_files()
+        rows = self.db_rows(self.compact, 'item_assets')
+        plan = self.plan()
+        self.assertEqual([], plan['blockers'])
+        cdf_move = next(f for f in plan['files'] if f['source'] == self.cdf)
+        self.assertEqual(folder_only, cdf_move['target'])
+        self.assertIsNone(cdf_move['content'])
+        self.assertTrue(any(change['Subject'] == other and change['After'] == folder_only for change in plan['changes']))
+        self.assertTrue(any(change['Action'] == 'Ownership review' and other in change['After'] for change in plan['changes']))
+        self.assertTrue(any(change['Subject'] == 'item_assets #7' and change['After'] == folder_only for change in plan['changes']))
+        with self.assertRaisesRegex(ValueError, 'cannot be applied'):
+            execute_plan(plan)
+        self.assertEqual(before, self.original_files())
+        self.assertEqual(rows, self.db_rows(self.compact, 'item_assets'))
+
+    def test_live_preview_reviews_a_swap_from_original_ids(self):
+        second = self.cdf.replace('a01.cdf', 'a02.cdf')
+        self.write(second, (self.root / self.cdf).read_bytes())
+        with closing(sqlite3.connect(self.compact)) as db, db:
+            db.execute('INSERT INTO item_assets VALUES(8,?,?)', (second, 'must survive'))
+        self.request.update(kind='live-family-preview', draftMoves=[
+            dict(source=self.cdf, target=second, status='linked', assetIds=[7]),
+            dict(source=second, target=self.cdf, status='linked', assetIds=[8]),
+        ])
+        plan = self.plan()
+        self.assertEqual([], plan['blockers'])
+        changes = {change['Subject']: change['After'] for change in plan['changes'] if change['Action'] == 'Compact path'}
+        self.assertEqual({'item_assets #7': second, 'item_assets #8': self.cdf}, changes)
 
     def test_full_apply_updates_assets_both_dbs_and_stable_notes(self):
         plan = self.plan()
@@ -200,42 +259,19 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(metadata, updated[offset:table])
         self.assertEqual(1, len(changes))
 
-    def test_texture_review_notes_flags_marks_and_exports_follow_path(self):
-        subject = sha(('equipment-textures|' + self.texture).encode())
-        new_subject = sha(('equipment-textures|' + self.new_texture).encode())
-        with closing(sqlite3.connect(self.app)) as db, db:
-            db.execute('CREATE TABLE review_subjects(id TEXT PRIMARY KEY,module TEXT,path TEXT,family TEXT,slot TEXT,map TEXT,comment TEXT,updated_utc TEXT)')
-            db.execute('INSERT INTO review_subjects VALUES(?,?,?,?,?,?,?,?)', (subject, 'equipment-textures', self.texture, 'b01', 'ar', 'Diffuse', 'owner note', 'today'))
-            db.execute('CREATE TABLE review_flags(subject_id TEXT,issue_id TEXT,PRIMARY KEY(subject_id,issue_id))')
-            db.execute('INSERT INTO review_flags VALUES(?,?)', (subject, 'issue-1'))
-            db.execute('CREATE TABLE review_workflow(subject_id TEXT PRIMARY KEY,state TEXT,revision TEXT)')
-            db.execute('INSERT INTO review_workflow VALUES(?,?,?)', (subject, 'pending_review', 'content-revision'))
-            db.execute('CREATE TABLE review_history(sequence INTEGER PRIMARY KEY,subject_id TEXT,kind TEXT,text TEXT,utc TEXT)')
-            db.execute('INSERT INTO review_history VALUES(1,?,?,?,?)', (subject, 'comment', 'never change user text', 'today'))
-        folder = self.app.parent / 'reviews/equipment-textures/annotations'
-        folder.mkdir(parents=True)
-        marks = [{'Kind': 'circle', 'X': 12.5, 'Text': 'keep me'}]
-        (folder / (subject + '.json')).write_text(json.dumps(dict(SubjectId=subject, TexturePath=self.texture, Marks=marks)))
-        (folder / (subject + '.svg')).write_text('<svg><title>' + self.texture + '</title><image href="data:image/png;base64,AAAA"/></svg>')
-        execute_plan(self.plan())
-        self.assertEqual((new_subject, 'issue-1'), self.db_rows(self.app, 'review_flags')[0])
-        self.assertEqual('owner note', self.db_rows(self.app, 'review_subjects')[0][6])
-        self.assertEqual('never change user text', self.db_rows(self.app, 'review_history')[0][3])
-        self.assertFalse((folder / (subject + '.json')).exists())
-        document = json.loads((folder / (new_subject + '.json')).read_text())
-        self.assertEqual(marks, document['Marks'])
-        self.assertEqual(self.new_texture, document['TexturePath'])
-        self.assertIn('base64,AAAA', (folder / (new_subject + '.svg')).read_text())
 
-    def test_applied_saved_state_reopens_as_a_noop_plan(self):
+    def test_saved_sorter_requests_are_blocked_even_if_legacy_tables_exist(self):
         from equipment_apply_saved_request import export
-        execute_plan(self.plan())
-        request = export(self.root, self.compact, self.app)
-        plan = Planner(request).build()
-        self.assertEqual([], plan['blockers'])
-        self.assertEqual([], plan['files'])
-        self.assertEqual([], plan['changes'])
-        self.assertTrue(all(t['before'] == t['after'] for t in plan['tables']))
+        before = self.original_files()
+        with self.assertRaisesRegex(ValueError, 'sorter is retired'):
+            export(self.root, self.compact, self.app)
+        plan = Planner(self.request).build()
+        self.assertIn(RETIRED, plan['blockers'])
+        self.assertEqual([], plan['tables'])
+        plan['seal'] = seal(plan)
+        with self.assertRaisesRegex(ValueError, 'blocked'):
+            execute_plan(plan)
+        self.assertEqual(before, self.original_files())
 
     def test_file_and_unique_db_path_swaps_preserve_both_contents(self):
         cdf_b = self.new_cdf
@@ -245,7 +281,7 @@ class ApplyTests(unittest.TestCase):
         self.write(mtl_b, ('<Material><Texture File="' + self.new_texture + '"/></Material>').encode())
         self.write(chr_b, model_bytes(mtl_b[:-4]))
         self.write(self.new_texture, b'B texture data')
-        row = copy.deepcopy(self.row)
+        row = dict(self.row)
         row.update(row_id='second-row', family='a01', chest='ar_b01', source_parts=json.dumps({'nu_m': {'parts': [{'part': 'ar', 'cdf': cdf_b}]}}))
         with closing(sqlite3.connect(self.app)) as db, db:
             db.execute('INSERT INTO equipment_edited VALUES(' + ','.join('?' for _ in row) + ')', list(row.values()))
@@ -316,10 +352,6 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(original, self.original_files())
         self.assertEqual(self.cdf, self.db_rows(self.compact, 'item_assets')[0][1])
 
-    def test_compact_only_destination_collision_blocks_before_apply(self):
-        with closing(sqlite3.connect(self.compact)) as db, db:
-            db.execute('INSERT INTO item_assets VALUES(8,?,?)', (self.new_cdf, 'pre-existing missing asset'))
-        self.assertTrue(any('different source assets' in b for b in self.plan()['blockers']))
 
     def test_recovery_does_not_overwrite_a_later_external_edit(self):
         plan = self.plan()
@@ -349,16 +381,6 @@ class ApplyTests(unittest.TestCase):
         folder.mkdir(parents=True)
         (folder / 'new-owner-note.json').write_text('{"Marks": ["do not lose"]}')
         self.assertTrue(any('Texture review files changed' in b for b in validate(plan)))
-
-    def test_unrelated_new_family_is_not_marked_as_previously_seeded(self):
-        extra = 'objects/characters/wearables/sets/unseen/ar/nu_m_ar_unseen01.cdf'
-        material = extra[:-4] + '.mtl'
-        self.write(extra, ('<CharacterDefinition><Model File="' + self.chr + '" Material="' + material + '"/></CharacterDefinition>').encode())
-        self.write(material, b'<Material/>')
-        plan = self.plan()
-        baseline = next(t for t in plan['tables'] if t['table'] == 'equipment_baseline')
-        self.assertNotIn('unseen01', {r['family'] for r in baseline['after']})
-        self.assertTrue((self.root / extra).exists())
 
 
 if __name__ == '__main__':

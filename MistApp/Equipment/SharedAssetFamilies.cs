@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Text.Json;
 namespace MistApp.Equipment;
 public sealed record SharedFamilyFilter(string Cdf,string Context,string Family,bool IncludeDiffuse);
@@ -10,7 +11,7 @@ public sealed class SharedAssetFamilies
     {
         var source=cache.Read(root,filter.Cdf);
         if(source.ChrKey.Length==0||filter.IncludeDiffuse&&source.DiffuseKey.Length==0)
-            throw new InvalidOperationException("The selected asset has no readable CHR or diffuse file to compare.");
+            throw new InvalidOperationException(UiText.Get("Equipment.AssetBrowser.NoReadableChrOrDiffuseToCompareError"));
         var families=new HashSet<string>(StringComparer.OrdinalIgnoreCase);var paths=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach(var family in catalogue.GetProperty("families").EnumerateArray())
         foreach(var entry in family.GetProperty("entries").EnumerateArray())

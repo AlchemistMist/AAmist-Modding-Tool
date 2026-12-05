@@ -149,14 +149,12 @@ def audit(root, compact, app):
                 other_db_references[table + '.' + column] = [v[0] for v in values]
     app_summary = {}
     with closing(sqlite3.connect(Path(app).resolve().as_uri() + '?mode=ro', uri=True)) as db:
-        for table in ('equipment_baseline', 'equipment_edited', 'equipment_annotations', 'equipment_chr_owners'):
+        for table in ('equipment_annotations', 'equipment_chr_owners'):
             exists = db.execute('SELECT 1 FROM sqlite_master WHERE name=?', (table,)).fetchone()
             if exists:
                 app_summary[table] = db.execute('SELECT COUNT(*) FROM ' + table).fetchone()[0]
         if 'equipment_chr_owners' in app_summary:
             app_summary['owners'] = [json.loads(row[0]) for row in db.execute('SELECT owner_json FROM equipment_chr_owners')]
-        if 'equipment_edited' in app_summary:
-            app_summary['familyExamples'] = [row[0] for row in db.execute('SELECT family FROM equipment_edited ORDER BY family LIMIT 30')]
 
     external_refs = []
     external_binary = Counter()

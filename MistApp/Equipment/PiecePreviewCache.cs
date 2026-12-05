@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -17,18 +18,36 @@ public static class PiecePreviewCache
         Snapshots[path]=(info.LastWriteTimeUtc.Ticks,info.Length,next);return next;
     }
     public static string Key(string context,PreviewPart part)=>Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(context+"\n"+part.Part+"\n"+part.Cdf)));
-    public static object Catalogue(JsonElement catalogue)
+    internal static string PublishedImage(PreviewPart part)=>part.Part+"/"+Path.GetFileNameWithoutExtension(part.Cdf)+".png";
+    public static object Catalogue(JsonElement catalogue, bool publishByCdf=false)
     {
-        var jobs=new Dictionary<string,object>();
+        var pieces=new Dictionary<string,(string Context,PreviewPart Part,JsonElement Data)>();
         foreach(var family in catalogue.GetProperty("families").EnumerateArray())
         foreach(var entry in family.GetProperty("entries").EnumerateArray())
         foreach(var cell in entry.GetProperty("cells").EnumerateObject())
         foreach(var p in cell.Value.GetProperty("parts").EnumerateArray())
         {
             var part=new PreviewPart(p.GetProperty("part").GetString()!,p.GetProperty("cdf").GetString()!);var key=Key(cell.Name,part);
-            jobs.TryAdd(key,new{id="piece-preview",cells=new Dictionary<string,object>{[cell.Name]=new{jobKey=key,parts=new[]{new{part=part.Part,cdf=part.Cdf}}}}});
+            pieces.TryAdd(key,(cell.Name,part,p));
         }
-        return new{families=new[]{new{entries=jobs.Values.ToArray()}}};
+        var conflicts=publishByCdf ? pieces.Values.GroupBy(x=>PublishedImage(x.Part),StringComparer.OrdinalIgnoreCase)
+            .Where(group=>group.Count()>1).Select(group=>group.Key).ToHashSet(StringComparer.OrdinalIgnoreCase) : [];
+        var jobs=new List<object>();
+        foreach(var (key,(context,part,data)) in pieces)
+        {
+            if(publishByCdf&&data.TryGetProperty("blank",out var blank)&&blank.GetBoolean())continue;
+            var parts=new[]{new{part=part.Part,cdf=part.Cdf}};
+            object cell=new{jobKey=key,parts};
+            if(publishByCdf)
+            {
+                var image=PublishedImage(part);
+                JsonElement? compact=data.TryGetProperty("compact",out var link)?link:null;
+                cell=new{jobKey=key,parts,publishedImage=image,compact,
+                    selectionErrors=conflicts.Contains(image)?new[]{UiText.Format("Equipment.ArmourBrowser.DuplicateCdfThumbnailNameWarning",image)}:Array.Empty<string>()};
+            }
+            jobs.Add(new{id="piece-preview",cells=new Dictionary<string,object>{[context]=cell}});
+        }
+        return new{families=new[]{new{entries=jobs.ToArray()}}};
     }
     public static (string Image,string[] Warnings)? Find(string cacheRoot,string context,PreviewPart part)
     {
@@ -42,12 +61,23 @@ public static class PiecePreviewCache
         }
         var status=record.GetProperty("status").GetString();if(status is not ("rendered" or "partial"))return null;
         if(!record.TryGetProperty("width",out var width)||width.GetInt32()!=Size||record.GetProperty("height").GetInt32()!=Size)return null;
-        foreach(var dependency in record.GetProperty("dependencies").EnumerateObject())
+        var image=record.GetProperty("image").GetString()!;
+        if(record.TryGetProperty("dependencyStamps",out var stamps))
+        {
+            if(!image.Equals(PublishedImage(part),StringComparison.Ordinal)||!stamps.EnumerateObject().Any())return null;
+            foreach(var dependency in stamps.EnumerateObject())
+            {
+                var info=new FileInfo(dependency.Name);
+                if(dependency.Value.ValueKind==JsonValueKind.Null){if(info.Exists)return null;continue;}
+                if(!info.Exists||info.Length!=dependency.Value[0].GetInt64()||
+                    info.LastWriteTimeUtc.Ticks-DateTime.UnixEpoch.Ticks!=dependency.Value[1].GetInt64())return null;
+            }
+        }
+        else foreach(var dependency in record.GetProperty("dependencies").EnumerateObject())
         {
             var hash=File.Exists(dependency.Name)?Hash(dependency.Name):"missing";
             if(hash!=dependency.Value.GetString())return null;
         }
-        var image=record.GetProperty("image").GetString()!;
         var file=Path.GetFullPath(Path.Combine(Path.GetDirectoryName(manifest)!,image));
         if(!file.StartsWith(Path.GetFullPath(Path.GetDirectoryName(manifest)!)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||!File.Exists(file)||Hash(file)!=record.GetProperty("imageHash").GetString())return null;
         return ("images/pieces/"+image,record.GetProperty("warnings").EnumerateArray().Select(w=>w.GetString()!).ToArray());

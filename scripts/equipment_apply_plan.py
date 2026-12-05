@@ -5,6 +5,7 @@ import html
 from pathlib import Path, PurePosixPath
 import re
 import uuid
+from xml.etree.ElementTree import ParseError
 
 from equipment_apply_io import seal, sha, snapshot, write_json
 from equipment_apply_paths import ATTRIBUTE, family_folder, inside, inventory, key, parse, resolve
@@ -107,7 +108,10 @@ class Planner:
             if not relative.lower().endswith(('.cdf', '.mtl')):
                 continue
             try:
-                tree = parse(self.read(relative))
+                raw = self.read(relative)
+                if not raw and relative.lower().endswith('.cdf') and self.request.get('kind') == 'live-family-preview':
+                    continue
+                tree = parse(raw)
                 if relative.lower().endswith('.mtl'):
                     self.materials[relative] = tree
                     continue
@@ -121,7 +125,7 @@ class Planner:
                     self.material_consumers.setdefault(material, []).append(relative)
                 if model:
                     self.model_consumers.setdefault(model, []).append(relative)
-            except (ValueError, OSError) as error:
+            except (ValueError, OSError, ParseError) as error:
                 # Unknown consumers could contain a reference to a moved file.
                 self.blockers.append('Unreadable consumer ' + relative + ': ' + str(error))
 
@@ -154,6 +158,115 @@ class Planner:
                     self.move(material, str(PurePosixPath(target).with_suffix('.mtl')))
                 except ValueError as error:
                     self.blockers.append(str(error))
+
+    def live_assignments(self):
+        pattern = re.compile(r'^objects/characters/wearables/(?:sets|unsorted|cosplay|capes|loose)/[^/]+(?:/[^/]+)*/((?:nu|ha|el|fe|dw|wa|wb|fa|da)_[mf]_(?:hm|ar|gv|pt|bo|bt|cp|sh|ac|eb))_[a-z0-9_]+\.cdf$', re.I)
+        for entry in self.request['draftMoves']:
+            source, target = entry['source'], entry['target']
+            source = self.files.get(key(source), source)
+            a, b = pattern.fullmatch(source), pattern.fullmatch(target)
+            if not a or not b or a[1].lower() != b[1].lower():
+                self.blockers.append('Draft must keep the CDF race, gender and slot: ' + source)
+                continue
+            if key(source) not in self.files:
+                self.blockers.append('Draft source disappeared: ' + source)
+                continue
+            if key(source) == key(target) and source != target:
+                self.blockers.append('Case-only names need a staged rename: ' + source)
+                continue
+            self.move(source, target)
+
+    def live_link_review(self):
+        from contextlib import closing
+        from equipment_apply_state import connection
+        expected = {key(move['source']): move for move in self.request['draftMoves']}
+        by_path = {}
+        with closing(connection(self.request['compact'])) as db:
+            for asset_id, path in db.execute('SELECT id,path FROM item_assets WHERE path IS NOT NULL'):
+                by_path.setdefault(key(path), []).append(asset_id)
+        for source, move in self.moves.items():
+            selected = expected[source]
+            actual = sorted(by_path.get(source, []))
+            if selected['status'] not in ('linked', 'unlinked') or actual != sorted(selected['assetIds']):
+                self.blockers.append('Compact IDs need review before moving: ' + move['source'])
+                continue
+            if key(move['target']) not in self.moves and by_path.get(key(move['target'])):
+                self.blockers.append('Compact already references the destination: ' + move['target'])
+            for asset_id in actual:
+                self.change('Compact path', f'item_assets #{asset_id}', move['source'], move['target'], 'Keep the same ID and other fields.')
+
+    def live_dependency_review(self):
+        affected = {}
+        def maps(material):
+            if material not in self.materials:
+                return set()
+            users = self.material_consumers.get(material, [])
+            model = self.cdfs[users[0]]['model'] if len(users) == 1 else None
+            result = set()
+            for node in self.materials[material].iter('Texture'):
+                reference = node.get('File', '')
+                found = resolve(self.files, reference, material, model)
+                if not found and PurePosixPath(reference).suffix.lower() in ('.tif', '.tiff', '.tga', '.bmp', '.png'):
+                    found = resolve(self.files, str(PurePosixPath(reference).with_suffix('.dds')), material, model)
+                if found:
+                    result.add(found)
+            return result
+
+        for source, move in self.moves.items():
+            links = self.cdfs.get(move['source'], {})
+            for kind in ('model', 'material'):
+                path = links.get(kind)
+                if path:
+                    self.change('Dependency stays', move['source'], path, path,
+                                f'{kind.capitalize()} path unchanged in this draft; shared-file handoff is not staged.')
+            stem = PurePosixPath(move['source']).stem.lower()
+            model = links.get('model')
+            if model and PurePosixPath(model).stem.lower() == stem:
+                affected.setdefault(model, []).append((move['source'], 0))
+            for texture in maps(links.get('material')):
+                name = PurePosixPath(texture).stem.lower()
+                variants = (stem, stem[3:], stem[5:])
+                match = next((index for index, v in enumerate(variants) if name == v or name.startswith(v + '_')), None)
+                if match is not None:
+                    affected.setdefault(texture, []).append((move['source'], match))
+
+        if not affected:
+            return
+        users = {path: set(self.model_consumers.get(path, ())) for path in affected}
+        wanted = {path for path in affected if not users[path]}
+        if wanted:
+            for material in self.materials:
+                for path in maps(material) & wanted:
+                    users[path].update(self.material_consumers.get(material, ()))
+
+        def family(path):
+            parts = PurePosixPath(path).parts
+            return '/'.join(parts[:5]).lower() if len(parts) >= 6 and parts[3] != 'unsorted' else None
+
+        for asset, named in sorted(affected.items()):
+            if len(named) != 1 or family(named[0][0]) is None:
+                self.change('Ownership review', asset, ', '.join(sorted(path for path, _ in named)), 'Choice needed',
+                            'The draft does not change this asset. More than one piece or an unsorted path implies ownership.')
+                continue
+            owner, scope = named[0]
+            def projected(cdf):
+                return self.moves.get(key(cdf), {}).get('target', cdf)
+            def context(cdf):
+                return PurePosixPath(cdf).stem.lower().split('_')[scope:3]
+            candidates = sorted(projected(cdf) for cdf in users[asset] if cdf != owner
+                                and family(projected(cdf)) == family(owner) and context(cdf) == context(owner))
+            def order(cdf):
+                match = re.search(r'([0-9]+)([a-z]?)$', PurePosixPath(cdf).stem, re.I)
+                return (int(match[1]), match[2]) if match else (10**9, '')
+            candidates.sort(key=order)
+            if family(projected(owner)) == family(owner):
+                suggestion = 'Check whether the filename should follow the owner reindex'
+            elif candidates:
+                suggestion = 'Check in-family candidate: ' + candidates[0] if len(candidates) == 1 or order(candidates[0]) < order(candidates[1]) else 'Choose between tied candidates'
+            else:
+                suggestion = 'Review whether this file should follow the move'
+            self.change('Ownership review', asset, owner, suggestion,
+                        'Advisory only. Filename and known CDF bindings suggest ownership. No dependency is renamed by this draft.')
 
     def chrs(self):
         owners = {}
@@ -265,12 +378,15 @@ class Planner:
                     return match[1] + match[2] + html.escape(new, quote=True).encode('utf-8') + match[2]
                 rewritten = ATTRIBUTE.sub(replace, raw)
                 if rewritten != raw:
-                    parse(rewritten)
-                    self.rewrites[key(relative)] = rewritten
+                    try:
+                        parse(rewritten)
+                        self.rewrites[key(relative)] = rewritten
+                    except (ParseError, ValueError) as error:
+                        self.blockers.append('Cannot verify rewritten XML ' + relative + ': ' + str(error))
             elif extension in ('.chr', '.cgf', '.skin'):
                 # Parse only if the model is affected or a material changes. This
                 # includes fallback users outside the selected sorter families.
-                if not self.moves:
+                if not self.moves or self.request.get('kind') == 'live-family-preview':
                     continue
                 try:
                     raw = self.read(relative)
@@ -345,17 +461,25 @@ class Planner:
         return operations
 
     def build(self):
+        live = self.request.get('kind') == 'live-family-preview'
         report('Reading CDF and material dependencies...')
         self.graph()
-        report('Planning saved piece assignments and CHR ownership...')
-        self.assignments()
-        self.chrs()
-        report('Resolving matching texture destinations...')
-        self.textures()
+        if live:
+            self.live_assignments()
+            self.live_dependency_review()
+        else:
+            report('Planning saved piece assignments and CHR ownership...')
+            self.assignments()
+            self.chrs()
+            report('Resolving matching texture destinations...')
+            self.textures()
         report('Checking all XML and model consumers...')
         self.consumers()
-        report('Checking scripts, worlds and other asset consumers...')
-        self.unsupported_consumers()
+        if live:
+            self.warnings.append('Draft scope: CDF and MTL references were checked. Binary, script and world consumers require a full preflight before Apply.')
+        else:
+            report('Checking scripts, worlds and other asset consumers...')
+            self.unsupported_consumers()
         report('Preparing the exact file and database review...')
         operations = self.finish()
         plan_id = uuid.uuid4().hex
@@ -367,7 +491,11 @@ class Planner:
                     directories=sorted(self.directories), changes=self.changes,
                     blockers=self.blockers, warnings=self.warnings)
         from equipment_apply_state import add_state
-        add_state(self, plan)
+        if live:
+            plan['draftOnly'] = True
+            self.live_link_review()
+        else:
+            add_state(self, plan)
         report('Checking that files did not change during preflight...')
         if snapshot(self.root) != self.stat:
             plan['blockers'].append('Game files changed while preparing the review. Generate a fresh plan.')

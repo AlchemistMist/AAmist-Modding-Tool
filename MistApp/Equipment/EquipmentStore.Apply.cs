@@ -1,27 +1,10 @@
 // Author: AAmistAI
-using System.Text.Json;
+using MistCore.Localisation;
 
 namespace MistApp.Equipment;
 
 public sealed partial class EquipmentStore
 {
-    public string CaptureApplyRequest(string compactPath, string appDatabasePath)
-    {
-        lock (sessionGate)
-        {
-            if (HasUnsavedChanges || IsSessionBusy)
-                throw new InvalidOperationException("Save changes and wait for pending edits before Apply.");
-            EquipmentAssetPlanning.Validate(Rows, BaselineRows, SourceIndex);
-            return JsonSerializer.Serialize(new
-            {
-                root = GameRoot,
-                compact = compactPath,
-                appDatabase = appDatabasePath,
-                revision = Revision,
-                assets = AssetPlan(),
-                owners = ChrOwnershipPlans(),
-                rows = Rows
-            });
-        }
-    }
+    public string CaptureApplyRequest(string compactPath, string appDatabasePath) =>
+        throw new NotSupportedException(UiText.Get("Equipment.Sorter.RetiredError"));
 }

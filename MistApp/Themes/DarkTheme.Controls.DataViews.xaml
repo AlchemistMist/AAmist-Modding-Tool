@@ -214,6 +214,25 @@
          ............................................................. -->
 
     <!-- ListView: setter-only, same palette as ListBox -->
+    <Style x:Key="Theme.QuietListBoxItem" TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                    <Border x:Name="RowSurface" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="RowSurface" Property="Background" Value="{StaticResource Theme.SelectionBackground}" />
+                            <Setter Property="Foreground" Value="{StaticResource Theme.TextBright}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style TargetType="{x:Type ListView}">
         <Setter Property="Background" Value="{DynamicResource Theme.PanelBackground}" />
         <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />

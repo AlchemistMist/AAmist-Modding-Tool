@@ -1,5 +1,6 @@
 ﻿// Author: AAmistAI
 const {chromium}=require('playwright'),path=require('path');
+const {installPromptBridge,openPromptMenu}=require('./prompt-menu-smoke.cjs');
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.EQUIPMENT_CHROMIUM||undefined});const pages=[],errors=[],messages=[];
  let state={entries:[1,2,3].map(i=>({id:'cloth0'+i,name:'cloth0'+i,rowId:'r'+i,cells:{nu_m:{parts:[{part:'ar',cdf:`objects/nu_m_ar_cloth0${i}.cdf`}]},nu_f:{parts:[{part:'ar',cdf:`objects/nu_f_ar_cloth0${i}.cdf`}]}}})),comments:{}},checkpoint=JSON.stringify(state),history=[],redo=[],sequence=1;
@@ -9,6 +10,7 @@ const {chromium}=require('playwright'),path=require('path');
  async function broadcast(){await Promise.all(pages.map(p=>post(p,{kind:'organizationUpdated'})));}
  async function open(){
   const p=await browser.newPage({viewport:{width:2100,height:1000}});pages.push(p);p.on('pageerror',e=>errors.push(e.message));
+  await installPromptBridge(p);
   await p.exposeFunction('sendHost',async m=>{messages.push(m);
    if(m.kind==='renderPreview'){await post(p,{kind:'previewReady',requestId:m.requestId});return;}
    if(m.kind==='getSessionHistory'){await post(p,{kind:'sessionHistory',entries:history.map((_,i)=>({Description:'Session edit '+i,CreatedUtc:new Date().toISOString()}))});return;}
@@ -36,7 +38,7 @@ const {chromium}=require('playwright'),path=require('path');
  }
  async function settled(p){await p.waitForFunction(()=>document.getElementById('session-state').textContent!=='Updating session...');}
  async function drag(p,source,target){const dt=await p.evaluateHandle(()=>new DataTransfer());await p.locator(source).dispatchEvent('dragstart',{dataTransfer:dt});await p.locator(target).dispatchEvent('drop',{dataTransfer:dt});await settled(p);}
- async function comment(p,selector,note,action,family=false){await p.locator(selector).click({button:'right'});if(family)await p.getByRole('button',{name:'Note / Action',exact:true}).click();await p.locator('#comment-note').fill(note);await p.locator('#comment-action').fill(action);await p.getByRole('button',{name:'Keep in session',exact:true}).click();await p.waitForFunction(()=>!document.getElementById('comment-editor').open);await settled(p);}
+ async function comment(p,selector,note,action){await openPromptMenu(p.locator(selector),'Note / Action');await p.locator('#comment-note').fill(note);await p.locator('#comment-action').fill(action);await p.getByRole('button',{name:'Keep in session',exact:true}).click();await p.waitForFunction(()=>!document.getElementById('comment-editor').open);await settled(p);}
  try{
   const a=await open();if(await a.locator('tr[data-row-id=r1] .family-cell').count()!==1||await a.locator('tr[data-row-id=r1] .gender-handle').allTextContents().then(v=>v.join('')!=='mf'.toUpperCase()))throw Error('One family name and M/F handles required');
   if(await a.locator('.gender-block>small').count())throw Error('Repeated Male/Female labels must be removed');
@@ -44,7 +46,7 @@ const {chromium}=require('playwright'),path=require('path');
   await drag(a,'tr[data-row-id=r1] .family-cell','tr[data-row-id=r2] .family-cell');if(state.entries.find(e=>e.rowId==='r1').name!=='cloth02')throw Error('Female then whole-family move failed');
   const row='tr[data-row-id=r1] .family-cell';await comment(a,row,'Family note','Check family',true);if(!await a.locator(row+' .comment-dot.note').count())throw Error('Family note indicator missing');
   const assetId=state.entries.find(e=>e.rowId==='r1').cells.nu_m.parts[0].cdf;await comment(a,'.piece[data-path="'+assetId+'"]','Asset note','Agent fix');if(!await a.locator('.piece[data-path="'+assetId+'"] .comment-dot.action').count())throw Error('Asset action indicator missing');
-  const b=await open();await b.locator('.piece[data-path="'+assetId+'"]').click({button:'right'});await b.locator('#comment-note').fill('Stale second-window draft');
+  const b=await open();await openPromptMenu(b.locator('.piece[data-path="'+assetId+'"]'),'Note / Action');await b.locator('#comment-note').fill('Stale second-window draft');
   await comment(a,'.piece[data-path="'+assetId+'"]','First window current','Agent latest');await b.waitForFunction(()=>document.getElementById('comment-error').textContent.includes('changed in another window'));
   if(!await b.locator('#comment-editor').evaluate(e=>e.open)||await b.locator('#comment-note').inputValue()!=='Stale second-window draft')throw Error('External refresh discarded the note draft');
   await b.getByRole('button',{name:'Keep in session',exact:true}).click();await b.waitForFunction(()=>document.getElementById('comment-error').textContent.includes('Session changed'));if(state.comments['asset:'+assetId].Note!=='First window current')throw Error('Stale form overwrote another window');await b.locator('#comment-cancel').click();

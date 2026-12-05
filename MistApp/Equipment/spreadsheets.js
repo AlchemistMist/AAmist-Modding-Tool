@@ -2,9 +2,21 @@
 import { createUniver, LocaleType, mergeLocales } from '@univerjs/presets';
 import { UniverSheetsCorePreset } from '@univerjs/preset-sheets-core';
 import enUS from '@univerjs/preset-sheets-core/locales/en-US';
+import deDE from '@univerjs/preset-sheets-core/locales/de-DE';
+import frFR from '@univerjs/preset-sheets-core/locales/fr-FR';
 import '@univerjs/preset-sheets-core/lib/index.css';
 import { createAutosave } from './spreadsheet-autosave.mjs';
 import { installSheetPromptContext } from './sheet-prompt-context.mjs';
+
+const t=(key,fallback,...values)=>globalThis.mistWebText?.format(key,fallback,...values)
+ ?? fallback.replace(/\{(\d+)\}/g,(token,index)=>index<values.length?String(values[index]):token);
+globalThis.mistWebText?.apply();
+const locale=({fr:LocaleType.FR_FR,de:LocaleType.DE_DE})[globalThis.mistWebText?.locale] ?? LocaleType.EN_US;
+const locales={
+    [LocaleType.EN_US]:mergeLocales(enUS),
+    [LocaleType.FR_FR]:mergeLocales(enUS,frFR),
+    [LocaleType.DE_DE]:mergeLocales(enUS,deDE)
+};
 
 const status = document.getElementById('status');
 const name = document.getElementById('name');
@@ -24,7 +36,7 @@ window.chrome.webview.addEventListener('message', event => {
     try {
         if (data.kind === 'load') {
             for (const [key, value] of Object.entries(data.theme)) document.documentElement.style.setProperty('--' + key, value);
-            ({ univerAPI: api } = createUniver({ locale: LocaleType.EN_US, locales: { [LocaleType.EN_US]: mergeLocales(enUS) }, darkMode: true, presets: [UniverSheetsCorePreset({ container: 'sheet' })] }));
+            ({ univerAPI: api } = createUniver({ locale, locales, darkMode: true, presets: [UniverSheetsCorePreset({ container: 'sheet' })] }));
             workbook = api.createWorkbook(data.snapshot || {});
             installSheetPromptContext(api, workbook);
             name.value = data.snapshot?.name || 'Untitled workbook';
@@ -39,14 +51,14 @@ window.chrome.webview.addEventListener('message', event => {
                 autosave.setEditing(false);
             });
             loading = false;
-            if (!data.snapshot) markDirty(); else status.textContent = 'Saved locally';
+            if (!data.snapshot) markDirty(); else status.textContent = t("SpreadsheetWeb.SavedLocally","Saved locally");
             save.disabled = false;
         } else if (data.kind === 'saved') {
             autosave.saved(data.dirty);
         } else if (data.kind === 'error') {
             autosave.failed(data.error);
         }
-    } catch (error) { status.textContent = 'Spreadsheet failed: ' + error.message; }
+    } catch (error) { status.textContent = t("SpreadsheetWeb.WorkbookFailed","Spreadsheet failed: {0}" ,error.message); }
 });
 function markDirty() { autosave.changed(); }
 name.addEventListener('input', markDirty);

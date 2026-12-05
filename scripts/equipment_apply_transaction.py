@@ -266,6 +266,8 @@ def recover_run(run, already_locked=False):
 
 
 def execute_plan(plan, fail_at=None):
+    if plan.get('draftOnly'):
+        raise ValueError('This is a live family draft review. It cannot be applied.')
     if plan.get('seal') != seal(plan):
         raise ValueError('Plan changed after review')
     root = Path(plan['root'])

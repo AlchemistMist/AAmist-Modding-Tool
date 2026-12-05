@@ -22,7 +22,8 @@ public sealed class EquipmentStartupTests
                 var host=new ModuleModeHost(new EquipmentModule().DataWindow,new DataWindowContentRegistration(new()
                 {
                     ["Manage"]=new DataWindowModeFactory{ViewFactory=()=>workspace},
-                    [EquipmentModule.ArmourMode]=new DataWindowModeFactory{ViewFactory=()=>new ArmourAssetManagerMode()}
+                    [EquipmentModule.ArmourMode]=new DataWindowModeFactory{ViewFactory=()=>new ArmourAssetManagerMode()},
+                    [EquipmentModule.WeaponMode]=new DataWindowModeFactory{ViewFactory=()=>new WeaponAssetManagerMode()}
                 }));
                 window=new Window{Content=host,Width=900,Height=300,ShowInTaskbar=false};window.Show();
                 workspace.Dispatcher.Invoke(()=>{},DispatcherPriority.ApplicationIdle);
@@ -33,6 +34,14 @@ public sealed class EquipmentStartupTests
                 armourButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 workspace.Dispatcher.Invoke(()=>{},DispatcherPriority.ApplicationIdle);
                 Assert.IsType<ArmourAssetManagerMode>(host.ActiveContent);
+                var weaponButton = Assert.Single(root.Children.OfType<WrapPanel>()
+                    .SelectMany(panel => panel.Children.OfType<Button>()),
+                    button => Equals(button.Content, EquipmentModule.WeaponMode));
+                weaponButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                workspace.Dispatcher.Invoke(()=>{},DispatcherPriority.ApplicationIdle);
+                var launcher = Assert.IsType<WeaponAssetManagerMode>(host.ActiveContent);
+                Assert.Contains(Assert.IsType<StackPanel>(launcher.Content).Children.OfType<Button>(),
+                    button => Equals(button.Content, "Open Weapon Asset Manager"));
                 Assert.Same(workspace,host.GetCreatedModeContent("Manage"));
                 foreach(var name in new[]{"blenderStartup","blenderSessions","blenderExecutable","store"})
                     Assert.Null(typeof(EquipmentWorkspace).GetField(name,BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(workspace));

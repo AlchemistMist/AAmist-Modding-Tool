@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -52,8 +53,10 @@ public sealed class EquipmentApplyService
         var changes = root.GetProperty("changes").Deserialize<EquipmentApplyReviewChange[]>() ?? [];
         var warnings = root.GetProperty("warnings").Deserialize<string[]>() ?? [];
         var problems = (root.GetProperty("blockers").Deserialize<string[]>() ?? []).ToList();
-        if (changes.Length == 0) problems.Add("There are no changes to apply.");
-        var reviewChanges = changes.Concat(warnings.Select(w => new EquipmentApplyReviewChange("Existing issue", "Preflight warning", w, "Unchanged", "Pre-existing issue, not silently repaired by Apply.")));
+        if (changes.Length == 0) problems.Add(UiText.Get("Equipment.ApplyReview.NoChangesToApply"));
+        var reviewChanges = changes.Concat(warnings.Select(w => new EquipmentApplyReviewChange(UiText.Get("Equipment.ApplyReview.ExistingIssueAction"),
+            UiText.Get("Equipment.ApplyReview.PreflightWarningSubject"), w, UiText.Get("Equipment.ApplyReview.UnchangedResult"),
+            UiText.Get("Equipment.ApplyReview.PreExistingIssueNotRepairedHint"))));
         var review = new EquipmentApplyReviewPlan(
             root.GetProperty("planId").GetString()!, root.GetProperty("sourceRevision").GetString()!,
             root.GetProperty("root").GetString()!, root.GetProperty("compact").GetString()!,
@@ -72,7 +75,7 @@ public sealed class EquipmentApplyService
     {
         using var document = JsonDocument.Parse(await RunAsync("--apply", prepared.PlanFile, "--expected-plan-id", prepared.Review.PlanId, "--expected-seal", prepared.Seal));
         if (document.RootElement.GetProperty("status").GetString() != "complete")
-            throw new InvalidOperationException("Apply did not report completion. Inspect its recovery journal.");
+            throw new InvalidOperationException(UiText.Get("Equipment.ApplyEngine.MissingCompletionStatusError"));
         return document.RootElement.GetProperty("backupDirectory").GetString()!;
     }
 
@@ -80,18 +83,18 @@ public sealed class EquipmentApplyService
     {
         using var document = JsonDocument.Parse(await RunAsync("--recover", directory));
         if (document.RootElement.GetProperty("status").GetString() != "rolled-back")
-            throw new InvalidOperationException("Recovery did not report a completed rollback.");
+            throw new InvalidOperationException(UiText.Get("Equipment.ApplyEngine.MissingRollbackStatusError"));
     }
 
     private async Task<string> RunAsync(params string[] arguments)
     {
-        if (!File.Exists(script)) throw new FileNotFoundException("The Equipment Apply engine is not installed.", script);
+        if (!File.Exists(script)) throw new FileNotFoundException(UiText.Get("Equipment.ApplyEngine.EngineNotInstalledError"), script);
         await EnsurePythonAsync();
         var start = StartInfo(python!);
         if (pythonLauncher) start.ArgumentList.Add("-3");
         start.ArgumentList.Add(script);
         foreach (var argument in arguments) start.ArgumentList.Add(argument);
-        using var process = Process.Start(start) ?? throw new InvalidOperationException("Could not start the Equipment Apply engine.");
+        using var process = Process.Start(start) ?? throw new InvalidOperationException(UiText.Get("Equipment.ApplyEngine.EngineStartError"));
         var output = process.StandardOutput.ReadToEndAsync();
         var errors = ReadErrorsAsync(process);
         await process.WaitForExitAsync();
@@ -138,7 +141,7 @@ public sealed class EquipmentApplyService
             }
             catch (Win32Exception) { }
         }
-        throw new InvalidOperationException("Equipment Apply needs Python 3.11 or later. Python was not found.");
+        throw new InvalidOperationException(UiText.Get("Equipment.ApplyEngine.PythonVersionNotFoundError"));
     }
 
     private ProcessStartInfo StartInfo(string executable)

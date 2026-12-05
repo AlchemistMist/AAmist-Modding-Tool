@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,9 +13,9 @@ namespace MistApp.Equipment;
 public sealed class TextureReviewCanvas:DockPanel
 {
  private readonly WrapPanel tools=new(){Margin=new Thickness(3)},zoomTools=new(){Margin=new Thickness(3,0,3,3)};
- private readonly CheckBox fitImage=new(){Content="Fit image",IsChecked=false,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(8,0,0,0),ToolTip="Fit each newly loaded image to the viewer instead of opening at 100%."};
- private readonly Grid panes=new(),viewport=new(){ClipToBounds=true};private readonly TextBlock zoom=new(){Margin=new Thickness(5)},help=new(){Text="Wheel: zoom | Drag: pan | Mask marks an area for the agent",TextWrapping=TextWrapping.Wrap};
- private readonly TextBox note=new(){Width=130,Text="Note"};private readonly Slider size=new(){Minimum=2,Maximum=160,Value=24,Width=90,ToolTip="Mask brush size (texture pixels)"};
+ private readonly CheckBox fitImage=new(){Content=UiText.Get("Equipment.Canvas.FitImageToggle"),IsChecked=false,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(8,0,0,0),ToolTip=UiText.Get("Equipment.Canvas.FitNewImageHint")};
+ private readonly Grid panes=new(),viewport=new(){ClipToBounds=true};private readonly TextBlock zoom=new(){Margin=new Thickness(5)},help=new(){Text=UiText.Get("Equipment.Canvas.MarkAreaControlsHint"),TextWrapping=TextWrapping.Wrap};
+ private readonly TextBox note=new(){Width=130,Text=UiText.Get("Equipment.TextureReview.DefaultAnnotationText")};private readonly Slider size=new(){Minimum=2,Maximum=160,Value=24,Width=90,ToolTip=UiText.Get("Equipment.Canvas.BrushSizeHint")};
  private readonly List<(Border View,Canvas Surface,Canvas Marks)> views=[];private readonly List<Button> editTools=[];
  private readonly List<ReviewMark> marks=[];private readonly Stack<ReviewMark[]> undo=new(),redo=new();
  private BitmapSource? original;private ReviewSubject? subject;private ReviewStore? store;private Geometry? uvGeometry;
@@ -23,13 +24,23 @@ public sealed class TextureReviewCanvas:DockPanel
  {
   DockPanel.SetDock(tools,Dock.Top);Children.Add(tools);DockPanel.SetDock(zoomTools,Dock.Top);Children.Add(zoomTools);DockPanel.SetDock(help,Dock.Bottom);Children.Add(help);viewport.Children.Add(panes);Children.Add(viewport);
   void Tool(string label,Action action,bool edit=false,Panel? target=null){var b=new Button{Content=label,Margin=new Thickness(2)};b.Click+=(_,_)=>{Finish();action();};(target??tools).Children.Add(b);if(edit)editTools.Add(b);}
-  foreach(var m in new[]{"Pan","Circle","Rectangle","Mask","Erase","Text"}){var selected=m;Tool(m,()=>{mode=selected;UpdateHelp();},m!="Pan");}
-  tools.Children.Add(note);tools.Children.Add(size);Tool("Undo",()=>{if(undo.Count>0){redo.Push(marks.ToArray());Restore(undo.Pop());}},true);Tool("Redo",()=>{if(redo.Count>0){undo.Push(marks.ToArray());Restore(redo.Pop());}},true);
-  Tool("Save marks",()=>{try{Save();}catch(Exception ex){help.Text=ex.Message;}},true);Tool("Fit",Fit,target:zoomTools);Tool("100%",ActualSize,target:zoomTools);zoomTools.Children.Add(zoom);zoomTools.Children.Add(fitImage);
+  foreach(var m in new[]{"Pan","Circle","Rectangle","Mask","Erase","Text"}){var selected=m;Tool(ToolLabel(m),()=>{mode=selected;UpdateHelp();},m!="Pan");}
+  tools.Children.Add(note);tools.Children.Add(size);Tool(UiText.Get("Equipment.Annotation.UndoButton"),()=>{if(undo.Count>0){redo.Push(marks.ToArray());Restore(undo.Pop());}},true);Tool(UiText.Get("Equipment.Canvas.RedoButton"),()=>{if(redo.Count>0){undo.Push(marks.ToArray());Restore(redo.Pop());}},true);
+  Tool(UiText.Get("Equipment.Canvas.SaveMarksButton"),()=>{try{Save();}catch(Exception ex){help.Text=ex.Message;}},true);Tool(UiText.Get("Equipment.Annotation.FitViewButton"),Fit,target:zoomTools);Tool("100%",ActualSize,target:zoomTools);zoomTools.Children.Add(zoom);zoomTools.Children.Add(fitImage);
   SizeChanged+=(_,_)=>{if(original!=null)Transform();};
  }
+ private static string ToolLabel(string mode) => mode switch
+ {
+  "Pan" => UiText.Get("Equipment.Annotation.PanTool"),
+  "Circle" => UiText.Get("Equipment.Annotation.CircleTool"),
+  "Rectangle" => UiText.Get("Equipment.Canvas.RectangleTool"),
+  "Mask" => UiText.Get("Equipment.Canvas.MaskTool"),
+  "Erase" => UiText.Get("Equipment.Canvas.EraseTool"),
+  "Text" => UiText.Get("Equipment.Annotation.TextTool"),
+  _ => mode
+ };
  private Brush? Brush(string key)=>TryFindResource(key) as Brush;
- private void UpdateHelp()=>help.Text=$"{mode} | Wheel: zoom | {(editable?"Drag to mark or pan. Mask is a review overlay, not a texture edit.":"Enable Edit mode to mark.")}";
+ private void UpdateHelp()=>help.Text=UiText.Format("Equipment.Canvas.AnnotationControlsAndHint", ToolLabel(mode), UiText.Get(editable ? "Equipment.Canvas.MarkOrPanHint" : "Equipment.Canvas.EnableEditingToMarkHint"));
  public void SetEditable(bool value){Finish();editable=value;foreach(var b in editTools)b.IsEnabled=value;note.IsEnabled=size.IsEnabled=value;if(!value)mode="Pan";UpdateHelp();}
  public void SetSourceSelector(UIElement selector){Panel.SetZIndex(selector,10);viewport.Children.Add(selector);}
  public void SetUv(Geometry? geometry){uvGeometry=geometry;Draw();}
@@ -37,7 +48,7 @@ public sealed class TextureReviewCanvas:DockPanel
  public void Load(BitmapSource bitmap,BitmapSource? updated,ReviewSubject target,ReviewStore reviews,bool canEdit)
  {
   Clear();original=bitmap;subject=target;store=reviews;marks.AddRange(ReviewAnnotations.Load(reviews.ExportDirectory,target.Id));uvGeometry=null;
-  AddPane("Original",bitmap);if(updated!=null)AddPane("Agent update",updated);SetEditable(canEdit);Draw();ApplyLoadZoom();
+  AddPane(UiText.Get("Equipment.Canvas.OriginalPaneTitle"),bitmap);if(updated!=null)AddPane(UiText.Get("Equipment.Canvas.AgentUpdatePaneTitle"),updated);SetEditable(canEdit);Draw();ApplyLoadZoom();
  }
  private void AddPane(string label,BitmapSource bitmap)
  {
@@ -63,7 +74,7 @@ public sealed class TextureReviewCanvas:DockPanel
  }
 
  private void Finish(){if(!dragging)return;dragging=false;var captured=active;active=null;if(draft is {Width:>1,Height:>1}){marks.Add(draft);dirty=true;}draft=null;captured?.ReleaseMouseCapture();Draw();}
- private void Transform(){foreach(var v in views)v.Surface.RenderTransform=new MatrixTransform(scale,0,0,scale,x,y);zoom.Text=$"{scale*100:0}% (preview)";}
+ private void Transform(){foreach(var v in views)v.Surface.RenderTransform=new MatrixTransform(scale,0,0,scale,x,y);zoom.Text=UiText.Format("Equipment.Canvas.PreviewZoomPercentage", scale * 100);}
  private void ApplyLoadZoom(){if(fitImage.IsChecked==true)Fit();else ActualSize();}
  private void ActualSize()
  {
@@ -82,6 +93,6 @@ public sealed class TextureReviewCanvas:DockPanel
  {
   Finish();if(!dirty||original==null||subject==null||store==null)return;
   var encoder=new PngBitmapEncoder();encoder.Frames.Add(BitmapFrame.Create(original));using var stream=new MemoryStream();encoder.Save(stream);var color=((SolidColorBrush)Brush("Theme.PreviewPending")!).Color;
-  ReviewAnnotations.Save(store.ExportDirectory,new(subject.Id,subject.Path,original.PixelWidth,original.PixelHeight,marks.ToArray()),stream.ToArray(),$"#{color.R:X2}{color.G:X2}{color.B:X2}");store.Export();dirty=false;help.Text="Marks saved for the agent.";
+  ReviewAnnotations.Save(store.ExportDirectory,new(subject.Id,subject.Path,original.PixelWidth,original.PixelHeight,marks.ToArray()),stream.ToArray(),$"#{color.R:X2}{color.G:X2}{color.B:X2}");store.Export();dirty=false;help.Text=UiText.Get("Equipment.Canvas.MarksSavedStatus");
  }
 }

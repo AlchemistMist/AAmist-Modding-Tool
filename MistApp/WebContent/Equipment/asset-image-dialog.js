@@ -1,4 +1,7 @@
 // Author: AAmistAI
+{
+const t=(key,fallback,...values)=>globalThis.mistWebText?.format(key,fallback,...values)
+ ?? fallback.replace(/\{(\d+)\}/g,(token,index)=>index<values.length?String(values[index]):token);
 window.MistAssetImageDialog=class {
  constructor(){
   this.dialog=document.getElementById('zoom');this.image=document.getElementById('large');this.viewport=document.getElementById('zoom-viewport');this.details=document.getElementById('parts');this.scale=1;this.x=0;this.y=0;this.version=0;
@@ -46,9 +49,9 @@ window.MistAssetImageDialog=class {
   for(const file of files){
    const section=make('section');section.className='asset-file-details';
    if(file.sourceKind==='CDF')section.append(make('h4','CDF: '+file.sourceFile));
-   section.append(make('p',(file.model?.toLowerCase().endsWith('.chr')?'CHR':file.model?.toLowerCase().endsWith('.cgf')?'CGF':'Model')+': '+(file.model||'Not linked')+(file.modelMissing?' (missing)':'')));
-   section.append(make('p','MTL: '+(file.material||'Not linked')+(file.materialMissing?' (missing)':'')));
-   if(file.textures?.length){const list=make('ul');for(const texture of file.textures)list.append(make('li',texture.map+': '+texture.name+(texture.missing?' (missing)':'')));section.append(list);}
+   section.append(make('p',(file.model?.toLowerCase().endsWith('.chr')?'CHR':file.model?.toLowerCase().endsWith('.cgf')?'CGF':t("AssetImageDialog.ModelLinkLabel","Model"))+': '+(file.model||t("AssetImageDialog.UnlinkedFile","Not linked"))+(file.modelMissing?t("AssetImageDialog.MissingFileSuffix"," (missing)"):'')));
+   section.append(make('p','MTL: '+(file.material||t("AssetImageDialog.UnlinkedFile","Not linked"))+(file.materialMissing?t("AssetImageDialog.MissingFileSuffix"," (missing)"):'')));
+   if(file.textures?.length){const list=make('ul');for(const texture of file.textures)list.append(make('li',texture.map+': '+texture.name+(texture.missing?t("AssetImageDialog.MissingFileSuffix"," (missing)"):'')));section.append(list);}
    for(const warning of file.warnings||[])section.append(make('p',warning));this.details.append(section);
   }
  }
@@ -58,16 +61,17 @@ window.MistAssetImageDialog=class {
    add('Entry',entry.id);add('Asset name',entry.name);add('Race',race.name);add('Gender',gender);
    for(const part of (cell.parts||[]).slice(0,6))add('CDF',part.cdf);
   });
-  document.getElementById('zoom-title').textContent=entry.name+' - '+race.name+' '+(gender==='m'?'Male':'Female');
-  document.getElementById('zoom-warning').textContent=cell.warnings?.length?'This rendered preview has warnings.':'';
-  this.details.textContent='Reading CDF and material files...';this.image.style.transform='';
-  this.image.onload=()=>{if(this.version===version)this.fit();};this.image.onerror=()=>{document.getElementById('zoom-warning').textContent='Could not load this preview image.';};
+  document.getElementById('zoom-title').textContent=t("AssetImageDialog.PreviewTitle","{0} - {1} {2}" ,entry.name,race.name,gender==='m'?t("CommonWeb.Male","Male"):t("CommonWeb.Female","Female"));
+  document.getElementById('zoom-warning').textContent=cell.warnings?.length?t("AssetImageDialog.PreviewHasWarnings","This rendered preview has warnings."):'';
+  this.details.textContent=t("AssetImageDialog.ReadingMaterialLinks","Reading CDF and material files...");this.image.style.transform='';
+  this.image.onload=()=>{if(this.version===version)this.fit();};this.image.onerror=()=>{document.getElementById('zoom-warning').textContent=t("AssetImageDialog.PreviewImageLoadFailed","Could not load this preview image.");};
   this.image.src=cell.image;this.image.alt=entry.name+' '+race.name+' '+gender;
   if(!this.dialog.open)this.dialog.showModal();if(this.image.complete&&this.image.naturalWidth)this.fit();
   try{
    const response=await fetch('asset-details?entry='+encodeURIComponent(entry.id)+'&context='+encodeURIComponent(race.code+'_'+gender),{signal:this.abort.signal});
-   if(!response.ok)throw Error('Could not read the asset links.');const data=await response.json();
+   if(!response.ok)throw Error(t("AssetImageDialog.AssetLinksReadFailed","Could not read the asset links."));const data=await response.json();
    if(this.version===version&&this.dialog.open)this.renderDetails(data.files||[]);
   }catch(error){if(error.name!=='AbortError'&&this.version===version)this.details.textContent=error.message;}
  }
 };
+}

@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:loc="clr-namespace:MistUi.Localisation;assembly=MistUi">
 
     <!-- View/Edit switch for module detail panes. Author: AAmistAI -->
     <Style x:Key="Theme.ViewEditToggle" TargetType="{x:Type ToggleButton}">
@@ -11,10 +12,10 @@
                         <Grid>
                             <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
                             <Border x:Name="ViewSide" Background="{DynamicResource Theme.SelectionBackground}" Padding="10,5">
-                                <TextBlock Text="View" HorizontalAlignment="Center" />
+                                <TextBlock Text="{loc:Text Common.View}" HorizontalAlignment="Center" />
                             </Border>
                             <Border x:Name="EditSide" Grid.Column="1" Background="{DynamicResource Theme.ControlBackground}" Padding="10,5">
-                                <TextBlock Text="Edit" HorizontalAlignment="Center" />
+                                <TextBlock Text="{loc:Text Common.Edit}" HorizontalAlignment="Center" />
                             </Border>
                         </Grid>
                     </Border>

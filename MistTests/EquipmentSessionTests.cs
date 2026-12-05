@@ -24,17 +24,17 @@ public sealed class EquipmentSessionTests
   s.Organize("reorderFamily",first,null,second,null,false,"both","at");Assert.Equal("cloth02",s.Rows.Single(r=>r.RowId==first).Family);Assert.Equal(new EquipmentComment("My note","Agent task"),s.ReadComment("family",first));Assert.Equal(ids,s.AssetPlan().Select(p=>p.AssetId).Order());
   s.Organize("renameSet",first,null,null,"cloth09",false,"both");Assert.Equal("cloth09",s.Rows.Single(r=>r.RowId==first).Family);
  }
- [Fact]public void DraftMovesAndNotesAreNotWrittenUntilExplicitSave()
+ [Fact]public void DraftMovesAndNotesCannotBeSavedToTheRetiredSorter()
  {
   using var f=new Fixture();var s=f.Store;var a=s.AssetPlan().First(p=>p.SourceToken=="ar_cloth01"&&p.Gender=="m");var target=s.Rows.Single(r=>r.Family=="cloth02").RowId;
   s.Organize("movePiece",a.RowId,a.AssetId,target,null,true,"m");s.SetComment("asset",a.AssetId,"Personal","Fix seam");Assert.True(s.HasUnsavedChanges);
   var before=f.Reopen();Assert.Equal(a.RowId,before.AssetPlan().Single(p=>p.AssetId==a.AssetId).RowId);Assert.Equal("",before.ReadComment("asset",a.AssetId).Note);Assert.Empty(s.Changes());
-  s.SaveChanges();var saved=f.Reopen();Assert.Equal(target,saved.AssetPlan().Single(p=>p.AssetId==a.AssetId).RowId);Assert.Equal("Fix seam",saved.ReadComment("asset",a.AssetId).Action);Assert.False(s.HasUnsavedChanges);Assert.Empty(s.SessionHistory());
+  Assert.Throws<NotSupportedException>(s.SaveChanges);var saved=f.Reopen();Assert.Equal(a.RowId,saved.AssetPlan().Single(p=>p.AssetId==a.AssetId).RowId);Assert.Equal("",saved.ReadComment("asset",a.AssetId).Action);Assert.True(s.HasUnsavedChanges);
  }
- [Fact]public void UndoRedoAndResetReturnToLastSavedCheckpoint()
+ [Fact]public void UndoRedoAndResetReturnToOriginalScan()
  {
-  using var f=new Fixture();var s=f.Store;var row=s.Rows[0].RowId;s.SetComment("family",row,"Saved note","");s.SaveChanges();var checkpoint=s.Revision;
-  s.Organize("renameSet",row,null,null,"cloth08",false,"both");s.SetComment("family",row,"Changed","Action");s.UndoSession();Assert.Equal("Saved note",s.ReadComment("family",row).Note);s.RedoSession();Assert.Equal("Changed",s.ReadComment("family",row).Note);s.ResetSession();Assert.Equal(checkpoint,s.Revision);Assert.False(s.HasUnsavedChanges);Assert.Empty(s.SessionHistory());
+  using var f=new Fixture();var s=f.Store;var row=s.Rows[0].RowId;var checkpoint=s.Revision;s.SetComment("family",row,"First note","");
+  s.Organize("renameSet",row,null,null,"cloth08",false,"both");s.SetComment("family",row,"Changed","Action");s.UndoSession();Assert.Equal("First note",s.ReadComment("family",row).Note);s.RedoSession();Assert.Equal("Changed",s.ReadComment("family",row).Note);s.ResetSession();Assert.Equal(checkpoint,s.Revision);Assert.False(s.HasUnsavedChanges);Assert.Empty(s.SessionHistory());
  }
  [Fact]public void InvalidOperationCannotMutateStateAndMalformedPreviewCacheIsDisposable()
  {
@@ -94,7 +94,7 @@ public sealed class EquipmentSessionTests
    () => store.SetComment("family", store.Rows[0].RowId, "Stale", "")));
   Assert.Equal("First", store.ReadComment("family", store.Rows[0].RowId).Note);
  }
- [Fact]public void ChrOwnerPlanSupportsTransferUndoRedoResetSaveAndFamilyRenameWithoutMovingFiles()
+ [Fact]public void ChrOwnerPlanSupportsTransferUndoRedoResetAndFamilyRenameWithoutMovingFiles()
  {
   using var fixture=new Fixture();var store=fixture.Store;var folder=Path.Combine(fixture.Root,"game","objects");Directory.CreateDirectory(folder);
   File.WriteAllBytes(Path.Combine(folder,"body.chr"),[1,2,3]);File.WriteAllBytes(Path.Combine(folder,"cloth.dds"),[]);
@@ -107,9 +107,9 @@ public sealed class EquipmentSessionTests
   store.UndoSession();Assert.Equal(first.AssetId,Assert.Single(store.ChrOwnershipPlans()).OwnerAssetId);
   store.RedoSession();Assert.Equal(second.AssetId,Assert.Single(store.ChrOwnershipPlans()).OwnerAssetId);
   store.ResetSession();Assert.Empty(store.ChrOwnershipPlans());Assert.False(store.HasUnsavedChanges);
-  store.MakeChrOwner(first.AssetId,"objects/nu_m_ar_cloth01.cdf");store.SaveChanges();Assert.False(store.HasUnsavedChanges);
-  var reopened=fixture.Reopen();Assert.Equal(first.AssetId,Assert.Single(reopened.ChrOwnershipPlans()).OwnerAssetId);
-  reopened.Organize("renameSet",first.RowId,null,null,"renamed01",false);Assert.Equal("nu_m_ar_renamed01.chr",Assert.Single(reopened.ChrOwnershipPlans()).PlannedFileName);
+  store.MakeChrOwner(first.AssetId,"objects/nu_m_ar_cloth01.cdf");Assert.Throws<NotSupportedException>(store.SaveChanges);
+  var reopened=fixture.Reopen();Assert.Empty(reopened.ChrOwnershipPlans());
+  store.Organize("renameSet",first.RowId,null,null,"renamed01",false);Assert.Equal("nu_m_ar_renamed01.chr",Assert.Single(store.ChrOwnershipPlans()).PlannedFileName);
   Assert.Equal(new byte[]{1,2,3},File.ReadAllBytes(Path.Combine(folder,"body.chr")));Assert.False(File.Exists(Path.Combine(folder,"nu_m_ar_cloth01.chr")));
   Assert.Throws<ArgumentException>(()=>store.MakeChrOwner(first.AssetId,"objects/nu_m_ar_cloth02.cdf"));
  }

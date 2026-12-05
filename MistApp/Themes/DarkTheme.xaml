@@ -21,6 +21,20 @@
     <SolidColorBrush x:Key="Theme.PreviewPending" Color="#FFA640" />
     <SolidColorBrush x:Key="Theme.PreviewIncluded" Color="#76D68A" />
 
+    <!-- Affix search legend and matching result tokens. -->
+    <SolidColorBrush x:Key="Theme.AffixMatch.0" Color="#8EE89C" />
+    <SolidColorBrush x:Key="Theme.AffixMatch.1" Color="#8DD8FF" />
+    <SolidColorBrush x:Key="Theme.AffixMatch.2" Color="#FFD57A" />
+    <SolidColorBrush x:Key="Theme.AffixMatch.3" Color="#E7ACFF" />
+    <SolidColorBrush x:Key="Theme.AffixMatch.4" Color="#FFAE91" />
+    <SolidColorBrush x:Key="Theme.AffixMatch.5" Color="#77E6DA" />
+    <SolidColorBrush x:Key="Theme.AffixMatch.6" Color="#FF9DAD" />
+    <SolidColorBrush x:Key="Theme.AffixMatch.7" Color="#CDDF80" />
+    <SolidColorBrush x:Key="Theme.AffixMatch.8" Color="#AEBBFF" />
+    <SolidColorBrush x:Key="Theme.AffixMatch.9" Color="#FFBE6F" />
+    <SolidColorBrush x:Key="Theme.AffixMatch.10" Color="#FFAFE5" />
+    <SolidColorBrush x:Key="Theme.AffixMatch.11" Color="#B9D4E4" />
+
     <SolidColorBrush x:Key="Theme.ReviewIssue0" Color="#CF6262" />
     <SolidColorBrush x:Key="Theme.ReviewIssue1" Color="#D69654" />
     <SolidColorBrush x:Key="Theme.ReviewIssue2" Color="#D0BE59" />

@@ -1,5 +1,6 @@
 // Author: AAmistAI
 using System.IO;
+using MistCore.Localisation;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -15,12 +16,18 @@ namespace MistApp.Equipment;
 public sealed class EquipmentHost : IDisposable
 {
     private readonly HttpListener listener = new();
-    private readonly EquipmentStore store;
+    private readonly EquipmentStore? store;
+    private readonly LiveWearableCatalogue? live;
+    private readonly string cacheRoot;
     private readonly string theme;
     public string Url { get; }
-    public EquipmentHost(EquipmentStore store, FrameworkElement owner)
+    public EquipmentHost(EquipmentStore store, FrameworkElement owner) : this(store, null, owner) { }
+    internal EquipmentHost(LiveWearableCatalogue live, FrameworkElement owner) : this(null, live, owner) { }
+    private EquipmentHost(EquipmentStore? store, LiveWearableCatalogue? live, FrameworkElement owner)
     {
         this.store = store;
+        this.live = live;
+        cacheRoot = live?.CacheRoot ?? store!.Root;
         var colors = new Dictionary<string,string>();
         foreach (var key in new[] { "Background", "PanelBackground", "ControlBackground", "Border", "Text", "Accent", "Link", "Error", "PreviewPending", "PreviewIncluded" })
             if (owner.TryFindResource("Theme." + key) is SolidColorBrush brush)
@@ -46,6 +53,7 @@ public sealed class EquipmentHost : IDisposable
                 byte[] bytes;
                 if(path=="asset-details")
                 {
+                    if (store == null) { context.Response.StatusCode = 404; continue; }
                     var entryId=context.Request.QueryString["entry"];var contextId=context.Request.QueryString["context"];
                     string[]? paths=null;
                     using var catalogue=store.CatalogueSnapshot();
@@ -61,18 +69,21 @@ public sealed class EquipmentHost : IDisposable
                 else if(path=="piece-images")
                 {
                     context.Response.ContentType="application/json";
-                    bytes=JsonSerializer.SerializeToUtf8Bytes(await Task.Run(()=>PiecePreviewCache.Index(store.Root)));
+                    bytes=JsonSerializer.SerializeToUtf8Bytes(await Task.Run(()=>PiecePreviewCache.Index(cacheRoot)));
                 }
                 else if (path == "data")
                 {
                     context.Response.ContentType = "application/json";
-                    bytes=context.Request.QueryString["view"]=="sorter"?await Task.Run(()=>store.SorterUiData(context.Request.QueryString["race"]??"nu")):await Task.Run(store.UiData);
+                    var race = context.Request.QueryString["race"] ?? "nu";
+                    if (live != null) bytes = await Task.Run(() => live.UiData(race));
+                    else if (context.Request.QueryString["view"] == "sorter") bytes = await Task.Run(() => store!.SorterUiData(race));
+                    else bytes = await Task.Run(store!.UiData);
                 }
                 else if (path == "theme.css") { context.Response.ContentType = "text/css"; bytes = Encoding.UTF8.GetBytes(theme); }
                 else
                 {
                     var images = path.StartsWith("images/", StringComparison.Ordinal);
-                    var root = images ? store.Root : Path.Combine(AppContext.BaseDirectory, "WebContent", "Equipment");
+                    var root = images ? cacheRoot : Path.Combine(AppContext.BaseDirectory, "WebContent", "Equipment");
                     var file = Path.GetFullPath(Path.Combine(root, path.Length == 0 ? "viewer.html" : path));
                     if (!file.StartsWith(Path.GetFullPath(root) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
                         || (images && Path.GetExtension(file) != ".png") || !File.Exists(file))
@@ -80,7 +91,9 @@ public sealed class EquipmentHost : IDisposable
                     context.Response.ContentType = Path.GetExtension(file) switch { ".js" => "text/javascript", ".css" => "text/css", ".png" => "image/png", ".html" => "text/html; charset=utf-8", _ => "application/octet-stream" };
                     bytes = await File.ReadAllBytesAsync(file);
                 }
-                context.Response.Headers["Cache-Control"] = path.StartsWith("images/",StringComparison.Ordinal)&&Path.GetExtension(path)==".png"?"private, max-age=31536000, immutable":"no-store";
+                var namedPiece = path.StartsWith("images/pieces/", StringComparison.Ordinal) &&
+                    !path.StartsWith("images/pieces/images/", StringComparison.Ordinal);
+                context.Response.Headers["Cache-Control"] = !namedPiece&&path.StartsWith("images/",StringComparison.Ordinal)&&Path.GetExtension(path)==".png"?"private, max-age=31536000, immutable":"no-store";
                 context.Response.ContentLength64 = bytes.Length;
                 await context.Response.OutputStream.WriteAsync(bytes);
             }
@@ -88,25 +101,29 @@ public sealed class EquipmentHost : IDisposable
             finally { context.Response.Close(); }
         }
     }
-    public void Dispose() { listener.Close(); store.DisposeCatalogue(); }
+    public void Dispose() { listener.Close(); store?.DisposeCatalogue(); }
 }
 
 public sealed class EquipmentWindow : Window
 {
     private readonly WebView2 web = new();
     private bool dirty;private int editGeneration;
+    private bool started;
     public bool HasUnsavedChanges => dirty;
     public void Reload() { if(web.CoreWebView2 is {} core) core.Reload(); }
     public EquipmentWindow(EquipmentHost host, EquipmentStore store, bool sheet)
     {
-        Title = sheet ? "Equipment Manager - Sheet" : "Equipment Manager - Assets";
+        Title = sheet ? UiText.Get("EquipmentPanel.SheetWindowTitle") : UiText.Get("EquipmentPanel.AssetsWindowTitle");
         Topmost = false;
         Width = 1450; Height = 900; Content = web;
         Loaded += async (_, _) =>
         {
+            if (started) return;
+            started = true;
             try
             {
                 await web.EnsureCoreWebView2Async();
+                await WebPanelLanguage.ConfigureAsync(web.CoreWebView2);
                 await MistApp.PromptContext.WebPromptMenus.InstallAsync(web.CoreWebView2, this, host.Url);
                 web.CoreWebView2.NavigationStarting += (_, e) => { if (!e.Uri.StartsWith(host.Url, StringComparison.Ordinal)) e.Cancel = true; };
                 web.CoreWebView2.WebMessageReceived += async (_, e) =>
@@ -116,19 +133,19 @@ public sealed class EquipmentWindow : Window
                         using var doc = JsonDocument.Parse(e.WebMessageAsJson);
                         var message = doc.RootElement;
                         var kind = message.GetProperty("kind").GetString();
-                        if (MistApp.PromptContext.WebPromptMenus.TryCopy(kind, message, this, e.Source, host.Url)) return;
+                        if (kind == "mist.copyForPrompt" && MistApp.PromptContext.WebPromptMenus.TryCopy(kind, message, this, e.Source, host.Url)) return;
                         if (kind == "dirty") { dirty = true;editGeneration++; return; }
                         if (kind != "save") return;
                         var rows=message.GetProperty("rows").Deserialize<List<EquipmentRow>>()!;
                         var expected=message.TryGetProperty("revision",out var revision)?revision.GetString():null;var generation=editGeneration;var result=await store.RunSessionCommandAsync(expected,()=>store.SaveSheetRows(rows,expected));dirty=editGeneration!=generation;web.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new{saved=true,revision=result.Revision,keepDirty=dirty}));
                     }
-                    catch (Exception ex) { MessageBox.Show(this, ex.Message, "Equipment Manager"); }
+                    catch (Exception ex) { MessageBox.Show(this, ex.Message, UiText.Get("EquipmentPanel.ManagerErrorTitle")); }
                 };
                 web.Source = new Uri(host.Url + (sheet ? "sheet.html" : "viewer.html"));
             }
-            catch (Exception ex) { Content = new TextBlock { Text = "Could not start equipment view: " + ex.Message, TextWrapping = TextWrapping.Wrap }; }
+            catch (Exception ex) { Content = new TextBlock { Text = UiText.Format("EquipmentPanel.WindowStartFailed",ex.Message), TextWrapping = TextWrapping.Wrap }; }
         };
-        Closing += (_, e) => { if (dirty && MessageBox.Show(this, "Discard unsaved sheet changes? Use Save to app DB in the sheet to keep them.", "Equipment Manager", MessageBoxButton.YesNo) != MessageBoxResult.Yes) e.Cancel = true; };
+        Closing += (_, e) => { if (dirty && MessageBox.Show(this, UiText.Get("EquipmentPanel.DiscardSheetChangesConfirmation"), UiText.Get("EquipmentPanel.ManagerErrorTitle"), MessageBoxButton.YesNo) != MessageBoxResult.Yes) e.Cancel = true; };
         Closed += (_, _) => web.Dispose();
     }
 }

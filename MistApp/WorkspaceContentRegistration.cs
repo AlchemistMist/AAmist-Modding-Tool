@@ -19,8 +19,9 @@ internal static class WorkspaceContentRegistration
         }));
         contentRegistry.Register("equipment", new DataWindowContentRegistration(new()
         {
-            ["Manage"] = new DataWindowModeFactory { ViewFactory = () => new MistApp.Equipment.EquipmentWorkspace(gameDb, router) },
-            [MistApp.Equipment.EquipmentModule.ArmourMode] = new DataWindowModeFactory { ViewFactory = () => new MistApp.Equipment.ArmourAssetManagerMode() }
+            ["Manage"] = new DataWindowModeFactory { ViewFactory = () => new MistApp.Equipment.EquipmentWorkspace(gameDb, router, appDb) },
+            [MistApp.Equipment.EquipmentModule.ArmourMode] = new DataWindowModeFactory { ViewFactory = () => new MistApp.Equipment.ArmourAssetManagerMode() },
+            [MistApp.Equipment.EquipmentModule.WeaponMode] = new DataWindowModeFactory { ViewFactory = () => new MistApp.Equipment.WeaponAssetManagerMode() }
         }));
         var ahBotPrices = new MistModules.Items.Services.AhBotService(BootPaths.AhBotData);
         var itemService = new MistModules.Items.Services.ItemService(gameDb);

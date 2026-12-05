@@ -1,5 +1,46 @@
 # Equipment Manager
 
+The equipment sheet, saved sorter and saved-plan Apply are retired. Sections below that describe the old sorting workflow are historical. Use Armour Asset Manager for current files.
+
+## Weapon Asset Manager
+
+Open **Equipment Manager > Weapon Asset Manager**. Both asset managers use the
+same three-column layout: **Folders**, **Piece info**, and **Affix search** on
+the left, a scrolling results list in the centre, and model and texture
+previews on the right.
+
+- Weapons use one row per model path under `game/objects/item`, not one row per
+  item ID or family. The tree follows the current disk folders. There are no
+  race, gender or family controls. Shields, instruments and non-weapon item
+  models can also appear because they live under the same root.
+- **Piece info** lists exact Compact asset links and all associated weapon item
+  IDs, holdable codes and equipment slots. CGF, CDF, CHR and CGA are accepted;
+  unlinked LOD files are omitted. Some complex CDFs cannot render with the
+  installed importer. Their direct models remain separate rows where present.
+- **Affix search** uses tokens from weapon model filenames and the filenames
+  of direct CDF model references. It does not use the armour CHR affix rules.
+  Search across all folders by any matching token or by exact token sets.
+- Select a model and choose **Thumbnail orientation** to set yaw, pitch and
+  roll in degrees for its folder type. Then choose **Generate weapon thumbnails**.
+  The current first folder under `objects/item` determines the type, skipping a
+  leading `weapon` folder. If the reorganisation changes type folders, review
+  the saved overrides in `data/equipment/weapon-thumbnail-poses.json`. Pose
+  changes are camera-only, and regenerate only the affected cached images.
+- **Clean unused thumbnails** removes unused output from the live armour and
+  weapon caches and hashed images no longer referenced by the equipment
+  thumbnail manifest. It keeps current references and does not change the
+  game files or Compact.
+
+### Mist Compact audit
+
+The inspected Mist Compact had 2,623 distinct `objects/item` asset paths:
+2,307 CGF, 229 CDF, 85 CHR and 2 CGA. These rows linked to 6,715 distinct
+weapon item IDs through `item_weapons.asset_id`. Holdable and equip slot are
+item metadata, not model or family keys. The audit found 75 paths without an
+exact disk match. The manager lists these under **Missing Compact paths**. It
+does not silently match a moved asset by basename, and it does not move or
+rename files. Recheck the missing paths after the folder reorganisation.
+
 Open **Equipment Manager** on the module bar. Its **Manage** context contains:
 
 - **Asset viewer** and **Equipment sheet**: independent pop-out windows.
@@ -9,9 +50,86 @@ Open **Equipment Manager** on the module bar. Its **Manage** context contains:
 - **Apply to game assets**: review saved sorting changes before applying file and compact DB updates.
 - **Recover interrupted Apply**: recover an unfinished migration without overwriting later conflicting edits.
 
+## Armour Asset Manager
+
+Armour Asset Manager reads the CDF files in `game/objects/characters/wearables`.
+The family folder under `sets`, `cosplay`, `capes`, or `loose` defines
+the group. CDF filenames define the named entries, races, genders, and slots
+within it. Files under `unsorted` are grouped by their CDF names inside the
+single **Unsorted** group. Use the family-folder filter to browse a group or
+**Refresh files** after disk changes.
+
+The live manager uses native WPF controls and keeps both genders in the grid.
+Select a folder or switch to **Piece info** in the left sidebar. Above the grid,
+search by family, CDF path or Compact ID, or filter by race. The default is
+**Nuian**. Select **All** to show a row for each race under every matching set,
+with the race name below the set name. The **Slots**
+checkboxes show or hide columns for both genders without filtering set rows.
+**Cosplay** is reserved for the `_sk_` costume slot and remains disabled. It
+does not control the Cosplay folder. The full filtered list sets the scroll
+range. Only nearby rows and their thumbnails are realized.
+
+**Affix search** reads the original `.max` and `.obj` names stored in CHRs.
+Enter complete affixes, such as `2pt001` or `metal012`, or use **Search selected**
+to take them from the last inspected piece. **Any shared affix** finds CHRs
+with at least one matching token. **Exact affix set** requires the same complete
+set of tokens, in any order. The results show wearable CDFs that use a matching
+CHR as a model or attachment. Select a result to preview its CDF in Blender.
+The race filter defaults to **Nuian** and also offers **All**. The index builds
+in memory on first use and is refreshed with the live file list. No affix table
+is written to the app database. **Piece info** and thumbnail hover show the
+original names when readable.
+
+On the right, select a piece and a texture map, then enable **UV overlay**.
+Drag the divider, or use its Up and Down keys, to resize the texture and Blender
+previews. Blender starts on the first preview request; browsing does not need it.
+**Drag to draft** stages a move or swap when you drop a piece onto the same slot
+and gender in another set's row for the same race. The folder tree is for
+navigation, not dropping files.
+
+Opening this view does not load or overwrite the saved sorter plan. The game
+files and Mist Compact are read-only from this view.
+Previews show the current CDF assets; a thumbnail is shown only if its cached
+dependencies still match. **Generate armour thumbnails** uses this live inventory.
+Hover over a piece to see its CDF, CHR, diffuse texture, Compact links, race
+coverage, and any saved note or action. The red outline marks missing race
+variants. An ownership dot in the lower left shows which files the piece owns:
+green for CHR and diffuse, blue for diffuse only, and red for CHR only. Note and
+action dots are at the upper right. The toolbar opens three independent windows:
+
+- **Inspect dependencies** shows the current CDF, model, effective material
+  and map paths. Search a CDF, filename, map or OBJ source to find matching
+  files and the CDFs that use them. You can also open it from a piece's menu.
+- **Compact link review** compares live paths with Compact. It shows unlinked
+  files, competing IDs, missing files and possible moves. To resolve an
+  ambiguous same-path link, choose a primary or secondary ID explicitly.
+  These choices change the app DB only; no Compact rows are edited.
+- **Asset warnings** shows unresolved links, files with no known incoming
+  references, and files only referenced through a chain that has no known
+  user. It states scan coverage; it does not delete files.
+
+On open and **Refresh files**, `app.sqlite3` stores the live wearable CDF
+inventory in `equipment_wearable_cdfs`. Each CDF has a row, even if blank,
+unlinked, or named outside the normal pattern. `thumbnail_name` is the
+expected relative PNG name, not a claim that the PNG exists yet.
+`equipment_wearable_cdf_secondaries` stores zero or more secondary Compact
+IDs per CDF. Missing paths are marked `on_disk=0`; they do not move IDs to
+another file. A previously linked path that disappears and returns requires
+review before the app reuses the link.
+
+The legacy Asset viewer and Equipment sheet retain their existing data sources.
+
+**Generate armour thumbnails** publishes wearable PNGs to
+`MistBin/data/equipment/images/pieces/<part>/<cdf-name>.png`.
+The manifest beside those part folders records the CDF path, Compact link,
+render date, and texture bindings. A blank CDF keeps its Compact link but is
+not rendered. If two CDFs would publish to the same PNG, neither overwrites it.
+Changes to tracked file dates, sizes or availability invalidate the image.
+Legacy set generation still uses its original hashed cache.
+
 ## Apply to game assets
 
-The Apply button is available in Set Preview and the manager. Save the sorting
+The Apply button is in the Manage tab, not in the read-only Armour Asset Manager. Save the sorting
 plan first, finish pending work, and close texture reviews. Apply closes asset
 views and stops their Blender sessions before generating a read-only review.
 
@@ -38,28 +156,16 @@ these checks. Python 3.11 or later is required. Test-client deployment remains
 undecided.
 See [migration rules and checks](../../scripts/equipment_asset_migration.README.md).
 
-## Persistence
+## Sorter retirement
 
-`MistBin/data/app.sqlite3` contains two equipment tables with explicit sheet columns:
-`equipment_baseline` (generated) and `equipment_edited` (editable).
-The sheet's **Save to app DB** writes only the edited table in a transaction.
-Existing edits, renamed families, and deleted rows survive baseline refresh.
-Only previously unseen baseline rows are seeded into the edited table.
-An internal stable row ID follows each row through renames and spreadsheet sorting.
-Concurrent changes to the edited table block a stale save.
+The old equipment sheet and saved-plan Apply are no longer available. The app
+drops the two retired sorter tables from app.sqlite3. If an earlier Apply was
+interrupted, it keeps them until recovery completes. Existing review records,
+annotations, and thumbnail caches are not removed.
 
-The app does not load or write equipment CSVs. Ordinary sorting and Save changes
-do not modify compact or game files. Levels, slot assignments, new families,
-comments, and actions remain plans until the separate Apply review is confirmed.
-The viewer assembles previews from saved edited slot assignments.
-Tokens in slot cells accept semicolon-separated slot asset names, contextual asset
-names, or exact game-relative CDF/CHR/CGF paths. Wrong slots and unresolved tokens
-are reported. Non-sheet slots such as capes retain their original source links.
-
-Baseline inventory comes from compact item_assets paths plus local wearable files.
-Set names and levels use linked items, excluding categories 83 and 86. A single
-item keeps its full name. Multiple items use the most common slot-stripped name.
-Different levels show `mixed`. Unmatched entries have an agent note.
+The asset viewer and texture review generate their catalogue from current game
+files and Compact links. Armour Asset Manager reads live files, and NPC outfit
+cards already look in its piece thumbnail cache.
 
 ## Thumbnails
 
@@ -111,10 +217,10 @@ toggle buttons and race is a dropdown. **Refresh on asset change** enables a
 debounced refresh after selecting or removing pieces. While Blender is busy, only
 the latest pending selection is queued. The default remains manual refresh.
 
-**Generate pieces** in the module context pre-renders unique race/gender/part
+**Generate armour thumbnails** in the module context pre-renders unique race/gender/part
 images at 512 by 512 into the shared `data/equipment/images/pieces` cache. The grid
 uses these thumbnails and single-piece previews reuse them after checking input
-hashes. Missing piece thumbnails can be prepared with Generate pieces. Assembled images
+hashes. Missing piece thumbnails can be prepared with Generate armour thumbnails. Assembled images
 render at 800 by 1200 in a private system-temp directory. The PNG is sent to the
 window as an in-memory data URI, then its request, log, manifest and image files
 are deleted. Closing a window releases its displayed image and stops its job.
@@ -137,7 +243,7 @@ structured counts, deduplicated generation plans, and shared cache invalidation.
 ## Parallel Blender workers
 
 The module context has a **Blender workers** control (1, 2, 4, 6, or 8). It applies
-to both Generate thumbnails now and Generate pieces. The default is 4 on machines
+to both Generate thumbnails now and Generate armour thumbnails. The default is 4 on machines
 with at least 16 logical CPU cores, 2 on machines with at least 8, otherwise 1.
 The selected value is stored with the module workspace. Set-preview renders stay
 single-worker so an individual preview does not launch a bulk pool.
@@ -254,9 +360,9 @@ checks. EquipmentOrganizingTests cover persistence and untouched compact paths.
 
 ## Shared Blender infrastructure
 
-Opening Armour Asset Manager warms one native Blender session asynchronously, before
-an asset is selected. Manage mode does not warm Blender. The first preview leases that process. Simultaneous
-previews use separate sessions, so their models and cameras stay independent.
+Opening Armour Asset Manager does not require Blender. The first preview starts
+or reuses a native session. Simultaneous previews use separate sessions, so their
+models and cameras stay independent.
 Closing a preview returns one detached session to the pool; extra idle sessions
 are stopped. Closing the manager stops all sessions owned by that manager.
 
@@ -410,15 +516,16 @@ No CHR is moved, renamed, or rewritten by Make owner or Save changes.
 
 ## Armour Asset Manager
 
-Neither Manage mode nor selecting Armour Asset Manager mode starts Blender.
-Opening an Armour Asset Manager window starts the shared preview service on demand. Thumbnail and piece generation start their own
-background Blender workers and do not require opening this mode first.
+Neither Manage mode nor opening Armour Asset Manager starts Blender. Request a
+preview to start it. Thumbnail and piece generation start their own background
+Blender workers and do not require opening this mode first.
 
-Families remain visible when the selected race has no pieces. Red slot outlines
-identify slots where the selected race is missing a piece or other non-Daru
-races are missing it. Hover lists available or missing races for that gender
+Families remain visible when the selected race has no pieces. An **Other races**
+cell identifies a slot with pieces for a different race. Hover to see the
+available races for that gender
 and slot, alongside the normal asset details.
-Daru remains separate. Icons resize with the window, up to the persisted Max icons setting (32 to 128 px).
+Daru remains separate. Icons resize with the available space and visible slot
+columns. The display is capped at 128 × 128 pixels, one quarter of the 512 × 512 source size per side.
 Male and female always share one row; narrow windows scroll horizontally at the
 minimum icon size.
 

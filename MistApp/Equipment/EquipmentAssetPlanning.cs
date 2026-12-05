@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -46,10 +47,10 @@ public static class EquipmentAssetPlanning
     }
     public static void Validate(IReadOnlyList<EquipmentRow> rows,IReadOnlyList<EquipmentRow> baseline,EquipmentSourceIndex? sourceIndex=null)
     {
-        if(rows.Any(r=>!Regex.IsMatch(r.Family,@"^[a-zA-Z0-9][a-zA-Z0-9_]*$")))throw new InvalidDataException("Family names must contain only letters, digits and underscores.");
-        if(rows.Select(r=>r.Family).Distinct(StringComparer.OrdinalIgnoreCase).Count()!=rows.Count)throw new InvalidDataException("That family name already exists.");
+        if(rows.Any(r=>!Regex.IsMatch(r.Family,@"^[a-zA-Z0-9][a-zA-Z0-9_]*$")))throw new InvalidDataException(UiText.Get("Equipment.AssetPlanning.InvalidFamilyNameCharactersError"));
+        if(rows.Select(r=>r.Family).Distinct(StringComparer.OrdinalIgnoreCase).Count()!=rows.Count)throw new InvalidDataException(UiText.Get("Equipment.AssetPlanning.DuplicateFamilyNameError"));
         var plan=Create(rows,baseline,sourceIndex);
-        if(plan.GroupBy(p=>p.AssetId).Any(g=>g.Count()>1))throw new InvalidDataException("A source piece is assigned to more than one family. Move or swap it instead of duplicating it.");
-        if(plan.GroupBy(p=>p.Gender+"|"+p.PlannedName,StringComparer.OrdinalIgnoreCase).Any(g=>g.Select(p=>p.AssetId).Distinct().Count()>1))throw new InvalidDataException("Two different assets would have the same planned name.");
+        if(plan.GroupBy(p=>p.AssetId).Any(g=>g.Count()>1))throw new InvalidDataException(UiText.Get("Equipment.AssetPlanning.SourcePieceAssignedTwiceError"));
+        if(plan.GroupBy(p=>p.Gender+"|"+p.PlannedName,StringComparer.OrdinalIgnoreCase).Any(g=>g.Select(p=>p.AssetId).Distinct().Count()>1))throw new InvalidDataException(UiText.Get("Equipment.AssetPlanning.DuplicatePlannedAssetNameError"));
     }
 }

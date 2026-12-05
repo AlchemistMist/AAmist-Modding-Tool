@@ -1,10 +1,12 @@
 // Author: AAmistAI
+const t=(key,fallback,...values)=>globalThis.mistWebText?.format(key,fallback,...values)
+ ?? fallback.replace(/\{(\d+)\}/g,(token,index)=>index<values.length?String(values[index]):token);
 export function installSheetPromptContext(api, workbook) {
     const copy = window.mistPromptContext?.copy;
     if (!copy) return;
     api.createMenu({
         id: 'mist.sheet.copyForPrompt',
-        title: 'Copy for Prompt',
+        title: t("CommonWeb.CopyForPrompt","Copy for Prompt"),
         action: () => {
             const sheet = workbook.getActiveSheet();
             const selection = sheet?.getActiveRange();

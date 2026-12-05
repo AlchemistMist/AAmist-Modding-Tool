@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "build": "esbuild sheet.js --bundle --minify --outfile=../WebContent/Equipment/sheet.bundle.js --loader:.woff2=file --loader:.woff=file --loader:.ttf=file",
-    "build:spreadsheets": "esbuild spreadsheets.js --bundle --minify --outfile=../WebContent/Spreadsheets/sheet.bundle.js --loader:.woff2=file --loader:.woff=file --loader:.ttf=file",
+    "build": "esbuild sheet.js --bundle --minify --supported:template-literal=false --outfile=../WebContent/Equipment/sheet.bundle.js --loader:.woff2=file --loader:.woff=file --loader:.ttf=file",
+    "build:spreadsheets": "esbuild spreadsheets.js --bundle --minify --supported:template-literal=false --outfile=../WebContent/Spreadsheets/sheet.bundle.js --loader:.woff2=file --loader:.woff=file --loader:.ttf=file",
     "test:equipment": "node equipment-smoke-suite.cjs",
     "test:spreadsheets": "node --test spreadsheet-autosave.test.mjs && node spreadsheets-smoke.cjs"
   },

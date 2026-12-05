@@ -1,6 +1,9 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
+using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Data;
 
@@ -48,7 +51,7 @@ public sealed class EquipmentApplyReviewWindow : Window
 {
     private readonly EquipmentApplyReviewPlan plan;
     private readonly Func<Task<IReadOnlyList<string>>>? revalidate;
-    private readonly Button confirm = new() { Content = "Confirm Apply", Padding = new Thickness(18, 7, 18, 7), Margin = new Thickness(8, 0, 0, 0) };
+    private readonly Button confirm = new() { Content = UiText.Get("Equipment.ApplyReview.ConfirmApplyButton"), Padding = new Thickness(18, 7, 18, 7), Margin = new Thickness(8, 0, 0, 0) };
     private readonly TextBlock status = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 8) };
     private readonly ListBox blockers = new() { MaxHeight = 150, Margin = new Thickness(0, 0, 0, 8) };
     private bool validating;
@@ -56,11 +59,11 @@ public sealed class EquipmentApplyReviewWindow : Window
     public EquipmentApplyReviewPlan ReviewedPlan => plan;
 
     public EquipmentApplyReviewWindow(EquipmentApplyReviewPlan plan,
-        Func<Task<IReadOnlyList<string>>>? revalidate = null)
+        Func<Task<IReadOnlyList<string>>>? revalidate = null, bool draftOnly = false, string? draftPath = null)
     {
         this.plan = plan;
         this.revalidate = revalidate;
-        Title = "Review changes - Apply to game assets";
+        Title = draftOnly ? UiText.Get("Equipment.ApplyReview.FamilyDraftWindowTitle") : UiText.Get("Equipment.ApplyReview.ApplyChangesWindowTitle");
         Width = 1200;
         Height = 780;
         MinWidth = 800;
@@ -74,11 +77,27 @@ public sealed class EquipmentApplyReviewWindow : Window
         ScrollViewer.SetHorizontalScrollBarVisibility(blockers, ScrollBarVisibility.Disabled);
         var header = new StackPanel();
         DockPanel.SetDock(header, Dock.Top);
-        header.Children.Add(new TextBlock { Text = "Review all planned changes", FontSize = 20, FontWeight = FontWeights.SemiBold });
-        header.Children.Add(Line("Game assets: " + plan.GameRoot));
-        header.Children.Add(Line("Compact DB: " + plan.CompactPath));
-        header.Children.Add(Line("Backup location: " + plan.BackupDirectory));
-        header.Children.Add(Line($"{plan.Changes.Count:N0} changes. Select rows and press Ctrl+C to copy their values."));
+        header.Children.Add(new TextBlock { Text = UiText.Get("Equipment.ApplyReview.PlannedChangesHeading"), FontSize = 20, FontWeight = FontWeights.SemiBold });
+        header.Children.Add(Line(UiText.Format("Equipment.ApplyReview.GameAssetsPathLine", plan.GameRoot)));
+        header.Children.Add(Line(UiText.Format("Equipment.ApplyReview.CompactDatabasePathLine", plan.CompactPath)));
+        if (!draftOnly) header.Children.Add(Line(UiText.Format("Equipment.ApplyReview.BackupPathLine", plan.BackupDirectory)));
+        header.Children.Add(Line(UiText.Format("Equipment.ApplyReview.ChangeCountAndCopyHint", plan.Changes.Count)));
+        if (draftOnly && draftPath is not null)
+        {
+            var pathRow = new DockPanel { Margin = new Thickness(0, 4, 0, 0) };
+            var pathBox = new TextBox { IsReadOnly = true, Text = draftPath, VerticalContentAlignment = VerticalAlignment.Center };
+            AutomationProperties.SetName(pathBox, UiText.Get("Equipment.ApplyReview.SavedDraftPathAccessibleName"));
+            var copy = new Button { Content = UiText.Get("Equipment.ApplyReview.CopyDraftPathButton"), Margin = new Thickness(8, 0, 0, 0), Padding = new Thickness(8, 4, 8, 4) };
+            copy.Click += (_, _) =>
+            {
+                try { Clipboard.SetText(draftPath); copy.Content = UiText.Get("Equipment.ApplyReview.DraftPathCopiedStatus"); }
+                catch (ExternalException) { pathBox.Focus(); pathBox.SelectAll(); copy.Content = UiText.Get("Equipment.ApplyReview.CopyDraftPathButton"); }
+            };
+            DockPanel.SetDock(copy, Dock.Right);
+            pathRow.Children.Add(copy);
+            pathRow.Children.Add(pathBox);
+            header.Children.Add(pathRow);
+        }
         header.Children.Add(status);
         header.Children.Add(blockers);
         root.Children.Add(header);
@@ -86,13 +105,15 @@ public sealed class EquipmentApplyReviewWindow : Window
         var footer = new DockPanel { Margin = new Thickness(0, 12, 0, 0) };
         DockPanel.SetDock(footer, Dock.Bottom);
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-        var cancel = new Button { Content = "Cancel", IsCancel = true, Padding = new Thickness(18, 7, 18, 7) };
+        var cancel = new Button { Content = UiText.Get("Common.Cancel"), IsCancel = true, Padding = new Thickness(18, 7, 18, 7) };
         cancel.Click += (_, _) => DialogResult = false;
         buttons.Children.Add(cancel);
-        buttons.Children.Add(confirm);
+        if (!draftOnly) buttons.Children.Add(confirm);
+        else cancel.Content = UiText.Get("Equipment.ApplyReview.CloseReviewButton");
         DockPanel.SetDock(buttons, Dock.Right);
         footer.Children.Add(buttons);
-        footer.Children.Add(Line("Nothing is applied until you confirm. Cancel leaves game assets and databases unchanged."));
+        footer.Children.Add(Line(draftOnly ? UiText.Get("Equipment.ApplyReview.DraftReviewDoesNotModifyFilesHint") :
+            UiText.Get("Equipment.ApplyReview.ApplyConfirmationLeavesFilesUnchangedHint")));
         root.Children.Add(footer);
 
         var grid = new DataGrid
@@ -111,19 +132,21 @@ public sealed class EquipmentApplyReviewWindow : Window
         VirtualizingPanel.SetScrollUnit(grid, ScrollUnit.Pixel);
         // One scrolling list containing the complete snapshot. Virtualization
         // reduces visual work; it does not remove or paginate review entries.
-        AddColumn("Action", nameof(EquipmentApplyReviewChange.Action), 140);
-        AddColumn("File / DB record", nameof(EquipmentApplyReviewChange.Subject), 250);
-        AddColumn("Before", nameof(EquipmentApplyReviewChange.Before), 330);
-        AddColumn("After", nameof(EquipmentApplyReviewChange.After), 330);
-        AddColumn("Details", nameof(EquipmentApplyReviewChange.Details), 280);
+        AddColumn(UiText.Get("Equipment.ApplyReview.ActionColumnHeading"), nameof(EquipmentApplyReviewChange.Action), 140);
+        AddColumn(UiText.Get("Equipment.ApplyReview.SubjectColumnHeading"), nameof(EquipmentApplyReviewChange.Subject), 250);
+        AddColumn(UiText.Get("Equipment.ApplyReview.BeforeValueColumnHeading"), nameof(EquipmentApplyReviewChange.Before), 330);
+        AddColumn(UiText.Get("Equipment.ApplyReview.AfterValueColumnHeading"), nameof(EquipmentApplyReviewChange.After), 330);
+        AddColumn(UiText.Get("Common.Details"), nameof(EquipmentApplyReviewChange.Details), 280);
         root.Children.Add(grid);
         Content = root;
 
         var problems = plan.Blockers.ToList();
-        if (!plan.IsComplete) problems.Add("This plan is incomplete. Apply is not available.");
-        if (revalidate == null) problems.Add("Apply is not connected. This window is review-only.");
-        if (plan.Changes.Count == 0) problems.Add("There are no changes to apply.");
+        if (!plan.IsComplete) problems.Add(UiText.Get("Equipment.ApplyReview.IncompletePlanBlocker"));
+        if (revalidate == null && !draftOnly) problems.Add(UiText.Get("Equipment.ApplyReview.ReviewWithoutApplyConnectionBlocker"));
+        if (plan.Changes.Count == 0) problems.Add(draftOnly ? UiText.Get("Equipment.ApplyReview.NoDraftChangesToReview") : UiText.Get("Equipment.ApplyReview.NoChangesToApply"));
         ShowProblems(problems);
+        if (draftOnly)
+            status.Text = problems.Count > 0 ? UiText.Get("Equipment.ApplyReview.ReviseFlaggedDraftIssuesStatus") : UiText.Get("Equipment.ApplyReview.InspectBeforeAndAfterStatus");
         confirm.Click += Confirm;
         Closing += (_, e) => { if (validating) e.Cancel = true; };
 
@@ -150,8 +173,8 @@ public sealed class EquipmentApplyReviewWindow : Window
         blockers.Visibility = problems.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         confirm.IsEnabled = problems.Count == 0;
         status.Text = problems.Count > 0
-            ? "Apply is blocked. Resolve the issues and generate a fresh review."
-            : "Review the full list below. File paths and DB values are shown before and after each change.";
+            ? UiText.Get("Equipment.ApplyReview.ApplyBlockedStatus")
+            : UiText.Get("Equipment.ApplyReview.ReviewFileAndDatabaseValuesHint");
     }
 
     private async void Confirm(object sender, RoutedEventArgs e)
@@ -159,7 +182,7 @@ public sealed class EquipmentApplyReviewWindow : Window
         if (!confirm.IsEnabled || revalidate == null || validating) return;
         validating = true;
         confirm.IsEnabled = false;
-        status.Text = "Checking that the reviewed plan is still current...";
+        status.Text = UiText.Get("Equipment.ApplyReview.RevalidatingPlanStatus");
         try
         {
             var problems = await revalidate();
@@ -173,7 +196,7 @@ public sealed class EquipmentApplyReviewWindow : Window
         }
         catch (Exception error)
         {
-            ShowProblems(new[] { "Could not validate the reviewed plan: " + error.Message });
+            ShowProblems(new[] { UiText.Format("Equipment.ApplyReview.PlanValidationError", error.Message) });
         }
         finally
         {

@@ -27,15 +27,15 @@ public sealed class EquipmentOrganizingTests
             store.Organize("movePiece",female.RowId,female.AssetId,Row("cloth02"),null,true,"f");Assert.Equal("cloth02",store.AssetPlan().Single(p=>p.AssetId==female.AssetId).Family);Assert.Equal("cloth04",store.AssetPlan().Single(p=>p.AssetId==male.AssetId).Family);
             var skirt=store.AssetPlan().Single(p=>p.SourceToken=="pt_skirt01");store.Organize("moveVariant",skirt.RowId,skirt.AssetId,Row("cloth02"),null,false,"f");Assert.Equal("cloth02",store.AssetPlan().Single(p=>p.AssetId==skirt.AssetId).Family);
             var pants=store.AssetPlan().Single(p=>p.SourceToken=="pt_pants01");store.Organize("moveVariant",pants.RowId,pants.AssetId,Row("cloth02"),null,false,"f");var variants=store.AssetPlan().Where(p=>p.Family=="cloth02"&&p.Gender=="f"&&p.Slot=="pt").ToArray();Assert.Equal(2,variants.Length);Assert.Equal(2,variants.Select(p=>p.PlannedName).Distinct().Count());
-            Assert.True(store.HasUnsavedChanges);Assert.NotEmpty(store.SessionHistory());store.SaveChanges();
-            var reload=new EquipmentStore(Path.Combine(root,"game"),game,app);Assert.Equal("cloth02",reload.AssetPlan().Single(p=>p.AssetId==female.AssetId).Family);Assert.Equal(male.SourceFiles,reload.AssetPlan().Single(p=>p.AssetId==male.AssetId).SourceFiles);
-            var entries=reload.Catalogue.RootElement.GetProperty("families").EnumerateArray().SelectMany(f=>f.GetProperty("entries").EnumerateArray());var cells=entries.Single(e=>e.GetProperty("name").GetString()=="cloth02").GetProperty("cells");Assert.True(cells.TryGetProperty("nu_f",out _));Assert.False(cells.TryGetProperty("nu_m",out _));
+            Assert.True(store.HasUnsavedChanges);Assert.NotEmpty(store.SessionHistory());Assert.Throws<NotSupportedException>(store.SaveChanges);
+            var reload=new EquipmentStore(Path.Combine(root,"game"),game,app);Assert.Equal("cloth01",reload.AssetPlan().Single(p=>p.AssetId==female.AssetId).Family);Assert.Equal(male.SourceFiles,reload.AssetPlan().Single(p=>p.AssetId==male.AssetId).SourceFiles);
+            var entries=reload.Catalogue.RootElement.GetProperty("families").EnumerateArray().SelectMany(f=>f.GetProperty("entries").EnumerateArray());var cells=entries.Single(e=>e.GetProperty("name").GetString()=="cloth02").GetProperty("cells");Assert.True(cells.TryGetProperty("nu_f",out _));Assert.True(cells.TryGetProperty("nu_m",out _));
             Assert.Empty(reload.Changes());
             Assert.Throws<ArgumentException>(()=>store.Organize("reorderFamily",Row("cloth01"),null,Row("skirt01"),null,false,"m","above"));
         }finally{SqliteConnection.ClearAllPools();Directory.Delete(root,true);}
     }
     [Fact]
-    public void RenamesAndSwapsKeepSourceIdentityAcrossSortingAndReload()
+    public void RenamesAndSwapsKeepSourceIdentityWithoutSaving()
     {
         var root=Path.Combine(Path.GetTempPath(),"mist-organizing-"+Guid.NewGuid());Directory.CreateDirectory(root);Directory.CreateDirectory(Path.Combine(root,"game"));
         try
@@ -53,7 +53,7 @@ public sealed class EquipmentOrganizingTests
             var asset=store.AssetPlan().Single(p=>p.SourceToken=="hm_guard_cloth01");
             store.Organize("renameSet",asset.RowId,null,null,"guard_elite09",false);
             var renamed=store.AssetPlan().Single(p=>p.AssetId==asset.AssetId);Assert.Equal("hm_guard_elite09",renamed.PlannedName);Assert.Equal(asset.SourceFiles,renamed.SourceFiles);
-            store.Rows.Reverse();store.Save();
+            store.Rows.Reverse();
             var target=store.Rows.Single(r=>r.Family=="guard_cloth02");
             Assert.Throws<ArgumentException>(()=>store.Organize("movePiece",renamed.RowId,asset.AssetId,target.RowId,null,false));
             store.Organize("movePiece",renamed.RowId,asset.AssetId,target.RowId,null,true);
@@ -66,8 +66,8 @@ public sealed class EquipmentOrganizingTests
             Assert.Equal(cape.OriginalRowId,store.AssetPlan().Single(p=>p.SourceToken=="cp_guard_cloth01"&&p.Gender=="f").RowId);
             store.Organize("renameSet",store.AssetPlan().Single(p=>p.AssetId==asset.AssetId).RowId,null,null,"guard_elite09",true);
             Assert.Equal("hm_guard_elite09",store.AssetPlan().Single(p=>p.AssetId==asset.AssetId).PlannedName);
-            Assert.True(store.HasUnsavedChanges);Assert.NotEmpty(store.SessionHistory());store.SaveChanges();
-            var reload=new EquipmentStore(Path.Combine(root,"game"),game,app);Assert.Equal("hm_guard_elite09",reload.AssetPlan().Single(p=>p.AssetId==asset.AssetId).PlannedName);
+            Assert.True(store.HasUnsavedChanges);Assert.NotEmpty(store.SessionHistory());Assert.Throws<NotSupportedException>(store.SaveChanges);
+            var reload=new EquipmentStore(Path.Combine(root,"game"),game,app);Assert.Equal("hm_guard_cloth01",reload.AssetPlan().Single(p=>p.AssetId==asset.AssetId).PlannedName);
             Assert.Empty(reload.Changes());
             using var verify=game.OpenConnection();using var check=verify.CreateCommand();check.CommandText="SELECT path FROM item_assets WHERE id=1";Assert.Equal("objects/nu_m_hm_guard_cloth01.cdf",check.ExecuteScalar());
         }finally{SqliteConnection.ClearAllPools();Directory.Delete(root,true);}

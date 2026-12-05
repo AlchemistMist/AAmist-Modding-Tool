@@ -1,0 +1,155 @@
+<Window x:Class="MistApp.Equipment.ArmourAssetWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:MistUi.Localisation;assembly=MistUi"
+        xmlns:local="clr-namespace:MistApp.Equipment"
+        xmlns:blender="clr-namespace:MistUi.Blender;assembly=MistUi"
+        Width="1450" Height="900" MinWidth="970" MinHeight="550">
+    <DockPanel Margin="8">
+        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+            <Button Content="{loc:Text Equipment.AssetBrowser.OpenNewWindow}" Click="NewWindow" Margin="0,0,6,4" />
+            <Button x:Name="RefreshButton" Content="{loc:Text Equipment.AssetBrowser.RefreshAssetFilesButton}" Click="RefreshFiles" Margin="0,0,6,4" />
+            <Button x:Name="FamilyDraftButton" Content="{loc:Text Equipment.ArmourBrowser.OpenFamilyDraftButton}" Click="OpenDraft" Margin="0,0,6,4" />
+            <CheckBox x:Name="DragDraft" Content="{loc:Text Equipment.ArmourBrowser.DragToDraftToggle}" Margin="4,0,12,4" VerticalAlignment="Center"
+                      ToolTip="{loc:Text Equipment.ArmourBrowser.DragToDraftHint}" />
+            <Button Content="{loc:Text Equipment.ArmourBrowser.InspectDependenciesButton}" Click="InspectDependencies" Margin="0,0,6,4" />
+            <Button Content="{loc:Text Equipment.ArmourBrowser.CompactLinkReviewTab}" Click="ReviewCompact" Margin="0,0,6,4" />
+            <Button Content="{loc:Text Equipment.ArmourBrowser.AssetWarningsButton}" Click="ReviewWarnings" Margin="0,0,6,4" />
+            <TextBlock Text="{loc:Text Equipment.AssetBrowser.GameFilesReadOnlyLabel}" VerticalAlignment="Center" Margin="8,0,0,4" />
+        </WrapPanel>
+        <StatusBar DockPanel.Dock="Bottom" Margin="0,6,0,0">
+            <TextBlock x:Name="Status" Text="{loc:Text Equipment.ArmourBrowser.LoadingWearableFilesStatus}" TextWrapping="Wrap" />
+        </StatusBar>
+        <local:AssetManagerColumns>
+            <TabControl x:Name="BrowserTabs" SelectionChanged="AffixTabChanged">
+                <TabItem Header="{loc:Text Equipment.AssetBrowser.FoldersTab}">
+                    <TreeView x:Name="Folders" SelectedItemChanged="FolderChanged" ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                </TabItem>
+                <TabItem x:Name="PieceInfoTab" Header="{loc:Text Equipment.AssetBrowser.PieceInfoTab}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="PieceInfo" Text="{loc:Text Equipment.AssetBrowser.SelectPieceToInspectHint}" TextWrapping="Wrap" Margin="8" />
+                    </ScrollViewer>
+                </TabItem>
+                <TabItem x:Name="AffixTab" Header="{loc:Text Equipment.AssetBrowser.AffixSearchTab}">
+                    <DockPanel Margin="4">
+                        <StackPanel DockPanel.Dock="Top">
+                            <DockPanel Margin="0,0,0,4">
+                                <Button x:Name="AffixFindButton" DockPanel.Dock="Right" Content="{loc:Text Equipment.AssetBrowser.FindAffixesButton}" Click="FindAffixes" Margin="4,0,0,0" />
+                                <TextBox x:Name="AffixQuery" KeyDown="AffixQueryKeyDown" AutomationProperties.Name="{loc:Text Equipment.ArmourBrowser.MeshAffixSearchAccessibleName}"
+                                         ToolTip="{loc:Text Equipment.ArmourBrowser.MeshAffixSearchHint}" />
+                            </DockPanel>
+                            <WrapPanel Margin="0,0,0,4">
+                                <Button x:Name="SearchSelectedAffixes" Content="{loc:Text Equipment.AssetBrowser.SearchSelectedAffixesButton}" Click="FindSelectedAffixes"
+                                        IsEnabled="False" Margin="0,0,4,2" />
+                                <ComboBox x:Name="AffixGender" SelectedIndex="0" SelectedValuePath="Tag"
+                                          SelectionChanged="AffixGenderChanged" MinWidth="96" Margin="0,0,0,2"
+                                          AutomationProperties.Name="{loc:Text Equipment.ArmourBrowser.AffixResultGenderFilterAccessibleName}">
+                                    <ComboBoxItem Content="{loc:Text Equipment.ArmourBrowser.AllGendersFilter}" />
+                                    <ComboBoxItem Content="{loc:Text Equipment.AssetBrowser.MaleGenderLabel}" Tag="m" />
+                                    <ComboBoxItem Content="{loc:Text Equipment.AssetBrowser.FemaleGenderLabel}" Tag="f" />
+                                </ComboBox>
+                            </WrapPanel>
+                            <WrapPanel Margin="0,0,0,4">
+                                <Button x:Name="AffixPopOutButton" Content="{loc:Text Equipment.ArmourBrowser.AffixFiltersWindowButton}" Click="OpenAffixFilters" Margin="0,0,4,0" />
+                                <Button x:Name="ClearAffixFiltersButton" Content="×" Click="ClearAffixFilters" IsEnabled="False"
+                                        ToolTip="{loc:Text Equipment.ArmourBrowser.ClearAffixAndGenderFiltersAccessibleName}" AutomationProperties.Name="{loc:Text Equipment.ArmourBrowser.ClearAffixAndGenderFiltersAccessibleName}" />
+                            </WrapPanel>
+                            <ComboBox x:Name="AffixMatchMode" SelectedIndex="0" SelectionChanged="AffixFiltersChanged" Margin="0,0,0,4"
+                                      AutomationProperties.Name="{loc:Text Equipment.AssetBrowser.AffixMatchModeAccessibleName}">
+                                <ComboBoxItem Content="{loc:Text Equipment.AssetBrowser.MatchAnySharedAffixOption}" />
+                                <ComboBoxItem Content="{loc:Text Equipment.AssetBrowser.MatchExactAffixSetOption}" />
+                            </ComboBox>
+                            <ComboBox x:Name="AffixRace" DisplayMemberPath="Name" SelectionChanged="AffixFiltersChanged" Margin="0,0,0,4"
+                                      AutomationProperties.Name="{loc:Text Equipment.ArmourBrowser.AffixResultRaceFilterAccessibleName}" />
+                            <TextBlock x:Name="AffixStatus" Text="{loc:Text Equipment.ArmourBrowser.AffixSearchEmptyHint}" TextWrapping="Wrap" Margin="0,0,0,4" />
+                        </StackPanel>
+                        <ListBox x:Name="AffixResults" SelectionChanged="AffixResultSelected" AutomationProperties.Name="{loc:Text Equipment.ArmourBrowser.MatchingWearableCdfsAccessibleName}"
+                                 ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                                 VirtualizingPanel.ScrollUnit="Item" HorizontalContentAlignment="Stretch">
+                            <ListBox.ItemTemplate><DataTemplate>
+                                <StackPanel ToolTip="{Binding Details}">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding CdfName}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock local:ArmourAssetWindow.AffixLine="{Binding HighlightedTokens}"
+                                               TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" />
+                                </StackPanel>
+                            </DataTemplate></ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </TabItem>
+            </TabControl>
+            <DockPanel Grid.Column="2" Margin="5,0">
+                <StackPanel DockPanel.Dock="Top">
+                    <DockPanel Margin="0,0,0,4">
+                        <Button DockPanel.Dock="Right" Content="{loc:Text Common.Clear}" Click="ClearSearch" Margin="5,0,0,0" />
+                        <TextBox x:Name="Query" TextChanged="SearchChanged" AutomationProperties.Name="{loc:Text Equipment.ArmourBrowser.FindFamilyOrAssetAccessibleName}"
+                                 ToolTip="{loc:Text Equipment.ArmourBrowser.FamilyOrAssetSearchHint}" />
+                    </DockPanel>
+                    <WrapPanel x:Name="SlotColumns" Margin="0,0,0,5">
+                        <TextBlock Text="{loc:Text Equipment.ArmourBrowser.RaceFilterLabel}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                        <ComboBox x:Name="Race" DisplayMemberPath="Name" SelectionChanged="RaceChanged" MinWidth="100" Margin="0,0,8,0" />
+                        <TextBlock Text="{loc:Text Equipment.ArmourBrowser.SlotFilterLabel}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <CheckBox x:Name="CosplayColumn" Content="{loc:Text Equipment.ArmourBrowser.CosplaySlotLabel}" IsEnabled="False" VerticalAlignment="Center" Margin="0,0,8,0"
+                                  ToolTipService.ShowOnDisabled="True" ToolTip="{loc:Text Equipment.ArmourBrowser.CosplaySlotUnsupportedHint}" />
+                        <TextBlock x:Name="ResultCount" VerticalAlignment="Center" />
+                    </WrapPanel>
+                    <ScrollViewer x:Name="HeaderScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" Focusable="False">
+                        <Grid x:Name="GridHeader" Margin="4,0" />
+                    </ScrollViewer>
+                </StackPanel>
+                <ListBox x:Name="WearableRows" SizeChanged="BrowserSizeChanged" ScrollViewer.ScrollChanged="BrowserScrolled" AllowDrop="True"
+                         ScrollViewer.CanContentScroll="True"
+                         ScrollViewer.HorizontalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch"
+                         ItemContainerStyle="{DynamicResource Theme.QuietListBoxItem}"
+                         VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Item">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate><local:ArmourAssetRow Entry="{Binding}" Owner="{Binding RelativeSource={RelativeSource AncestorType=local:ArmourAssetWindow}}" /></DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+            <Grid Grid.Column="4" Margin="5,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition x:Name="BlenderRow" Height="3*" MinHeight="140" />
+                    <RowDefinition x:Name="PreviewSplitterRow" Height="5" />
+                    <RowDefinition x:Name="TextureRow" Height="2*" MinHeight="115" />
+                </Grid.RowDefinitions>
+                <Expander x:Name="BlenderPane" Header="{loc:Text Equipment.ArmourBrowser.AssembledSetTab}" IsExpanded="True" ClipToBounds="True">
+                  <DockPanel>
+                    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                        <Button Content="{loc:Text Equipment.ArmourBrowser.ClearSetSelectionButton}" Click="ClearPreview" Margin="0,0,5,0" />
+                        <Button Content="{loc:Text Equipment.ArmourBrowser.ResetSetViewButton}" Click="ResetPreview" Margin="0,0,5,0" />
+                        <Button x:Name="CancelButton" Content="{loc:Text Equipment.ArmourBrowser.CancelPreviewUpdateButton}" Click="CancelPreview" IsEnabled="False" />
+                    </WrapPanel>
+                    <Grid>
+                        <TextBlock x:Name="PreviewHint" Text="{loc:Text Equipment.ArmourBrowser.SelectPiecesForSetHint}" TextWrapping="Wrap"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="8" />
+                        <blender:BlenderFrameView x:Name="Viewport" Visibility="Hidden"
+                            ToolTip="{loc:Text Equipment.AssetBrowser.OrbitPanZoomHint}" />
+                    </Grid>
+                  </DockPanel>
+                </Expander>
+                <GridSplitter x:Name="PreviewSplitter" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                              ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" />
+                <Expander x:Name="TexturePane" Grid.Row="2" Header="{loc:Text Equipment.AssetBrowser.TexturePreviewTab}" IsExpanded="True" ClipToBounds="True">
+                  <DockPanel>
+                    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                        <ComboBox x:Name="TextureMaps" SelectionChanged="TextureMapChanged" MinWidth="100" MaxWidth="220" Margin="0,0,5,0" />
+                        <CheckBox x:Name="UvOverlay" Content="{loc:Text Equipment.AssetBrowser.UvOverlayToggle}" Checked="UvChanged" Unchecked="UvChanged" IsEnabled="False" VerticalAlignment="Center" />
+                    </WrapPanel>
+                    <Grid>
+                        <TextBlock x:Name="TextureHint" Text="{loc:Text Equipment.ArmourBrowser.SelectWearableForTexturesHint}" TextWrapping="Wrap"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="8" />
+                        <Viewbox Stretch="Uniform" ClipToBounds="True" IsHitTestVisible="False">
+                            <Grid x:Name="TextureSurface">
+                                <Image x:Name="TextureImage" Stretch="Fill" />
+                                <Path x:Name="TextureLines" Stroke="{DynamicResource Theme.Accent}" StrokeThickness="1" />
+                            </Grid>
+                        </Viewbox>
+                    </Grid>
+                  </DockPanel>
+                </Expander>
+            </Grid>
+        </local:AssetManagerColumns>
+    </DockPanel>
+</Window>

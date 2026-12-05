@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using MistCore.Blender;
 using MistCore.Review;
@@ -8,6 +9,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using MistCore.Db.Game;
+using MistCore.Db.App;
+using MistApp.Settings;
 using MistModules.Contracts;
 
 namespace MistApp.Equipment;
@@ -15,10 +18,10 @@ public sealed partial class EquipmentWorkspace : UserControl, IDataWindowSession
 {
     private readonly GameDatabase gameDb;
     private readonly Router router;
-    private readonly List<SetPreviewWindow> setPreviews=[];
+    private readonly AppDatabase? appDatabase;
+    private readonly List<ArmourAssetWindow> setPreviews=[];
     private int nextPreview;
     private readonly List<TextureReviewWindow> textureReviews=[];
-    private readonly ComboBox workerCount=new(){Width=55,Margin=new Thickness(4,0,8,0),ItemsSource=new[]{1,2,4,6,8},SelectedItem=Environment.ProcessorCount>=16?4:Environment.ProcessorCount>=8?2:1};
     private readonly ProgressBar progressBar=new(){Width=180,Height=14,Minimum=0,Maximum=1,Margin=new Thickness(8,0,8,0)};
     private readonly TextBlock processingCount=new(){VerticalAlignment=VerticalAlignment.Center};
     private EquipmentStore? store;
@@ -28,22 +31,22 @@ public sealed partial class EquipmentWorkspace : UserControl, IDataWindowSession
     private bool closing;
 
     private EquipmentHost? host;
+    private LiveWearableCatalogue? liveCatalogue;
+    private static string EquipmentCacheRoot => Path.Combine(Path.GetDirectoryName(BootPaths.AppDatabase)!, "equipment");
     private EquipmentWindow? viewer, sheet;
     private readonly TextBlock status=new(){TextWrapping=TextWrapping.Wrap,Margin=new Thickness(12)};
     private BlenderRenderJob? renderer;
     private bool generating;
     private Window? mainWindow;
-    public bool IsBusy=>applyingAssets||store?.IsSessionBusy==true||generating||setPreviews.Any(w=>w.IsRendering);
-    public EquipmentWorkspace(GameDatabase gameDb,Router router)
+    public bool IsBusy=>applyingAssets||store?.IsSessionBusy==true||generating||cleaningThumbnails||weaponWindow?.IsRendering==true||setPreviews.Any(w=>w.IsRendering);
+    public EquipmentWorkspace(GameDatabase gameDb,Router router,AppDatabase? appDatabase=null)
     {
-        this.gameDb=gameDb;this.router=router;
+        this.gameDb=gameDb;this.router=router;this.appDatabase=appDatabase;
         assetApply.Progress+=message=>Dispatcher.BeginInvoke(new Action(()=>{if(applyingAssets&&reportingAssetProgress)status.Text=message;}));
         var root=new DockPanel();var bar=new WrapPanel{Margin=new Thickness(8)};DockPanel.SetDock(bar,Dock.Top);
-        Add("Asset viewer",()=>Open(false));Add("Equipment sheet",()=>Open(true));Add("Texture review",OpenTextures);Add("Apply to game assets",ApplyGameAssets);Add("Recover interrupted Apply",RecoverGameAssets);Add("Refresh compact baseline",Refresh);Add("Generate thumbnails now",()=>Generate(false));Add("Generate pieces",()=>Generate(true));Add("Cancel generation",()=>renderer?.Cancel());
+        Add(UiText.Get("Equipment.Manager.AssetViewerButton"),()=>Open(false));Add(UiText.Get("Equipment.Manager.TextureReviewButton"),OpenTextures);Add(UiText.Get("Equipment.Manager.RecoverInterruptedApplyButton"),RecoverGameAssets);Add(UiText.Get("Equipment.Manager.GenerateEquipmentThumbnailsButton"),()=>Generate(ThumbnailKind.Equipment));Add(UiText.Get("Equipment.Manager.GenerateArmourThumbnailsButton"),()=>Generate(ThumbnailKind.Armour));Add(UiText.Get("Equipment.WeaponBrowser.GenerateThumbnailsButton"),GenerateWeaponThumbnails);Add(UiText.Get("Equipment.AssetBrowser.CleanUnusedThumbnailsButton"),CleanUnusedThumbnails);Add(UiText.Get("Equipment.AssetBrowser.CancelThumbnailGenerationButton"),CancelThumbnailGeneration);
         void Add(string label,Action action){var b=new Button{Content=label,Padding=new Thickness(12,6,12,6),Margin=new Thickness(0,0,6,0)};b.Click+=(_,_)=>action();bar.Children.Add(b);}
-        bar.Children.Add(new TextBlock{Text="Blender workers",VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(8,0,0,0)});
-        bar.Children.Add(workerCount);
-        root.Children.Add(bar);status.Text="Equipment baseline and edits are stored in app.sqlite3. Open the viewer or sheet to begin. Game source: "+BootPaths.GameAssetsDir;var footer=new StatusBar();DockPanel.SetDock(footer,Dock.Bottom);footer.Items.Add(progressBar);footer.Items.Add(processingCount);root.Children.Add(footer);root.Children.Add(status);Content=root;
+        root.Children.Add(bar);status.Text=UiText.Format("Equipment.Manager.CurrentGameSourceHint", BootPaths.GameAssetsDir);var footer=new StatusBar();DockPanel.SetDock(footer,Dock.Bottom);footer.Items.Add(progressBar);footer.Items.Add(processingCount);root.Children.Add(footer);root.Children.Add(status);Content=root;
         Loaded+=(_,_)=>
         {
             closing=false;AttachMainWindow();
@@ -55,23 +58,23 @@ public sealed partial class EquipmentWorkspace : UserControl, IDataWindowSession
         try
         {
             blenderExecutable??=BlenderExecutablePicker.SelectExecutable();
-            if(blenderExecutable==null){status.Text="Blender was not selected. Open Armour Asset Manager to select it later.";return;}
+            if(blenderExecutable==null){status.Text=UiText.Get("Equipment.Manager.BlenderNotSelectedHint");return;}
             blenderSessions??=new BlenderSessionPool();
-            status.Text="Starting the shared Blender preview service...";
+            status.Text=UiText.Get("Equipment.Manager.StartingSharedBlenderStatus");
             await blenderSessions.WarmAsync(blenderExecutable);
-            if(!closing&&!generating)status.Text="Blender is ready for Armour Asset Manager. Equipment edits save to app.sqlite3 only.";
+            if(!closing&&!generating)status.Text=UiText.Get("Equipment.Manager.BlenderReadyForArmourBrowserStatus");
         }
-        catch(Exception ex){if(!closing)status.Text="Blender startup: "+ex.Message;}
+        catch(Exception ex){if(!closing)status.Text=UiText.Format("Equipment.Manager.BlenderStartupError", ex.Message);}
     }
     private void EnsureStore()
     {
         if(store!=null)return;
         var interrupted=EquipmentApplyService.FindInterrupted(BootPaths.GameAssetsDir);
-        if(interrupted!=null)throw new InvalidOperationException("Recover the interrupted asset operation before opening equipment views: "+interrupted);
+        if(interrupted!=null)throw new InvalidOperationException(UiText.Format("Equipment.Manager.RecoverBeforeOpeningEquipmentError", interrupted));
         store=new EquipmentStore(BootPaths.GameAssetsDir,gameDb,BootPaths.AppDatabase);
         EquipmentPreviewCleanup.Run(store.Root);
         host=new EquipmentHost(store,this);
-        store.Saved+=()=>Dispatcher.BeginInvoke(new Action(()=>{if(closing)return;viewer?.Reload();foreach(var preview in setPreviews)preview.RefreshOrganization();}));
+        store.Saved+=()=>Dispatcher.BeginInvoke(new Action(()=>{if(closing)return;viewer?.Reload();}));
     }
     private void Open(bool isSheet)
     {
@@ -84,7 +87,7 @@ public sealed partial class EquipmentWorkspace : UserControl, IDataWindowSession
             window=new EquipmentWindow(host!,store!,isSheet);
             if(isSheet)sheet=window;else viewer=window;
             window.Closed+=(_,_)=>{if(isSheet)sheet=null;else viewer=null;};window.Show();
-            status.Text=$"{store!.Rows.Count} families. Edits save to app.sqlite3, not compact. Generate thumbnails after saving part changes.";
+            status.Text=UiText.Format("Equipment.Manager.FamiliesReadyStatus", store!.Rows.Count);
         }catch(Exception ex){status.Text=ex.Message;}
     }
     private void AttachMainWindow(Window? owner=null)
@@ -100,85 +103,106 @@ public sealed partial class EquipmentWorkspace : UserControl, IDataWindowSession
     }
     private void OpenSetPreview()=>_ = OpenAssetWindowAsync(null);
     private void OpenSetPreview(SharedFamilyFilter? filter)=>_ = OpenAssetWindowAsync(filter);
-    private async Task OpenAssetWindowAsync(SharedFamilyFilter? filter)
+    private Task OpenAssetWindowAsync(SharedFamilyFilter? filter)
     {
         try
         {
-            await WarmBlender();if(closing)return;
-            if(blenderExecutable==null){blenderStartup=null;return;}
+            if(closing)return Task.CompletedTask;
             blenderSessions??=new BlenderSessionPool();
-            EnsureStore();AttachMainWindow();
-            var window=new SetPreviewWindow(store!,host!,router,++nextPreview,blenderSessions,blenderExecutable,filter);setPreviews.Add(window);window.NewPreviewRequested+=OpenSetPreview;window.RelatedPreviewRequested+=filter=>OpenSetPreview(filter);
-            window.ApplyAssetsRequested+=ApplyGameAssets;window.Closed+=(_,_)=>setPreviews.Remove(window);window.Show();
+            AttachMainWindow();
+            var interrupted=EquipmentApplyService.FindInterrupted(BootPaths.GameAssetsDir);
+            if(interrupted!=null)throw new InvalidOperationException(UiText.Format("Equipment.Manager.RecoverBeforeOpeningEquipmentError", interrupted));
+            liveCatalogue??=new LiveWearableCatalogue(BootPaths.GameAssetsDir,EquipmentCacheRoot,gameDb,BootPaths.AppDatabase);
+            var window=new ArmourAssetWindow(liveCatalogue,router,++nextPreview,blenderSessions,blenderExecutable,filter);
+            setPreviews.Add(window);
+            window.NewPreviewRequested+=OpenSetPreview;
+            window.RelatedPreviewRequested+=OpenSetPreview;
+            window.LiveFilesRefreshed+=()=>{foreach(var preview in setPreviews)preview.RefreshLiveFiles();};
+            window.CompactLinksChanged+=()=>{foreach(var preview in setPreviews)preview.RefreshCompactLinks();};
+            window.Closed+=(_,_)=>{
+                setPreviews.Remove(window);
+                if(setPreviews.Count==0){liveCatalogue?.StopDependencyScan();liveCatalogue=null;}
+            };
+            window.Show();
         }catch(Exception ex){status.Text=ex.Message;}
+        return Task.CompletedTask;
     }
     private async void OpenTextures()
     {
         try{await WarmBlender();if(closing)return;EnsureStore();blenderSessions??=new BlenderSessionPool();var reviews=new ReviewStore(BootPaths.AppDatabase,"equipment-textures",Path.Combine(Path.GetDirectoryName(BootPaths.AppDatabase)!,"reviews","equipment-textures"),"texture-review.csv");var window=new TextureReviewWindow(store!,reviews,blenderSessions,blenderExecutable);textureReviews.Add(window);window.Closed+=(_,_)=>textureReviews.Remove(window);window.Show();}catch(Exception ex){status.Text=ex.Message;}
     }
-    private void Refresh()
+    private enum ThumbnailKind { Equipment, Armour, Weapon }
+    private async void Generate(ThumbnailKind kind)
     {
-        if(IsBusy){status.Text="Wait for pending work to finish.";return;}
-        if(store?.HasUnsavedChanges==true){status.Text="Save changes or reset the sorter session before refreshing the baseline.";return;}
-        if(IsBusy){status.Text="Wait for pending work to finish.";return;}
-        if(setPreviews.Count>0||textureReviews.Count>0){status.Text="Close set-preview windows before refreshing the baseline.";return;}
-        if(sheet!=null){status.Text="Close the equipment sheet before refreshing the baseline. Save its changes first.";return;}
-        try
-        {
-            viewer?.Close();host?.Dispose();host=null;store=null;EnsureStore();status.Text="Compact baseline refreshed. Existing edited rows are preserved, including renamed families.";
-        }catch(Exception ex){status.Text=ex.Message;}
-    }
-    private async void Generate(bool pieces)
-    {
-        if(generating||IsBusy)return;
-        if(store?.HasUnsavedChanges==true){status.Text="Save changes before generating thumbnails from the sorter.";return;}
-        if(sheet?.HasUnsavedChanges==true){status.Text="Save sheet edits before generating thumbnails.";return;}
-        var last=new BlenderProgress(0,0,0,0,0);var label=pieces?"Equipment pieces":"Equipment thumbnails";
+        if(IsBusy){ReportThumbnailStatus(UiText.Get("Equipment.Thumbnails.WaitForCurrentEquipmentOperation"));return;}
+        var pieces=kind==ThumbnailKind.Armour;
+        var weapons=kind==ThumbnailKind.Weapon;
+        if(kind==ThumbnailKind.Equipment&&store?.HasUnsavedChanges==true){status.Text=UiText.Get("Equipment.Thumbnails.SaveSorterChangesBeforeGeneration");return;}
+        if(kind==ThumbnailKind.Equipment&&sheet?.HasUnsavedChanges==true){status.Text=UiText.Get("Equipment.Thumbnails.SaveSheetChangesBeforeGeneration");return;}
+        var last=new BlenderProgress(0,0,0,0,0);var label=pieces?UiText.Get("Equipment.Thumbnails.ArmourJobLabel"):weapons?UiText.Get("Equipment.Thumbnails.WeaponJobLabel"):UiText.Get("Equipment.Thumbnails.EquipmentJobLabel");
         var jobId="equipment-thumbnails";
         try
         {
-            EnsureStore();var blender=blenderExecutable??=BlenderExecutablePicker.SelectExecutable();if(blender==null)return;
-            store!.RefreshCatalogue();
-            using var catalogueSnapshot=store.CatalogueSnapshot();var catalogue=pieces?JsonSerializer.SerializeToElement(PiecePreviewCache.Catalogue(catalogueSnapshot.RootElement)):catalogueSnapshot.RootElement;
+            var blender=blenderExecutable??=BlenderExecutablePicker.SelectExecutable();if(blender==null)return;
+            var workers=appDatabase is null?BlenderPreferences.DefaultWorkers:BlenderPreferences.ReadWorkers(appDatabase);
+            if(kind==ThumbnailKind.Equipment){EnsureStore();store!.RefreshCatalogue();}
+            generating=true;
+            renderer=new BlenderRenderJob();
+            if(weapons)ReportThumbnailStatus(UiText.Get("Equipment.Thumbnails.ScanItemModelsStatus"));
+            using var catalogueSnapshot=pieces
+                ? await Task.Run(()=>new LiveWearableCatalogue(BootPaths.GameAssetsDir,EquipmentCacheRoot,gameDb,BootPaths.AppDatabase).Snapshot())
+                : weapons ? null : store!.CatalogueSnapshot();
+            var catalogue=pieces ? JsonSerializer.SerializeToElement(PiecePreviewCache.Catalogue(catalogueSnapshot!.RootElement,publishByCdf:true))
+                : weapons ? await Task.Run(() => WeaponRenderCatalogue()) : catalogueSnapshot!.RootElement;
             var total=catalogue.GetProperty("families").EnumerateArray().SelectMany(f=>f.GetProperty("entries").EnumerateArray()).Sum(e=>e.GetProperty("cells").EnumerateObject().Count());
             last=new(0,total,0,0,0);
-            var output=pieces?Path.Combine(store.Root,"images","pieces"):store.Root;Directory.CreateDirectory(output);
+            if(weapons && total==0)throw new InvalidOperationException(UiText.Get("Equipment.Thumbnails.NoItemModelsToRender"));
+            var output=pieces?Path.Combine(EquipmentCacheRoot,"images","pieces"):weapons?WeaponCache:store!.Root;Directory.CreateDirectory(output);
             var input=Path.Combine(output,"thumbnail-request.json");
-            File.WriteAllText(input,JsonSerializer.Serialize(new{gameRoot=store.GameRoot,output,catalogue,width=pieces?PiecePreviewCache.Size:240,height=pieces?PiecePreviewCache.Size:300}));
-            generating=true;AttachMainWindow();status.Text="Blender is checking saved parts and dependency hashes. Only changed or missing thumbnails are rendered.";
+            File.WriteAllText(input,JsonSerializer.Serialize(new{gameRoot=BootPaths.GameAssetsDir,output,catalogue,width=pieces||weapons?PiecePreviewCache.Size:240,height=pieces||weapons?PiecePreviewCache.Size:300}));
+            AttachMainWindow();status.Text=pieces?UiText.Get("Equipment.Thumbnails.CheckWearableFilesAndDatesStatus"):UiText.Get("Equipment.Thumbnails.CheckAssetPathsAndHashesStatus");
             void Report(BlenderProgress p)
             {
                 last=p;progressBar.Maximum=Math.Max(1,p.Total);progressBar.Value=p.Processed;
-                processingCount.Text=$"{p.Processed:N0} / {p.Total:N0} processed | {p.Rendered:N0} rendered | {p.Reused:N0} reused | {p.Failed:N0} failed | {p.Warned:N0} warnings";
+                processingCount.Text=UiText.Format("Equipment.Thumbnails.ProgressCounts", p.Processed, p.Total, p.Rendered, p.Reused, p.Failed, p.Warned);
+                if(weapons)weaponWindow?.Report(processingCount.Text);
                 router.Send(new EquipmentRenderProgress(jobId,label,p.Processed,p.Total,p.Rendered,p.Reused,p.Failed,true,p.Warned));
             }
-            var workers=(int?)workerCount.SelectedItem??1;workerCount.IsEnabled=false;
-            status.Text=$"Rendering with {workers} Blender workers. Cached images are reused.";
-            Report(last);renderer=new BlenderRenderJob();
+            status.Text=UiText.Format("Equipment.Thumbnails.RenderingWithWorkersStatus", workers);
+            Report(last);
             await renderer.RunAsync(blender,input,output,new Progress<BlenderProgress>(Report),workers);
-            store.RefreshCatalogue();viewer?.Reload();if(pieces)foreach(var preview in setPreviews)preview.RefreshPieceCache();status.Text=File.ReadAllText(Path.Combine(output,"thumbnail-summary.txt"));label+=" complete";
-        }catch(Exception ex){status.Text=ex.Message;label+=" stopped";}
+            if(pieces){foreach(var preview in setPreviews)preview.RefreshPieceCache();}
+            else if(!weapons){store!.RefreshCatalogue();viewer?.Reload();}
+            status.Text=UiText.Format("Equipment.Thumbnails.ProgressCounts",last.Processed,last.Total,last.Rendered,last.Reused,last.Failed,last.Warned);
+            if(weapons)weaponWindow?.Report(status.Text);
+            label=UiText.Format("Equipment.Thumbnails.JobCompletedStatus", label);
+        }catch(Exception ex){status.Text=ex.Message;if(weapons)weaponWindow?.Report(ex.Message);label=UiText.Format("Equipment.Thumbnails.JobStoppedStatus", label);}
         finally
         {
             if(generating)router.Send(new EquipmentRenderProgress(jobId,label,last.Processed,last.Total,last.Rendered,last.Reused,last.Failed,false,last.Warned));
-            renderer=null;generating=false;workerCount.IsEnabled=true;
+            if(weapons && generating)weaponWindow?.RefreshThumbnails();
+            renderer=null;generating=false;
         }
     }
     private void MainWindowClosing(object? sender,System.ComponentModel.CancelEventArgs e)
     {
         if(!e.Cancel && !CanClose())e.Cancel=true;
     }
-    public string CaptureState()=>JsonSerializer.Serialize(new{Workers=(int?)workerCount.SelectedItem??1});
+    public string CaptureState()=> "{}";
     public void RestoreState(string state)
     {
+        if(appDatabase is null)return;
         using var doc=JsonDocument.Parse(state);
-        if(doc.RootElement.TryGetProperty("Workers",out var value)&&new[]{1,2,4,6,8}.Contains(value.GetInt32()))workerCount.SelectedItem=value.GetInt32();
+        if(doc.RootElement.ValueKind==JsonValueKind.Object&&doc.RootElement.TryGetProperty("Workers",out var value)
+            &&value.ValueKind==JsonValueKind.Number&&value.TryGetInt32(out var workers))
+            BlenderPreferences.ImportLegacyWorkers(appDatabase,workers);
     }
     public bool CanClose()
     {
-        if(IsBusy){status.Text="Cancel generation or wait before closing this module.";return false;}
+        if(IsBusy){status.Text=UiText.Get("Equipment.Thumbnails.CancelOrWaitBeforeClosing");return false;}
         sheet?.Close();if(sheet!=null)return false;
         foreach(var preview in setPreviews.ToArray())preview.Close();
+        weaponWindow?.Close();
         foreach(var review in textureReviews.ToArray())review.Close();
         if(textureReviews.Count>0)return false;
         closing=true;
