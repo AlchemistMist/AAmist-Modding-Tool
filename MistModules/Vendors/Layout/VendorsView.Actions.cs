@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -36,7 +37,7 @@ public partial class VendorsView
             _npcResults.Clear(); foreach(var row in page.Rows) _npcResults.Add(row);
             _npcTotal=page.Total; _npcSearched=true; _npcHasMore=page.Rows.Count==500 && _npcResults.Count<_npcTotal;
             if(_npcResults.Count>0) NpcResults.ScrollIntoView(_npcResults[0]);
-            NpcCount.Text=$"{_npcResults.Count:N0} of {_npcTotal:N0} NPCs";
+            NpcCount.Text=UiText.Format("Vendors.NpcSearchResultCount", _npcResults.Count, _npcTotal);
         }
         catch(Exception ex) { NpcCount.Text=ex.Message; }
         finally { _npcBusy=false; Update(); }
@@ -51,7 +52,7 @@ public partial class VendorsView
             if(version!=_npcVersion) return;
             foreach(var row in page.Rows) _npcResults.Add(row);
             _npcHasMore=page.Rows.Count==500 && _npcResults.Count<_npcTotal;
-            NpcCount.Text=$"{_npcResults.Count:N0} of {_npcTotal:N0} NPCs";
+            NpcCount.Text=UiText.Format("Vendors.NpcSearchResultCount", _npcResults.Count, _npcTotal);
         }
         catch(Exception ex) { _npcHasMore=false; NpcCount.Text=ex.Message; }
         finally { if(version==_npcVersion) _npcLoadingMore=false; }
@@ -67,7 +68,7 @@ public partial class VendorsView
             var row=_service.NewMerchant(_detail,npc.Id,_temporaryId--);
             _other.Add(CreateEditor(row,_itemInfo)); _npcNames[npc.Id]=npc.Name;
             RefreshLinkedNpcs(); LinkedNpcsExpander.IsExpanded=true; Update();
-            Status.Text="NPC added to the draft. Apply to assign this pack and enable the NPC's merchant flag.";
+            Status.Text=UiText.Get("Vendors.NpcAddedDraftStatus");
         }
         catch(Exception ex) { Status.Text=ex.Message; }
     }
@@ -82,7 +83,7 @@ public partial class VendorsView
             var loaded=await Task.Run(() => { var d=_service.NewVendor(cloneId); return (Detail:d,Info:_service.ItemInfo(d)); });
             Show(loaded.Detail,loaded.Info,[]); InventoryExpander.IsExpanded=true; _editing=true;
             _setting=true; Results.SelectedItem=null; _setting=false;
-            Status.Text=clone ? "Cloned inventory ready. Assign NPCs and Apply to save as a new vendor pack." : "New vendor pack draft ready. Add items and NPCs, then Apply to save.";
+            Status.Text=clone ? UiText.Get("Vendors.ClonedVendorDraftHint") : UiText.Get("Vendors.NewVendorDraftHint");
         }
         catch(Exception ex) { Status.Text=ex.Message; }
         finally { _busy=false; Update(); }

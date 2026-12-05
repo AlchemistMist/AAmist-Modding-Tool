@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using Microsoft.Data.Sqlite;
 using MistCore.Db.Game;
 
@@ -10,11 +11,11 @@ public sealed record TradePage(List<TradeRow> Rows, long Total);
 public sealed record TradeBuyer(long Id, long NpcId, string Name, long ZoneId, string Zone, long BundleId,
     long Profit, long Ratio, long Refund, long CurrencyId, string Currency, bool Enabled, bool CargoVendor)
 {
-    public string Label => $"{Name} - {Zone} - {Currency} (NPC #{NpcId}, bundle #{BundleId})";
+    public string Label => UiText.Format("Trade.BuyerChoiceFormat", Name, Zone, Currency, NpcId, BundleId);
 }
 public sealed record FreshnessRow(long Id, long Seconds, uint Rate, int? SellerShare)
 {
-    public string Label => $"Up to {Seconds}s: {Rate / 10d}%";
+    public string Label => UiText.Format("Trade.FreshnessBracketFormat", Seconds, Rate / 10d);
 }
 public sealed record TradeSettings(int Demand, double Interest, int SellerShare, int CoinUnits, long StockLimit);
 public sealed record TradeDetail(string Summary, List<TradeRow> Recipes, List<TradeBuyer> Buyers,
@@ -35,10 +36,11 @@ public sealed class TradeService(GameDatabase database)
     {
         using var c = database.OpenConnection(); using var tx = c.BeginTransaction(deferred: true);
         using var cmd = c.CreateCommand(); cmd.Transaction = tx;
+        BindLabels(cmd);
         var (select, from, key, extra) = mode switch
         {
             TradeMode.TurnIns => (
-                "s.id,0,COALESCE(nn.name,n.name,s.name,'Missing NPC #'||s.npc_id),NULL,COALESCE(zn.name,z.display_text,z.name,'Any zone / spawn required'), 'NPC #'||s.npc_id||' | bundle #'||s.specialty_bundle_id||' | '||CASE WHEN n.specialty IN ('t','1',1) THEN 'Buyer' ELSE 'Inactive buyer' END||CASE WHEN n.tradegood_buy IN ('t','1',1) THEN ' / cargo seller' ELSE '' END",
+                "s.id,0,COALESCE(nn.name,n.name,s.name,$textMissingNpcPrefix||s.npc_id),NULL,COALESCE(zn.name,z.display_text,z.name,$textAnyZoneSpawnRequired), $textBuyerNpcPrefix||s.npc_id||' | '||$textBundleIdPrefix||s.specialty_bundle_id||' | '||CASE WHEN n.specialty IN ('t','1',1) THEN $textActiveBuyerLabel ELSE $textInactiveBuyerLabel END||CASE WHEN n.tradegood_buy IN ('t','1',1) THEN ' / '||$textCargoSellerLabel ELSE '' END",
                 """
                 FROM specialty_npcs s LEFT JOIN npcs n ON n.id=s.npc_id
                 LEFT JOIN names nn ON nn.tbl_name='npcs' AND nn.idx=n.id
@@ -52,14 +54,14 @@ public sealed class TradeService(GameDatabase database)
                     AND (i.id=$id OR i.name LIKE $pattern ESCAPE '!' OR ni.name LIKE $pattern ESCAPE '!')))
                 """),
             TradeMode.Cargo => (
-                "g.id,i.id,COALESCE(ni.name,i.name,'Missing item #'||g.item_id),ic.filename,COALESCE(cn.name,cat.name,'Category #'||g.tradegood_category_id),'Batch: '||g.count||' | profit: '||g.profit||' | ratio: '||g.ratio",
+                "g.id,i.id,COALESCE(ni.name,i.name,$textMissingItemPrefix||g.item_id),ic.filename,COALESCE(cn.name,cat.name,$textCategoryIdPrefix||g.tradegood_category_id),$textCargoBatchPrefix||g.count||' | '||$textCargoProfitPrefix||g.profit||' | '||$textRatioPrefix||g.ratio",
                 """
                 FROM tradegoods g LEFT JOIN items i ON i.id=g.item_id LEFT JOIN icons ic ON ic.id=i.icon_id
                 LEFT JOIN names ni ON ni.tbl_name='items' AND ni.idx=i.id
                 LEFT JOIN tradegood_categories cat ON cat.id=g.tradegood_category_id
                 LEFT JOIN names cn ON cn.tbl_name='tradegood_categories' AND cn.idx=cat.id
                 """, "g.id", "($query='' OR g.id=$id OR g.item_id=$id OR i.name LIKE $pattern ESCAPE '!' OR ni.name LIKE $pattern ESCAPE '!' OR cat.name LIKE $pattern ESCAPE '!' OR cn.name LIKE $pattern ESCAPE '!')"),
-            _ => ("i.id,i.id,COALESCE(ni.name,i.name,''),ic.filename,COALESCE(zn.name,z.display_text,z.name,'No origin zone'),'Item #'||i.id||' | origin #'||COALESCE(i.specialty_zone_id,0)",
+            _ => ("i.id,i.id,COALESCE(ni.name,i.name,''),ic.filename,COALESCE(zn.name,z.display_text,z.name,$textNoOriginZoneLabel),$textItemIdPrefix||i.id||' | '||$textOriginIdPrefix||COALESCE(i.specialty_zone_id,0)",
                 """
                 FROM items i LEFT JOIN icons ic ON ic.id=i.icon_id LEFT JOIN names ni ON ni.tbl_name='items' AND ni.idx=i.id
                 LEFT JOIN zone_groups z ON z.id=i.specialty_zone_id LEFT JOIN names zn ON zn.tbl_name='zone_groups' AND zn.idx=z.id
@@ -89,6 +91,7 @@ public sealed class TradeService(GameDatabase database)
     {
         using var c = database.OpenConnection(); using var tx = c.BeginTransaction(deferred: true);
         using var cmd = c.CreateCommand(); cmd.Transaction = tx;
+        BindLabels(cmd);
         cmd.Parameters.AddWithValue("$item", row.ItemId); cmd.Parameters.AddWithValue("$id", row.Id);
         List<TradeRow> recipes = [], supply = [];
         var buyers = Buyers(cmd, row.ItemId);
@@ -97,8 +100,8 @@ public sealed class TradeService(GameDatabase database)
         if (mode == TradeMode.TurnIns)
         {
             cmd.CommandText = Names + """
-                SELECT b.id,i.id,COALESCE(ni.name,i.name,'Missing item #'||b.item_id),ic.filename,
-                    'Item #'||b.item_id||' | bundle #'||b.specialty_bundle_id,'Profit: '||b.profit||' | ratio: '||b.ratio
+                SELECT b.id,i.id,COALESCE(ni.name,i.name,$textMissingItemPrefix||b.item_id),ic.filename,
+                    $textItemIdPrefix||b.item_id||' | '||$textBundleIdPrefix||b.specialty_bundle_id,$textBundleProfitPrefix||b.profit||' | '||$textRatioPrefix||b.ratio
                 FROM specialty_bundle_items b JOIN specialty_npcs s ON s.specialty_bundle_id=b.specialty_bundle_id
                 LEFT JOIN items i ON i.id=b.item_id LEFT JOIN icons ic ON ic.id=i.icon_id
                 LEFT JOIN names ni ON ni.tbl_name='items' AND ni.idx=i.id WHERE s.id=$id ORDER BY b.id
@@ -112,14 +115,14 @@ public sealed class TradeService(GameDatabase database)
             cmd.CommandText = "SELECT refund FROM item_prices WHERE item_id=$item AND currency_id=0";
             using (var r = cmd.ExecuteReader())
             {
-                if (!r.Read()) throw new InvalidOperationException($"Item #{row.ItemId} has no money refund row.");
+                if (!r.Read()) throw new InvalidOperationException(UiText.Format("Trade.MissingRefundRowFormat", row.ItemId));
                 refund = r.GetInt64(0);
-                if (r.Read()) throw new InvalidOperationException($"Item #{row.ItemId} has duplicate money refund rows.");
+                if (r.Read()) throw new InvalidOperationException(UiText.Format("Trade.DuplicateRefundRowsFormat", row.ItemId));
             }
             cmd.CommandText = Names + """
-                SELECT cp.id,i.id,COALESCE(ni.name,i.name,'Missing item #'||m.item_id),ic.filename,
-                    'Craft #'||cr.id||': '||COALESCE(nc.name,cr.title)||CASE WHEN cr.enable IN ('t','1',1) THEN '' ELSE ' (disabled)' END,
-                    COALESCE('Ingredient x'||m.amount,'No ingredient rows')||' | product x'||cp.amount||' ('||cp.rate||'%) | fee: '||cr.cost||' copper',cr.id
+                SELECT cp.id,i.id,COALESCE(ni.name,i.name,$textMissingItemPrefix||m.item_id),ic.filename,
+                    $textCraftIdPrefix||cr.id||': '||COALESCE(nc.name,cr.title)||CASE WHEN cr.enable IN ('t','1',1) THEN '' ELSE $textDisabledCraftSuffix END,
+                    COALESCE($textIngredientCountPrefix||m.amount,$textNoIngredientRowsLabel)||' | '||$textCraftProductCountPrefix||cp.amount||' ('||cp.rate||'%) | fee: '||cr.cost||$textCopperCurrencySuffix,cr.id
                 FROM craft_products cp JOIN crafts cr ON cr.id=cp.craft_id LEFT JOIN craft_materials m ON m.craft_id=cr.id
                 LEFT JOIN items i ON i.id=m.item_id LEFT JOIN icons ic ON ic.id=i.icon_id
                 LEFT JOIN names ni ON ni.tbl_name='items' AND ni.idx=i.id LEFT JOIN names nc ON nc.tbl_name='crafts' AND nc.idx=cr.id
@@ -138,8 +141,8 @@ public sealed class TradeService(GameDatabase database)
                 cmd.CommandText = "SELECT profit,ratio FROM tradegoods WHERE id=$id";
                 using (var r = cmd.ExecuteReader()) if (r.Read()) { profit = r.GetInt64(0); ratio = r.GetInt64(1); }
                 cmd.CommandText = Names + """
-                    SELECT m.id,COALESCE(i.id,0),COALESCE(ni.name,i.name,m.text,'Tag #'||m.tag_id),ic.filename,
-                      'Material tag #'||m.tag_id,'Required: '||m.count||' | produces batch: '||g.count
+                    SELECT m.id,COALESCE(i.id,0),COALESCE(ni.name,i.name,m.text,$textSupplyTagIdPrefix||m.tag_id),ic.filename,
+                      $textMaterialTagIdPrefix||m.tag_id,$textRequiredSupplyPrefix||m.count||' | '||$textProductionBatchSizePrefix||g.count
                     FROM tradegood_materials m JOIN tradegoods g ON g.id=m.tradegood_id
                     LEFT JOIN tagged_items ti ON ti.tag_id=m.tag_id LEFT JOIN items i ON i.id=ti.item_id
                     LEFT JOIN icons ic ON ic.id=i.icon_id LEFT JOIN names ni ON ni.tbl_name='items' AND ni.idx=i.id
@@ -153,8 +156,8 @@ public sealed class TradeService(GameDatabase database)
         using (var r = cmd.ExecuteReader()) while (r.Read()) indices.Add(new(r.GetInt64(0), r.GetInt64(1), r.GetInt64(2), r.GetString(3)));
         var settings = Settings(cmd, mode == TradeMode.Cargo || IsCargo(cmd, row.ItemId));
         var summary = mode == TradeMode.TurnIns
-            ? $"Acceptance bundle contents for {row.Name}. Zone 0 means the server resolves the zone from the NPC spawn. Inactive entries are shown for inspection."
-            : $"{row.Name} (item #{row.ItemId}) | {row.Context} | refund {TradePricing.Money(refund)}. {recipes.Select(r => r.Context).Distinct().Count()} recipes, {buyers.Count} buyer links. Prices are scenarios; market stock, demand and active events are held by the server.";
+            ? UiText.Format("Trade.TurnInBundleOverviewFormat", row.Name)
+            : UiText.Format("Trade.PackOverviewFormat", row.Name, row.ItemId, row.Context, TradePricing.Money(refund), recipes.Select(r => r.Context).Distinct().Count(), buyers.Count);
         tx.Commit(); return new(summary, recipes, buyers, supply, indices, freshness, settings, refund, profit, ratio);
     }
 
@@ -170,9 +173,9 @@ public sealed class TradeService(GameDatabase database)
         var values = new Dictionary<string, int>();
         using (var r = cmd.ExecuteReader()) while (r.Read())
         {
-            if (!values.TryAdd(r.GetString(0), r.GetInt32(1))) throw new InvalidOperationException($"Duplicate content config: {r.GetString(0)}");
+            if (!values.TryAdd(r.GetString(0), r.GetInt32(1))) throw new InvalidOperationException(UiText.Format("Trade.DuplicateContentConfigurationFormat", r.GetString(0)));
         }
-        int Get(string key) => values.TryGetValue(key, out var value) ? value : throw new InvalidOperationException($"Missing content config: {key}");
+        int Get(string key) => values.TryGetValue(key, out var value) ? value : throw new InvalidOperationException(UiText.Format("Trade.MissingContentConfigurationFormat", key));
         return new(Get("max_specialty_price_ratio"), Get(cargo ? "tradegoods_mail_interest" : "specialty_mail_interest") / 10d,
             Get("seller_share_ratio"), Get("tradegoods_coin_per_gold_ratio"), Get("tradegoods_stock_limit"));
     }
@@ -182,10 +185,10 @@ public sealed class TradeService(GameDatabase database)
         cmd.Parameters.AddWithValue("$outlet", (object?)outlet ?? DBNull.Value);
         cmd.Parameters.AddWithValue("$buyerItem", (object?)item ?? DBNull.Value);
         cmd.CommandText = Names + """
-            SELECT s.id,s.npc_id,COALESCE(nn.name,n.name,s.name,'Missing NPC #'||s.npc_id),s.zone_group_id,
-                COALESCE(zn.name,z.display_text,z.name,'Any zone / spawn required'),s.specialty_bundle_id,
+            SELECT s.id,s.npc_id,COALESCE(nn.name,n.name,s.name,$textMissingNpcPrefix||s.npc_id),s.zone_group_id,
+                COALESCE(zn.name,z.display_text,z.name,$textAnyZoneSpawnRequired),s.specialty_bundle_id,
                 COALESCE(b.profit,0),COALESCE(b.ratio,0),COALESCE(p.refund,0),COALESCE(n.specialty_coin_id,0),
-                COALESCE(coin.name,ci.name,'Item #'||n.specialty_coin_id),n.specialty,n.tradegood_buy
+                COALESCE(coin.name,ci.name,$textItemIdPrefix||n.specialty_coin_id),n.specialty,n.tradegood_buy
             FROM specialty_npcs s LEFT JOIN npcs n ON n.id=s.npc_id
             LEFT JOIN specialty_bundle_items b ON b.specialty_bundle_id=s.specialty_bundle_id AND b.item_id=$buyerItem
             LEFT JOIN item_prices p ON p.item_id=b.item_id AND p.currency_id=0
@@ -199,9 +202,45 @@ public sealed class TradeService(GameDatabase database)
         {
             var currency = r.GetInt64(9);
             buyers.Add(new(r.GetInt64(0), r.GetInt64(1), r.GetString(2), r.GetInt64(3), r.GetString(4), r.GetInt64(5),
-                r.GetInt64(6), r.GetInt64(7), r.GetInt64(8), currency, currency == 0 ? "Gold" : r.GetString(10), Flag(r, 11), Flag(r, 12)));
+                r.GetInt64(6), r.GetInt64(7), r.GetInt64(8), currency, currency == 0 ? UiText.Get("Trade.GoldCurrencyLabel") : r.GetString(10), Flag(r, 11), Flag(r, 12)));
         }
         cmd.Parameters.RemoveAt("$outlet"); cmd.Parameters.RemoveAt("$buyerItem"); return buyers;
+    }
+
+    // Bind UI labels, not SQL names or game data. All lookups use the app UI culture.
+    private static void BindLabels(SqliteCommand command)
+    {
+        foreach (var key in new[]
+        {
+            "MissingNpcPrefix",
+            "AnyZoneSpawnRequired",
+            "BuyerNpcPrefix",
+            "BundleIdPrefix",
+            "ActiveBuyerLabel",
+            "InactiveBuyerLabel",
+            "CargoSellerLabel",
+            "MissingItemPrefix",
+            "CategoryIdPrefix",
+            "CargoBatchPrefix",
+            "CargoProfitPrefix",
+            "RatioPrefix",
+            "NoOriginZoneLabel",
+            "ItemIdPrefix",
+            "OriginIdPrefix",
+            "BundleProfitPrefix",
+            "CraftIdPrefix",
+            "DisabledCraftSuffix",
+            "IngredientCountPrefix",
+            "NoIngredientRowsLabel",
+            "CraftProductCountPrefix",
+            "CraftFeePrefix",
+            "CopperCurrencySuffix",
+            "SupplyTagIdPrefix",
+            "MaterialTagIdPrefix",
+            "RequiredSupplyPrefix",
+            "ProductionBatchSizePrefix",
+        })
+            command.Parameters.AddWithValue("$text" + key, UiText.Get("Trade." + key));
     }
 
     private static bool Flag(SqliteDataReader r, int i) => !r.IsDBNull(i) && Convert.ToString(r.GetValue(i)) is "t" or "1" or "True";

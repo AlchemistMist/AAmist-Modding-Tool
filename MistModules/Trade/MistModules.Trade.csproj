@@ -3,5 +3,6 @@
   <ItemGroup>
     <ProjectReference Include="..\Contracts\MistModules.Contracts.csproj" />
     <ProjectReference Include="..\..\MistCore\MistCore.csproj" />
+    <ProjectReference Include="..\..\MistUi\MistUi.csproj" />
   </ItemGroup>
 </Project>

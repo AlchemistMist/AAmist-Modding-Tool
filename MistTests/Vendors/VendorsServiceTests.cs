@@ -5,6 +5,8 @@ using MistCore.Db.Game.Editing;
 using MistModules.Npcs.Services;
 using MistModules.Vendors.Services;
 using MistTests.Items;
+using MistTests.Helpers;
+
 namespace MistTests.Vendors;
 
 public sealed class VendorsServiceTests : IDisposable
@@ -149,7 +151,7 @@ public sealed class VendorsServiceTests : IDisposable
     [Fact]
     public void BatchedItemNamesKeepLocalizationFallbacksAndMissingItems()
     {
-        using (var c = _db.OpenConnection(false)) using (var cmd = c.CreateCommand())
+        using (var c = CompactFixture.OpenSeedConnection(_db)) using (var cmd = c.CreateCommand())
         {
             cmd.CommandText = """
                 INSERT INTO localized_texts(id,tbl_name,tbl_column_name,idx,en_us) VALUES
@@ -169,7 +171,7 @@ public sealed class VendorsServiceTests : IDisposable
     [Fact]
     public void BatchedItemNamesHandleMoreThanOneParameterBatch()
     {
-        using (var c = _db.OpenConnection(false)) using (var cmd = c.CreateCommand())
+        using (var c = CompactFixture.OpenSeedConnection(_db)) using (var cmd = c.CreateCommand())
         {
             cmd.CommandText = """
                 WITH RECURSIVE n(id) AS (SELECT 1000 UNION ALL SELECT id+1 FROM n WHERE id<1504)
@@ -186,7 +188,7 @@ public sealed class VendorsServiceTests : IDisposable
     [Fact]
     public void BatchedNpcNamesDeduplicateOwnerAndMerchantsAndUseRawFallback()
     {
-        using (var c = _db.OpenConnection(false)) using (var cmd = c.CreateCommand())
+        using (var c = CompactFixture.OpenSeedConnection(_db)) using (var cmd = c.CreateCommand())
         {
             cmd.CommandText = """
                 INSERT INTO merchants VALUES(3,1,1),(4,999,1);

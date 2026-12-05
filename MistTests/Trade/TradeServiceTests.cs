@@ -3,6 +3,8 @@ using Microsoft.Data.Sqlite;
 using MistCore.Db.Game;
 using MistModules.Trade.Services;
 
+using MistTests.Helpers;
+
 namespace MistTests.Trade;
 
 public sealed class TradeServiceTests : IDisposable
@@ -136,6 +138,6 @@ public sealed class TradeServiceTests : IDisposable
         Assert.Throws<ArgumentException>(() => service.Save(original, original with { Materials = [original.Materials[0] with { TagId = 30 }, original.Materials[1]] }));
         Assert.Equal(10, service.Load(12).Materials[0].TagId);
     }
-    private void Execute(string sql) { using var c = _db.OpenConnection(false); using var cmd = c.CreateCommand(); cmd.CommandText = sql; cmd.ExecuteNonQuery(); }
+    private void Execute(string sql) { using var c = CompactFixture.OpenSeedConnection(_db); using var cmd = c.CreateCommand(); cmd.CommandText = sql; cmd.ExecuteNonQuery(); }
     public void Dispose() { _db.Dispose(); Directory.Delete(_folder, true); }
 }

@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Text.Json;
@@ -37,7 +38,7 @@ public partial class VendorsView : UserControl, IDataWindowSessionContent
     public VendorsView(VendorsService service, FrameworkElement itemContext, Func<string?, BitmapSource?>? iconFactory = null)
     {
         InitializeComponent(); _service = service; _iconFactory = iconFactory;
-        _items = itemContext as IItemContextContent ?? throw new ArgumentException("An item context is required.", nameof(itemContext));
+        _items = itemContext as IItemContextContent ?? throw new ArgumentException(UiText.Get("Vendors.ItemContextRequired"), nameof(itemContext));
         ItemContext.Content = itemContext; Results.ItemsSource = _results; Goods.ItemsSource = _goods;
         NpcResults.ItemsSource = _npcResults;
         NpcResults.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(NpcResults_ScrollChanged));
@@ -56,11 +57,11 @@ public partial class VendorsView : UserControl, IDataWindowSessionContent
     }
     private void Update()
     {
-        if (_detail is not null) Title.Text = $"{(IsNew ? "New pack" : "#" + _detail.Id)} - {_detail.Name} [{PackCurrency()}]";
+        if (_detail is not null) Title.Text = UiText.Format("Vendors.PackTitleWithCurrency", IsNew ? UiText.Get("Vendors.NewPackHeading") : "#" + _detail.Id, _detail.Name, PackCurrency());
         SearchButton.IsEnabled = SearchText.IsEnabled = Results.IsEnabled = !_busy;
-        Count.Text = _searched ? $"{_results.Count:N0} of {_total:N0} results" + (_loadingMore ? " - loading..." : "") : "No search yet";
+        Count.Text = _searched ? UiText.Format(_loadingMore ? "Vendors.SearchResultLoadingCount" : "Vendors.SearchResultCount", _results.Count, _total) : UiText.Get("Vendors.NoSearchYet");
         ModeToggle.IsEnabled = !_busy && !_conflicted && _detail is not null;
-        ModeToggle.IsChecked = _editing; ModeToggle.Content = _editing ? "Edit" : "View";
+        ModeToggle.IsChecked = _editing; ModeToggle.Content = _editing ? UiText.Get("Common.Edit") : UiText.Get("Common.View");
         ApplyButton.IsEnabled = !_busy && !_conflicted && _editing && Dirty;
         DiscardButton.IsEnabled = !_busy && _detail is not null;
         NewPackButton.IsEnabled = !_busy && !_conflicted;
@@ -70,7 +71,7 @@ public partial class VendorsView : UserControl, IDataWindowSessionContent
             && NpcResults.SelectedItem is EntitySearchRow npc && !_other.Any(r => r.Record.Table == "merchants" && r.Number("npc_id") == npc.Id);
         AddButton.IsEnabled = !_busy && !_conflicted && _editing && _detail is not null && _items.SelectedItemId.HasValue;
         RemoveButton.IsEnabled = !_busy && !_conflicted && _editing && Goods.SelectedItem is RowEditor;
-        if (Goods.SelectedItem is RowEditor selected) PriceDescription.Text = selected.Cost + " " + selected.Currency + " - " + selected.PriceSource + ". Gold overrides are entered in copper.";
+        if (Goods.SelectedItem is RowEditor selected) PriceDescription.Text = UiText.Format("Vendors.InventoryPriceDescription", selected.Cost, selected.Currency, selected.PriceSource);
         else PriceDescription.Text = "";
         foreach (var f in All.SelectMany(r => r.Fields)) f.SetEditing(_editing && !_busy && !_conflicted);
     }
@@ -80,14 +81,14 @@ public partial class VendorsView : UserControl, IDataWindowSessionContent
     { if (e.Key == Key.Enter) { Search_Click(sender, e); e.Handled = true; } }
     private async Task SearchAsync()
     {
-        ++_version; _busy = true; _hasMore = _loadingMore = false; Update(); Status.Text = "Searching vendors...";
+        ++_version; _busy = true; _hasMore = _loadingMore = false; Update(); Status.Text = UiText.Get("Vendors.SearchingVendorsStatus");
         try
         {
             var page = await Task.Run(() => _service.SearchVendors(_query));
             _setting = true; _results.Clear(); foreach (var row in page.Rows) _results.Add(row); Results.SelectedItem = null; _setting = false;
             _total = page.Total; _searched = true; _hasMore = page.Rows.Count == VendorsService.SearchBatchSize && _results.Count < _total;
             Show(null, [], []); if (_results.Count > 0) Results.ScrollIntoView(_results[0]);
-            Status.Text = $"{_total:N0} matching vendor packs.";
+            Status.Text = UiText.Format("Vendors.MatchingVendorPackCount", _total);
         }
         catch (Exception ex) { Status.Text = ex.Message; }
         finally { _setting = false; _busy = false; Update(); }
@@ -122,7 +123,7 @@ public partial class VendorsView : UserControl, IDataWindowSessionContent
         try
         {
             var loaded = await Task.Run(() => { var d = _service.Load(id); return (Detail: d, Info: _service.ItemInfo(d), Npcs: _service.LinkedNpcs(d)); });
-            Show(loaded.Detail, loaded.Info, loaded.Npcs); Status.Text = "Vendor loaded. Choose Edit to change properties, prices, and inventory.";
+            Show(loaded.Detail, loaded.Info, loaded.Npcs); Status.Text = UiText.Get("Vendors.VendorLoadedEditHint");
         }
         catch (Exception ex) { Show(null, [], []); Status.Text = ex.Message; }
         finally { _busy = false; Update(); }
@@ -137,8 +138,8 @@ public partial class VendorsView : UserControl, IDataWindowSessionContent
     }
     private RowEditor CreateEditor(EntityRecord row, Dictionary<long, VendorItem> info)
     {
-        var fields = row.Columns.Select(col => new FieldEditor(col, row.Values[col.Name], _service.IsReadOnly(row, col) || (row.Table == "merchant_goods" && col.Name == "item_id"))).ToList();
-        var item = info.GetValueOrDefault(EntityValue.Number(row, "item_id")) ?? new("Item #" + EntityValue.Number(row,"item_id"), null, []);
+        var fields = row.Columns.Select(col => new FieldEditor(col, row.Values[col.Name], _service.IsDraftFieldReadOnly(row, col) || (row.Table == "merchant_goods" && col.Name == "item_id"))).ToList();
+        var item = info.GetValueOrDefault(EntityValue.Number(row, "item_id")) ?? new(UiText.Format("Vendors.ItemIdFallback", EntityValue.Number(row, "item_id")), null, []);
         var editor = new RowEditor(row, fields, item.Name, Icon(item.IconFilename), () => VendorPrice.Resolve(PackNumber("kind_id"), PackNumber("item_point_id"),
             long.TryParse(fields.FirstOrDefault(f => f.Name == "cost")?.Value, out var cost) ? cost : 0, item, _itemInfo.GetValueOrDefault(PackNumber("item_point_id"))?.Name));
         foreach (var f in fields) f.PropertyChanged += (_, e) =>
@@ -156,8 +157,8 @@ public partial class VendorsView : UserControl, IDataWindowSessionContent
     {
         _detail = detail; _itemInfo = info; _npcNames = npcs.ToDictionary(n => n.Id, n => n.Name);
         _editing = _conflicted = false; _goods.Clear(); _other.Clear(); GoodFields.ItemsSource = null;
-        Properties.ItemsSource = null; Title.Text = detail is null ? "Select a vendor to see its inventory" : $"{(detail.Id < 0 ? "New pack" : "#" + detail.Id)} - {detail.Name}";
-        Usage.Text = detail is null ? "" : "Inventory changes affect every NPC assigned to this pack.";
+        Properties.ItemsSource = null; Title.Text = detail is null ? UiText.Get("Vendors.SelectVendorForInventory") : UiText.Format("Vendors.PackTitle", detail.Id < 0 ? UiText.Get("Vendors.NewPackHeading") : "#" + detail.Id, detail.Name);
+        Usage.Text = detail is null ? "" : UiText.Get("Vendors.InventoryChangesAffectLinkedNpcs");
         foreach (var row in detail?.Records ?? [])
         {
             var editor = CreateEditor(row, info);
@@ -166,14 +167,14 @@ public partial class VendorsView : UserControl, IDataWindowSessionContent
         foreach (var good in _goods) good.Refresh();
         ShowProperties(); RefreshLinkedNpcs();
         _temporaryId = Math.Min(-2, All.Select(r => r.Record.Id).DefaultIfEmpty(0).Min() - 1);
-        GoodDetails.Header = "Select an inventory row"; Update();
+        GoodDetails.Header = UiText.Get("Vendors.SelectInventoryRow"); Update();
     }
     private void RefreshLinkedNpcs()
     {
         var ids = _other.Where(r => r.Record.Table == "merchants").Select(r => r.Number("npc_id"))
             .Append(PackNumber("owner_npc_id")).Where(id => id > 0).Distinct().Order().ToArray();
-        LinkedNpcs.ItemsSource = ids.Select(id => new EntitySearchRow(id, _npcNames.GetValueOrDefault(id) ?? "NPC #" + id)).ToList();
-        LinkedNpcsExpander.Header = $"Linked NPCs ({ids.Length:N0})";
+        LinkedNpcs.ItemsSource = ids.Select(id => new EntitySearchRow(id, _npcNames.GetValueOrDefault(id) ?? UiText.Format("Vendors.NpcIdFallback", id))).ToList();
+        LinkedNpcsExpander.Header = UiText.Format("Vendors.LinkedNpcCountHeading", ids.Length);
     }
     private void ShowProperties()
     {
@@ -184,7 +185,7 @@ public partial class VendorsView : UserControl, IDataWindowSessionContent
     private void Goods_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         var row = Goods.SelectedItem as RowEditor; GoodFields.ItemsSource = row?.Fields;
-        GoodDetails.Header = row is null ? "Select an inventory row" : row.Name + " - row #" + row.Record.Id; Update();
+        GoodDetails.Header = row is null ? UiText.Get("Vendors.SelectInventoryRow") : UiText.Format("Vendors.InventoryRowHeading", row.Name, row.Record.Id); Update();
     }
     private void Add_Click(object sender, RoutedEventArgs e)
     {
@@ -216,14 +217,14 @@ public partial class VendorsView : UserControl, IDataWindowSessionContent
         try
         {
             var saved = await Task.Run(() => { var d = _service.Save(original, draft); return (Detail: d, Info: _service.ItemInfo(d), Npcs: _service.LinkedNpcs(d)); });
-            Show(saved.Detail, saved.Info, saved.Npcs); Status.Text = "Vendor changes saved to the game database.";
+            Show(saved.Detail, saved.Info, saved.Npcs); Status.Text = UiText.Get("Vendors.VendorChangesSavedStatus");
             var row = _results.FirstOrDefault(r => r.Id == saved.Detail.Id);
             if (row is not null) { _setting = true; _results[_results.IndexOf(row)] = new(saved.Detail.Id, saved.Detail.Name, PackCurrency(), _goods.Count); _setting = false; }
         }
         catch (Exception ex) { Status.Text = ex.Message; }
         finally { _busy = false; Update(); }
     }
-    private bool CanLeave() => !Dirty || MessageBox.Show(Window.GetWindow(this), "Discard unapplied changes?", "Vendors", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+    private bool CanLeave() => !Dirty || MessageBox.Show(Window.GetWindow(this), UiText.Get("Vendors.DiscardUnappliedPrompt"), UiText.Get("Vendors.VendorDialogTitle"), MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
     public bool IsBusy => _busy || _npcBusy || _loadingMore || _items.IsBusy;
     public bool CanClose() => !_busy && !_npcBusy && CanLeave() && _items.CanClose();
     public string CaptureState() => JsonSerializer.Serialize(_restore ?? new ViewState(_query, _searched, _results.Count, _detail,
@@ -248,7 +249,7 @@ public partial class VendorsView : UserControl, IDataWindowSessionContent
             {
                 Show(loaded.Detail, loaded.Info, loaded.Npcs);
                 _setting = true; Results.SelectedItem = _results.FirstOrDefault(r => r.Id == original.Id); _setting = false;
-                Status.Text = "Vendor workspace refreshed."; return;
+                Status.Text = UiText.Get("Vendors.WorkspaceRefreshedStatus"); return;
             }
             var conflicted = state.Conflicted || !EntityService.SameSnapshot(original, loaded.Detail);
             var draftInfo = await Task.Run(() => _service.ItemInfo(original with { Records = state.Draft }));
@@ -268,7 +269,7 @@ public partial class VendorsView : UserControl, IDataWindowSessionContent
             _setting = true; Results.SelectedItem = _results.FirstOrDefault(r => r.Id == original.Id); _setting = false;
             Goods.SelectedItem = _goods.FirstOrDefault(r => r.Record.Key == state.SelectedGood);
             _editing = state.Editing; _conflicted = conflicted;
-            Status.Text = conflicted ? "The saved vendor changed. Restored draft is shown for review; discard and reload before editing." : "Vendor workspace restored.";
+            Status.Text = conflicted ? UiText.Get("Vendors.WorkspaceConflict") : UiText.Get("Vendors.WorkspaceRestoredStatus");
         }
         catch (Exception ex) { _conflicted = true; Status.Text = ex.Message; }
         finally { _setting = false; _busy = false; Update(); }
@@ -297,8 +298,26 @@ public partial class VendorsView : UserControl, IDataWindowSessionContent
         private string _value = EntityValue.Format(original);
         private bool _null = original is null, _editing;
         public string Name => column.Name;
-        public string DisplayName => Name == "cost" ? "Cost override" : Name == "en_us" ? "English name" : Name.Replace('_', ' ');
-        public string Hint => Name == "cost" ? "Gold cost overrides are stored in copper. Zero uses the item price, except in custom item-currency shops." : column.Type;
+        public string DisplayName => Name switch
+        {
+            "cost" => UiText.Get("Vendors.CostOverrideField"),
+            "en_us" => UiText.Get("Vendors.EnglishNameField"),
+            "id" => UiText.Get("Common.Id"),
+            "name" => UiText.Get("Common.Name"),
+            "item_id" => UiText.Get("Vendors.ItemIdHeading"),
+            "kind_id" => UiText.Get("Vendors.FieldShopKindId"),
+            "owner_npc_id" => UiText.Get("Vendors.FieldOwnerNpcId"),
+            "item_point_id" => UiText.Get("Vendors.FieldCurrencyItemId"),
+            "merchant_pack_id" => UiText.Get("Vendors.FieldPackId"),
+            "purchase_type_id" => UiText.Get("Vendors.FieldPurchaseTypeId"),
+            "purchase_limit" => UiText.Get("Vendors.FieldPurchaseLimit"),
+            "grade_id" => UiText.Get("Vendors.FieldGradeId"),
+            "npc_id" => UiText.Get("Vendors.FieldNpcId"),
+            "view_order" => UiText.Get("Vendors.FieldDisplayOrder"),
+            "enable" => UiText.Get("Vendors.EnabledHeading"),
+            _ => Name
+        };
+        public string Hint => Name == "cost" ? UiText.Get("Vendors.CostOverrideHint") : column.Type;
         public bool IsEditing => _editing;
         public string Value { get => _value; set { if (_value == value) return; _value = value; Changed(nameof(Value)); } }
         public bool IsNull { get => _null; set { if (_null == value) return; _null = value; Changed(nameof(IsNull)); Changed(nameof(HasValue)); } }

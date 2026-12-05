@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using Microsoft.Data.Sqlite;
 using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
@@ -72,9 +73,10 @@ public sealed partial class VendorsService : EntityService
                     SELECT idx,MAX(NULLIF(en_us,'')) AS name FROM localized_texts
                     WHERE tbl_name='items' AND tbl_column_name='name' AND idx IN (SELECT id FROM requested)
                     GROUP BY idx)
-                SELECT requested.id,CASE WHEN i.id IS NULL THEN 'Missing item' ELSE COALESCE(n.name,i.name,'') END
+                SELECT requested.id,CASE WHEN i.id IS NULL THEN $missingItem ELSE COALESCE(n.name,i.name,'') END
                 FROM requested LEFT JOIN items i ON i.id=requested.id LEFT JOIN names n ON n.idx=requested.id
                 """);
+            cmd.Parameters.AddWithValue("$missingItem", UiText.Get("Vendors.MissingItemLabel"));
             for (var i = 0; i < batch.Length; i++) cmd.Parameters.AddWithValue("$item" + i, batch[i]);
             using var r = cmd.ExecuteReader(); while (r.Read()) result[r.GetInt64(0)] = r.GetString(1);
         }
@@ -96,8 +98,8 @@ public sealed partial class VendorsService : EntityService
                 LEFT JOIN names ON names.idx=n.id ORDER BY n.id
             """);
         cmd.Parameters.AddWithValue("$id", packId); var names = new List<string>();
-        using var r = cmd.ExecuteReader(); while (r.Read()) names.Add($"#{r.GetInt64(0)} - {r.GetString(1)}");
-        return names.Count == 0 ? "No NPC assigned to this pack." : "NPCs: " + string.Join(", ", names);
+        using var r = cmd.ExecuteReader(); while (r.Read()) names.Add(UiText.Format("Vendors.NpcNameWithId", r.GetInt64(0), r.GetString(1)));
+        return names.Count == 0 ? UiText.Get("Vendors.NoNpcAssigned") : UiText.Format("Vendors.AssignedNpcNames", string.Join(", ", names));
     }
 
     public EntityRecord NewGood(EntityDetail detail, long itemId, long temporaryId)
@@ -123,18 +125,18 @@ public sealed partial class VendorsService : EntityService
     public EntityDetail Save(EntityDetail original, IReadOnlyList<EntityRecord> draft)
     {
         if (original.Id < 0) return SaveNew(original, draft);
-        if (draft.Select(r => r.Key).Distinct().Count() != draft.Count) throw new ArgumentException("Duplicate draft rows.");
+        if (draft.Select(r => r.Key).Distinct().Count() != draft.Count) throw new ArgumentException(UiText.Get("Vendors.DuplicateDraftRowsError"));
         var deleted = original.Records.Where(r => draft.All(d => d.Key != r.Key)).ToList();
-        if (deleted.Any(r => r.Table is not ("merchant_goods" or "merchants"))) throw new ArgumentException("Only inventory and NPC links can be removed.");
+        if (deleted.Any(r => r.Table is not ("merchant_goods" or "merchants"))) throw new ArgumentException(UiText.Get("Vendors.CanOnlyRemoveInventoryAndNpcLinks"));
         var added = draft.Where(r => original.Records.All(o => o.Key != r.Key)).ToList();
-        if (added.Any(r => r.Table is not ("merchant_goods" or "merchants") || r.Id >= 0)) throw new ArgumentException("Unrecognized draft row.");
+        if (added.Any(r => r.Table is not ("merchant_goods" or "merchants") || r.Id >= 0)) throw new ArgumentException(UiText.Get("Vendors.UnrecognizedDraftRowError"));
         foreach (var row in draft.Where(r => r.Table == "merchants" && r.Id >= 0))
         {
             var before = original.Records.FirstOrDefault(r => r.Key == row.Key);
             if (before is not null && EntityValue.Number(before, "npc_id") != EntityValue.Number(row, "npc_id"))
-                throw new ArgumentException("Existing NPC assignments cannot be changed through draft fields.");
+                throw new ArgumentException(UiText.Get("Vendors.CannotChangeExistingNpcAssignments"));
         }
-        using var c = _database.OpenConnection(false); using var tx = c.BeginTransaction();
+        using var c = _database.OpenCreationConnection(); using var tx = c.BeginTransaction();
         // Apply the existing rows first, including the original values of deleted goods.
         // This checks the complete snapshot under the same transaction as inventory changes.
         var existing = original.Records.Select(r => draft.FirstOrDefault(d => d.Key == r.Key) ?? r).ToList();

@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
@@ -36,10 +37,10 @@ public partial class TradeView : UserControl, IDataWindowSessionContent
     {
         _service = service; _cargo = cargo; _mode = mode; _iconFactory = iconFactory; _navigate = navigate;
         InitializeComponent(); Results.ItemsSource = _results; Materials.ItemsSource = _materials;
-        SearchTitle.Text = mode switch { TradeMode.TurnIns => "Turn-in browser", TradeMode.Cargo => "Cargo", TradeMode.Prices => "Pack prices", _ => "Pack browser" };
+        SearchTitle.Text = mode switch { TradeMode.TurnIns => UiText.Get("Trade.TurnInBrowserModeLabel"), TradeMode.Cargo => UiText.Get("Trade.CargoModeLabel"), TradeMode.Prices => UiText.Get("Trade.PackPricesModeLabel"), _ => UiText.Get("Trade.PackBrowserModeLabel") };
         RecipesTab.Visibility = mode == TradeMode.TurnIns ? Visibility.Collapsed : Visibility.Visible;
         SupplyTab.Visibility = mode is TradeMode.Cargo or TradeMode.TurnIns ? Visibility.Visible : Visibility.Collapsed;
-        SupplyTab.Header = mode == TradeMode.Cargo ? "Supply packs by tag" : "Accepted packs";
+        SupplyTab.Header = mode == TradeMode.Cargo ? UiText.Get("Trade.SupplyPacksByTagTab") : UiText.Get("Trade.AcceptedPacksTab");
         PricesTab.Visibility = mode is TradeMode.Prices or TradeMode.Cargo ? Visibility.Visible : Visibility.Collapsed;
         RulesTab.Visibility = CargoPricePanel.Visibility = mode == TradeMode.Cargo ? Visibility.Visible : Visibility.Collapsed;
         Tabs.SelectedItem = mode switch { TradeMode.Prices or TradeMode.Cargo => PricesTab, TradeMode.TurnIns => SupplyTab, _ => RecipesTab };
@@ -71,7 +72,7 @@ public partial class TradeView : UserControl, IDataWindowSessionContent
         if (SearchButton is null) return;
         SearchButton.IsEnabled = SearchText.IsEnabled = Results.IsEnabled = Tabs.IsEnabled = !_busy;
         SaveRules.IsEnabled = !_busy && _original is not null;
-        Count.Text = $"{_results.Count:N0} of {_total:N0} results" + (_loadingMore ? " - loading..." : "");
+        Count.Text = UiText.Format("Trade.SearchResultsCountFormat", _results.Count, _total) + (_loadingMore ? UiText.Get("Trade.LoadingMoreResultsSuffix") : "");
     }
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
@@ -88,7 +89,7 @@ public partial class TradeView : UserControl, IDataWindowSessionContent
                 var page = await Task.Run(() => _service.Search(_mode, id.ToString(CultureInfo.InvariantCulture)));
                 row = page.Rows.Where(r => r.Id == id).Select(Display).FirstOrDefault();
             }
-            if (row is null) { Status.Text = "Saved selection no longer exists."; return; }
+            if (row is null) { Status.Text = UiText.Get("Trade.SavedSelectionMissing"); return; }
             await LoadAsync(row, state);
             _setting = true; Results.SelectedItem = _results.FirstOrDefault(r => r.Id == id); _setting = false;
         }
@@ -108,7 +109,7 @@ public partial class TradeView : UserControl, IDataWindowSessionContent
             _total = page.Total; _more = page.Rows.Count == TradeService.BatchSize && _results.Count < _total;
             _selected = null; _detail = null; _original = null;
             Recipes.ItemsSource = Buyers.ItemsSource = Supply.ItemsSource = Destination.ItemsSource = PriceCells.ItemsSource = null;
-            _materials.Clear(); Title.Text = "Select a result"; Summary.Text = ""; Payout.Text = CargoPrice.Text = Production.Text = "";
+            _materials.Clear(); Title.Text = UiText.Get("Trade.SelectResultHint"); Summary.Text = ""; Payout.Text = CargoPrice.Text = Production.Text = "";
             SelectedIcon.Source = null; Status.Text = "";
         }
         catch (Exception ex) { _more = false; Status.Text = ex.Message; }
@@ -175,14 +176,14 @@ public partial class TradeView : UserControl, IDataWindowSessionContent
         catch (Exception ex)
         {
             _detail = null; _original = null; Status.Text = ex.Message;
-            Payout.Text = CargoPrice.Text = "Price data unavailable.";
+            Payout.Text = CargoPrice.Text = UiText.Get("Trade.PriceDataUnavailable");
         }
         finally { _setting = false; _busy = false; Update(); Calculate(); }
     }
     private static long Whole(string value, string field) => long.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var number)
-        ? number : throw new ArgumentException($"{field} requires a whole number.");
+        ? number : throw new ArgumentException(UiText.Format("Trade.WholeNumberRequiredFormat", field));
     private static double Number(string value, string field) => double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) && double.IsFinite(number)
-        ? number : throw new ArgumentException($"{field} requires a finite number.");
+        ? number : throw new ArgumentException(UiText.Format("Trade.FiniteNumberRequiredFormat", field));
     private void Input_Changed(object sender, RoutedEventArgs e) { if (!_setting) Calculate(); }
     private void Rule_Changed(object sender, TextChangedEventArgs e) { if (!_setting) Calculate(); }
     private void Material_EditEnding(object sender, DataGridCellEditEndingEventArgs e) => Dispatcher.BeginInvoke(new Action(Calculate));
@@ -191,35 +192,37 @@ public partial class TradeView : UserControl, IDataWindowSessionContent
         if (_detail is null || _setting || _mode == TradeMode.TurnIns) return;
         try
         {
-            var demand = checked((int)Whole(Demand.Text, "Demand"));
-            var age = Whole(Age.Text, "Pack age"); if (age < 0) throw new ArgumentException("Pack age cannot be negative.");
-            var multiplier = checked((float)Number(EventMultiplier.Text, "Event multiplier"));
-            var interest = Number(Interest.Text, "Interest");
+            var demand = checked((int)Whole(Demand.Text, UiText.Get("Trade.DemandInputName")));
+            var age = Whole(Age.Text, UiText.Get("Trade.AgeInputName")); if (age < 0) throw new ArgumentException(UiText.Get("Trade.PackAgeCannotBeNegative"));
+            var multiplier = checked((float)Number(EventMultiplier.Text, UiText.Get("Trade.EventMultiplierLabel")));
+            var interest = Number(Interest.Text, UiText.Get("Trade.InterestInputName"));
             var fresh = _detail.Freshness.FirstOrDefault(f => age <= f.Seconds) ?? _detail.Freshness.LastOrDefault();
             var share = fresh?.SellerShare is > 0 ? fresh.SellerShare.Value : _detail.Settings.SellerShare;
             if (Destination.SelectedItem is TradeBuyer buyer)
             {
                 var payout = TradePricing.Pack(buyer.Refund, buyer.Profit, buyer.Ratio, demand, fresh?.Rate ?? 1000, multiplier, interest, share, false);
-                string Reward(long amount) => buyer.CurrencyId == 0 ? TradePricing.Money(amount) : $"{amount:N0} {buyer.Currency} (item #{buyer.CurrencyId})";
+                string Reward(long amount) => buyer.CurrencyId == 0 ? TradePricing.Money(amount) : UiText.Format("Trade.PayoutItemsFormat", amount, buyer.Currency, buyer.CurrencyId);
                 var total = buyer.CurrencyId == 0 ? payout.Total : TradePricing.Coins(payout.Total, _detail.Settings.CoinUnits);
                 var seller = Split.IsChecked == true ? TradePricing.Round(total * share / 10m) : total;
-                Payout.Text = $"Base: {TradePricing.Money(payout.Base)}\nFreshness: {(fresh?.Rate ?? 1000) / 10d}% | seller share: {share * 10}%\nBefore mail interest: {Reward(buyer.CurrencyId == 0 ? payout.BeforeInterest : TradePricing.Coins(payout.BeforeInterest, _detail.Settings.CoinUnits))}\nTotal: {Reward(total)} | Seller: {Reward(seller)} | Crafter: {Reward(total - seller)}"
-                    + (!buyer.Enabled ? "\nThis NPC is not enabled as a specialty buyer." : "")
-                    + (buyer.ZoneId == 0 ? "\nDestination zone must be resolved from the NPC spawn." : "");
+                Payout.Text = UiText.Format("Trade.PayoutBreakdownFormat", TradePricing.Money(payout.Base), (fresh?.Rate ?? 1000) / 10d, share * 10,
+                    Reward(buyer.CurrencyId == 0 ? payout.BeforeInterest : TradePricing.Coins(payout.BeforeInterest, _detail.Settings.CoinUnits)),
+                    Reward(total), Reward(seller), Reward(total - seller))
+                    + (!buyer.Enabled ? Environment.NewLine + UiText.Get("Trade.NpcNotSpecialtyBuyerNotice") : "")
+                    + (buyer.ZoneId == 0 ? Environment.NewLine + UiText.Get("Trade.DestinationSpawnRequiredNotice") : "");
             }
-            else Payout.Text = "No acceptance bundle links this pack to a turn-in NPC.";
+            else Payout.Text = UiText.Get("Trade.NoAcceptanceBundle");
             if (_mode != TradeMode.Cargo) return;
-            var stock = checked((uint)Whole(Stock.Text, "Cargo stock"));
+            var stock = checked((uint)Whole(Stock.Text, UiText.Get("Trade.CargoStockInputName")));
             var draft = Draft();
             var index = TradePricing.SelectIndex(_detail.Indices, stock);
             var price = TradePricing.Cargo(_detail.Refund, draft.Profit, draft.Ratio, index, multiplier);
-            CargoPrice.Text = $"{index.Label}: {TradePricing.Money(checked((long)price))} per cargo | stock {stock} / {_detail.Settings.StockLimit}."
-                + (stock == 0 ? " No cargo available to buy." : "") + (Dirty ? " Using unsaved rule values." : "");
-            PriceCells.ItemsSource = _detail.Indices.Select(i => new PriceCell(i.Stock < 0 ? "Fallback" : $"≤ {i.Stock}", i.Label, i.PriceIndex, i.Charge,
+            CargoPrice.Text = UiText.Format("Trade.CargoStockAndPriceFormat", index.Label, TradePricing.Money(checked((long)price)), stock, _detail.Settings.StockLimit)
+                + (stock == 0 ? " " + UiText.Get("Trade.NoCargoToBuyNotice") : "") + (Dirty ? " " + UiText.Get("Trade.UnsavedCargoValuesNotice") : "");
+            PriceCells.ItemsSource = _detail.Indices.Select(i => new PriceCell(i.Stock < 0 ? UiText.Get("Trade.FallbackStockLabel") : $"≤ {i.Stock}", i.Label, i.PriceIndex, i.Charge,
                 TradePricing.Money(checked((long)TradePricing.Cargo(_detail.Refund, draft.Profit, draft.Ratio, i, multiplier))))).ToList();
             var produced = CargoRulesService.Produced(stock, _detail.Settings.StockLimit, draft.Count,
-                _materials.Select(m => (Whole(m.Available, "Available supply"), Whole(m.Required, "Required packs"))));
-            Production.Text = $"Available supply produces {produced} cargo ({produced / draft.Count} complete batches). Stock after production: {stock + produced}. Partial batches stay queued.";
+                _materials.Select(m => (Whole(m.Available, UiText.Get("Trade.AvailableSupplyInputName")), Whole(m.Required, UiText.Get("Trade.RequiredPackCountLabel")))));
+            Production.Text = UiText.Format("Trade.CargoProductionForecastFormat", produced, produced / draft.Count, stock + produced);
         }
         catch (Exception ex)
         {
@@ -230,9 +233,9 @@ public partial class TradeView : UserControl, IDataWindowSessionContent
     private sealed record PriceCell(string Stock, string Label, long PriceIndex, long Charge, string Price);
     private CargoRules Draft()
     {
-        if (_original is null) throw new InvalidOperationException("Select a cargo definition first.");
-        return new(_original.Id, _original.CategoryId, Whole(OutputCount.Text, "Cargo per batch"), Whole(CargoProfit.Text, "Profit"), Whole(CargoRatio.Text, "Price ratio"),
-            _materials.Select(m => new CargoMaterial(m.Id, Whole(m.Tag, "Supply tag ID"), Whole(m.Required, "Required packs"))).ToList());
+        if (_original is null) throw new InvalidOperationException(UiText.Get("Trade.SelectCargoDefinitionHint"));
+        return new(_original.Id, _original.CategoryId, Whole(OutputCount.Text, UiText.Get("Trade.CargoSupplyBatchCount")), Whole(CargoProfit.Text, UiText.Get("Trade.ProfitInputName")), Whole(CargoRatio.Text, UiText.Get("Trade.PriceRatioInputName")),
+            _materials.Select(m => new CargoMaterial(m.Id, Whole(m.Tag, UiText.Get("Trade.SupplyTagLabel")), Whole(m.Required, UiText.Get("Trade.RequiredPackCountLabel")))).ToList());
     }
     private bool Dirty
     {
@@ -243,7 +246,7 @@ public partial class TradeView : UserControl, IDataWindowSessionContent
             catch { return true; }
         }
     }
-    private bool CanLeave() => !Dirty || MessageBox.Show("Discard unsaved cargo rule changes?", "Cargo rules", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+    private bool CanLeave() => !Dirty || MessageBox.Show(UiText.Get("Trade.DiscardCargoRulesPrompt"), UiText.Get("Trade.CargoRulesDialogTitle"), MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
     public bool CanClose() => !IsBusy && CanLeave();
     private void AddMaterial(MaterialDraft material) { material.PropertyChanged += (_, _) => Calculate(); _materials.Add(material); }
     private void AddSupply_Click(object sender, RoutedEventArgs e)
@@ -273,7 +276,7 @@ public partial class TradeView : UserControl, IDataWindowSessionContent
                 _setting = false;
                 await LoadAsync(refreshed, state);
             }
-            Status.Text = "Cargo rules saved to the tool database. Server market stock has not changed.";
+            Status.Text = UiText.Get("Trade.CargoRulesSavedStatus");
         }
         catch (Exception ex) { Status.Text = ex.Message; }
         finally { _setting = false; _busy = false; Update(); Calculate(); }
@@ -307,6 +310,6 @@ public partial class TradeView : UserControl, IDataWindowSessionContent
             _restore = JsonSerializer.Deserialize<State>(state);
             if (IsLoaded && !IsBusy) { _started = false; OnLoaded(this, new RoutedEventArgs()); }
         }
-        catch (JsonException) { Status.Text = "Saved trade workspace could not be read."; }
+        catch (JsonException) { Status.Text = UiText.Get("Trade.SavedWorkspaceUnreadable"); }
     }
 }
