@@ -22,14 +22,14 @@ public sealed class NativeBlenderSession : IDisposable
     public bool HasVisibleGeometry {get;private set;}
     public int? ProcessId{get{lock(lifecycle)return IsOpen?process!.Id:null;}}
     public bool IsOpen{get{lock(lifecycle)return process is {HasExited:false};}}
-    public async Task<string> UpdateAsync(string blender,string gameRoot,IReadOnlyList<BlenderAsset> parts,bool fit,Action<string[]> warnings,bool snapshot=true,bool stableOrbit=false)
+    public async Task<string> UpdateAsync(string blender,string gameRoot,IReadOnlyList<BlenderAsset> parts,bool fit,Action<string[]> warnings,bool snapshot=true,bool stableOrbit=false,double[]? previewPose=null)
     {
         await serial.WaitAsync().ConfigureAwait(false);
         try
         {
             ObjectDisposedException.ThrowIf(disposed,this);
             await EnsureStartedAsync(blender).ConfigureAwait(false);
-            return await RequestAsync(new{gameRoot,fit,snapshot,stableOrbit,parts=parts.Select(p=>new{part=p.Key,cdf=p.Path})},warnings).ConfigureAwait(false);
+            return await RequestAsync(new{gameRoot,fit,snapshot,stableOrbit,previewPose,parts=parts.Select(p=>new{part=p.Key,cdf=p.Path})},warnings).ConfigureAwait(false);
         }
         catch(Exception ex)when(ex is IOException or TimeoutException){if(!disposed)Stop();throw;}
         finally{serial.Release();}

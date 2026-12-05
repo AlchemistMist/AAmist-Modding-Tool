@@ -1,8 +1,11 @@
 """Incremental, read-only ArcheAge previews through Blender's installed add-on. Author: AAmistAI."""
 from pathlib import Path
-import sys, json, hashlib, traceback, os
+from datetime import datetime, timezone
+import sys, json, hashlib, traceback, os, math
 import bpy
 from mathutils import Vector
+sys.path.insert(0, str(Path(__file__).parent))
+from weapon_preview_pose import pose_rotation
 
 
 def atomic(path, value):
@@ -13,6 +16,14 @@ def atomic(path, value):
 
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest() if Path(path).is_file() else 'missing'
+
+
+def file_stamp(path):
+    try:
+        stat = path.stat()
+    except FileNotFoundError:
+        return None
+    return [stat.st_size, stat.st_mtime_ns // 100] if path.is_file() else None
 
 
 # Worker scheduling does not change image output. Keep existing image-cache signatures.
@@ -63,10 +74,36 @@ def main():
                     if cell.get('selectionErrors'): raise ValueError('; '.join(cell['selectionErrors']))
                     inputs = [safe(root / p['cdf']) for p in cell['parts']]
                     if not inputs: raise ValueError('No parts selected')
+                    pose = cell.get('weaponPose')
+                    signature = renderer_stamp
+                    weapon_image = None
+                    if pose is not None:
+                        if (len(inputs) != 1 or not any(inputs[0].is_relative_to(root / 'objects' / folder)
+                                                       for folder in ('item', 'holdables'))
+                                or len(pose) != 3 or not all(math.isfinite(a) and abs(a) <= 360 for a in pose)
+                                or len(key) != 64 or any(c not in '0123456789abcdef' for c in key)):
+                            raise ValueError('Invalid weapon thumbnail request')
+                        signature += ':weapon-v2:' + json.dumps(pose)
+                        weapon_image = 'images/' + key + '.png'
+                    published = cell.get('publishedImage')
+                    if published:
+                        part = cell['parts'][0]['part']
+                        if (len(inputs) != 1 or part not in ('ar', 'hm', 'gv', 'pt', 'bo', 'bt', 'cp', 'sh', 'ac', 'eb')
+                                or published != f'{part}/{Path(cell["parts"][0]["cdf"]).stem}.png'
+                                or not (output / published).resolve().is_relative_to(output)):
+                            raise ValueError('Invalid wearable thumbnail path: ' + published)
                     available = [p for p in inputs if p.is_file()]
                     if not available: raise FileNotFoundError('Missing game asset: ' + ', '.join(str(p.relative_to(root)) for p in inputs))
-                    if old.get('identity') == identity and old.get('renderer') == renderer_stamp and old.get('image'):
-                        if all(file_hash(safe(p)) == h for p, h in old.get('dependencies', {}).items()) and old.get('dependencies') and digest(output / old['image']) == old.get('imageHash'):
+                    if old.get('identity') == identity and old.get('renderer') == signature and old.get('image'):
+                        if published or weapon_image:
+                            stamps = old.get('dependencyStamps', {})
+                            fresh = (old['image'] == (published or weapon_image) and stamps
+                                     and all(file_stamp(safe(p)) == stamp for p, stamp in stamps.items()))
+                        else:
+                            hashes = old.get('dependencies', {})
+                            fresh = hashes and all(file_hash(safe(p)) == h for p, h in hashes.items())
+                        if fresh and digest(output / old['image']) == old.get('imageHash'):
+                            if published: old['compact'] = cell.get('compact')
                             counts['reused'] += 1
                             if old.get('warnings'): counts['warned'] += 1
                             continue
@@ -90,6 +127,7 @@ def main():
                             warnings.append(f'Skipped {path.name}: missing file {exc.filename or exc}')
                     meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH' and not o.hide_render]
                     if not meshes: raise ValueError('Importer produced no visible mesh')
+                    bindings = []
                     for obj in meshes:
                         info = json.loads(obj.get('mist_textures', '{}'))
                         warnings.extend(info.get('warnings', []))
@@ -98,6 +136,8 @@ def main():
                         for tex in info.get('maps', []):
                             for candidate in tex.get('candidates', []): dependencies.add(safe(candidate))
                             if tex.get('resolved'): dependencies.add(safe(tex['resolved']))
+                            if published:
+                                bindings.append(dict(mesh=obj.name, **tex))
                     # Missing textures/materials are warnings. Keep the imported geometry visible.
                     bpy.context.view_layer.update()
                     corners = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
@@ -110,6 +150,18 @@ def main():
                     obj = bpy.data.objects.new('Equipment preview camera', camera); scene.collection.objects.link(obj)
                     obj.location = center + Vector((.18, 5, .15))
                     obj.rotation_euler = (center-obj.location).to_track_quat('-Z','Y').to_euler(); scene.camera = obj
+                    if pose is not None:
+                        rotation = pose_rotation(pose)
+                        direction = rotation @ Vector((0, 0, 1))
+                        obj.rotation_mode = 'QUATERNION'
+                        obj.rotation_quaternion = rotation
+                        obj.location = center + direction * (max((hi-lo).length, 1) + 5)
+                        projected = [rotation.inverted() @ (p-center) for p in corners]
+                        extents = [max(p[i] for p in projected)-min(p[i] for p in projected) for i in range(2)]
+                        camera.ortho_scale = max(extents[0], extents[1]*width/height, .05)*1.12
+                        right, up = (rotation @ Vector(v) for v in ((1, 0, 0), (0, 1, 0)))
+                        obj.location += right * ((max(p.x for p in projected)+min(p.x for p in projected))/2)
+                        obj.location += up * ((max(p.y for p in projected)+min(p.y for p in projected))/2)
                     scene.render.engine = 'BLENDER_WORKBENCH'
                     if os.environ.get('MIST_RENDER_THREADS'):
                         scene.render.threads_mode = 'FIXED'
@@ -118,14 +170,27 @@ def main():
                     scene.display.shading.show_shadows = False; scene.display.shading.show_cavity = False
                     scene.render.resolution_x = width; scene.render.resolution_y = height; scene.render.resolution_percentage = 100
                     scene.render.film_transparent = True
-                    hashes = {str(p): file_hash(p) for p in sorted(dependencies)}
-                    thumb_key = hashlib.sha256(json.dumps([renderer_stamp, identity, hashes], sort_keys=True).encode()).hexdigest()
-                    relative = 'images/' + thumb_key + '.png'
-                    temp = output / ('images/' + thumb_key + '.tmp.png')
+                    if published:
+                        relative = published
+                        source_record = dict(cdf=cell['parts'][0]['cdf'], compact=cell.get('compact'),
+                                             mapBindings=bindings,
+                                             dependencyStamps={str(p): file_stamp(p) for p in sorted(dependencies)})
+                    elif weapon_image:
+                        relative = weapon_image
+                        source_record = dict(dependencyStamps={str(p): file_stamp(p) for p in sorted(dependencies)})
+                    else:
+                        hashes = {str(p): file_hash(p) for p in sorted(dependencies)}
+                        thumb_key = hashlib.sha256(json.dumps([renderer_stamp, identity, hashes], sort_keys=True).encode()).hexdigest()
+                        relative = 'images/' + thumb_key + '.png'
+                        source_record = dict(dependencies=hashes)
+                    target = output / relative
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    temp = target.with_suffix('.tmp.png')
                     scene.render.filepath = str(temp); scene.render.image_settings.file_format = 'PNG'; scene.render.image_settings.color_mode = 'RGBA'
                     bpy.ops.render.render(write_still=True)
-                    temp.replace(output / relative)
-                    manifest[key] = dict(parts=parts_text,identity=identity,renderer=renderer_stamp,dependencies=hashes,image=relative,imageHash=digest(output/relative),status='partial' if warnings else 'rendered',warnings=sorted(set(warnings)),width=width,height=height)
+                    temp.replace(target)
+                    if published: source_record['renderedUtc'] = datetime.now(timezone.utc).isoformat()
+                    manifest[key] = dict(parts=parts_text,identity=identity,renderer=signature,image=relative,imageHash=digest(target),status='partial' if warnings else 'rendered',warnings=sorted(set(warnings)),width=width,height=height,**source_record)
                     counts['rendered'] += 1
                     if warnings: counts['warned'] += 1
                 except Exception as exc:

@@ -10,7 +10,9 @@ bpy.context.preferences.view.show_splash=False
 SESSION=Path(sys.argv[sys.argv.index('--')+1]).resolve()
 SESSION.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(Path(bpy.utils.user_resource('SCRIPTS'))/'addons'))
+sys.path.insert(0,str(Path(__file__).parent))
 import io_scene_archeage as addon
+from weapon_preview_pose import pose_rotation
 loaded={}; generation=0; framed=False; last_command=time.monotonic();input_events=0;last_metrics=None;frame_stream=None;next_command_scan=0;frame_clock=None;next_frame_retry=0;last_frame_error=None
 orbit_initialized=False
 
@@ -145,8 +147,13 @@ def process(command):
         return result
     points=[o.matrix_world@Vector(c) for o in meshes for c in o.bound_box]
     lo=Vector(tuple(min(p[i] for p in points) for i in range(3)));hi=Vector(tuple(max(p[i] for p in points) for i in range(3)));center=(lo+hi)/2
+    pose=command.get('previewPose')
+    rotation=pose_rotation(pose) if pose is not None else None
+    if rotation is not None:
+        projected=[rotation.inverted()@(p-center) for p in points]
+        extents=[max(p[i] for p in projected)-min(p[i] for p in projected) for i in range(2)]
     stable_orbit=command.get('stableOrbit',False)
-    if frame_stream:frame_stream.orbit_bounds=(center,(hi-lo).length/2) if stable_orbit else None
+    if frame_stream:frame_stream.orbit_bounds=(center,(hi-lo).length/2) if stable_orbit or rotation is not None else None
     scene=bpy.context.scene;scene.render.engine='BLENDER_WORKBENCH';scene.display.shading.light='STUDIO';scene.display.shading.color_type='TEXTURE';scene.display.shading.show_shadows=False
     scene.render.resolution_x=800;scene.render.resolution_y=1200;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGBA';scene.render.film_transparent=True
     view=viewport()
@@ -159,13 +166,20 @@ def process(command):
         space.region_3d.view_location=center
         if not framed or command.get('fit'):
             space.region_3d.view_distance=max(hi.z-lo.z,(hi.x-lo.x)*1.5,.2)*.9;space.region_3d.view_perspective='ORTHO'
-            if not stable_orbit or not orbit_initialized:
+            if rotation is not None:
+                space.region_3d.view_rotation=rotation
+                space.region_3d.view_distance=max(extents[1],extents[0]*1.5,.2)*.9
+            elif not stable_orbit or not orbit_initialized:
                 space.region_3d.view_rotation=(Vector((0,5,.05))).to_track_quat('Z','Y')
         orbit_initialized=True
     if not scene.camera:
         camera=bpy.data.cameras.new('Mist preview camera');camera.type='ORTHO';obj=bpy.data.objects.new('Mist preview camera',camera);scene.collection.objects.link(obj);scene.camera=obj
     if not framed or command.get('fit'):
         scene.camera.location=center+Vector((.18,5,.15));scene.camera.rotation_euler=(center-scene.camera.location).to_track_quat('-Z','Y').to_euler();scene.camera.data.ortho_scale=max(hi.z-lo.z,(hi.x-lo.x)*1.5,.05)*1.12
+        if rotation is not None:
+            scene.camera.rotation_euler=rotation.to_euler()
+            scene.camera.location=center+rotation@Vector((0,0,max((hi-lo).length,1)+5))
+            scene.camera.data.ortho_scale=max(extents[1],extents[0]*1.5,.05)*1.12
     if view:view[1].tag_redraw()
     framed=True;generation+=1
     image=snapshot(command) if command.get('snapshot',True) else ''
@@ -255,7 +269,6 @@ else:
         window,area,region=view;space=area.spaces.active
         space.show_region_ui=False;space.show_region_toolbar=False;space.show_region_header=False;space.overlay.show_overlays=False
         if os.environ.get('MIST_FRAME_MAP'):
-            sys.path.insert(0,str(Path(__file__).parent))
             from raw_frame_stream import RawFrameStream
             frame_stream=RawFrameStream(os.environ['MIST_FRAME_MAP'],SESSION,viewport)
             # Keep the isolated hidden worker's event loop awake for live frames.
