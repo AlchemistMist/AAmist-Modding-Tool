@@ -101,6 +101,7 @@ public static class PromptContext
         if (row is not null && (data is null || ReferenceEquals(data, row.DataContext))) data = row.Item;
         else if (elements.FirstOrDefault(e => e is ListViewItem or ListBoxItem or TreeViewItem) is ContentControl container
                  && (data is null || ReferenceEquals(data, container.DataContext))) data = container.Content;
+        if (data is ISearchResultSlot slot) data = slot.Value;
         var provider = elements.Select(GetProvider).FirstOrDefault(p => p is not null);
         if (provider is not null)
         {

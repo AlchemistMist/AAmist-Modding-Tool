@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 using Microsoft.Win32;
+using MistCore.Localisation;
 namespace MistApp.Spreadsheets;
 
 public sealed class SpreadsheetEditor : Window
@@ -19,7 +20,7 @@ public sealed class SpreadsheetEditor : Window
     private long generation;
     public SpreadsheetEditor(SpreadsheetStore store, SpreadsheetEntry? entry)
     {
-        Title = entry?.Name ?? "New spreadsheet"; Width = 1400; Height = 900; Content = web;
+        Title = entry?.Name ?? UiText.Get("Spreadsheets.NewWorkbookWindowTitle"); Width = 1400; Height = 900; Content = web;
         var id = entry?.Id ?? Guid.NewGuid().ToString("N"); var revision = entry?.Revision ?? 0;
         var snapshot = entry is null ? null : JsonNode.Parse(store.Read(id));
         Loaded += async (_, _) =>
@@ -28,6 +29,7 @@ public sealed class SpreadsheetEditor : Window
             try
             {
                 await web.EnsureCoreWebView2Async();
+                await MistApp.WebPanelLanguage.ConfigureAsync(web.CoreWebView2);
                 const string origin = "https://mist-spreadsheets.local/";
                 await MistApp.PromptContext.WebPromptMenus.InstallAsync(web.CoreWebView2, this, origin);
                 web.CoreWebView2.SetVirtualHostNameToFolderMapping("mist-spreadsheets.local", Path.Combine(AppContext.BaseDirectory, "WebContent"), CoreWebView2HostResourceAccessKind.DenyCors);
@@ -51,7 +53,7 @@ public sealed class SpreadsheetEditor : Window
                         var json = message.GetProperty("snapshot").GetRawText();
                         if (kind == "export")
                         {
-                            var dialog = new SaveFileDialog { Filter = "Univer workbook|*.univer.json", FileName = "workbook.univer.json", InitialDirectory = store.Folder };
+                            var dialog = new SaveFileDialog { Filter = UiText.Get("Spreadsheets.UniverWorkbookExportFileFilter"), FileName = "workbook.univer.json", InitialDirectory = store.Folder };
                             if (dialog.ShowDialog(this) == true) File.WriteAllText(dialog.FileName, json); return;
                         }
                         var currentGeneration = generation;
@@ -67,12 +69,12 @@ public sealed class SpreadsheetEditor : Window
                 };
                 web.Source = new Uri(origin + "Spreadsheets/index.html");
             }
-            catch (Exception ex) { Content = new TextBlock { Text = "Spreadsheet could not start: " + ex.Message }; }
+            catch (Exception ex) { Content = new TextBlock { Text = UiText.Format("Spreadsheets.EditorStartupFailed", ex.Message) }; }
         };
         Closing += (_, e) =>
         {
             if (saving) { e.Cancel = true; return; }
-            if (dirty && MessageBox.Show(this, "Discard unsaved changes? Wait for Saved locally or use Save now in the spreadsheet to keep them.", "Spreadsheets", MessageBoxButton.YesNo) != MessageBoxResult.Yes) e.Cancel = true;
+            if (dirty && MessageBox.Show(this, UiText.Get("Spreadsheets.DiscardUnsavedWorkbookConfirmation"), UiText.Get("Spreadsheets.ModuleTitle"), MessageBoxButton.YesNo) != MessageBoxResult.Yes) e.Cancel = true;
         };
         Closed += (_, _) => web.Dispose();
     }

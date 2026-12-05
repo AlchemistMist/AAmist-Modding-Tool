@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Globalization;
 using System.Text;
 
@@ -7,7 +8,7 @@ namespace MistUi.PromptContext;
 // Shared text format and clipboard payload. No dependency on game modules.
 public sealed class PromptFields
 {
-    public const string MenuLabel = "Copy for Prompt";
+    public static string MenuLabel => UiText.Get("Common.CopyForPrompt");
     private const int MaxLength = 6000;
     private const int MaxField = 360;
     private readonly StringBuilder _text = new("Mist Modding Tool");

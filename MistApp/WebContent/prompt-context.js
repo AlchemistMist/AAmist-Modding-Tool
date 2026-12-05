@@ -1,5 +1,8 @@
 // Author: AAmistAI
 (() => {
+const t=(key,fallback,...values)=>globalThis.mistWebText?.format(key,fallback,...values)
+ ?? fallback.replace(/\{(\d+)\}/g,(token,index)=>index<values.length?String(values[index]):token);
+
   if (window !== window.top || window.mistPromptContext) return;
   const providers = new WeakMap();
   let pending = null, active = null, sequence = 0, pageMenu = false, openMenu = null;
@@ -49,7 +52,7 @@
       item.addEventListener('click', () => { closeMenu(true); run(); });
       menu.append(item);
     };
-    addItem('Copy for Prompt', () => window.mistPromptContext.copy(fields));
+    addItem(t("CommonWeb.CopyForPrompt","Copy for Prompt"), () => window.mistPromptContext.copy(fields));
     for (const action of actions) addItem(action.label, action.run, action.enabled);
     (trigger.closest('dialog[open]') ?? document.body).append(menu);
     openMenu = { menu, trigger };

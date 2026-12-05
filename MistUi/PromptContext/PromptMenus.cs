@@ -1,5 +1,6 @@
 // Author: AAmistAI
 using System.Runtime.InteropServices;
+using MistCore.Localisation;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -163,7 +164,7 @@ public static class PromptMenus
         try { Clipboard.SetText(text); }
         catch (ExternalException)
         {
-            MessageBox.Show("The clipboard is busy. Try Copy for Prompt again.", PromptFields.MenuLabel,
+            MessageBox.Show(UiText.Get("Common.PromptClipboardUnavailable"), PromptFields.MenuLabel,
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }

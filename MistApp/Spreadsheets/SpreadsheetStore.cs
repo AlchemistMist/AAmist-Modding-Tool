@@ -1,6 +1,8 @@
 // Author: AAmistAI
 using Microsoft.Data.Sqlite;
 using System.IO;
+using System.Globalization;
+using MistCore.Localisation;
 using System.Text.Json.Nodes;
 using System.Text.Json;
 namespace MistApp.Spreadsheets;
@@ -9,11 +11,11 @@ public enum SpreadsheetSort { Name, LastModified }
 public sealed record SpreadsheetEntry(string Id, string Name, long Revision,
     DateTime? ModifiedUtc = null, long? SizeBytes = null, IReadOnlyList<string>? Sheets = null)
 {
-    public string ModifiedDisplay => ModifiedUtc?.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss") ?? "";
-    public string SizeDisplay => SizeBytes is not long size ? "" : size >= 1024 * 1024 ? $"{size / (1024d * 1024):N1} MB" : size >= 1024 ? $"{size / 1024d:N1} KB" : $"{size:N0} B";
+    public string ModifiedDisplay => ModifiedUtc?.ToLocalTime().ToString("G", CultureInfo.CurrentUICulture) ?? "";
+    public string SizeDisplay => SizeBytes is not long size ? "" : size >= 1024 * 1024 ? UiText.Format("Spreadsheets.WorkbookFileSizeMegabytes", size / (1024d * 1024)) : size >= 1024 ? UiText.Format("Spreadsheets.WorkbookFileSizeKilobytes", size / 1024d) : UiText.Format("Spreadsheets.WorkbookFileSizeBytes", size);
     public int? SheetCount => Sheets?.Count;
-    public string SheetCountDisplay => SheetCount?.ToString() ?? "...";
-    public string SheetNames => Sheets is null ? "Checking..." : string.Join(", ", Sheets);
+    public string SheetCountDisplay => SheetCount?.ToString(CultureInfo.CurrentUICulture) ?? "...";
+    public string SheetNames => Sheets is null ? UiText.Get("Spreadsheets.CheckingSheetNames") : string.Join(", ", Sheets);
 }
 public sealed record SpreadsheetResults(List<SpreadsheetEntry> Rows, long TotalCount);
 
@@ -84,7 +86,7 @@ public sealed class SpreadsheetStore
     private string WorkbookPath(string id)
     {
         if (string.IsNullOrWhiteSpace(id) || id.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || id is "." or "..")
-            throw new ArgumentException("Invalid workbook ID.");
+            throw new ArgumentException(UiText.Get("Spreadsheets.InvalidWorkbookId"));
         return Path.Combine(Folder, id + ".univer.json");
     }
     private static void WriteAtomic(string file, string json)
@@ -162,7 +164,7 @@ public sealed class SpreadsheetStore
             }
             catch (Exception ex) when (ex is System.Text.Json.JsonException or ArgumentException or InvalidOperationException or IOException or UnauthorizedAccessException)
             {
-                errors.Add(Path.GetFileName(file) + ": " + ex.Message);
+                errors.Add(UiText.Format("Spreadsheets.FileIndexErrorDetail", Path.GetFileName(file), ex.Message));
             }
         }
         q.Parameters.Clear(); q.CommandText = "SELECT id FROM spreadsheet_workbooks";
@@ -197,14 +199,14 @@ public sealed class SpreadsheetStore
     }
     private static JsonObject Parse(string snapshot)
     {
-        var data = JsonNode.Parse(snapshot) as JsonObject ?? throw new ArgumentException("Invalid workbook.");
+        var data = JsonNode.Parse(snapshot) as JsonObject ?? throw new ArgumentException(UiText.Get("Spreadsheets.InvalidWorkbookSnapshot"));
         if (data["sheets"] is not JsonObject sheets || sheets.Count == 0 || data["sheetOrder"] is not JsonArray order || order.Count == 0 || order.Any(x => x is null || sheets[x.GetValue<string>()] is null))
-            throw new ArgumentException("The workbook must contain valid sheets and a sheet order.");
+            throw new ArgumentException(UiText.Get("Spreadsheets.InvalidWorkbookSheetOrder"));
         return data;
     }
     public SpreadsheetEntry Save(string id, string name, string snapshot, long revision)
     {
-        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Enter a workbook name.");
+        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException(UiText.Get("Spreadsheets.WorkbookNameRequired"));
         var file = WorkbookPath(id);
         var data = Parse(snapshot);
         data["id"] = id; data["name"] = name.Trim();
@@ -215,16 +217,16 @@ public sealed class SpreadsheetStore
             q.CommandText = "SELECT snapshot FROM spreadsheet_workbooks WHERE id=$id AND revision=$revision";
             q.Parameters.AddWithValue("$id", id); q.Parameters.AddWithValue("$revision", revision);
             if (q.ExecuteScalar() is not string cached || !File.Exists(file) || File.ReadAllText(file) != cached)
-                throw new InvalidOperationException("This workbook changed in another window or on disk. Export your changes, then reopen it before saving.");
+                throw new InvalidOperationException(UiText.Get("Spreadsheets.WorkbookChangedOutsideEditor"));
             q.Parameters.Clear();
         }
-        else if (File.Exists(file)) throw new InvalidOperationException("This workbook already exists.");
+        else if (File.Exists(file)) throw new InvalidOperationException(UiText.Get("Spreadsheets.WorkbookAlreadyExists"));
         q.CommandText = revision == 0
             ? "INSERT INTO spreadsheet_workbooks VALUES($id,$name,$snapshot,$text,1)"
             : "UPDATE spreadsheet_workbooks SET name=$name,snapshot=$snapshot,search_text=$text,revision=revision+1 WHERE id=$id AND revision=$revision";
         q.Parameters.AddWithValue("$id", id); q.Parameters.AddWithValue("$name", name.Trim()); q.Parameters.AddWithValue("$snapshot", json); q.Parameters.AddWithValue("$text", SearchText(data));
         if (revision != 0) q.Parameters.AddWithValue("$revision", revision);
-        if (q.ExecuteNonQuery() != 1) throw new InvalidOperationException("Another window saved this workbook. Export your changes, then reopen it before saving.");
+        if (q.ExecuteNonQuery() != 1) throw new InvalidOperationException(UiText.Get("Spreadsheets.WorkbookSavedByAnotherWindow"));
         WriteAtomic(file, json);
         var info = new FileInfo(file);
         SetFileStamp(q, id, (info.LastWriteTimeUtc.Ticks, info.Length));
