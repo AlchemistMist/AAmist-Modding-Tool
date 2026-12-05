@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -17,7 +18,7 @@ public sealed partial class SummonsView
         if (changing || selected == null) return;
         drafts[selected.Id] = new(groupName.Text.Trim(), notes.Text);
         save.IsEnabled = true;
-        annotationStatus.Text = "Saving...";
+        annotationStatus.Text = UiText.Get("Npcs.SummonsSavingAnnotations");
         saveTimer.Stop();
         saveTimer.Start();
     }
@@ -36,13 +37,13 @@ public sealed partial class SummonsView
                 annotations[id] = value;
                 drafts.Remove(id);
             }
-            annotationStatus.Text = "Saved.";
+            annotationStatus.Text = UiText.Get("Npcs.SummonsAnnotationsSaved");
             save.IsEnabled = false;
             return true;
         }
         catch (Exception error)
         {
-            annotationStatus.Text = $"Not saved: {error.Message}";
+            annotationStatus.Text = UiText.Format("Npcs.SummonsAnnotationSaveFailed", error.Message);
             return false;
         }
         finally
@@ -60,7 +61,7 @@ public sealed partial class SummonsView
     public bool IsBusy => false;
     public bool CanClose() => FlushAnnotations();
     public string CaptureState() => JsonSerializer.Serialize(pendingState ?? new SessionState(search.Text,
-        type.SelectedItem as string ?? "Mounts", (family.SelectedItem as FilterChoice)?.Value,
+        (type.SelectedItem as FilterChoice)?.Value ?? "Mounts", (family.SelectedItem as FilterChoice)?.Value,
         (groups.SelectedItem as FilterChoice)?.Value, selected?.Id, sortColumn, sortDescending));
 
     public void RestoreState(string state)
@@ -75,7 +76,7 @@ public sealed partial class SummonsView
     {
         changing = true;
         search.Text = state.Search;
-        type.SelectedItem = TypeLabels.Contains(state.Type) ? state.Type : "Mounts";
+        PickChoice(type, TypeIds.Contains(state.Type) ? state.Type : "Mounts");
         SetChoices();
         PickChoice(family, state.Family);
         PickChoice(groups, state.Group);

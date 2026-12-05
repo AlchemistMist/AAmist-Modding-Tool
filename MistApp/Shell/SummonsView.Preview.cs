@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -28,14 +29,14 @@ public sealed partial class SummonsView
         notes.Text = value.Notes;
         changing = false;
         save.IsEnabled = drafts.Count > 0;
-        title.Text = model == null ? "" : $"{model.Name}  |  Model #{model.Id}";
+        title.Text = model == null ? "" : UiText.Format("Npcs.SummonsPreviewModelHeading", model.Name, model.Id);
         title.ToolTip = model?.Path;
         openPreview.IsEnabled = !string.IsNullOrEmpty(model?.Path);
         equipped.Clear();
         armourButtons.Clear();
         armour.Children.Clear();
         bare.IsEnabled = false;
-        armourStatus.Text = model == null ? "Select a model to see its armour." : "Loading armour...";
+        armourStatus.Text = model == null ? UiText.Get("Npcs.SummonsSelectModelForArmour") : UiText.Get("Npcs.SummonsLoadingArmour");
         if (executable != null) QueuePreview();
         else if (model != null || hadSelection) previewStatus.Text = PreviewPrompt();
         if (model == null) return;
@@ -43,13 +44,13 @@ public sealed partial class SummonsView
         {
             var pieces = await Task.Run(() => catalogue.ReadArmour(model.Id));
             if (request != selectionVersion) return;
-            armourStatus.Text = pieces.Count == 0 ? "No compatible pet armour assets." :
-                "Select an icon to equip or remove it. Hover to see which items use it.";
+            armourStatus.Text = pieces.Count == 0 ? UiText.Get("Npcs.SummonsNoCompatiblePetArmour") :
+                UiText.Get("Npcs.SummonsPetArmourEquipmentHint");
             BuildArmourSlots(armour, pieces);
         }
         catch (Exception error)
         {
-            if (request == selectionVersion) armourStatus.Text = $"Could not load armour: {error.Message}";
+            if (request == selectionVersion) armourStatus.Text = UiText.Format("Npcs.SummonsArmourLoadFailed", error.Message);
         }
     }
 
@@ -66,12 +67,12 @@ public sealed partial class SummonsView
 
     private void AddArmourButton(Panel options, SummonArmour piece)
     {
-        var tooltip = $"Asset #{piece.AssetId}\nItems:\n{string.Join("\n", piece.Items.Select(i => i.Label))}";
+        var tooltip = UiText.Format("Npcs.SummonsArmourAssetItemsTooltip", piece.AssetId, string.Join("\n", piece.Items.Select(i => i.Label)));
         var button = new ToggleButton { Content = $"#{piece.AssetId}", ToolTip = tooltip,
             MinWidth = 38, MinHeight = 38, Padding = new Thickness(3), Margin = new Thickness(0, 0, 4, 4) };
         button.SetResourceReference(StyleProperty, "Theme.CompactFilterToggle");
         ToolTipService.SetShowDuration(button, 30000);
-        System.Windows.Automation.AutomationProperties.SetName(button, $"Armour asset {piece.AssetId}: {piece.Items[0].Name}");
+        System.Windows.Automation.AutomationProperties.SetName(button, UiText.Format("Npcs.SummonsArmourAssetAccessibleName", piece.AssetId, piece.Items[0].Name));
         if (icons.Load(piece.Icon) is { } icon)
         {
             try { button.Content = new Image { Source = DdsBitmap.Create(icon), Width = 32, Height = 32 }; }
@@ -105,8 +106,8 @@ public sealed partial class SummonsView
         if (executable != null) QueuePreview();
     }
 
-    private string PreviewPrompt() => selected == null ? "Select a model to preview it." :
-        selected.Path.Length == 0 ? "This model has no supported Blender asset." : "Open Blender to preview this model.";
+    private string PreviewPrompt() => selected == null ? UiText.Get("Npcs.SummonsSelectModelForPreview") :
+        selected.Path.Length == 0 ? UiText.Get("Npcs.SummonsModelCannotBePreviewedInBlender") : UiText.Get("Npcs.SummonsOpenBlenderToPreviewModel");
 
     private void QueuePreview(bool forceFit = false)
     {
@@ -144,7 +145,7 @@ public sealed partial class SummonsView
                     parts.Add(new(model!.Path, "body"));
                     foreach (var piece in equipped.Values)
                         parts.AddRange(piece.Paths.Select(path => new BlenderAsset(path, piece.SlotName)));
-                    previewStatus.Text = "Updating Blender preview...";
+                    previewStatus.Text = UiText.Get("Npcs.SummonsUpdatingBlenderPreview");
                 }
                 var fit = model?.Id != lastRenderedModel;
                 if (fit) viewport.Visibility = Visibility.Hidden;
@@ -165,10 +166,10 @@ public sealed partial class SummonsView
                     viewport.Visibility = visible ? Visibility.Visible : Visibility.Hidden;
                     lastRenderedModel = visible ? model?.Id : null;
                     previewStatus.Text = !hasBody ? PreviewPrompt() : visible
-                        ? (warnings.Length == 0 ? "Drag to rotate. Scroll to zoom." : "Drag to rotate. Scroll to zoom. Hover here for preview notes.")
+                        ? (warnings.Length == 0 ? UiText.Get("Npcs.SummonsPreviewNavigationHint") : UiText.Get("Npcs.SummonsPreviewNavigationWithNotesHint"))
                         : warnings.Length > 0
-                        ? string.Join("; ", warnings.Take(3)) + (warnings.Length > 3 ? $" (+{warnings.Length - 3} more)" : "")
-                        : "No visible geometry for this model.";
+                        ? string.Join("; ", warnings.Take(3)) + (warnings.Length > 3 ? UiText.Format("Npcs.SummonsAdditionalPreviewWarnings", warnings.Length - 3) : "")
+                        : UiText.Get("Npcs.SummonsModelHasNoVisibleGeometry");
                     previewStatus.ToolTip = warnings.Length > 0 ? string.Join("\n", warnings) : null;
                 }
                 catch (Exception error)

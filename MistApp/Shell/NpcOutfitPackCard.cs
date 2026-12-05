@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Windows;
 using System.Windows.Controls;
 using MistModules.Npcs.Services;
@@ -33,28 +34,35 @@ public sealed class NpcOutfitPackCard : UserControl
         foreach(var gender in new[]{"m","f"})
         {
             var available=pack.Users.Any(n=>n.RaceCode==race&&n.Gender==gender);
-            var colour="Theme.OutfitGender."+gender;var label=gender=="m"?"male":"female";
-            var camera=new Button{Content=OutfitIcons.Camera(colour),Width=26,Height=24,Padding=new Thickness(4),Margin=new Thickness(2),ToolTip=available?"Show full "+label+" outfit and select its pieces":"No "+label+" NPC uses this race with this pack",IsEnabled=available,Opacity=available?1:.35};
+            var colour="Theme.OutfitGender."+gender;
+            var previewHint=UiText.Get((gender=="m",available) switch
+            {
+                (true,true) => "Npcs.OutfitPreviewMaleOutfitTooltip",
+                (false,true) => "Npcs.OutfitPreviewFemaleOutfitTooltip",
+                (true,false) => "Npcs.OutfitNoMaleNpcForRaceTooltip",
+                _ => "Npcs.OutfitNoFemaleNpcForRaceTooltip"
+            });
+            var camera=new Button{Content=OutfitIcons.Camera(colour),Width=26,Height=24,Padding=new Thickness(4),Margin=new Thickness(2),ToolTip=previewHint,IsEnabled=available,Opacity=available?1:.35};
             camera.SetResourceReference(Control.BorderBrushProperty,colour);cameras.Children.Add(camera);
             camera.Click+=async(_,_)=>await owner.ShowPack(pack,race,gender);
         }
         var buttons=new StackPanel{Orientation=Orientation.Horizontal};DockPanel.SetDock(buttons,Dock.Right);titleBar.Children.Add(buttons);
         foreach(var code in NpcOutfitService.RaceCodes)
         {
-            var used=pack.Races.Contains(code);var button=new Button{Content=code,IsEnabled=used,Height=22,MinWidth=24,Margin=new Thickness(1),Padding=new Thickness(2,0,2,0),Opacity=used?1:.35,ToolTip=!used?"No "+NpcOutfitService.RaceNames[code]+" NPC uses this pack":"Select "+NpcOutfitService.RaceNames[code]};
+            var used=pack.Races.Contains(code);var button=new Button{Content=code,IsEnabled=used,Height=22,MinWidth=24,Margin=new Thickness(1),Padding=new Thickness(2,0,2,0),Opacity=used?1:.35,ToolTip=!used?UiText.Format("Npcs.OutfitRaceDoesNotUsePackTooltip", NpcOutfitService.RaceDisplayName(code)):UiText.Format("Npcs.OutfitSelectRaceTooltip", NpcOutfitService.RaceDisplayName(code))};
             button.SetResourceReference(Control.ForegroundProperty,used?"Theme.OutfitRace."+code:"Theme.TextDim");button.SetResourceReference(Control.BorderBrushProperty,used?"Theme.OutfitRace."+code:"Theme.Border");button.SetResourceReference(Control.BackgroundProperty,code==race?"Theme.SelectionBackground":"Theme.ControlBackground");button.Click+=(_,_)=>{owner.SetCardRace(pack,code);Build();};buttons.Children.Add(button);
         }
         titleBar.Children.Add(new TextBlock{Text=pack.Label,FontWeight=FontWeights.SemiBold,TextTrimming=TextTrimming.CharacterEllipsis,ToolTip=pack.Label,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(4,0,4,0)});body.Children.Add(titleBar);PositionTitle();
         if(owner.Compact)return;
         var genders=pack.Users.Where(n=>n.RaceCode==race).DistinctBy(n=>n.Gender).OrderBy(n=>n.Gender=="m"?0:1).Select(n=>n.Gender).ToArray();
-        if(genders.Length==0){body.Children.Add(new TextBlock{Text=pack.Users.Count==0?"Unused pack":"NPC model has no known race/gender context",Height=26,Margin=new Thickness(6,0,6,0)});return;}
+        if(genders.Length==0){body.Children.Add(new TextBlock{Text=pack.Users.Count==0?UiText.Get("Npcs.OutfitUnusedPackCardLabel"):UiText.Get("Npcs.OutfitUnknownModelRaceAndGender"),Height=26,Margin=new Thickness(6,0,6,0)});return;}
         // All rows and cells exist at their final size now. Async work only replaces the image surface.
         foreach(var gender in genders)
         {
             var row=new StackPanel{Orientation=Orientation.Horizontal,Height=106};row.Children.Add(new TextBlock{Text=gender.ToUpperInvariant(),Width=28,VerticalAlignment=VerticalAlignment.Center,TextAlignment=TextAlignment.Center});body.Children.Add(row);
             foreach(var slot in slots)
             {
-                var surface=new Grid{Width=82,Height=98};var placeholder=new TextBlock{Text=owner.CardItem(pack,slot)==0?"Empty":"Loading...",TextWrapping=TextWrapping.Wrap,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center,TextAlignment=TextAlignment.Center};surface.Children.Add(placeholder);
+                var surface=new Grid{Width=82,Height=98};var placeholder=new TextBlock{Text=owner.CardItem(pack,slot)==0?UiText.Get("Npcs.OutfitEmptySlotLabel"):UiText.Get("Npcs.OutfitLoadingSlotThumbnail"),TextWrapping=TextWrapping.Wrap,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center,TextAlignment=TextAlignment.Center};surface.Children.Add(placeholder);
                 var button=new Button{Content=surface,Width=86,Height=102,Margin=new Thickness(2),Padding=new Thickness(1),IsEnabled=false};row.Children.Add(button);
                 if(NpcOutfitView.OptionalSlot(slot)&&owner.CardItem(pack,slot)==0)button.Visibility=Visibility.Hidden;
                 var cell=new Cell(slot,gender,button,surface,placeholder);cells.Add(cell);
@@ -77,12 +85,12 @@ public sealed class NpcOutfitPackCard : UserControl
             var work=new List<Task>();foreach(var (gender,pieces) in rows)foreach(var piece in pieces)
             {
                 var cell=cells.FirstOrDefault(c=>c.Gender==gender&&c.Slot==piece.Slot);if(cell==null)continue;cell.Piece=piece;cell.Button.IsEnabled=piece.Path.Length>0;
-                cell.Placeholder.Text=piece.Item==0?"Empty":"No 3D thumbnail";cell.Button.ToolTip=$"{piece.Item}: {piece.Name}\nClick to show or hide this piece in Blender";
+                cell.Placeholder.Text=piece.Item==0?UiText.Get("Npcs.OutfitEmptySlotLabel"):UiText.Get("Npcs.OutfitMissingSlotThumbnail");cell.Button.ToolTip=UiText.Format("Npcs.OutfitPreviewPieceToggleTooltip", piece.Item,piece.Name);
                 if(NpcOutfitView.OptionalSlot(piece.Slot))cell.Button.Visibility=piece.Item==0?Visibility.Hidden:Visibility.Visible;
                 if(piece.Path.Length>0)work.Add(LoadImage(cell,race+"_"+gender,request,owner));
             }
             Selection();await Task.WhenAll(work);
-        }catch(Exception ex){if(request==version)foreach(var cell in cells){cell.Placeholder.Text="Unavailable";cell.Button.ToolTip=ex.Message;}}
+        }catch(Exception ex){if(request==version)foreach(var cell in cells){cell.Placeholder.Text=UiText.Get("Npcs.OutfitUnavailableSlotThumbnail");cell.Button.ToolTip=ex.Message;}}
     }
     private async Task LoadImage(Cell cell,string context,int request,NpcOutfitView owner)
     {

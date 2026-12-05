@@ -1,11 +1,15 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using MistCore.Db.Game;
 
 namespace MistModules.Npcs.Services;
 
-public sealed record NpcSpawnLocation(long NpcId, long SpawnerType, long PlacementId, string Zone, string Position, string Source, string InstanceKey = "");
+public sealed record NpcSpawnLocation(long NpcId, long SpawnerType, long PlacementId, string Zone, string Position, string Source, string InstanceKey = "")
+{
+    public string ZoneLabel => NpcSpawnersService.DisplayZone(Zone);
+}
 
 /// <summary>Reads placement files once per refresh. Outfit and Spawners modes share this reader.</summary>
 public sealed class NpcSpawnersService(GameDatabase database, string gameRoot)
@@ -50,7 +54,7 @@ public sealed class NpcSpawnersService(GameDatabase database, string gameRoot)
         var result = new List<NpcSpawnLocation>();
         var worldsRoot = Path.Combine(gameRoot, "worlds");
         var files = new List<string>();
-        if(!Directory.Exists(worldsRoot)){Warnings.Add("World folder not found: "+worldsRoot);return result;}
+        if(!Directory.Exists(worldsRoot)){Warnings.Add(UiText.Format("Npcs.SpawnersWorldFolderMissingWarning", worldsRoot));return result;}
         foreach(var world in Directory.EnumerateDirectories(worldsRoot))
         {
             // Direct each scan to the active zone tree. Sibling trees are not sources.
@@ -98,13 +102,23 @@ public sealed class NpcSpawnersService(GameDatabase database, string gameRoot)
         if(name.StartsWith("Zone key ",StringComparison.OrdinalIgnoreCase))return name;
         return Regex.Replace(name,@"[\s_-]+\d+$","").Trim();
     }
+    // The labels below are presentation only: canonical zone text remains in the filter/session keys.
+    public static string DisplayZone(string zone) => zone switch
+    {
+        "Cinema" => UiText.Get("Npcs.SpawnersCinematicZoneLabel"),
+        "Unmapped zone" => UiText.Get("Npcs.SpawnersUnmappedZoneLabel"),
+        _ when zone.StartsWith("Zone key ", StringComparison.Ordinal) =>
+            UiText.Format("Npcs.SpawnersUnresolvedZoneKeyLabel", zone["Zone key ".Length..]),
+        _ => zone
+    };
+
     public static List<NpcZoneUsage> Summarize(IEnumerable<OutfitNpc> npcs,IEnumerable<NpcSpawnLocation> locations)
     {
         var byNpc=locations.DistinctBy(PlacementKey).ToLookup(l=>l.NpcId);
         return npcs.DistinctBy(n=>n.Id).Select(n=>
         {
             var zones=byNpc[n.Id].GroupBy(l=>ZoneGroupName(l.Zone)).OrderBy(g=>g.Key).ToArray();
-            return new NpcZoneUsage(n.Id,n.Name,n.RaceCode,n.Gender,zones.Length==0?"No placement found":string.Join("\n",zones.Select(g=>g.Key)),string.Join("\n",zones.Select(g=>g.Count().ToString())));
+            return new NpcZoneUsage(n.Id,n.Name,n.RaceCode,n.Gender,zones.Length==0?UiText.Get("Npcs.SpawnersNoPlacementFound"):string.Join("\n",zones.Select(g=>DisplayZone(g.Key))),string.Join("\n",zones.Select(g=>g.Count().ToString())));
         }).ToList();
     }
     public static IEnumerable<(long Id, long Type, string Position)> ParsePlacements(string text)

@@ -5,6 +5,7 @@ using MistCore.Data.Imaging;
 using MistCore.Db.App;
 using MistCore.Db.Game;
 using MistModules.Npcs.Services;
+using System.Globalization;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Text.Json;
@@ -13,6 +14,8 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Threading;
+
+using MistTests.Helpers;
 
 namespace MistTests;
 
@@ -83,11 +86,12 @@ public sealed class SummonCatalogueTests : IDisposable
         Exception? failure = null;
         var thread = new Thread(() =>
         {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("fr");
             SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
             try
             {
                 using var db = OpenFixture();
-                using (var conn = db.OpenConnection(readOnly: false))
+                using (var conn = CompactFixture.OpenSeedConnection(db))
                 {
                     using var cmd = conn.CreateCommand();
                     cmd.CommandText = """
@@ -108,11 +112,13 @@ public sealed class SummonCatalogueTests : IDisposable
                     var list = Find<DataGrid>(view).Single();
                     PumpUntil(() => list.Items.Count == 1);
                     var type = Find<ComboBox>(view).First();
-                    type.SelectedItem = "NPCs";
+                    Assert.Equal("Montures", type.SelectedItem?.ToString());
+                    type.SelectedValue = "NPCs";
+                    Assert.Equal("PNJ", type.SelectedItem?.ToString());
                     Assert.Equal(500, list.Items.Count);
                     list.ScrollIntoView(list.Items[499]);
                     PumpUntil(() => list.Items.Count == 506);
-                    var header = FindVisual<DataGridColumnHeader>(list).Single(h => Equals(h.Content, "Model ID"));
+                    var header = FindVisual<DataGridColumnHeader>(list).Single(h => Equals(h.Content, "Identifiant du modèle"));
                     var clickHeader = typeof(DataGridColumnHeader).GetMethod("OnClick", BindingFlags.Instance | BindingFlags.NonPublic)!;
                     clickHeader.Invoke(header, null);
                     PumpUntil(() => header.Column.SortDirection == System.ComponentModel.ListSortDirection.Ascending);
@@ -120,15 +126,18 @@ public sealed class SummonCatalogueTests : IDisposable
                     PumpUntil(() => header.Column.SortDirection == System.ComponentModel.ListSortDirection.Descending);
                     list.SelectedIndex = 0;
                     using (var state = JsonDocument.Parse(view.CaptureState()))
+                    {
                         Assert.Equal(1504, state.RootElement.GetProperty("ModelId").GetInt32());
-                    type.SelectedItem = "Mounts";
+                        Assert.Equal("NPCs", state.RootElement.GetProperty("Type").GetString());
+                    }
+                    type.SelectedValue = "Mounts";
                     list.SelectedIndex = 0;
                     PumpUntil(() => Find<ToggleButton>(view).Any(button => Equals(button.Content, "#50")));
                     var helm = Find<ToggleButton>(view).Single(button => Equals(button.Content, "#50"));
                     Assert.Contains("Helmet upgrade", Assert.IsType<string>(helm.ToolTip));
                     helm.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
                     Assert.True(helm.IsChecked);
-                    var bare = Find<Button>(view).Single(button => Equals(button.Content, "Show bare model"));
+                    var bare = Find<Button>(view).Single(button => Equals(button.Content, "Afficher le modèle sans armure"));
                     bare.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
                     Assert.False(helm.IsChecked);
                     var text = Find<TextBox>(view).ToArray();

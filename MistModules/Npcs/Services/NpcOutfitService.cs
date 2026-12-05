@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Text.RegularExpressions;
 using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
@@ -9,19 +10,29 @@ public sealed class NpcOutfitService : EntityService
     private readonly GameDatabase database;
     public string Table { get; }
     public NpcOutfitService(GameDatabase database, bool weapons = false) : base(database,
-        new("NPC outfit", weapons ? "equip_pack_weapons" : "equip_pack_cloths", [], [],
+        new(UiText.Get("Npcs.OutfitEditorDialogTitle"), weapons ? "equip_pack_weapons" : "equip_pack_cloths", [], [],
             [new("npcs", weapons ? "equip_weapons_id" : "equip_cloths_id")]))
     { this.database = database; Table = weapons ? "equip_pack_weapons" : "equip_pack_cloths"; }
     public static readonly string[] RaceCodes = ["nu","ha","el","dw","fa","fe","wa","da"];
     public static readonly IReadOnlyDictionary<string,string> RaceNames = new Dictionary<string,string>
     { ["nu"]="Nuian",["ha"]="Harani",["el"]="Elf",["dw"]="Dwarf",["fa"]="Fairy",["fe"]="Ferre",["wa"]="Warborn",["da"]="Daru" };
+    public static string RaceDisplayName(string code) => code switch
+    {
+        "el" => UiText.Get("Npcs.OutfitElfRaceLabel"),
+        "dw" => UiText.Get("Npcs.OutfitDwarfRaceLabel"),
+        "fa" => UiText.Get("Npcs.OutfitFairyRaceLabel"),
+        _ => RaceNames.GetValueOrDefault(code, code)
+    };
+
+    // This becomes a Compact name, so it must not change with the application UI language.
     public long CreatePack()
     {
-        using var db = database.OpenConnection(false); using var tx = db.BeginTransaction();
+        using var db = database.OpenCreationConnection(); using var tx = db.BeginTransaction();
         using var cmd = db.CreateCommand(); cmd.Transaction = tx;
         cmd.CommandText = $"SELECT COALESCE(MAX(id),0)+1 FROM {Table}"; var id = (long)cmd.ExecuteScalar()!;
-        cmd.CommandText = $"INSERT INTO {Table}(id,name) VALUES($id,$name)";
-        cmd.Parameters.AddWithValue("$id", id); cmd.Parameters.AddWithValue("$name", "New NPC outfit " + id); cmd.ExecuteNonQuery(); tx.Commit(); return id;
+        database.Text.InsertRecord(db, tx, Table, new Dictionary<string, object?> { ["id"] = id, ["name"] = "New NPC outfit " + id });
+        tx.Commit();
+        return id;
     }
     public EntityDetail NewPackDraft()
     {
@@ -30,7 +41,7 @@ public sealed class NpcOutfitService : EntityService
         using(var r=cmd.ExecuteReader())while(r.Read()){var name=r.GetString(1);columns.Add(new(name,r.GetString(2),r.GetInt64(3)!=0,r.GetInt64(5)!=0));defaults[name]=r.IsDBNull(4)?null:r.GetString(4);}
         var values=new Dictionary<string,object?>();foreach(var column in columns)
         {
-            if(column.Name=="id")values[column.Name]=id;else if(column.Name=="name")values[column.Name]="New NPC outfit "+id;
+            if(column.Name=="id")values[column.Name]=id;else if(column.Name=="name")values[column.Name]="New NPC outfit " + id;
             else if(defaults[column.Name] is {} expression){cmd.CommandText="SELECT "+expression;values[column.Name]=cmd.ExecuteScalar();}
             else values[column.Name]=null;
         }
@@ -40,17 +51,17 @@ public sealed class NpcOutfitService : EntityService
     {
         var record=original.Records.Single(r=>r.Table==Table);ValidateItems(record,edits);
         var values=new Dictionary<string,object?>(record.Values){["name"]=name};foreach(var pair in edits)values[pair.Key]=pair.Value;
-        using var db=database.OpenConnection(false);using var transaction=db.BeginTransaction();using var cmd=db.CreateCommand();cmd.Transaction=transaction;
-        cmd.CommandText=$"INSERT INTO {Table} ("+string.Join(",",record.Columns.Select(c=>"\""+c.Name+"\""))+") VALUES ("+string.Join(",",record.Columns.Select((c,i)=>"$v"+i))+")";
-        for(var i=0;i<record.Columns.Count;i++)cmd.Parameters.AddWithValue("$v"+i,values[record.Columns[i].Name]??DBNull.Value);
-        cmd.ExecuteNonQuery();transaction.Commit();return Load(original.Id);
+        using var db=database.OpenCreationConnection();using var transaction=db.BeginTransaction();
+        database.Text.InsertRecord(db, transaction, Table, values);
+        transaction.Commit();
+        return Load(original.Id);
     }
     private void ValidateItems(EntityRecord pack,IReadOnlyDictionary<string,long> values)
     {
         using var db=database.OpenConnection();foreach(var pair in values)
         {
-            if(!pack.Columns.Any(c=>c.Name==pair.Key&&c.Name.EndsWith("_id"))||pair.Value<0)throw new ArgumentException("Invalid pack field: "+pair.Key);
-            if(pair.Value>0&&!pair.Key.Contains("grade")){using var cmd=db.CreateCommand();cmd.CommandText="SELECT COUNT(*) FROM items WHERE id=$id";cmd.Parameters.AddWithValue("$id",pair.Value);if((long)cmd.ExecuteScalar()! == 0)throw new ArgumentException("Item not found: "+pair.Value);}
+            if(!pack.Columns.Any(c=>c.Name==pair.Key&&c.Name.EndsWith("_id"))||pair.Value<0)throw new ArgumentException(UiText.Format("Npcs.OutfitInvalidPackField", pair.Key));
+            if(pair.Value>0&&!pair.Key.Contains("grade")){using var cmd=db.CreateCommand();cmd.CommandText="SELECT COUNT(*) FROM items WHERE id=$id";cmd.Parameters.AddWithValue("$id",pair.Value);if((long)cmd.ExecuteScalar()! == 0)throw new ArgumentException(UiText.Format("Npcs.OutfitEquipmentItemNotFound", pair.Value));}
         }
     }
     private string UserSql => $"SELECT n.id,n.name,n.char_race_id,n.model_id,COALESCE(m.name,''),COALESCE(a.model_file,''),COALESCE(n.equip_weapons_id,0),n.{(Table == "equip_pack_cloths" ? "equip_cloths_id" : "equip_weapons_id")} FROM npcs n LEFT JOIN models m ON m.id=n.model_id LEFT JOIN actor_models a ON a.id=m.sub_id AND m.sub_type='ActorModel' ";
@@ -109,7 +120,7 @@ public sealed class NpcOutfitService : EntityService
     public EntityDetail SavePack(EntityDetail original, string name, IReadOnlyDictionary<string,long> values)
     {
         var pack=original.Records.Single(r=>r.Table==Table);
-        if(original.Records.Any(r=>r.Table!=Table && r.Table!="localized_texts"))throw new ArgumentException("Only equipment packs can be edited here.");
+        if(original.Records.Any(r=>r.Table!=Table && r.Table!="localized_texts"))throw new ArgumentException(UiText.Get("Npcs.OutfitOnlyEquipmentPacksEditable"));
         ValidateItems(pack,values);
         var edited=new Dictionary<string,object?>(pack.Values){["name"]=name};foreach(var pair in values)edited[pair.Key]=pair.Value;
         return Apply(original,original.Records.Select(r=>r.Table==Table?r with {Values=edited}:r).ToList());
@@ -124,7 +135,7 @@ public sealed class NpcOutfitService : EntityService
         var localized=(long)cmd.ExecuteScalar()!>0;
         var title=localized?"COALESCE((SELECT NULLIF(en_us,'') FROM localized_texts WHERE tbl_name='items' AND tbl_column_name='name' AND idx=i.id LIMIT 1),i.name)":"i.name";
         cmd.CommandText="SELECT "+title+",COALESCE(ic.filename,'') FROM items i LEFT JOIN icons ic ON ic.id=i.icon_id WHERE i.id=$id";
-        string name=item==0?"Empty":"Missing item",icon="";using(var r=cmd.ExecuteReader())if(r.Read()){name=r.GetString(0);icon=r.GetString(1);}
+        string name=item==0?UiText.Get("Npcs.OutfitEmptySlotLabel"):UiText.Get("Npcs.OutfitMissingEquipmentItem"),icon="";using(var r=cmd.ExecuteReader())if(r.Read()){name=r.GetString(0);icon=r.GetString(1);}
         // Keep every race/gender variant. Do not select an arbitrary first armor asset.
         cmd.CommandText="""
             WITH RECURSIVE roots(id) AS (
@@ -180,7 +191,7 @@ public sealed record OutfitItem(long Id,string Name,string Icon,List<OutfitAsset
         var contexts=users.Select(n=>n.Context).Where(c=>c.Length>0).Distinct().ToArray();
         var models=users.Select(n=>n.Model).ToHashSet();var races=users.Select(n=>n.RaceCode).Where(c=>c.Length>0).ToHashSet();
         var relevant=Assets.Where(a=>a.Context.Length>0?races.Contains(a.Context.Split('_')[0]):models.Contains(a.Model)||a.Model==0).ToList();
-        if(relevant.Count==0)return new(Id==0?"":"No asset for NPCs using this pack",Id>0&&users.Count>0);
+        if(relevant.Count==0)return new(Id==0?"":UiText.Get("Npcs.OutfitNoAssetForPackUsers"),Id>0&&users.Count>0);
         var conflict=Assets.Select(a=>a.Name).Distinct(StringComparer.OrdinalIgnoreCase).Skip(1).Any();
         var names=relevant.Select(a=>a.Name).Distinct().ToArray();
         if(names.Length==1)return new(names[0],conflict);

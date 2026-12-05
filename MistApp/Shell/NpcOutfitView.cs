@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Text.Json;
@@ -25,16 +26,15 @@ public sealed partial class NpcOutfitView : UserControl, IDataWindowSessionConte
     private readonly NpcSpawnersService spawners;
     private readonly IconLoader icons;
     private readonly NpcOutfitThumbnails thumbnails=new();
-    private readonly ObservableCollection<OutfitPackSummary> packs=[];
-    private readonly ListBox gallery=new();
-    private readonly TextBox search=new(){Margin=new Thickness(5),ToolTip="Find a pack by ID or name"};
+    private readonly ListBox gallery=new(){Name="OutfitGallery"};
+    private readonly TextBox search=new(){Margin=new Thickness(5),ToolTip=UiText.Get("Npcs.OutfitPackSearchHint")};
     private readonly ComboBox zoneFilter=new(){MinWidth=160,MaxWidth=300,Margin=new Thickness(3),DisplayMemberPath="Label"};
     private readonly ComboBox raceFilter=new(){Width=160,Margin=new Thickness(3),DisplayMemberPath="Label",SelectedValuePath="Code"};
-    private readonly CheckBox compact=new(){Content="Hide 3D thumbnails",Margin=new Thickness(5),VerticalAlignment=VerticalAlignment.Center};
+    private readonly CheckBox compact=new(){Content=UiText.Get("Npcs.OutfitHideModelThumbnails"),Margin=new Thickness(5),VerticalAlignment=VerticalAlignment.Center};
     private readonly TextBlock resultCount=new(){Margin=new Thickness(5)};
     private readonly StackPanel galleryHeadings=new(){Orientation=Orientation.Horizontal};
     private List<OutfitPackSummary> catalogue=[];
-    private List<OutfitPackSummary> matches=[];
+    private ObservableCollection<OutfitPackSummary> matches=[];
     private List<NpcSpawnLocation> locations=[];
     private readonly Dictionary<long,HashSet<string>> npcZones=[];
     private readonly Dictionary<long,string> cardRaces=[];
@@ -51,7 +51,7 @@ public sealed partial class NpcOutfitView : UserControl, IDataWindowSessionConte
     private readonly StackPanel fields=new();
     private readonly RelatedOutfitPacksView relatedPacks;
     private long? previewSourcePackId;
-    private readonly TextBlock previewCaption=new(){Text="Blender outfit view",FontWeight=FontWeights.SemiBold,Margin=new Thickness(5),TextWrapping=TextWrapping.Wrap};
+    private readonly TextBlock previewCaption=new(){Text=UiText.Get("Npcs.OutfitBlenderPreviewHeading"),FontWeight=FontWeights.SemiBold,Margin=new Thickness(5),TextWrapping=TextWrapping.Wrap};
     private OutfitNpc? previewNpc;
     private readonly DataGrid spawnInfo=new(){IsReadOnly=true,AutoGenerateColumns=true,CanUserAddRows=false};
     private readonly BlenderFrameView viewport=new(){MinHeight=170};
@@ -67,7 +67,7 @@ public sealed partial class NpcOutfitView : UserControl, IDataWindowSessionConte
     private Task<List<NpcSpawnLocation>>? spawnRead;
     private BlenderRenderJob? thumbnailJob;
     private string query="", previewContext="";
-    private bool loaded,loading,searching,hasMore=true,dirty,setting,rendering,closed,newPack;
+    private bool loaded,loading,searching,dirty,setting,rendering,closed,newPack;
     private int usageVersion;
     private bool initialized;
     private WorkspaceState? pendingRestore;
@@ -86,38 +86,59 @@ public sealed partial class NpcOutfitView : UserControl, IDataWindowSessionConte
     {
         this.database=database;this.spawners=spawners;this.icons=icons;service=new(database,weapons);relatedPacks=new(PreviewRelated);
         var root=new DockPanel();var bar=new WrapPanel{Margin=new Thickness(3)};
-        AddButton(bar,weapons?"Add weapon pack":"Add cloth pack",async()=>{if(IsBusy||!await LeaveDraft())return;var detail=await Task.Run(service.NewPackDraft);await Open(new(detail.Id,detail.Name,[]),detail);});
-        AddButton(bar,"Generate pack thumbnails",Generate);AddButton(bar,"Cancel thumbnails",()=>{thumbnailJob?.Cancel();return Task.CompletedTask;});
+        AddButton(bar,weapons?UiText.Get("Npcs.OutfitAddWeaponPack"):UiText.Get("Npcs.OutfitAddClothingPack"),async()=>{if(IsBusy||!await LeaveDraft())return;var detail=await Task.Run(service.NewPackDraft);await Open(new(detail.Id,detail.Name,[]),detail);});
+        AddButton(bar,UiText.Get("Npcs.OutfitGeneratePackThumbnails"),Generate);AddButton(bar,UiText.Get("Npcs.OutfitCancelThumbnailGeneration"),()=>{thumbnailJob?.Cancel();return Task.CompletedTask;});
         DockPanel.SetDock(bar,Dock.Top);root.Children.Add(bar);DockPanel.SetDock(status,Dock.Bottom);root.Children.Add(status);
         var columns=new Grid();columns.ColumnDefinitions.Add(new(){Width=new GridLength(5,GridUnitType.Star),MinWidth=280});columns.ColumnDefinitions.Add(new(){Width=new GridLength(5)});columns.ColumnDefinitions.Add(new(){Width=new GridLength(3,GridUnitType.Star),MinWidth=280});columns.ColumnDefinitions.Add(new(){Width=new GridLength(5)});columns.ColumnDefinitions.Add(new(){Width=new GridLength(3,GridUnitType.Star),MinWidth=260});
         var left=new DockPanel();var searchBar=new StackPanel();
-        var filters=new WrapPanel();filters.Children.Add(new TextBlock{Text="Zone",VerticalAlignment=VerticalAlignment.Center});filters.Children.Add(zoneFilter);filters.Children.Add(new TextBlock{Text="Race",VerticalAlignment=VerticalAlignment.Center});filters.Children.Add(raceFilter);filters.Children.Add(compact);searchBar.Children.Add(filters);searchBar.Children.Add(resultCount);
-        var find=new DockPanel();var findButton=new Button{Content="Find",Margin=new Thickness(4)};DockPanel.SetDock(findButton,Dock.Right);find.Children.Add(findButton);find.Children.Add(search);searchBar.Children.Add(find);searchBar.Children.Add(new Border{Child=galleryHeadings,ClipToBounds=true});DockPanel.SetDock(searchBar,Dock.Top);left.Children.Add(searchBar);
-        gallery.ItemsSource=packs;gallery.SetValue(VirtualizingPanel.IsVirtualizingProperty,true);gallery.SetValue(VirtualizingPanel.VirtualizationModeProperty,VirtualizationMode.Recycling);gallery.SetValue(VirtualizingPanel.ScrollUnitProperty,ScrollUnit.Pixel);gallery.SetValue(ScrollViewer.CanContentScrollProperty,true);gallery.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty,ScrollBarVisibility.Auto);
+        var filters=new WrapPanel();filters.Children.Add(new TextBlock{Text=UiText.Get("Npcs.OutfitZoneFilterLabel"),VerticalAlignment=VerticalAlignment.Center});filters.Children.Add(zoneFilter);filters.Children.Add(new TextBlock{Text=UiText.Get("Npcs.OutfitRaceFilterLabel"),VerticalAlignment=VerticalAlignment.Center});filters.Children.Add(raceFilter);filters.Children.Add(compact);searchBar.Children.Add(filters);searchBar.Children.Add(resultCount);
+        var find=new DockPanel();var findButton=new Button{Content=UiText.Get("Common.Search"),Margin=new Thickness(4)};DockPanel.SetDock(findButton,Dock.Right);find.Children.Add(findButton);find.Children.Add(search);searchBar.Children.Add(find);searchBar.Children.Add(new Border{Child=galleryHeadings,ClipToBounds=true});DockPanel.SetDock(searchBar,Dock.Top);left.Children.Add(searchBar);
+        gallery.ItemsSource=matches;
+        VirtualizingPanel.SetIsVirtualizing(gallery,true);
+        VirtualizingPanel.SetVirtualizationMode(gallery,VirtualizationMode.Recycling);
+        VirtualizingPanel.SetScrollUnit(gallery,ScrollUnit.Item);
+        ScrollViewer.SetCanContentScroll(gallery,true);
+        ScrollViewer.SetHorizontalScrollBarVisibility(gallery,ScrollBarVisibility.Auto);
         var card=new FrameworkElementFactory(typeof(NpcOutfitPackCard));card.SetBinding(NpcOutfitPackCard.EntryProperty,new Binding());card.SetBinding(NpcOutfitPackCard.OwnerProperty,new Binding{RelativeSource=new RelativeSource(RelativeSourceMode.FindAncestor,typeof(NpcOutfitView),1)});gallery.ItemTemplate=new DataTemplate{VisualTree=card};left.Children.Add(gallery);columns.Children.Add(left);
-        var middle=new DockPanel();var editorTop=new StackPanel();var editorTitle=new DockPanel();var editorActions=new WrapPanel{HorizontalAlignment=HorizontalAlignment.Right};DockPanel.SetDock(editorActions,Dock.Right);editorTitle.Children.Add(editorActions);editorTitle.Children.Add(heading);heading.TextWrapping=TextWrapping.NoWrap;heading.TextTrimming=TextTrimming.CharacterEllipsis;AddButton(editorActions,"Apply",Save);AddButton(editorActions,"Revert",async()=>{if(IsBusy||selected==null)return;if(newPack){setting=true;original=null;selected=null;newPack=false;dirty=false;draft.Clear();grades.Clear();fields.Children.Clear();packName.Text="";heading.Text="";previewNpc=null;spawnInfo.ItemsSource=null;assembled.Clear();setting=false;}else await Open(selected);RefreshCards();});editorTop.Children.Add(editorTitle);editorTop.Children.Add(packName);DockPanel.SetDock(editorTop,Dock.Top);middle.Children.Add(editorTop);var editorBody=new Grid();editorBody.RowDefinitions.Add(new(){Height=new GridLength(3,GridUnitType.Star),MinHeight=100});editorBody.RowDefinitions.Add(new(){Height=new GridLength(5)});editorBody.RowDefinitions.Add(new(){Height=new GridLength(2,GridUnitType.Star),MinHeight=140});
+        var middle=new DockPanel();var editorTop=new StackPanel();var editorTitle=new DockPanel();var editorActions=new WrapPanel{HorizontalAlignment=HorizontalAlignment.Right};DockPanel.SetDock(editorActions,Dock.Right);editorTitle.Children.Add(editorActions);editorTitle.Children.Add(heading);heading.TextWrapping=TextWrapping.NoWrap;heading.TextTrimming=TextTrimming.CharacterEllipsis;AddButton(editorActions,UiText.Get("Common.Apply"),Save);AddButton(editorActions,UiText.Get("Npcs.OutfitRevertPackChanges"),async()=>{if(IsBusy||selected==null)return;if(newPack){setting=true;original=null;selected=null;newPack=false;dirty=false;draft.Clear();grades.Clear();fields.Children.Clear();packName.Text="";heading.Text="";previewNpc=null;spawnInfo.ItemsSource=null;assembled.Clear();setting=false;}else await Open(selected);RefreshCards();});editorTop.Children.Add(editorTitle);editorTop.Children.Add(packName);DockPanel.SetDock(editorTop,Dock.Top);middle.Children.Add(editorTop);var editorBody=new Grid();editorBody.RowDefinitions.Add(new(){Height=new GridLength(3,GridUnitType.Star),MinHeight=100});editorBody.RowDefinitions.Add(new(){Height=new GridLength(5)});editorBody.RowDefinitions.Add(new(){Height=new GridLength(2,GridUnitType.Star),MinHeight=140});
         editorBody.Children.Add(new ScrollViewer{Content=fields,VerticalScrollBarVisibility=ScrollBarVisibility.Auto});
         var relatedSplitter=new GridSplitter{Height=5,HorizontalAlignment=HorizontalAlignment.Stretch};Grid.SetRow(relatedSplitter,1);editorBody.Children.Add(relatedSplitter);Grid.SetRow(relatedPacks,2);editorBody.Children.Add(relatedPacks);middle.Children.Add(editorBody);Grid.SetColumn(middle,2);columns.Children.Add(middle);
         var right=new Grid();right.RowDefinitions.Add(new(){Height=new GridLength(3,GridUnitType.Star)});right.RowDefinitions.Add(new(){Height=new GridLength(5)});right.RowDefinitions.Add(new(){Height=new GridLength(2,GridUnitType.Star)});
-        var preview=new DockPanel();var previewBar=new StackPanel();previewBar.Children.Add(previewCaption);var actions=new WrapPanel();AddButton(actions,"Show outfit",ShowOutfit);AddButton(actions,"Clear view",async()=>{assembled.Clear();previewSourcePackId=null;previewCaption.Text="Blender outfit view";PreviewSelectionChanged?.Invoke();await Render();});previewBar.Children.Add(actions);DockPanel.SetDock(previewBar,Dock.Top);preview.Children.Add(previewBar);preview.Children.Add(viewport);right.Children.Add(preview);
-        var info=new DockPanel();var infoBar=new WrapPanel();infoBar.Children.Add(new TextBlock{Text="NPCs and spawn zones",FontWeight=FontWeights.SemiBold,Margin=new Thickness(5)});AddButton(infoBar,"Refresh",async()=>{await ReadSpawns();await Search();await LoadUsage();});DockPanel.SetDock(infoBar,Dock.Top);info.Children.Add(infoBar);
-        spawnInfo.AutoGenerateColumns=false;foreach(var property in new[]{"Npc","Name","Race","Gender","Zones","Count"})spawnInfo.Columns.Add(new DataGridTextColumn{Header=property,Binding=new Binding(property),Width=property is "Name" or "Zones"?new DataGridLength(1,DataGridLengthUnitType.Star):DataGridLength.Auto});info.Children.Add(spawnInfo);Grid.SetRow(info,2);right.Children.Add(info);var horizontal=new GridSplitter{Height=5,HorizontalAlignment=HorizontalAlignment.Stretch};Grid.SetRow(horizontal,1);right.Children.Add(horizontal);Grid.SetColumn(right,4);columns.Children.Add(right);
+        var preview=new DockPanel();var previewBar=new StackPanel();previewBar.Children.Add(previewCaption);var actions=new WrapPanel();AddButton(actions,UiText.Get("Npcs.OutfitShowAssembledPreview"),ShowOutfit);AddButton(actions,UiText.Get("Npcs.OutfitClearBlenderPreview"),async()=>{assembled.Clear();previewSourcePackId=null;previewCaption.Text=UiText.Get("Npcs.OutfitBlenderPreviewHeading");PreviewSelectionChanged?.Invoke();await Render();});previewBar.Children.Add(actions);DockPanel.SetDock(previewBar,Dock.Top);preview.Children.Add(previewBar);preview.Children.Add(viewport);right.Children.Add(preview);
+        var info=new DockPanel();var infoBar=new WrapPanel();infoBar.Children.Add(new TextBlock{Text=UiText.Get("Npcs.OutfitNpcSpawnUsageHeading"),FontWeight=FontWeights.SemiBold,Margin=new Thickness(5)});AddButton(infoBar,UiText.Get("Common.Refresh"),async()=>{await ReadSpawns();await Search();await LoadUsage();});DockPanel.SetDock(infoBar,Dock.Top);info.Children.Add(infoBar);
+        spawnInfo.AutoGenerateColumns=false;foreach(var property in new[]{"Npc","Name",UiText.Get("Npcs.OutfitRaceFilterLabel"),"Gender","Zones","Count"})spawnInfo.Columns.Add(new DataGridTextColumn{Header=property switch
+        {
+            "Npc" => UiText.Get("Npcs.SpawnersNpcIdentifierColumn"),
+            "Name" => UiText.Get("Common.Name"),
+            "Race" => UiText.Get("Npcs.OutfitRaceFilterLabel"),
+            "Gender" => UiText.Get("Npcs.OutfitNpcGenderColumn"),
+            "Zones" => UiText.Get("Npcs.OutfitNpcSpawnZonesColumn"),
+            "Count" => UiText.Get("Npcs.OutfitNpcSpawnCountColumn"),
+            _ => property
+        },Binding=new Binding(property),Width=property is "Name" or "Zones"?new DataGridLength(1,DataGridLengthUnitType.Star):DataGridLength.Auto});info.Children.Add(spawnInfo);Grid.SetRow(info,2);right.Children.Add(info);var horizontal=new GridSplitter{Height=5,HorizontalAlignment=HorizontalAlignment.Stretch};Grid.SetRow(horizontal,1);right.Children.Add(horizontal);Grid.SetColumn(right,4);columns.Children.Add(right);
         foreach(var column in new[]{1,3}){var splitter=new GridSplitter{Width=5,HorizontalAlignment=HorizontalAlignment.Stretch};Grid.SetColumn(splitter,column);columns.Children.Add(splitter);}root.Children.Add(columns);Content=root;
         viewport.Attach(native.Frames);
         findButton.Click+=async(_,_)=>{if(await LeaveDraft())await Search();};search.KeyDown+=async(_,e)=>{if(e.Key==System.Windows.Input.Key.Enter&&await LeaveDraft())await Search();};
-        gallery.AddHandler(ScrollViewer.ScrollChangedEvent,new ScrollChangedEventHandler(async(_,e)=>{if(e.OriginalSource is ScrollViewer viewer){GalleryHorizontalOffset=viewer.HorizontalOffset;GalleryViewportWidth=viewer.ViewportWidth;GalleryViewportChanged?.Invoke();galleryHeadings.RenderTransform=new TranslateTransform(-viewer.HorizontalOffset,0);if(viewer.VerticalOffset+viewer.ViewportHeight>=viewer.ExtentHeight-150)await More();}}));
+        gallery.AddHandler(ScrollViewer.ScrollChangedEvent,new ScrollChangedEventHandler((_,e)=>
+        {
+            if(e.OriginalSource is not ScrollViewer viewer)return;
+            GalleryHorizontalOffset=viewer.HorizontalOffset;
+            GalleryViewportWidth=viewer.ViewportWidth;
+            GalleryViewportChanged?.Invoke();
+            galleryHeadings.RenderTransform=new TranslateTransform(-viewer.HorizontalOffset,0);
+        }));
         gallery.SelectionChanged+=async(_,_)=>{if(setting)return;var next=gallery.SelectedItem as OutfitPackSummary;if(next==null||next.Id==selected?.Id)return;if(IsBusy){Reselect();return;}if(!await LeaveDraft()){Reselect();return;}await Open(next);};
         packName.TextChanged+=(_,_)=>{if(!setting)dirty=true;};
         Loaded+=async(_,_)=>{if(owner==null){owner=Window.GetWindow(this);if(owner!=null)owner.Closed+=OnClosed;}if(!loaded){loaded=true;await Initialize();initialized=true;await RestorePending();}};
         zoneFilter.SelectionChanged+=async(_,_)=>{if(!filtering&&await LeaveDraft()){BuildRaceChoices();await Search();}};
         raceFilter.SelectionChanged+=async(_,_)=>{if(!filtering&&await LeaveDraft())await Search();};
         compact.Checked+=(_,_)=>UpdateGalleryLayout();compact.Unchecked+=(_,_)=>UpdateGalleryLayout();
-        status.Text="Choose a pack. Race buttons change its thumbnail rows. Click a 3D piece to add it to Blender.";
+        status.Text=UiText.Get("Npcs.OutfitGalleryUsageInstructions");
     }
     private static void AddButton(Panel panel,string text,Func<Task> action){var button=new Button{Content=text,Margin=new Thickness(3),Padding=new Thickness(7,4,7,4)};button.Click+=async(_,_)=>{try{await action();}catch(Exception ex){MessageBox.Show(ex.Message,text);}};panel.Children.Add(button);}
     private void RefreshCards(){UpdateGalleryLayout();PreviewSelectionChanged?.Invoke();RefreshRelated();}
     public bool CanClose()
-    {if(IsBusy)return false;if(!dirty)return true;var answer=MessageBox.Show("Discard unsaved equipment pack changes?","NPC outfit",MessageBoxButton.YesNo);return answer==MessageBoxResult.Yes;}
+    {if(IsBusy)return false;if(!dirty)return true;var answer=MessageBox.Show(UiText.Get("Npcs.OutfitConfirmDiscardUnsavedPack"),UiText.Get("Npcs.OutfitEditorDialogTitle"),MessageBoxButton.YesNo);return answer==MessageBoxResult.Yes;}
     public string CaptureState()=>JsonSerializer.Serialize(new WorkspaceState(search.Text,selected?.Id,packName.Text,new(draft),new(grades),dirty,previewContext,(zoneFilter.SelectedItem as ZoneChoice)?.Key??"",(raceFilter.SelectedItem as RaceChoice)?.Code??"All races",Compact,newPack,relatedPacks.CaptureSlots()));
     public void RestoreState(string state)
     {

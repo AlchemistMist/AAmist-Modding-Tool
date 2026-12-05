@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using System.Text.Json;
 using System.Windows.Media.Imaging;
@@ -29,7 +30,7 @@ public sealed class NpcOutfitThumbnails
     public async Task GenerateAsync(string blender,string gameRoot,IEnumerable<(string Context,OutfitPiece Piece)> pieces,BlenderRenderJob job,IProgress<BlenderProgress> progress)
     {
         var entries=pieces.Where(p=>p.Piece.Path.Length>0).DistinctBy(p=>(p.Context,p.Piece.Path)).Select(p=>new{id="npc-outfit-piece",cells=new Dictionary<string,object>{[p.Context]=new{jobKey=PiecePreviewCache.Key(p.Context,new(p.Piece.PreviewKey,p.Piece.Path)),parts=new[]{new{part=p.Piece.PreviewKey,cdf=p.Piece.Path}}}}}).ToArray();
-        if(entries.Length==0)throw new InvalidOperationException("No matching NPC assets to render.");
+        if(entries.Length==0)throw new InvalidOperationException(UiText.Get("Npcs.OutfitNoAssetsToRender"));
         var output=Path.Combine(root,"images","pieces");Directory.CreateDirectory(output);var input=Path.Combine(output,"thumbnail-request.json");
         await File.WriteAllTextAsync(input,JsonSerializer.Serialize(new{gameRoot,output,width=PiecePreviewCache.Size,height=PiecePreviewCache.Size,catalogue=new{families=new[]{new{entries}}}}));
         await job.RunAsync(blender,input,output,progress);

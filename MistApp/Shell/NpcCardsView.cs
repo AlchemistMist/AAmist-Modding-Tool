@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using System.Text.Json;
 using System.Windows;
@@ -24,7 +25,7 @@ public sealed class NpcCardsView : Grid, IDataWindowSessionContent
         list = new ListBox { Margin = new Thickness(5), DisplayMemberPath = nameof(Card.Label) };
         picture = new Image { Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top };
         var status = new TextBlock { Margin = new Thickness(12), TextWrapping = TextWrapping.Wrap };
-        sizeButton = new Button { Content = "Actual size", Margin = new Thickness(5), Padding = new Thickness(10, 4, 10, 4) };
+        sizeButton = new Button { Content = UiText.Get("Npcs.CardsShowActualSize"), Margin = new Thickness(5), Padding = new Thickness(10, 4, 10, 4) };
         var toolbar = new DockPanel();
         DockPanel.SetDock(sizeButton, Dock.Right);
         toolbar.Children.Add(sizeButton);
@@ -38,7 +39,7 @@ public sealed class NpcCardsView : Grid, IDataWindowSessionContent
         Children.Add(list);
         Children.Add(panel);
         var cards = Directory.Exists(directory)
-            ? Directory.EnumerateFiles(directory, "*.png", SearchOption.AllDirectories).OrderBy(p => p, StringComparer.OrdinalIgnoreCase).Select(p => new Card(Path.GetFileNameWithoutExtension(p).Replace('_', ' '), p, Path.GetFileName(Path.GetDirectoryName(p)) ?? "Cards")).ToArray()
+            ? Directory.EnumerateFiles(directory, "*.png", SearchOption.AllDirectories).OrderBy(p => p, StringComparer.OrdinalIgnoreCase).Select(p => new Card(Path.GetFileNameWithoutExtension(p).Replace('_', ' '), p, Path.GetFileName(Path.GetDirectoryName(p)) ?? UiText.Get("Npcs.CardsDefaultCategory"))).ToArray()
             : [];
         list.ItemsSource = cards;
         list.SelectionChanged += (_, _) =>
@@ -60,17 +61,17 @@ public sealed class NpcCardsView : Grid, IDataWindowSessionContent
                 UpdateWidth();
             }
             catch (Exception ex) when (ex is IOException or NotSupportedException or UnauthorizedAccessException)
-            { status.Text = "Could not open card: " + ex.Message; }
+            { status.Text = UiText.Format("Npcs.CardsOpenFailed", ex.Message); }
         };
         scroll.SizeChanged += (_, _) => UpdateWidth();
         scroll.ScrollChanged += (_, args) => { if (args.ViewportWidthChange != 0) UpdateWidth(); };
         sizeButton.Click += (_, _) => { fitWidth = !fitWidth; UpdateWidth(); };
         if (cards.Length > 0) list.SelectedIndex = 0;
-        else status.Text = "No NPC cards found in " + directory;
+        else status.Text = UiText.Format("Npcs.CardsNoneInDirectory", directory);
     }
     private void UpdateWidth()
     {
-        sizeButton.Content = fitWidth ? "Actual size" : "Fit width";
+        sizeButton.Content = fitWidth ? UiText.Get("Npcs.CardsShowActualSize") : UiText.Get("Npcs.CardsFitToWidth");
         picture.Width = fitWidth ? Math.Max(1, scroll.ViewportWidth - 4) : (picture.Source as BitmapSource)?.PixelWidth ?? double.NaN;
     }
     public string CaptureState() => JsonSerializer.Serialize(new State((list.SelectedItem as Card)?.Path, fitWidth));
@@ -86,7 +87,7 @@ public sealed class NpcCardsView : Grid, IDataWindowSessionContent
     public bool CanClose() => true;
     private sealed record Card(string Name, string Path, string Category)
     {
-        public string Label => (Category.StartsWith("01 ", StringComparison.Ordinal) ? "Zone" : Category.StartsWith("02 ", StringComparison.Ordinal) ? "Group" : Category) + "  |  " + Name;
+        public string Label => (Category.StartsWith("01 ", StringComparison.Ordinal) ? UiText.Get("Npcs.CardsZoneCategory") : Category.StartsWith("02 ", StringComparison.Ordinal) ? UiText.Get("Npcs.CardsGroupCategory") : Category) + "  |  " + Name;
     }
     private sealed record State(string? Path, bool FitWidth);
 }

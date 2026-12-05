@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,10 +16,10 @@ public sealed partial class SummonsView
         VirtualizingPanel.SetIsVirtualizing(list, true);
         VirtualizingPanel.SetVirtualizationMode(list, VirtualizationMode.Recycling);
         ScrollViewer.SetCanContentScroll(list, true);
-        AddColumn("Name", nameof(ModelRow.Label), new(2, DataGridLengthUnitType.Star), 100);
-        AddColumn("Model ID", nameof(ModelRow.ModelId), new(66), 59);
-        AddColumn("Group", nameof(ModelRow.GroupLabel), new(1, DataGridLengthUnitType.Star), 72);
-        AddColumn("Family", nameof(ModelRow.FamilyLabel), new(1, DataGridLengthUnitType.Star), 64);
+        AddColumn(UiText.Get("Common.Name"), nameof(ModelRow.Label), new(2, DataGridLengthUnitType.Star), 100);
+        AddColumn(UiText.Get("Npcs.SummonsModelIdentifierColumn"), nameof(ModelRow.ModelId), new(66), 59);
+        AddColumn(UiText.Get("Npcs.SummonsGroupColumn"), nameof(ModelRow.GroupLabel), new(1, DataGridLengthUnitType.Star), 72);
+        AddColumn(UiText.Get("Npcs.SummonsFamilyColumn"), nameof(ModelRow.FamilyLabel), new(1, DataGridLengthUnitType.Star), 64);
         list.LoadingRow += (_, e) =>
         {
             e.Row.SetBinding(ToolTipProperty, new Binding(nameof(ModelRow.Hover)));
@@ -45,7 +46,7 @@ public sealed partial class SummonsView
     private async Task InitializeAsync()
     {
         initialized = true;
-        count.Text = "Loading models...";
+        count.Text = UiText.Get("Npcs.SummonsLoadingModels");
         try
         {
             models = await Task.Run(catalogue.ReadModels);
@@ -55,7 +56,7 @@ public sealed partial class SummonsView
         }
         catch (Exception error)
         {
-            count.Text = "Could not load models.";
+            count.Text = UiText.Get("Npcs.SummonsModelLoadFailed");
             previewStatus.Text = error.Message;
         }
     }
@@ -64,12 +65,12 @@ public sealed partial class SummonsView
     {
         var oldFamily = (family.SelectedItem as FilterChoice)?.Value;
         var oldGroup = (groups.SelectedItem as FilterChoice)?.Value;
-        family.ItemsSource = new[] { new FilterChoice("All families", null) }.Concat(models.SelectMany(m => m.Families)
+        family.ItemsSource = new[] { new FilterChoice(UiText.Get("Npcs.SummonsAllFamiliesFilter"), null) }.Concat(models.SelectMany(m => m.Families)
             .Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).Select(s => new FilterChoice(s, s))).ToArray();
-        groups.ItemsSource = new[] { new FilterChoice("All groups", null), new FilterChoice("Ungrouped", "") }
+        groups.ItemsSource = new[] { new FilterChoice(UiText.Get("Npcs.SummonsAllGroupsFilter"), null), new FilterChoice(UiText.Get("Npcs.SummonsUngroupedModelLabel"), "") }
             .Concat(models.Select(m => Annotation(m.Id).Group).Where(s => s.Length != 0)
                 .Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase)
-                .Select(s => new FilterChoice(s == "Ungrouped" ? "Ungrouped (named group)" : s, s))).ToArray();
+                .Select(s => new FilterChoice(s == "Ungrouped" ? UiText.Get("Npcs.SummonsNamedUngroupedChoice") : s, s))).ToArray();
         PickChoice(family, oldFamily);
         PickChoice(groups, oldGroup);
     }
@@ -128,7 +129,7 @@ public sealed partial class SummonsView
         {
             var end = Math.Min(rows.Count + BatchSize, matches.Length);
             while (rows.Count < end) rows.Add(matches[rows.Count]);
-            count.Text = rows.Count < matches.Length ? $"{rows.Count:N0} of {matches.Length:N0} models" : $"{matches.Length:N0} models";
+            count.Text = rows.Count < matches.Length ? UiText.Format("Npcs.SummonsPartialModelResultCount", rows.Count,matches.Length) : UiText.Format("Npcs.SummonsModelResultCount", matches.Length);
         }
         finally { filling = false; }
     }
@@ -143,10 +144,10 @@ public sealed partial class SummonsView
     {
         public string Label => Model.Name;
         public long ModelId => Model.Id;
-        public string GroupLabel => Group.Length == 0 ? "Ungrouped" : Group;
+        public string GroupLabel => Group.Length == 0 ? UiText.Get("Npcs.SummonsUngroupedModelLabel") : Group;
         public string FamilyLabel => string.Join(", ", Model.Families);
-        public string Hover => $"{Model.ModelName} (model #{Model.Id})\n" + (Model.Items.Count == 0
-            ? "No linked summon items." : "Summon items:\n" + string.Join("\n", Model.Items.Select(i => i.Label)));
+        public string Hover => UiText.Format("Npcs.SummonsModelTooltipHeading", Model.ModelName,Model.Id) + (Model.Items.Count == 0
+            ? UiText.Get("Npcs.SummonsNoLinkedItems") : UiText.Format("Npcs.SummonsLinkedItemsTooltip", string.Join("\n", Model.Items.Select(i => i.Label))));
         public bool Matches(string query, string notes)
         {
             bool Contains(string value) => value.Contains(query, StringComparison.OrdinalIgnoreCase);

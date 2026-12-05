@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Text.Json;
@@ -19,12 +20,12 @@ namespace MistApp.Shell;
 
 public sealed partial class NpcOutfitView
 {
-    private void Reselect(){setting=true;gallery.SelectedItem=packs.FirstOrDefault(p=>p.Id==selected?.Id);setting=false;}
+    private void Reselect(){setting=true;gallery.SelectedItem=matches.FirstOrDefault(p=>p.Id==selected?.Id);setting=false;}
     private async Task Initialize()
     {
         searching=true;try
         {
-            status.Text="Reading pack usage and zone/cinema spawns...";
+            status.Text=UiText.Get("Npcs.OutfitLoadingPackAndSpawnUsage");
             var readCatalogue=Task.Run(service.Catalogue);spawnRead=Task.Run(spawners.Read);await Task.WhenAll(readCatalogue,spawnRead);
             catalogue=await readCatalogue;locations=await spawnRead;IndexZones();BuildFilters();
         }catch(Exception ex){status.Text=ex.Message;}finally{searching=false;}
@@ -38,28 +39,30 @@ public sealed partial class NpcOutfitView
     private void BuildFilters()
     {
         var prior=(zoneFilter.SelectedItem as ZoneChoice)?.Key??"";filtering=true;
-        var choices=new List<ZoneChoice>{new("","All zones")};foreach(var zone in locations.Select(l=>NpcSpawnersService.ZoneGroupName(l.Zone)).Distinct().Order())
-        {var count=catalogue.Count(p=>p.Users.Any(n=>npcZones.TryGetValue(n.Id,out var zones)&&zones.Contains(zone)));choices.Add(new(zone,$"{zone} ({count:N0} packs)"));}
+        var choices=new List<ZoneChoice>{new("",UiText.Get("Npcs.OutfitAllZonesFilter"))};foreach(var zone in locations.Select(l=>NpcSpawnersService.ZoneGroupName(l.Zone)).Distinct().Order())
+        {var count=catalogue.Count(p=>p.Users.Any(n=>npcZones.TryGetValue(n.Id,out var zones)&&zones.Contains(zone)));choices.Add(new(zone,UiText.Format("Npcs.OutfitZoneAndPackCount", NpcSpawnersService.DisplayZone(zone),count)));}
         zoneFilter.ItemsSource=choices;zoneFilter.SelectedItem=choices.FirstOrDefault(c=>c.Key==prior)??choices[0];BuildRaceChoices();filtering=false;
     }
     private void BuildRaceChoices()
     {
         var prior=(raceFilter.SelectedItem as RaceChoice)?.Code??"All races";var zone=(zoneFilter.SelectedItem as ZoneChoice)?.Key??"";
-        var choices=new List<RaceChoice>{new("All races","All races")};
+        var choices=new List<RaceChoice>{new("All races",UiText.Get("Npcs.OutfitAllRacesFilter"))};
         foreach(var code in NpcOutfitService.RaceCodes)
-        {var count=catalogue.Count(p=>p.Users.Any(n=>n.RaceCode==code&&(zone.Length==0||npcZones.TryGetValue(n.Id,out var zones)&&zones.Contains(zone))));choices.Add(new(code,$"{NpcOutfitService.RaceNames[code]} ({count:N0})"));}
+        {var count=catalogue.Count(p=>p.Users.Any(n=>n.RaceCode==code&&(zone.Length==0||npcZones.TryGetValue(n.Id,out var zones)&&zones.Contains(zone))));choices.Add(new(code,UiText.Format("Npcs.OutfitRaceAndPackCount", NpcOutfitService.RaceDisplayName(code),count)));}
         var wasFiltering=filtering;filtering=true;raceFilter.ItemsSource=choices;raceFilter.SelectedValue=prior;filtering=wasFiltering;
     }
     private Task Search()
     {
-        if(searching||loading)return Task.CompletedTask;query=search.Text.Trim();var zone=(zoneFilter.SelectedItem as ZoneChoice)?.Key??"";var race=(raceFilter.SelectedItem as RaceChoice)?.Code??"All races";
-        matches=NpcOutfitService.Filter(catalogue,query,zone,race,npcZones);
-        setting=true;packs.Clear();setting=false;hasMore=true;packCache.Clear();
-        resultCount.Text=$"{matches.Count:N0} matching packs"+(zone.Length>0?$" in {zone}":"");UpdateGalleryLayout();return More();
-    }
-    private Task More()
-    {
-        if(!hasMore||closed)return Task.CompletedTask;var rows=matches.Skip(packs.Count).Take(500).ToList();foreach(var row in rows)packs.Add(row);hasMore=rows.Count==500&&packs.Count<matches.Count;return Task.CompletedTask;
+        if(searching||loading||closed)return Task.CompletedTask;
+        query=search.Text.Trim();var zone=(zoneFilter.SelectedItem as ZoneChoice)?.Key??"";var race=(raceFilter.SelectedItem as RaceChoice)?.Code??"All races";
+        matches=new(NpcOutfitService.Filter(catalogue,query,zone,race,npcZones));
+        packCache.Clear();
+        // Publish all summaries as one list. Virtualized cards load their own details and thumbnails.
+        setting=true;gallery.ItemsSource=matches;setting=false;
+        if(matches.Count>0)gallery.ScrollIntoView(matches[0]);
+        resultCount.Text=zone.Length>0?UiText.Format("Npcs.OutfitMatchingPacksInZone", matches.Count,NpcSpawnersService.DisplayZone(zone)):UiText.Format("Npcs.OutfitMatchingPackCount",matches.Count);
+        UpdateGalleryLayout();
+        return Task.CompletedTask;
     }
     private void UpdateGalleryLayout()
     {

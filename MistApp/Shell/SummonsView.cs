@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -17,11 +18,12 @@ namespace MistApp.Shell;
 public sealed partial class SummonsView : UserControl, IDataWindowSessionContent
 {
     private const int BatchSize = 500;
-    private static readonly string[] TypeLabels = ["All types", "Mounts", "Battle Pets", "NPCs"];
+    private static readonly string[] TypeIds = ["All types", "Mounts", "Battle Pets", "NPCs"];
+    private static readonly string[] TypeLabelKeys = ["Npcs.SummonsAllTypesFilter", "Npcs.SummonsMountsFilter", "Npcs.SummonsBattlePetsFilter", "Npcs.SummonsNpcTypeFilter"];
     private readonly SummonCatalogue catalogue;
     private readonly AppDatabase appDb;
     private readonly IconLoader icons;
-    private readonly TextBox search = new() { ToolTip = "Search models, NPC names, summon items, groups, or notes" };
+    private readonly TextBox search = new() { ToolTip = UiText.Get("Npcs.SummonsSearchHint") };
     private readonly ComboBox type = new(), family = new(), groups = new();
     private readonly DataGrid list = new() { AutoGenerateColumns = false, IsReadOnly = true,
         CanUserAddRows = false, CanUserReorderColumns = false, SelectionMode = DataGridSelectionMode.Single,
@@ -30,12 +32,12 @@ public sealed partial class SummonsView : UserControl, IDataWindowSessionContent
     private readonly TextBlock count = new(), title = new() { FontWeight = FontWeights.SemiBold },
         armourStatus = new() { TextWrapping = TextWrapping.Wrap },
         annotationStatus = new() { TextWrapping = TextWrapping.Wrap },
-        previewStatus = new() { Text = "Select a model, then open the Blender preview.", TextWrapping = TextWrapping.Wrap };
+        previewStatus = new() { Text = UiText.Get("Npcs.SummonsSelectModelThenOpenPreview"), TextWrapping = TextWrapping.Wrap };
     private readonly TextBox groupName = new() { IsEnabled = false }, notes = new() { IsEnabled = false, AcceptsReturn = true,
         TextWrapping = TextWrapping.Wrap, Height = 75, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
-    private readonly Button save = new() { Content = "Save group and notes", IsEnabled = false },
-        openPreview = new() { Content = "Open Blender preview", IsEnabled = false },
-        bare = new() { Content = "Show bare model", IsEnabled = false };
+    private readonly Button save = new() { Content = UiText.Get("Npcs.SummonsSaveModelAnnotations"), IsEnabled = false },
+        openPreview = new() { Content = UiText.Get("Npcs.SummonsOpenBlenderPreview"), IsEnabled = false },
+        bare = new() { Content = UiText.Get("Npcs.SummonsShowModelWithoutArmour"), IsEnabled = false };
     private readonly StackPanel armour = new();
     private readonly BlenderFrameView viewport = new() { Visibility = Visibility.Hidden };
     private readonly DispatcherTimer saveTimer = new() { Interval = TimeSpan.FromMilliseconds(650) };
@@ -70,10 +72,10 @@ public sealed partial class SummonsView : UserControl, IDataWindowSessionContent
 
         var browser = new DockPanel();
         var filters = new StackPanel();
-        AddField(filters, "Search", search);
-        AddField(filters, "Type", type);
-        AddField(filters, "Family", family);
-        AddField(filters, "Group", groups);
+        AddField(filters, UiText.Get("Common.Search"), search);
+        AddField(filters, UiText.Get("Npcs.SummonsTypeFilterLabel"), type);
+        AddField(filters, UiText.Get("Npcs.SummonsFamilyColumn"), family);
+        AddField(filters, UiText.Get("Npcs.SummonsGroupColumn"), groups);
         filters.Margin = new Thickness(0, 0, 0, 6);
         DockPanel.SetDock(filters, Dock.Top);
         browser.Children.Add(filters);
@@ -100,15 +102,15 @@ public sealed partial class SummonsView : UserControl, IDataWindowSessionContent
 
         var side = new DockPanel();
         var editor = new StackPanel();
-        AddField(editor, "Model group (blank = Ungrouped)", groupName);
-        AddField(editor, "Model notes", notes);
+        AddField(editor, UiText.Get("Npcs.SummonsModelGroupEditorLabel"), groupName);
+        AddField(editor, UiText.Get("Npcs.SummonsModelNotesEditorLabel"), notes);
         editor.Children.Add(save);
         editor.Children.Add(annotationStatus);
         DockPanel.SetDock(editor, Dock.Bottom);
         side.Children.Add(editor);
         var armourHeader = new StackPanel { Margin = new Thickness(0, 0, 0, 5) };
-        armourHeader.Children.Add(new TextBlock { Text = "Pet armour", FontWeight = FontWeights.SemiBold });
-        armourStatus.Text = "Select a model to see its armour.";
+        armourHeader.Children.Add(new TextBlock { Text = UiText.Get("Npcs.SummonsPetArmourHeading"), FontWeight = FontWeights.SemiBold });
+        armourStatus.Text = UiText.Get("Npcs.SummonsSelectModelForArmour");
         armourHeader.Children.Add(armourStatus);
         DockPanel.SetDock(armourHeader, Dock.Top);
         side.Children.Add(armourHeader);
@@ -121,7 +123,8 @@ public sealed partial class SummonsView : UserControl, IDataWindowSessionContent
             Place(root, splitter, column);
         }
 
-        type.ItemsSource = TypeLabels;
+        type.SelectedValuePath = nameof(FilterChoice.Value);
+        type.ItemsSource = TypeIds.Select((id, index) => new FilterChoice(UiText.Get(TypeLabelKeys[index]), id)).ToArray();
         search.TextChanged += (_, _) => Refresh();
         type.SelectionChanged += (_, _) => Refresh();
         family.SelectionChanged += (_, _) => Refresh();

@@ -1,10 +1,11 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
 using MistModules.Contracts;
 namespace MistModules.Npcs.Services;
 
-public sealed class NpcsService(GameDatabase database) : EntityService(database, new("NPCs", "npcs",
+public sealed class NpcsService(GameDatabase database) : EntityService(database, new(UiText.Get("Npcs.BrowseEditorHeading"), "npcs",
     [new("npcs", "npc_ai_param_id", "npc_ai_params", "id"),
      new("npcs", "npc_ai_client_param_id", "npc_ai_client_params", "id"),
      new("npcs", "equip_cloths_id", "equip_pack_cloths", "id"),
@@ -27,14 +28,14 @@ public sealed class NpcsService(GameDatabase database) : EntityService(database,
 {
     public override IReadOnlyDictionary<string, FieldDefinition> FieldDefinitions { get; } = new Dictionary<string, FieldDefinition>
     {
-        ["npcs.name"] = new("Name of the NPC template. English localization takes precedence in information views."),
-        ["npcs.level"] = new("NPC template level."),
-        ["npcs.char_race_id"] = new("Character race used by this NPC template.", "enum_char_race"),
-        ["npcs.npc_grade_id"] = new("NPC difficulty grade.", "enum_npc_grade"),
-        ["npcs.npc_kind_id"] = new("NPC type classification.", "enum_npc_kind"),
-        ["npcs.faction_id"] = new("Faction assigned to this NPC template.", ReferenceTable: "system_factions"),
-        ["npcs.npc_ai_param_id"] = new("Server AI parameters used by this NPC.", ReferenceTable: "npc_ai_params"),
-        ["npcs.npc_interaction_set_id"] = new("Available player interactions for this NPC.", ReferenceTable: "npc_interaction_sets"),
-        ["npc_doodad_bindings.doodad_id"] = new("Doodad bound to this NPC.", ReferenceTable: "doodad_almighties")
+        ["npcs.name"] = new(UiText.Get("Npcs.BrowseNpcTemplateNameHelp")),
+        ["npcs.level"] = new(UiText.Get("Npcs.BrowseNpcTemplateLevelHelp")),
+        ["npcs.char_race_id"] = new(UiText.Get("Npcs.BrowseNpcTemplateRaceHelp"), "enum_char_race"),
+        ["npcs.npc_grade_id"] = new(UiText.Get("Npcs.BrowseNpcTemplateDifficultyHelp"), "enum_npc_grade"),
+        ["npcs.npc_kind_id"] = new(UiText.Get("Npcs.BrowseNpcTemplateTypeHelp"), "enum_npc_kind"),
+        ["npcs.faction_id"] = new(UiText.Get("Npcs.BrowseNpcTemplateFactionHelp"), ReferenceTable: "system_factions"),
+        ["npcs.npc_ai_param_id"] = new(UiText.Get("Npcs.BrowseNpcTemplateServerAiHelp"), ReferenceTable: "npc_ai_params"),
+        ["npcs.npc_interaction_set_id"] = new(UiText.Get("Npcs.BrowseNpcTemplatePlayerInteractionsHelp"), ReferenceTable: "npc_interaction_sets"),
+        ["npc_doodad_bindings.doodad_id"] = new(UiText.Get("Npcs.BrowseNpcTemplateLinkedDoodadHelp"), ReferenceTable: "doodad_almighties")
     };
 }
