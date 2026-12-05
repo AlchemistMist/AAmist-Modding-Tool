@@ -1,5 +1,7 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
+using MistUi;
 using System.ComponentModel;
 using System.Text.Json;
 using System.Windows;
@@ -24,8 +26,7 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
     private Dictionary<long, LootItemInfo> _itemInfo = [];
     private LootDetail? _detail;
     private bool _busy, _editing, _setting, _conflicted;
-    private readonly ObservableCollection<LootSearchRow> _results = [];
-    private bool _loadingMore, _hasMore;
+    private VirtualSearchResults<LootSearchRow>? _results;
     private int _requestVersion;
     private long _total, _temporary = -1;
     private string _query = "";
@@ -48,12 +49,11 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
     public LootView(LootService service, FrameworkElement itemContext, bool selectItems, Func<string?, BitmapSource?> icons)
     {
         InitializeComponent(); _service = service; _select = selectItems; _icons = icons;
-        _items = itemContext as IItemContextContent ?? throw new ArgumentException("Item context required.");
+        _items = itemContext as IItemContextContent ?? throw new ArgumentException(UiText.Get("Loot.ItemContextRequired"));
         ItemContext.Content = itemContext; Records.ItemsSource = _editors;
-        Results.ItemsSource = _results;
         Results.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(Results_ScrollChanged));
-        SearchTitle.Text = _select ? "Select items" : "Loot packs";
-        NewButton.Content = _select ? "New selection" : "New pack";
+        SearchTitle.Text = _select ? UiText.Get("Loot.SelectionListHeading") : UiText.Get("Loot.PackListHeading");
+        NewButton.Content = _select ? UiText.Get("Loot.NewSelectionButton") : UiText.Get("Loot.NewPackButton");
         AddGroupButton.Visibility = AddActButton.Visibility = _select ? Visibility.Collapsed : Visibility.Visible;
         _items.SelectedItemChanged += _ => Update();
         _items.DetailsVisibilityChanged += ResizeItems;
@@ -72,9 +72,9 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
     private void Update()
     {
         SearchButton.IsEnabled = SearchText.IsEnabled = Relation.IsEnabled = SelectedItemFilter.IsEnabled = Results.IsEnabled = !_busy;
-        Count.Text = _searched ? $"{_results.Count:N0} of {_total:N0} results" + (_loadingMore ? " - loading..." : "") : "No search yet";
+        Count.Text = !_searched ? UiText.Get("Loot.NoSearchYet") : _total == 1 ? UiText.Get("Loot.OneSearchResult") : UiText.Format("Loot.SearchResultCount", _total);
         EditToggle.IsEnabled = !_busy && _detail is not null && !_conflicted;
-        EditToggle.IsChecked = _editing; EditToggle.Content = _editing ? "Edit" : "View";
+        EditToggle.IsChecked = _editing; EditToggle.Content = _editing ? UiText.Get("Common.Edit") : UiText.Get("Common.View");
         ApplyButton.IsEnabled = IsEditing && HasChanges;
         DiscardButton.IsEnabled = !_busy && _detail is not null && (_editing || _conflicted);
         NewButton.IsEnabled = !_busy; CloneButton.IsEnabled = !_busy && _detail is { IsNew: false };
@@ -85,7 +85,7 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
     private async void Search_Click(object sender, RoutedEventArgs e)
     {
         if (!CanLeave()) return;
-        if (SelectedItemFilter.IsChecked == true && _items.SelectedItemId is null) { Status.Text = "Select an item on the left first."; return; }
+        if (SelectedItemFilter.IsChecked == true && _items.SelectedItemId is null) { Status.Text = UiText.Get("Loot.PickFilterItemFirst"); return; }
         _query = SearchText.Text; _filterItem = SelectedItemFilter.IsChecked == true ? _items.SelectedItemId : null;
         _openedBy = Relation.SelectedIndex == 1;
         await SearchAsync();
@@ -93,31 +93,10 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
     private void SearchText_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) { Search_Click(sender, e); e.Handled = true; } }
     private async void Results_ScrollChanged(object sender, ScrollChangedEventArgs e)
     {
-        if (!_busy && !_loadingMore && _hasMore && e.ViewportHeight > 0 && e.ExtentHeight > 0
-            && e.VerticalOffset + e.ViewportHeight >= e.ExtentHeight - 5)
-            await LoadMoreAsync();
+        if (_results is { } rows && ReferenceEquals(e.OriginalSource, FindScrollViewer(Results)))
+            await rows.LoadViewportAsync(e);
     }
-    private async Task LoadMoreAsync()
-    {
-        if (_loadingMore || !_hasMore || _results.Count == 0) return;
-        var version = _requestVersion;
-        var afterId = _results[^1].Id;
-        var query = _query; var item = _filterItem; var openedBy = _openedBy;
-        _loadingMore = true; Update();
-        try
-        {
-            var found = await Task.Run(() => _service.Search(_select, query, item, openedBy,
-                afterId: afterId, includeTotal: false));
-            if (version != _requestVersion) return;
-            foreach (var row in found.Rows) _results.Add(row);
-            _hasMore = found.Rows.Count == 500 && _results.Count < _total;
-        }
-        catch (Exception ex)
-        {
-            if (version == _requestVersion) { _hasMore = false; Status.Text = ex.Message; }
-        }
-        finally { if (version == _requestVersion) { _loadingMore = false; Update(); } }
-    }
+
     private static ScrollViewer? FindScrollViewer(DependencyObject root)
     {
         if (root is ScrollViewer viewer) return viewer;
@@ -128,45 +107,50 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
     private async Task SearchAsync()
     {
         var version = ++_requestVersion;
-        _loadingMore = _hasMore = false;
-        _busy = true; Update(); Status.Text = "Searching...";
+        _busy = true; Update(); Status.Text = UiText.Get("Loot.SearchingStatus");
         try
         {
-            var found = await Task.Run(() => _service.Search(_select, _query, _filterItem, _openedBy));
+            var query = _query; var item = _filterItem; var openedBy = _openedBy;
+            var found = await Task.Run(() => _service.Search(_select, query, item, openedBy, pageSize: VirtualSearchResults<LootSearchRow>.PageSize));
             if (version != _requestVersion) return;
-            _setting = true; _results.Clear();
-            foreach (var row in found.Rows) _results.Add(row);
+            _setting = true;
+            _results = new(found.Total, found.Rows, async page => await Task.Run(() =>
+                _service.Search(_select, query, item, openedBy, page, includeTotal: false, pageSize: VirtualSearchResults<LootSearchRow>.PageSize).Rows),
+                ex => { if (version == _requestVersion) Status.Text = ex.Message; });
+            Results.ItemsSource = _results;
             Results.SelectedItem = null; _setting = false;
             _total = found.Total; _searched = true; Show(null);
-            _hasMore = found.Rows.Count == 500 && _results.Count < _total;
             FindScrollViewer(Results)?.ScrollToTop();
-            Status.Text = "Select a result to view its contents.";
+            Status.Text = UiText.Get("Loot.SelectResultForContents");
         }
         catch (Exception ex) { Status.Text = ex.Message; }
         finally { _setting = false; _busy = false; Update(); }
     }
     private async void Results_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_setting || _busy || Results.SelectedItem is not LootSearchRow row) return;
+        if (_setting || _busy || _results is not { } results
+            || Results.SelectedItem is not VirtualSearchResults<LootSearchRow>.Slot slot) return;
+        if (slot.Row is null) await results.LoadRangeAsync(slot.Index);
+        if (!ReferenceEquals(Results.SelectedItem, slot) || slot.Row is not { } row || _busy) return;
         if (!CanLeave())
         {
-            _setting = true; Results.SelectedItem = ((IEnumerable<LootSearchRow>?)Results.ItemsSource)?.FirstOrDefault(r => r.Id == _detail?.Id); _setting = false; return;
+            _setting = true; Results.SelectedItem = _results?.Find(r => r.Id == _detail?.Id); _setting = false; return;
         }
-        _busy = true; Update(); Status.Text = "Loading contents...";
+        _busy = true; Update(); Status.Text = UiText.Get("Loot.LoadingContentsStatus");
         try
         {
             var detail = await Task.Run(() => _service.Load(_select, row.Id));
             var info = await Task.Run(() => _service.ItemInfo(detail.Records.Where(r => r.Values.ContainsKey("item_id")).Select(r => LootService.Number(r, "item_id"))));
             var usage = await Task.Run(() => _service.Usage(detail));
             _itemInfo = info; Show(detail); ShowUsage(usage);
-            Status.Text = _select ? "Choices are triggered by the source item's use skill. Edit the skill ID and choices below." : "Chances reflect group rules. Edit the raw rates and quantities below.";
+            Status.Text = _select ? UiText.Get("Loot.SelectionSkillEditHint") : UiText.Get("Loot.PackGroupRatesEditHint");
         }
         catch (Exception ex) { Show(null); Status.Text = ex.Message; }
         finally { _busy = false; Update(); }
     }
     private void AddEditor(LootRecord row, LootRecord? baseline = null)
     {
-        var editor = new RecordEditor(row, baseline, id => _itemInfo.GetValueOrDefault(id)?.Name ?? $"Item #{id}");
+        var editor = new RecordEditor(row, baseline, id => _itemInfo.GetValueOrDefault(id)?.Name ?? UiText.Format("Loot.ItemIdFallback", id));
         foreach (var field in editor.Fields) field.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(LootField.Value) or nameof(LootField.IsNull)) { Update(); _previewTimer.Stop(); _previewTimer.Start(); }
@@ -178,13 +162,13 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
         _previewTimer.Stop(); _detail = detail; _editing = _conflicted = false; _editors.Clear();
         foreach (var row in detail?.Records ?? []) AddEditor(row);
         _temporary = Math.Min(-1, (detail?.Records ?? []).Select(r => LootService.Number(r, "id") - 1).DefaultIfEmpty(-1).Min());
-        Title.Text = detail?.Title ?? "Select a pack to see its contents";
-        Usage.ItemsSource = null; UsageExpander.Header = "Used by"; Summary.Text = ""; RefreshPreview(); Update();
+        Title.Text = detail?.Title ?? UiText.Get("Loot.SelectPackForContents");
+        Usage.ItemsSource = null; UsageExpander.Header = UiText.Get("Loot.UsedByHeading"); Summary.Text = ""; RefreshPreview(); Update();
     }
     private void ShowUsage(List<string> usage)
     {
-        Usage.ItemsSource = usage.Count == 0 ? new List<string> { "No consumers assigned." } : usage;
-        UsageExpander.Header = $"Used by ({usage.Count}) - edits affect all consumers";
+        Usage.ItemsSource = usage.Count == 0 ? new List<string> { UiText.Get("Loot.NoConsumersAssigned") } : usage;
+        UsageExpander.Header = UiText.Format("Loot.UsedByConsumerCount", usage.Count);
     }
     private void RefreshPreview()
     {
@@ -198,10 +182,13 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
             foreach (var editor in _editors) editor.RefreshTitle();
             var parent = rows[0]; var count = rows.Count(r => r.Table == (_select ? "selective_item_effect_elems" : "loots"));
             Title.Text = LootField.Format(parent.Values.GetValueOrDefault(_select ? "desc" : "name"));
-            Summary.Text = (_detail.IsNew ? "New draft" : $"#{_detail.Id}") + (_select
-                ? $" - {count} choices - select {LootService.Number(parent, "select_count")} - skill #{LootService.Number(parent, "skill_id")}" : $" - {count} loot entries") + (HasChanges ? " - unapplied changes" : "");
+            var title = _detail.IsNew ? UiText.Get("Loot.NewDraftLabel") : $"#{_detail.Id}";
+            var summary = _select
+                ? UiText.Format("Loot.SelectionSummary", title, count, LootService.Number(parent, "select_count"), LootService.Number(parent, "skill_id"))
+                : UiText.Format("Loot.PackSummary", title, count);
+            Summary.Text = HasChanges ? UiText.Format("Loot.UnappliedSummary", summary) : summary;
         }
-        catch (Exception ex) { Status.Text = "Preview: " + ex.Message; }
+        catch (Exception ex) { Status.Text = UiText.Format("Loot.PreviewError", ex.Message); }
     }
     private void Edit_Click(object sender, RoutedEventArgs e)
     {
@@ -211,7 +198,7 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
     private void Reload()
     {
         if (_detail is null) return;
-        try { var detail = _detail.IsNew ? null : _service.Load(_select, _detail.Id); Show(detail); if (detail is not null) ShowUsage(_service.Usage(detail)); Status.Text = "Draft discarded."; }
+        try { var detail = _detail.IsNew ? null : _service.Load(_select, _detail.Id); Show(detail); if (detail is not null) ShowUsage(_service.Usage(detail)); Status.Text = UiText.Get("Loot.DraftDiscardedStatus"); }
         catch (Exception ex) { Status.Text = ex.Message; }
     }
     private void Discard_Click(object sender, RoutedEventArgs e) => Reload();
@@ -219,11 +206,11 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
     private bool Apply()
     {
         if (_detail is null) return true;
-        if (_conflicted) { Status.Text = "Discard and reload this changed pack before applying."; return false; }
+        if (_conflicted) { Status.Text = UiText.Get("Loot.ReloadBeforeApplyConflict"); return false; }
         try
         {
             var id = _service.Apply(_detail, CaptureRecords()); Show(_service.Load(_select, id)); ShowUsage(_service.Usage(_detail!));
-            Status.Text = "Changes applied to the tool's game database."; PackApplied?.Invoke(); return true;
+            Status.Text = UiText.Get("Loot.ChangesAppliedStatus"); PackApplied?.Invoke(); return true;
         }
         catch (Exception ex) { Status.Text = ex.Message; return false; }
     }
@@ -231,17 +218,17 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
     {
         if (_busy) return false;
         if (!HasChanges && !_conflicted) return true;
-        var choice = MessageBox.Show(Window.GetWindow(this), "Apply this draft before leaving it?", "Unsaved loot changes", MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
+        var choice = MessageBox.Show(Window.GetWindow(this), UiText.Get("Loot.ApplyBeforeLeavingPrompt"), UiText.Get("Loot.UnsavedLootDialogTitle"), MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
         return choice == MessageBoxResult.No || choice == MessageBoxResult.Yes && Apply();
     }
-    public bool IsBusy => _busy || _loadingMore || _items.IsBusy;
+    public bool IsBusy => _busy || _items.IsBusy;
     public bool CanClose() => CanLeave() && _items.CanClose();
     private void New_Click(object sender, RoutedEventArgs e) => New(false);
     private void Clone_Click(object sender, RoutedEventArgs e) => New(true);
     private void New(bool clone)
     {
         if (!CanLeave()) return;
-        try { Show(_service.NewPack(_select, clone ? _detail?.Id : null)); _editing = true; ShowUsage([]); Update(); Status.Text = "New draft. Apply saves it; source item skills are assigned in Items."; }
+        try { Show(_service.NewPack(_select, clone ? _detail?.Id : null)); _editing = true; ShowUsage([]); Update(); Status.Text = UiText.Get("Loot.NewDraftEditHint"); }
         catch (Exception ex) { Status.Text = ex.Message; }
     }
     private void AddItem_Click(object sender, RoutedEventArgs e) => Add(_select ? "selective_item_effect_elems" : "loots");
@@ -255,7 +242,7 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
             var row = _service.NewRow(_select, table, _detail.Id, _temporary--, _items.SelectedItemId);
             if (table == "loot_groups") row.Values["group_no"] = _editors.Where(r => r.Record.Table == table).Select(r => LootService.Number(r.Capture(), "group_no")).DefaultIfEmpty(0).Max() + 1;
             if (table == "loot_actability_groups") row.Values["loot_group_id"] = _editors.Where(r => r.Record.Table == "loot_groups").Select(r => LootService.Number(r.Capture(), "group_no")).DefaultIfEmpty(1).Max();
-            AddEditor(row); Update(); RefreshPreview(); Status.Text = "Row added to draft. Adjust its properties and Apply.";
+            AddEditor(row); Update(); RefreshPreview(); Status.Text = UiText.Get("Loot.RowAddedDraftStatus");
         }
         catch (Exception ex) { Status.Text = ex.Message; }
     }
@@ -271,8 +258,11 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
         }
         Update(); RefreshPreview();
     }
+    private int? ResultIndex => Results.SelectedItem is VirtualSearchResults<LootSearchRow>.Slot { Row: not null } slot
+        ? slot.Index : null;
+
     public string CaptureState() => JsonSerializer.Serialize(_restore ?? new ViewState(_items.CaptureState(), SearchText.Text, Relation.SelectedIndex,
-        SelectedItemFilter.IsChecked == true, _query, _filterItem, _openedBy, 1, _searched, _detail, CaptureRecords(), _editing, _results.Count, FindScrollViewer(Results)?.VerticalOffset ?? 0));
+        SelectedItemFilter.IsChecked == true, _query, _filterItem, _openedBy, 1, _searched, _detail, CaptureRecords(), _editing, null, FindScrollViewer(Results)?.VerticalOffset ?? 0, ResultIndex));
     public void RestoreState(string state)
     {
         _restore = JsonSerializer.Deserialize<ViewState>(state);
@@ -289,14 +279,17 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
             if (saved.Searched)
             {
                 await SearchAsync();
-                var loadedCount = saved.LoadedCount ?? Math.Max(1, saved.Page) * 500;
-                while (_hasMore && _results.Count < loadedCount) await LoadMoreAsync();
+                if (_results is { } restored)
+                {
+                    await restored.LoadRangeAsync(saved.SearchOffset);
+                    if (saved.SelectedResultIndex is { } index) await restored.LoadRangeAsync(index);
+                }
                 if (saved.SearchOffset > 0) _ = Dispatcher.BeginInvoke(() => FindScrollViewer(Results)?.ScrollToVerticalOffset(saved.SearchOffset));
             }
             if (saved.Detail is { } original)
             {
                 original = Normalize(original);
-                _setting = true; Results.SelectedItem = _results.FirstOrDefault(r => r.Id == original.Id); _setting = false;
+                _setting = true; Results.SelectedItem = _results?.Find(r => r.Id == original.Id); _setting = false;
                 var current = original.IsNew ? original : await Task.Run(() => _service.Load(_select, original.Id));
                 var hasDraft = saved.Editing && (original.IsNew || !LootService.SameSnapshot(original, original with { Records = saved.Rows }));
                 Show(current); _conflicted = hasDraft && !original.IsNew && !LootService.SameSnapshot(original, current);
@@ -306,17 +299,17 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
                     _editing = true; _temporary = Math.Min(-1, saved.Rows.Select(r => LootService.Number(r, "id") - 1).DefaultIfEmpty(-1).Min());
                 }
                 ShowUsage(await Task.Run(() => _service.Usage(current))); RefreshPreview(); Update();
-                if (_conflicted) Status.Text = "This pack changed since this draft was saved. Discard and reload before applying.";
+                if (_conflicted) Status.Text = UiText.Get("Loot.SavedDraftConflict");
             }
         }
-        catch (Exception ex) { Status.Text = "Restore: " + ex.Message; }
+        catch (Exception ex) { Status.Text = UiText.Format("Loot.RestoreError", ex.Message); }
         finally { _restoring = false; }
     }
     private static LootDetail Normalize(LootDetail detail) => detail with { Records = detail.Records.Select(r => r with
     { Values = r.Values.ToDictionary(v => v.Key, v => v.Value is JsonElement j ? j.ValueKind switch
         { JsonValueKind.Null => null, JsonValueKind.Number => (object)j.GetInt64(), _ => j.ToString() } : v.Value) }).ToList() };
     public sealed record ViewState(string ItemState, string Search, int Relation, bool SelectedFilter, string Query, long? FilterItem,
-        bool OpenedBy, int Page, bool Searched, LootDetail? Detail, List<LootRecord> Rows, bool Editing, int? LoadedCount = null, double SearchOffset = 0);
+        bool OpenedBy, int Page, bool Searched, LootDetail? Detail, List<LootRecord> Rows, bool Editing, int? LoadedCount = null, double SearchOffset = 0, int? SelectedResultIndex = null);
     public sealed record PreviewRow(LootPreview Entry, BitmapSource? Icon);
     public sealed class RecordEditor : INotifyPropertyChanged
     {
@@ -329,11 +322,13 @@ public partial class LootView : UserControl, IDataWindowSessionContent, INotifyP
                 var row = Capture();
                 return Record.Table switch
                 {
-                    "loot_packs" => "Pack properties",
-                    "selective_item_effects" => "Selection and source skill",
-                    "loot_groups" => $"Group {LootService.Number(row, "group_no")} - gate {LootService.Number(row, "drop_rate") / 100000d:0.######}%",
-                    "loot_actability_groups" => $"Group {LootService.Number(row, "loot_group_id")} - proficiency dice",
-                    _ => (_name?.Invoke(LootService.Number(row, "item_id")) ?? "Item") + (Record.Table == "loots" ? $" - group {LootService.Number(row, "group")}" : " - choice")
+                    "loot_packs" => UiText.Get("Loot.PackPropertiesHeading"),
+                    "selective_item_effects" => UiText.Get("Loot.SelectionAndSourceSkillHeading"),
+                    "loot_groups" => UiText.Format("Loot.GroupGateHeading", LootService.Number(row, "group_no"), LootService.Number(row, "drop_rate") / 100000d),
+                    "loot_actability_groups" => UiText.Format("Loot.GroupProficiencyDiceHeading", LootService.Number(row, "loot_group_id")),
+                    _ => Record.Table == "loots"
+                        ? UiText.Format("Loot.ItemGroupHeading", _name?.Invoke(LootService.Number(row, "item_id")) ?? UiText.Get("Loot.ItemNameHeading"), LootService.Number(row, "group"))
+                        : UiText.Format("Loot.ItemChoiceHeading", _name?.Invoke(LootService.Number(row, "item_id")) ?? UiText.Get("Loot.ItemNameHeading"))
                 };
             }
         }

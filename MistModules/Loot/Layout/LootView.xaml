@@ -1,5 +1,6 @@
 <UserControl x:Class="MistModules.Loot.Layout.LootView"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:loc="clr-namespace:MistUi.Localisation;assembly=MistUi"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  Background="{DynamicResource Theme.BackgroundDeep}">
  <UserControl.Resources>
@@ -13,44 +14,44 @@
   </DataTemplate>
  </UserControl.Resources>
  <DockPanel Margin="8">
-  <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Text="Search for a pack or selection to begin." TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource Theme.TextMuted}"/>
+  <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Text="{loc:Text Loot.SearchStartHint}" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource Theme.TextMuted}"/>
   <Grid x:Name="LayoutRoot">
    <Grid.ColumnDefinitions><ColumnDefinition x:Name="ItemColumn" Width="300" MinWidth="280"/><ColumnDefinition Width="6"/><ColumnDefinition Width="330" MinWidth="250"/><ColumnDefinition Width="6"/><ColumnDefinition Width="*" MinWidth="400"/></Grid.ColumnDefinitions>
    <ContentControl x:Name="ItemContext"/>
    <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Center" VerticalAlignment="Stretch"/>
    <DockPanel Grid.Column="2" Margin="8,0">
     <StackPanel DockPanel.Dock="Top">
-     <TextBlock x:Name="SearchTitle" Text="Loot packs" FontSize="16" Margin="0,0,0,8"/>
+     <TextBlock x:Name="SearchTitle" Text="{loc:Text Loot.PackListHeading}" FontSize="16" Margin="0,0,0,8"/>
      <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-      <TextBox x:Name="SearchText" Padding="6" KeyDown="SearchText_KeyDown" ToolTip="Search pack ID/name or related item ID/name"/>
-      <Button x:Name="SearchButton" Grid.Column="1" Content="Search" Click="Search_Click" Padding="10,6" Margin="6,0,0,0"/>
+      <TextBox x:Name="SearchText" Padding="6" KeyDown="SearchText_KeyDown" ToolTip="{loc:Text Loot.SearchPackAndItemHint}"/>
+      <Button x:Name="SearchButton" Grid.Column="1" Content="{loc:Text Common.Search}" Click="Search_Click" Padding="10,6" Margin="6,0,0,0"/>
      </Grid>
-     <ComboBox x:Name="Relation" SelectedIndex="0" Margin="0,8,0,6"><ComboBoxItem Content="Contains item"/><ComboBoxItem Content="Opened by item (use skill)"/></ComboBox>
-     <CheckBox x:Name="SelectedItemFilter" Content="Use selected item from the left" Margin="0,0,0,10"/>
+     <ComboBox x:Name="Relation" SelectedIndex="0" Margin="0,8,0,6"><ComboBoxItem Content="{loc:Text Loot.ContainsItemFilter}"/><ComboBoxItem Content="{loc:Text Loot.OpenedByItemFilter}"/></ComboBox>
+     <CheckBox x:Name="SelectedItemFilter" Content="{loc:Text Loot.UseSelectedItemFilter}" Margin="0,0,0,10"/>
     </StackPanel>
     <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
-     <TextBlock x:Name="Count" Text="No search yet"/>
+     <TextBlock x:Name="Count" Text="{loc:Text Loot.NoSearchYet}"/>
     </StackPanel>
-    <DataGrid x:Name="Results" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Single" SelectionChanged="Results_SelectionChanged">
-     <DataGrid.Columns><DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="75"/><DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/></DataGrid.Columns>
+    <DataGrid x:Name="Results" ScrollViewer.CanContentScroll="True" VirtualizingPanel.ScrollUnit="Item" VirtualizingPanel.VirtualizationMode="Recycling" AutoGenerateColumns="False" IsReadOnly="True" RowHeight="28" CanUserSortColumns="False" EnableRowVirtualization="True" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Single" SelectionChanged="Results_SelectionChanged">
+     <DataGrid.Columns><DataGridTextColumn Header="{loc:Text Common.Id}" Binding="{Binding Row.Id}" Width="75"/><DataGridTextColumn Header="{loc:Text Common.Name}" Binding="{Binding Row.Name}" Width="*"/></DataGrid.Columns>
     </DataGrid>
    </DockPanel>
    <GridSplitter Grid.Column="3" Width="4" HorizontalAlignment="Center" VerticalAlignment="Stretch"/>
    <DockPanel Grid.Column="4" Margin="8,0,0,0">
     <StackPanel DockPanel.Dock="Top">
      <WrapPanel Margin="0,0,0,10">
-      <ToggleButton x:Name="EditToggle" Content="View" Style="{DynamicResource Theme.ViewEditToggle}" Click="Edit_Click" Padding="12,5"/>
-      <Button x:Name="ApplyButton" Content="Apply" Click="Apply_Click" Padding="10,5" Margin="6,0,0,0"/>
-      <Button x:Name="DiscardButton" Content="Discard" Click="Discard_Click" Padding="10,5" Margin="6,0,0,0"/>
-      <Button x:Name="NewButton" Content="New pack" Click="New_Click" Padding="10,5" Margin="12,0,0,0"/>
-      <Button x:Name="CloneButton" Content="Clone" Click="Clone_Click" Padding="10,5" Margin="6,0,0,0"/>
+      <ToggleButton x:Name="EditToggle" Content="{loc:Text Common.View}" Style="{DynamicResource Theme.ViewEditToggle}" Click="Edit_Click" Padding="12,5"/>
+      <Button x:Name="ApplyButton" Content="{loc:Text Common.Apply}" Click="Apply_Click" Padding="10,5" Margin="6,0,0,0"/>
+      <Button x:Name="DiscardButton" Content="{loc:Text Common.Discard}" Click="Discard_Click" Padding="10,5" Margin="6,0,0,0"/>
+      <Button x:Name="NewButton" Content="{loc:Text Loot.NewPackButton}" Click="New_Click" Padding="10,5" Margin="12,0,0,0"/>
+      <Button x:Name="CloneButton" Content="{loc:Text Loot.ClonePackButton}" Click="Clone_Click" Padding="10,5" Margin="6,0,0,0"/>
      </WrapPanel>
-     <TextBlock x:Name="Title" Text="Select a pack to see its contents" FontSize="18" TextWrapping="Wrap"/>
+     <TextBlock x:Name="Title" Text="{loc:Text Loot.SelectPackForContents}" FontSize="18" TextWrapping="Wrap"/>
      <TextBlock x:Name="Summary" Margin="0,4,0,10" TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}"/>
     </StackPanel>
     <ScrollViewer VerticalScrollBarVisibility="Auto">
      <StackPanel>
-      <TextBlock Text="Contents" FontSize="15" Margin="0,0,0,8"/>
+      <TextBlock Text="{loc:Text Loot.ContentsHeading}" FontSize="15" Margin="0,0,0,8"/>
       <ItemsControl x:Name="Preview">
        <ItemsControl.ItemTemplate><DataTemplate>
         <Border Background="{DynamicResource Theme.PanelBackground}" Padding="8" Margin="0,0,0,6">
@@ -63,22 +64,22 @@
        </DataTemplate></ItemsControl.ItemTemplate>
       </ItemsControl>
       <WrapPanel x:Name="AddControls" Margin="0,10">
-       <Button x:Name="AddItemButton" Content="Add selected item" Click="AddItem_Click" Padding="8,5"/>
-       <Button x:Name="AddGroupButton" Content="Add group" Click="AddGroup_Click" Padding="8,5" Margin="6,0,0,0"/>
-       <Button x:Name="AddActButton" Content="Add proficiency row" Click="AddAct_Click" Padding="8,5" Margin="6,0,0,0"/>
+       <Button x:Name="AddItemButton" Content="{loc:Text Loot.AddSelectedItemButton}" Click="AddItem_Click" Padding="8,5"/>
+       <Button x:Name="AddGroupButton" Content="{loc:Text Loot.AddGroupButton}" Click="AddGroup_Click" Padding="8,5" Margin="6,0,0,0"/>
+       <Button x:Name="AddActButton" Content="{loc:Text Loot.AddProficiencyRowButton}" Click="AddAct_Click" Padding="8,5" Margin="6,0,0,0"/>
       </WrapPanel>
-      <TextBlock Text="Pack and entry properties" FontSize="15" Margin="0,8"/>
+      <TextBlock Text="{loc:Text Loot.PackAndEntryPropertiesHeading}" FontSize="15" Margin="0,8"/>
       <ItemsControl x:Name="Records">
        <ItemsControl.ItemTemplate><DataTemplate>
         <Expander Header="{Binding Title}" Margin="0,0,0,6" Background="{DynamicResource Theme.PanelBackground}">
          <StackPanel Margin="8">
-          <Button Content="Remove row" Click="Remove_Click" Visibility="{Binding RemoveVisibility}" IsEnabled="{Binding IsEditing, RelativeSource={RelativeSource AncestorType=UserControl}}" HorizontalAlignment="Right" Padding="8,4"/>
+          <Button Content="{loc:Text Loot.RemoveRowButton}" Click="Remove_Click" Visibility="{Binding RemoveVisibility}" IsEnabled="{Binding IsEditing, RelativeSource={RelativeSource AncestorType=UserControl}}" HorizontalAlignment="Right" Padding="8,4"/>
           <ItemsControl ItemsSource="{Binding Fields}" ItemTemplate="{StaticResource FieldTemplate}" IsEnabled="{Binding IsEditing, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
          </StackPanel>
         </Expander>
        </DataTemplate></ItemsControl.ItemTemplate>
       </ItemsControl>
-      <Expander x:Name="UsageExpander" Header="Used by" Margin="0,10,0,0"><ItemsControl x:Name="Usage"><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="4"/></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></Expander>
+      <Expander x:Name="UsageExpander" Header="{loc:Text Loot.UsedByHeading}" Margin="0,10,0,0"><ItemsControl x:Name="Usage"><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="4"/></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></Expander>
      </StackPanel>
     </ScrollViewer>
    </DockPanel>

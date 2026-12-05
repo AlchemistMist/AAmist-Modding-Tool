@@ -1,5 +1,6 @@
 // Author: AAmistAI
 using System.Windows;
+using MistUi;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
@@ -19,7 +20,7 @@ internal static class LootUiChecks
     public static void Run(string folder)
     {
         var path = Path.Combine(folder, "loot-ui.sqlite3"); LootServiceTests.CreateDatabase(path);
-        using var db = new GameDatabase(path); db.Open(); var service = new LootService(db);
+        using var db = new GameDatabase(path); db.Open(); var service = new LootService(db, new MistModules.Items.Services.ItemService(db));
         LootView Create(bool select) => new(service, new ItemContextStub(), select,
             _ => BitmapSource.Create(1, 1, 96, 96, PixelFormats.Bgra32, null, new byte[4], 4));
         var registration = new DataWindowContentRegistration(new()
@@ -81,18 +82,23 @@ internal static class LootUiChecks
                 Assert.Null(scrollingView.FindName("NextButton")); Assert.Null(scrollingView.FindName("PreviousButton"));
                 Click(scrollingView, "SearchButton");
                 var results = Get<DataGrid>(scrollingView, "Results");
-                Pump(() => results.Items.Count == 500 && results.IsEnabled);
+                Pump(() => results.Items.Count == 1007 && results.IsEnabled);
                 results.SelectedIndex = 0;
                 Pump(() => Get<ToggleButton>(scrollingView, "EditToggle").IsEnabled);
                 Get<ToggleButton>(scrollingView, "EditToggle").IsChecked = true; Click(scrollingView, "EditToggle");
                 var parent = Get<ItemsControl>(scrollingView, "Records").Items.Cast<LootView.RecordEditor>().First();
                 parent.Fields.Single(f => f.Name == (mode == "Loot packs" ? "name" : "desc")).Value = "Preserved draft";
                 var viewer = FindScrollViewer(results)!;
+                window.UpdateLayout();
+                var extent = viewer.ExtentHeight;
+                Assert.Equal(1007, extent);
+                var last = Assert.IsType<VirtualSearchResults<LootSearchRow>.Slot>(results.Items[1006]);
+                Assert.Null(last.Row);
                 viewer.ScrollToEnd();
-                Pump(() => results.Items.Count >= 1000);
-                viewer.ScrollToTop(); window.UpdateLayout(); viewer.ScrollToEnd();
-                Pump(() => results.Items.Count == 1007);
-                Assert.Equal(1007, results.Items.Cast<LootSearchRow>().Select(r => r.Id).Distinct().Count());
+                Pump(() => last.Row is not null);
+                Assert.Equal(extent, viewer.ExtentHeight);
+                Assert.Equal(viewer.ScrollableHeight, viewer.VerticalOffset);
+                Assert.Null(Assert.IsType<VirtualSearchResults<LootSearchRow>.Slot>(results.Items[500]).Row);
                 Assert.NotNull(results.SelectedItem); Assert.True(scrollingView.HasChanges);
                 var scrollState = restored.CaptureState();
                 var reloadedHost = Host(); reloadedHost.RestoreState(scrollState); window.Content = reloadedHost;

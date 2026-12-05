@@ -1,5 +1,5 @@
 // Author: AAmistAI
-using System.Globalization;
+using MistCore.Localisation;
 
 namespace MistModules.Loot.Services;
 
@@ -12,10 +12,10 @@ public static class LootRates
         foreach (var row in entries.OrderBy(r => LootService.Number(r, "group")).ThenBy(r => LootService.Number(r, "id")))
         {
             long N(string field) => LootService.Number(row, field);
-            var item = items.GetValueOrDefault(N("item_id")) ?? new("Missing item", null, 0);
+            var item = items.GetValueOrDefault(N("item_id")) ?? new(UiText.Get("Loot.PreviewMissingItem"), null, 0);
             if (detail.SelectItems)
             {
-                result.Add(new(N("item_id"), item.Name, item.Icon, $"{N("count")}x", "Player choice", "Selection", $"Grade {N("grade_id")}"));
+                result.Add(new(N("item_id"), item.Name, item.Icon, UiText.Format("Loot.PreviewAmount", N("count")), UiText.Get("Loot.PreviewPlayerChoice"), UiText.Get("Loot.PreviewSelection"), UiText.Format("Loot.PreviewGrade", N("grade_id"))));
                 continue;
             }
             var group = N("group"); var weight = N("drop_rate");
@@ -26,32 +26,32 @@ public static class LootRates
             string mode;
             if (item.QuestId != 0 || group == 0)
             {
-                percent = Math.Clamp(weight / 100000d, 0, 100); mode = "Independent";
-                if (item.QuestId != 0) notes.Add($"Requires quest #{item.QuestId}; extra independent roll");
+                percent = Math.Clamp(weight / 100000d, 0, 100); mode = UiText.Get("Loot.PreviewIndependentRoll");
+                if (item.QuestId != 0) notes.Add(UiText.Format("Loot.PreviewQuestRequirement", item.QuestId));
             }
             else if (gate is not null && act is not null)
             {
                 var min = LootService.Number(act, "min_dice"); var max = LootService.Number(act, "max_dice");
                 percent = min == max ? Math.Clamp(weight * (double)max / 100d, 0, 100) : null;
-                mode = "Proficiency base";
-                notes.Add("Proficiency multiplier unknown; group gate combination unresolved");
-                notes.Add($"Gate {LootService.Number(gate, "drop_rate") / 100000d:0.####}%; dice {min}-{max}");
+                mode = UiText.Get("Loot.PreviewProficiencyBase");
+                notes.Add(UiText.Get("Loot.PreviewUnresolvedProficiency"));
+                notes.Add(UiText.Format("Loot.PreviewGateAndDice", LootService.Number(gate, "drop_rate") / 100000d, min, max));
             }
             else
             {
                 var sum = entries.Where(r => LootService.Number(r, "group") == group &&
                     (items.GetValueOrDefault(LootService.Number(r, "item_id"))?.QuestId ?? 0) == 0).Sum(r => (double)LootService.Number(r, "drop_rate"));
                 percent = sum > 0 ? weight / sum * (gate is null ? 100 : Math.Clamp(LootService.Number(gate, "drop_rate") / 100000d, 0, 100)) : null;
-                mode = gate is null ? "Weighted pick" : "Gated pick";
-                if (gate is null) notes.Add("No group row; gate defaults to 100%");
-                if (act is not null) notes.Add("Actability decorator ignored without a matching group row");
-                if (sum <= 0) notes.Add("Group has no positive weights");
+                mode = gate is null ? UiText.Get("Loot.PreviewWeightedPick") : UiText.Get("Loot.PreviewGatedPick");
+                if (gate is null) notes.Add(UiText.Get("Loot.PreviewDefaultGroupGate"));
+                if (act is not null) notes.Add(UiText.Get("Loot.PreviewIgnoredProficiency"));
+                if (sum <= 0) notes.Add(UiText.Get("Loot.PreviewNoPositiveWeights"));
             }
-            if (LootField.Format(row.Values.GetValueOrDefault("always_drop")) is "t" or "true" or "1") notes.Add("always_drop set; behavior unverified");
+            if (LootField.Format(row.Values.GetValueOrDefault("always_drop")) is "t" or "true" or "1") notes.Add(UiText.Get("Loot.PreviewUnverifiedAlwaysDrop"));
             var distribution = gate is null ? 0 : LootService.Number(gate, "item_grade_distribution_id");
-            notes.Add(N("grade_id") != 0 ? $"Fixed grade {N("grade_id")}" + (distribution != 0 ? " overrides distribution" : "") : distribution != 0 ? $"Grade distribution #{distribution}" : "Grade 0");
-            result.Add(new(N("item_id"), item.Name, item.Icon, N("min_amount") == N("max_amount") ? $"{N("min_amount")}x" : $"{N("min_amount")}-{N("max_amount")}x",
-                percent is { } p ? p.ToString("0.######", CultureInfo.InvariantCulture) + "%" : "Unresolved", $"Group {group} - {mode}", string.Join("; ", notes)));
+            notes.Add(N("grade_id") != 0 ? UiText.Format(distribution != 0 ? "Loot.PreviewFixedGradeOverride" : "Loot.PreviewFixedGrade", N("grade_id")) : distribution != 0 ? UiText.Format("Loot.PreviewGradeDistribution", distribution) : UiText.Format("Loot.PreviewGrade", 0));
+            result.Add(new(N("item_id"), item.Name, item.Icon, N("min_amount") == N("max_amount") ? UiText.Format("Loot.PreviewAmount", N("min_amount")) : UiText.Format("Loot.PreviewAmountRange", N("min_amount"), N("max_amount")),
+                percent is { } p ? UiText.Format("Loot.PreviewPercent", p) : UiText.Get("Loot.PreviewUnresolvedChance"), UiText.Format("Loot.PreviewGroupMode", group, mode), string.Join("; ", notes)));
         }
         return result;
     }

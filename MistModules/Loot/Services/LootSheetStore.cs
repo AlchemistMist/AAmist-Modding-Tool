@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using Microsoft.Data.Sqlite;
 
 namespace MistModules.Loot.Services;
@@ -38,7 +39,7 @@ public sealed class LootSheetStore
     public void Delete(long id) => Change("DELETE FROM loot_sheets WHERE id=$id", id);
     public void Add(long id, long pack)
     {
-        if (pack <= 0) throw new ArgumentException("Choose a saved loot pack.");
+        if (pack <= 0) throw new ArgumentException(UiText.Get("Loot.ChooseSavedPackError"));
         Change("INSERT OR IGNORE INTO loot_sheet_packs(sheet_id,pack_id) VALUES($id,$value)", id, pack);
     }
     public void Remove(long id, long pack) => Change("DELETE FROM loot_sheet_packs WHERE sheet_id=$id AND pack_id=$value", id, pack);
@@ -53,5 +54,5 @@ public sealed class LootSheetStore
         using var c = Open(); using var q = c.CreateCommand(); q.CommandText = sql;
         q.Parameters.AddWithValue("$id", id); if (value is not null) q.Parameters.AddWithValue("$value", value); q.ExecuteNonQuery();
     }
-    private static string Name(string name) => string.IsNullOrWhiteSpace(name) ? throw new ArgumentException("Enter a sheet name.") : name.Trim();
+    private static string Name(string name) => string.IsNullOrWhiteSpace(name) ? throw new ArgumentException(UiText.Get("Loot.SheetNameRequiredError")) : name.Trim();
 }

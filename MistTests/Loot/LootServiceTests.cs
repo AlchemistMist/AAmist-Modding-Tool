@@ -4,6 +4,8 @@ using MistCore.Db.Game;
 using MistModules.Loot.Services;
 using MistTests.Items;
 
+using MistTests.Helpers;
+
 namespace MistTests.Loot;
 
 public sealed class LootServiceTests : IDisposable
@@ -14,7 +16,7 @@ public sealed class LootServiceTests : IDisposable
     public LootServiceTests()
     {
         Directory.CreateDirectory(_folder); var path = Path.Combine(_folder, "loot.sqlite3"); CreateDatabase(path);
-        _db = new(path); _db.Open(); _service = new(_db);
+        _db = new(path); _db.Open(); _service = new(_db, new MistModules.Items.Services.ItemService(_db));
     }
     internal static void CreateDatabase(string path)
     {
@@ -65,6 +67,26 @@ public sealed class LootServiceTests : IDisposable
     {
         rows ??= detail.Records;
         return LootRates.Preview(detail, rows, _service.ItemInfo(rows.Where(r => r.Values.ContainsKey("item_id")).Select(r => LootService.Number(r, "item_id"))));
+    }
+
+    [Fact]
+    public void ItemLookupKeepsQuestDataAcrossBatchesAndSkipsUnknownIds()
+    {
+        using (var connection = CompactFixture.OpenSeedConnection(_db))
+        using (var seed = connection.CreateCommand())
+        {
+            seed.CommandText = """
+                UPDATE items SET loot_quest_id=123 WHERE id=1;
+                WITH RECURSIVE ids(id) AS (VALUES(4) UNION ALL SELECT id+1 FROM ids WHERE id<205)
+                INSERT INTO items(id,name,impl_id,category_id,level,sellable) SELECT id,'Item '||id,0,20,1,'f' FROM ids;
+                """;
+            seed.ExecuteNonQuery();
+        }
+        var info = _service.ItemInfo(Enumerable.Range(1, 205).Select(id => (long)id).Concat([1L, 999L]));
+        Assert.Equal(205, info.Count);
+        Assert.Equal(new LootItemInfo("Iron Sword", "icon_item_0384.dds", 123), info[1]);
+        Assert.Equal("Item 205", info[205].Name);
+        Assert.False(info.ContainsKey(999));
     }
     [Fact]
     public void Search_UsesLocalizationLiteralTextAndTypedSkillChain()

@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.ComponentModel;
 using System.Globalization;
 using System.Runtime.CompilerServices;
@@ -17,7 +18,31 @@ public sealed class LootField : INotifyPropertyChanged
     public required string Table { get; init; }
     public object? Original { get; init; }
     public string Name => Column.Name;
-    public string DisplayName => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Name.Replace('_', ' '));
+    public string DisplayName => Name switch
+    {
+        "id" => UiText.Get("Common.Id"),
+        "name" => UiText.Get("Common.Name"),
+        "desc" => UiText.Get("Common.Description"),
+        "loot_pack_id" => UiText.Get("Loot.FieldLootPackId"),
+        "pack_id" => UiText.Get("Loot.FieldPackId"),
+        "selective_item_effect_id" => UiText.Get("Loot.FieldSelectionId"),
+        "item_id" => UiText.Get("Loot.FieldItemId"),
+        "group" => UiText.Get("Loot.GroupHeading"),
+        "group_no" => UiText.Get("Loot.FieldGroupNumber"),
+        "loot_group_id" => UiText.Get("Loot.FieldLootGroupId"),
+        "min_amount" => UiText.Get("Loot.FieldMinimumAmount"),
+        "max_amount" => UiText.Get("Loot.FieldMaximumAmount"),
+        "drop_rate" => UiText.Get("Loot.FieldDropRate"),
+        "always_drop" => UiText.Get("Loot.FieldAlwaysDrop"),
+        "grade_id" => UiText.Get("Loot.FieldGradeId"),
+        "item_grade_distribution_id" => UiText.Get("Loot.FieldGradeDistributionId"),
+        "min_dice" => UiText.Get("Loot.FieldMinimumProficiencyDice"),
+        "max_dice" => UiText.Get("Loot.FieldMaximumProficiencyDice"),
+        "skill_id" => UiText.Get("Loot.FieldSkillId"),
+        "select_count" => UiText.Get("Loot.FieldSelectCount"),
+        "count" => UiText.Get("Loot.FieldCount"),
+        _ => Name
+    };
     public bool IsReadOnly => Column.PrimaryKey || Name is "loot_pack_id" or "pack_id" or "selective_item_effect_id"
         || (Table == "localized_texts" && Name is "idx" or "tbl_name" or "tbl_column_name");
     public bool CanSetNull => !IsReadOnly && !Column.NotNull;

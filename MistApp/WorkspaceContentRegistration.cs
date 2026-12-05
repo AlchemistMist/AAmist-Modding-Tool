@@ -82,7 +82,7 @@ internal static class WorkspaceContentRegistration
             }
         }));
 
-        var lootService = new MistModules.Loot.Services.LootService(gameDb);
+        var lootService = new MistModules.Loot.Services.LootService(gameDb, itemService);
         contentRegistry.Register("loot", new DataWindowContentRegistration(new()
         {
             ["Loot packs"] = new DataWindowModeFactory { ViewFactory = () => CreateLootView(false) },
