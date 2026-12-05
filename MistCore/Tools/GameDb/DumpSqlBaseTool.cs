@@ -2,6 +2,7 @@
 
 using MistCore.Db.Game;
 using MistCore.Db.Game.Pipeline;
+using MistCore.Localisation;
 
 namespace MistCore.Tools.GameDb;
 
@@ -23,13 +24,12 @@ public class DumpSqlBaseTool : ITool
 
         Elements = new ToolElement[]
         {
-            new LabelElement(
-                "Dumps the raw client db into per-table .sql files - the editable source of truth."),
-            new PathInput("source_db", "Source client db (compact.sqlite3)",
+            new LabelElement(UiText.Get("Tooling.DumpSqlBaseToolDescription")),
+            new PathInput("source_db", UiText.Get("Tooling.DumpSourceDatabaseFieldLabel"),
                 PathKind.File, Required: true, Default: _paths.SourceClientDb),
-            new PathInput("sql_base_dir", "Output sql_base folder",
+            new PathInput("sql_base_dir", UiText.Get("Tooling.DumpOutputFolderFieldLabel"),
                 PathKind.Folder, Required: true, Default: _paths.SqlBaseDir),
-            new ButtonElement("dump", "Dump"),
+            new ButtonElement("dump", UiText.Get("Tooling.DumpButton")),
         };
     }
 
@@ -53,7 +53,7 @@ public class DumpSqlBaseTool : ITool
         if (sqlCount == 0)
             return null;
 
-        return $"sql_base already contains {sqlCount} file(s). Overwrite?";
+        return UiText.Format("Tooling.DumpConfirmOverwriteFiles", sqlCount);
     }
 
     public async Task<ToolResult> OnButtonAsync(
@@ -62,25 +62,26 @@ public class DumpSqlBaseTool : ITool
         IProgress<string> log)
     {
         if (buttonId != "dump")
-            return ToolResult.Fail($"Unknown button: \"{buttonId}\"");
+            return ToolResult.Fail(UiText.Format("Tooling.UnknownToolButton", buttonId));
 
         values.TryGetValue("source_db", out var sourceDb);
         values.TryGetValue("sql_base_dir", out var sqlBaseDir);
 
         if (string.IsNullOrWhiteSpace(sourceDb))
-            return ToolResult.Fail("Missing required input: source_db");
+            return ToolResult.Fail(UiText.Format("Tooling.MissingRequiredToolInput", "source_db"));
         if (string.IsNullOrWhiteSpace(sqlBaseDir))
-            return ToolResult.Fail("Missing required input: sql_base_dir");
+            return ToolResult.Fail(UiText.Format("Tooling.MissingRequiredToolInput", "sql_base_dir"));
 
         if (!File.Exists(sourceDb))
-            return ToolResult.Fail($"Source database not found: {sourceDb}");
+            return ToolResult.Fail(UiText.Format("Tooling.DumpSourceDatabaseNotFound", sourceDb));
 
         var logPath = LogTee.CreateLogPath(_logsDir, "dump-sql-base");
         using var tee = new LogTee(log, logPath);
 
         try
         {
-            tee.Report($"Dump started: {sourceDb} -> {sqlBaseDir}");
+            tee.Report($"Dump started: {sourceDb} -> {sqlBaseDir}",
+                UiText.Format("Tooling.DumpProgressStarted", sourceDb, sqlBaseDir));
 
             var service = new GameDbDumpService();
 
@@ -90,18 +91,23 @@ public class DumpSqlBaseTool : ITool
             // Log grouped NUL warnings if any (D-09).
             if (result.Warnings.Count > 0)
             {
-                tee.Report($"{result.Warnings.Count} NUL-byte warnings:");
+                tee.Report($"{result.Warnings.Count} NUL-byte warnings:",
+                    UiText.Format("Tooling.DumpNulWarningCount", result.Warnings.Count));
                 foreach (var w in result.Warnings)
-                    tee.Report($"  {w.Table}/{w.Column} pk={w.RowPk}");
+                    tee.Report($"  {w.Table}/{w.Column} pk={w.RowPk}",
+                        UiText.Format("Tooling.DumpNulWarningRow", w.Table, w.Column, w.RowPk));
             }
 
             tee.Report(
                 $"Done: {result.TableCount} tables, {result.TotalRows} rows, "
-                + $"{result.Elapsed.TotalSeconds:F1}s. Log: {logPath}");
+                + $"{result.Elapsed.TotalSeconds:F1}s. Log: {logPath}",
+                UiText.Format("Tooling.DumpProgressCompleted", result.TableCount, result.TotalRows,
+                    result.Elapsed.TotalSeconds, logPath));
 
             int warnCount = result.Warnings.Count;
-            string summary = $"Dumped {result.TableCount} tables ({result.TotalRows} rows)"
-                + (warnCount > 0 ? $", {warnCount} NUL warning(s)" : "");
+            var summary = warnCount > 0
+                ? UiText.Format("Tooling.DumpSuccessWithWarnings", result.TableCount, result.TotalRows, warnCount)
+                : UiText.Format("Tooling.DumpSuccessWithoutWarnings", result.TableCount, result.TotalRows);
 
             // Yield so the method is genuinely async (required by the interface).
             await Task.CompletedTask;
@@ -110,8 +116,9 @@ public class DumpSqlBaseTool : ITool
         }
         catch (Exception ex)
         {
-            tee.Report($"FAILED: {ex.Message}");
-            return ToolResult.Fail(ex.Message);
+            var failure = UiText.Format("Tooling.DumpFailed", ex.Message);
+            tee.Report($"FAILED: {ex.Message}", failure);
+            return ToolResult.Fail(failure);
         }
     }
 
@@ -127,11 +134,12 @@ public class DumpSqlBaseTool : ITool
     /// </summary>
     private sealed class DumpProgressAdapter : IProgress<GameDbDumpService.DumpProgress>
     {
-        private readonly IProgress<string> _target;
+        private readonly LogTee _target;
 
-        public DumpProgressAdapter(IProgress<string> target) => _target = target;
+        public DumpProgressAdapter(LogTee target) => _target = target;
 
         public void Report(GameDbDumpService.DumpProgress value)
-            => _target.Report($"({value.Current}/{value.Total}) {value.TableName}");
+            => _target.Report($"({value.Current}/{value.Total}) {value.TableName}",
+                UiText.Format("Tooling.DatabaseToolFileProgress", value.Current, value.Total, value.TableName));
     }
 }

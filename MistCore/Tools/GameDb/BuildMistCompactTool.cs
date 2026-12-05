@@ -1,6 +1,7 @@
 // BuildMistCompactTool.cs - Author: AAmistAI
 using MistCore.Db.Game;
 using MistCore.Db.Game.Pipeline;
+using MistCore.Localisation;
 using MistModules.Contracts;
 
 namespace MistCore.Tools.GameDb;
@@ -31,16 +32,14 @@ public class BuildMistCompactTool : ITool
 
         Elements = new ToolElement[]
         {
-            new LabelElement(
-                "Builds the app's editable game db from sql_base, " +
-                "applying sql_update patches if present."),
-            new PathInput("sql_base_dir", "sql_base folder",
+            new LabelElement(UiText.Get("Tooling.BuildCompactToolDescription")),
+            new PathInput("sql_base_dir", UiText.Get("Tooling.BuildSqlBaseFolderFieldLabel"),
                 PathKind.Folder, Required: true, Default: paths.SqlBaseDir),
-            new PathInput("sql_update_dir", "sql_update folder (optional)",
+            new PathInput("sql_update_dir", UiText.Get("Tooling.BuildSqlUpdateFolderFieldLabel"),
                 PathKind.Folder, Required: false, Default: paths.SqlUpdateDir),
-            new PathInput("output_db", "Output game db",
+            new PathInput("output_db", UiText.Get("Tooling.BuildOutputDatabaseFieldLabel"),
                 PathKind.SaveFile, Required: true, Default: paths.MistCompactDb),
-            new ButtonElement("build", "Build"),
+            new ButtonElement("build", UiText.Get("Tooling.BuildButton")),
         };
     }
 
@@ -57,7 +56,7 @@ public class BuildMistCompactTool : ITool
             && !string.IsNullOrWhiteSpace(outputDb)
             && File.Exists(outputDb))
         {
-            return "Game database already exists. Replace it?";
+            return UiText.Get("Tooling.BuildConfirmReplaceDatabase");
         }
 
         return null;
@@ -69,7 +68,9 @@ public class BuildMistCompactTool : ITool
         IProgress<string> log)
     {
         if (buttonId != "build")
-            return Task.FromResult(ToolResult.Fail($"Unknown button: \"{buttonId}\""));
+            return Task.FromResult(ToolResult.Fail(UiText.Format("Tooling.UnknownToolButton", buttonId)));
+
+        if (!_gameDb.CanEditSource) return Task.FromResult(ToolResult.Fail(GameDatabase.SourceEditLockedMessage));
 
         values.TryGetValue("sql_base_dir", out var sqlBaseDir);
         values.TryGetValue("sql_update_dir", out var sqlUpdateDir);
@@ -82,16 +83,16 @@ public class BuildMistCompactTool : ITool
             || Directory.GetFiles(sqlBaseDir, "*.sql").Length == 0)
         {
             return Task.FromResult(ToolResult.Fail(
-                "No sql_base found. The sql_base folder is missing or contains no .sql files."));
+                UiText.Get("Tooling.BuildSqlBaseFilesMissing")));
         }
 
         // Step 2: Open disk log.
         using var tee = new LogTee(
             log, LogTee.CreateLogPath(_logsDir, "build-mist-compact"));
-        tee.Report("Build mist_compact started.");
+        tee.Report("Build mist_compact started.", UiText.Get("Tooling.BuildProgressStarted"));
 
         // Step 3: Close the game database before writing the output file.
-        tee.Report("Closing game database.");
+        tee.Report("Closing game database.", UiText.Get("Tooling.BuildProgressClosingDatabase"));
         _gameDb.Close();
 
         // Steps 4-6: Build, guarded reopen, notify.
@@ -101,7 +102,7 @@ public class BuildMistCompactTool : ITool
         try
         {
             if (!string.IsNullOrWhiteSpace(outputDb) && File.Exists(outputDb))
-                tee.Report("Replacing existing game database.");
+                tee.Report("Replacing existing game database.", UiText.Get("Tooling.BuildProgressReplacingDatabase"));
 
             string? updateDir = null;
             if (!string.IsNullOrEmpty(sqlUpdateDir) && Directory.Exists(sqlUpdateDir))
@@ -110,23 +111,26 @@ public class BuildMistCompactTool : ITool
             }
             else
             {
-                tee.Report("No sql_update patches, base only.");
+                tee.Report("No sql_update patches, base only.", UiText.Get("Tooling.BuildProgressNoUpdatePatches"));
             }
 
             var svc = new GameDbBuildService();
             buildResult = svc.Build(
                 sqlBaseDir, outputDb!, updateDir,
                 new BuildProgressReporter(tee));
+            if (string.Equals(Path.GetFullPath(outputDb!), _gameDb.FilePath, StringComparison.OrdinalIgnoreCase))
+                _gameDb.ClearTranslationReviews();
 
             tee.Report(
                 $"Build complete: {buildResult.BaseFilesApplied} base files, " +
                 $"{buildResult.PatchesApplied} patches applied in " +
-                $"{buildResult.Elapsed.TotalSeconds:F1}s.");
+                $"{buildResult.Elapsed.TotalSeconds:F1}s.",
+                FormatBuildSummary(buildResult));
         }
         catch (Exception ex)
         {
             buildError = ex;
-            tee.Report($"Build failed: {ex.Message}");
+            tee.Report($"Build failed: {ex.Message}", UiText.Format("Tooling.BuildFailed", ex.Message));
         }
         finally
         {
@@ -140,7 +144,8 @@ public class BuildMistCompactTool : ITool
             catch (Exception ex)
             {
                 tee.Report(
-                    $"Failed to reopen game db after build error: {ex.Message}");
+                    $"Failed to reopen game db after build error: {ex.Message}",
+                    UiText.Format("Tooling.BuildFailedToReopenDatabase", ex.Message));
             }
 
             // Always notify so the shell refreshes, even after failure.
@@ -148,13 +153,14 @@ public class BuildMistCompactTool : ITool
         }
 
         if (buildError != null)
-            return Task.FromResult(ToolResult.Fail(buildError.Message));
+            return Task.FromResult(ToolResult.Fail(UiText.Format("Tooling.BuildFailed", buildError.Message)));
 
-        return Task.FromResult(ToolResult.Ok(
-            $"Build complete: {buildResult!.BaseFilesApplied} base files, " +
-            $"{buildResult.PatchesApplied} patches applied in " +
-            $"{buildResult.Elapsed.TotalSeconds:F1}s."));
+        return Task.FromResult(ToolResult.Ok(FormatBuildSummary(buildResult!)));
     }
+
+    private static string FormatBuildSummary(GameDbBuildService.BuildResult result)
+        => UiText.Format("Tooling.BuildProgressCompleted", result.BaseFilesApplied, result.PatchesApplied,
+            result.Elapsed.TotalSeconds);
 
     /// <summary>
     /// Formats <see cref="GameDbBuildService.BuildProgress"/> as
@@ -169,6 +175,7 @@ public class BuildMistCompactTool : ITool
         public BuildProgressReporter(LogTee tee) => _tee = tee;
 
         public void Report(GameDbBuildService.BuildProgress value)
-            => _tee.Report($"({value.Current}/{value.Total}) {value.FileName}");
+            => _tee.Report($"({value.Current}/{value.Total}) {value.FileName}",
+                UiText.Format("Tooling.DatabaseToolFileProgress", value.Current, value.Total, value.FileName));
     }
 }

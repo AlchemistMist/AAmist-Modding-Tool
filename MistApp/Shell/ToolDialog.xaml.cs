@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
+using MistCore.Localisation;
 using MistCore.Tools;
 
 namespace MistApp.Shell;
@@ -27,7 +28,7 @@ public partial class ToolDialog : Window
 
         // Title = last segment of the slash-delimited MenuPath.
         var segments = tool.MenuPath.Split('/');
-        Title = segments[^1];
+        Title = ShellLabels.ToolMenuSegment(segments[^1]);
 
         BuildElements();
     }
@@ -50,7 +51,7 @@ public partial class ToolDialog : Window
                 ImageElement img    => MakeImage(img),
                 ButtonElement btn   => MakeButton(btn),
                 _ => throw new NotSupportedException(
-                    $"Unknown ToolElement type: {el.GetType().FullName}"),
+                    UiText.Format("Tooling.DialogUnsupportedElementType", el.GetType().FullName)),
             });
         }
     }
@@ -91,7 +92,7 @@ public partial class ToolDialog : Window
 
         var browse = new Button
         {
-            Content = "Browse...",
+            Content = UiText.Get("Common.BrowseForPath"),
             Padding = new Thickness(8, 3, 8, 3),
             Margin = new Thickness(6, 0, 0, 0),
         };
@@ -168,7 +169,7 @@ public partial class ToolDialog : Window
     {
         var tb = new TextBlock
         {
-            Text = required ? $"{label} *" : label,
+            Text = required ? UiText.Format("Tooling.DialogRequiredFieldLabel", label) : label,
             Margin = new Thickness(0, 0, 0, 4),
         };
         if (TryFindResource("Theme.TextLabel") is Brush brush)
@@ -180,7 +181,7 @@ public partial class ToolDialog : Window
     {
         var tb = new TextBlock
         {
-            Text = $"[Image not found: {imagePath}]",
+            Text = UiText.Format("Tooling.DialogImageNotFound", imagePath),
             TextWrapping = TextWrapping.Wrap,
             FontStyle = FontStyles.Italic,
             Margin = new Thickness(0, 0, 0, 8),
@@ -201,7 +202,7 @@ public partial class ToolDialog : Window
     {
         if (kind == PathKind.Folder)
         {
-            var dlg = new OpenFolderDialog();
+            var dlg = new OpenFolderDialog { Title = UiText.Get("Tooling.DialogChooseFolderTitle") };
             if (!string.IsNullOrWhiteSpace(target.Text))
                 dlg.InitialDirectory = target.Text;
             if (dlg.ShowDialog(this) == true)
@@ -209,7 +210,7 @@ public partial class ToolDialog : Window
         }
         else if (kind == PathKind.SaveFile)
         {
-            var dlg = new SaveFileDialog();
+            var dlg = new SaveFileDialog { Title = UiText.Get("Tooling.DialogChooseOutputFileTitle") };
             if (!string.IsNullOrWhiteSpace(target.Text))
             {
                 var dir = Path.GetDirectoryName(target.Text);
@@ -224,7 +225,7 @@ public partial class ToolDialog : Window
         }
         else
         {
-            var dlg = new OpenFileDialog();
+            var dlg = new OpenFileDialog { Title = UiText.Get("Tooling.DialogChooseInputFileTitle") };
             if (!string.IsNullOrWhiteSpace(target.Text))
             {
                 var dir = Path.GetDirectoryName(target.Text);
@@ -259,7 +260,7 @@ public partial class ToolDialog : Window
         {
             if (string.IsNullOrWhiteSpace(box.Text))
             {
-                ShowStatus($"Required field is empty: {label}", success: false);
+                ShowStatus(UiText.Format("Tooling.DialogRequiredFieldIsEmpty", label), success: false);
                 box.Focus();
                 return;
             }
@@ -273,7 +274,7 @@ public partial class ToolDialog : Window
             var answer = MessageBox.Show(
                 this,
                 confirmQuestion,
-                "Mist Modding Tool",
+                MistApp.Localisation.UiText.Get("WindowTitle"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning);
 
@@ -284,7 +285,7 @@ public partial class ToolDialog : Window
         // Lock the entire elements panel during execution.
         ElementsPanel.IsEnabled = false;
         LogBox.Clear();
-        ShowStatus("Running...", success: null);
+        ShowStatus(UiText.Get("Tooling.DialogRunningStatus"), success: null);
 
         try
         {
@@ -301,7 +302,7 @@ public partial class ToolDialog : Window
         }
         catch (Exception ex)
         {
-            ShowStatus($"Tool error: {ex.Message}", success: false);
+            ShowStatus(UiText.Format("Tooling.DialogToolError", ex.Message), success: false);
         }
         finally
         {

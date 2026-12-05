@@ -1,0 +1,7 @@
+<Project>
+  <!-- Only production projects use the check. Tests must be able to seed fixtures and test rejected SQL. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'MistApp' Or '$(MSBuildProjectName)' == 'MistCore' Or '$(MSBuildProjectName)' == 'MistUi' Or $([System.String]::Copy('$(MSBuildProjectName)').StartsWith('MistModules.'))">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Mist.BuildAnalyzers\Mist.BuildAnalyzers.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

@@ -33,14 +33,18 @@ public sealed class LogTee : IProgress<string>, IDisposable
     /// Write a timestamped line to both the inner progress reporter and the
     /// disk log. The [HH:mm:ss] prefix is added here - callers pass raw text.
     /// </summary>
-    public void Report(string value)
+    public void Report(string value) => Report(value, value);
+
+    /// <summary>
+    /// Report localised text to the tool dialog while keeping on-disk logs stable for support and automation.
+    /// </summary>
+    public void Report(string diskMessage, string displayMessage)
     {
         if (_disposed) return;
 
-        var line = $"[{DateTime.Now:HH:mm:ss}] {value}";
-
-        _inner?.Report(line);
-        _writer.WriteLine(line);
+        var timestamp = $"[{DateTime.Now:HH:mm:ss}] ";
+        _inner?.Report(timestamp + displayMessage);
+        _writer.WriteLine(timestamp + diskMessage);
     }
 
     /// <summary>

@@ -1,4 +1,6 @@
 // HelloTool.cs - Author: AAmistAI
+using MistCore.Localisation;
+
 namespace MistCore.Tools;
 
 /// <summary>
@@ -11,10 +13,10 @@ public class HelloTool : ITool
 
     public IReadOnlyList<ToolElement> Elements { get; } = new ToolElement[]
     {
-        new LabelElement("Sample tool proving the tool pipeline."),
-        new TextInput("name", "Your name", Required: true),
-        new PathInput("output_folder", "Output folder", PathKind.Folder, Required: true),
-        new ButtonElement("run", "Run"),
+        new LabelElement(UiText.Get("Tooling.HelloToolDescription")),
+        new TextInput("name", UiText.Get("Tooling.HelloNameFieldLabel"), Required: true),
+        new PathInput("output_folder", UiText.Get("Tooling.HelloOutputFolderFieldLabel"), PathKind.Folder, Required: true),
+        new ButtonElement("run", UiText.Get("Tooling.HelloRunButton")),
     };
 
     public async Task<ToolResult> OnButtonAsync(
@@ -23,18 +25,18 @@ public class HelloTool : ITool
         IProgress<string> log)
     {
         if (buttonId != "run")
-            return ToolResult.Fail($"Unknown button: \"{buttonId}\"");
+            return ToolResult.Fail(UiText.Format("Tooling.UnknownToolButton", buttonId));
 
         // Belt-and-braces validation even though the shell checks Required.
         if (!values.TryGetValue("name", out var name) || string.IsNullOrWhiteSpace(name))
-            return ToolResult.Fail("Missing required input: name");
+            return ToolResult.Fail(UiText.Format("Tooling.MissingRequiredToolInput", "name"));
 
         if (!values.TryGetValue("output_folder", out var outputFolder) || string.IsNullOrWhiteSpace(outputFolder))
-            return ToolResult.Fail("Missing required input: output_folder");
+            return ToolResult.Fail(UiText.Format("Tooling.MissingRequiredToolInput", "output_folder"));
 
         var startTime = DateTime.Now;
-        log.Report($"[{startTime:HH:mm:ss}] HelloTool started");
-        log.Report($"[{DateTime.Now:HH:mm:ss}] Hello, {name}!");
+        log.Report(UiText.Format("Tooling.HelloProgressStarted", startTime));
+        log.Report(UiText.Format("Tooling.HelloProgressGreeting", DateTime.Now, name));
 
         // Write timestamped log file (team convention: logs record time + inputs).
         Directory.CreateDirectory(outputFolder);
@@ -52,9 +54,9 @@ public class HelloTool : ITool
         };
         await File.WriteAllLinesAsync(logFilePath, lines);
 
-        log.Report($"[{DateTime.Now:HH:mm:ss}] Log written to {logFilePath}");
-        log.Report($"[{DateTime.Now:HH:mm:ss}] Done");
+        log.Report(UiText.Format("Tooling.HelloProgressLogWritten", DateTime.Now, logFilePath));
+        log.Report(UiText.Format("Tooling.HelloProgressDone", DateTime.Now));
 
-        return ToolResult.Ok($"Log file: {logFilePath}");
+        return ToolResult.Ok(UiText.Format("Tooling.HelloSuccessLogPath", logFilePath));
     }
 }

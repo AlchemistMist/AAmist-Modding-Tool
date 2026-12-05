@@ -1,5 +1,6 @@
 // Author: AAmistAI
 
+using System.Globalization;
 using Microsoft.Data.Sqlite;
 using MistCore.Db.Game;
 using MistCore.Tools;
@@ -160,6 +161,37 @@ public class DumpSqlBaseToolTests : IDisposable
         Directory.CreateDirectory(_logsDir); // may already exist from tool
         var logFiles = Directory.GetFiles(_logsDir, "dump-sql-base_*.log");
         Assert.Single(logFiles);
+    }
+
+    [Theory]
+    [InlineData("fr", "Exporter", "Export d\u00e9marr\u00e9")]
+    [InlineData("de", "Exportieren", "Export gestartet")]
+    public async Task OnButtonAsync_UsesAppLanguageInDialogButKeepsDiskLogAndDumpStable(
+        string language, string buttonLabel, string progressLabel)
+    {
+        var previous = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            var tool = CreateTool();
+            Assert.Equal("Game DB/Dump sql_base", tool.MenuPath);
+            Assert.Equal(buttonLabel, Assert.Single(tool.Elements.OfType<ButtonElement>()).Text);
+            var output = Path.Combine(_tempDir, "localized_output");
+            var progress = new List<string>();
+
+            var result = await tool.OnButtonAsync("dump", MakeValues(CreateTestDb(), output),
+                new SyncProgress<string>(progress.Add));
+
+            Assert.True(result.Success, result.Message);
+            Assert.Contains(progress, line => line.Contains(progressLabel, StringComparison.Ordinal));
+            var logFile = Assert.Single(Directory.GetFiles(_logsDir, "dump-sql-base_*.log"));
+            Assert.Contains("Dump started:", await File.ReadAllTextAsync(logFile));
+            Assert.Contains("'Sword'", await File.ReadAllTextAsync(Path.Combine(output, "items.sql")));
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previous;
+        }
     }
 
     // ------------------------------------------------------------------
