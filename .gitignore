@@ -48,6 +48,8 @@ NUL
 # Equipment Manager ships its offline web UI and pinned Univer bundle.
 !MistApp/WebContent/
 MistApp/WebContent/*
+!MistApp/WebContent/prompt-context.js
+!MistApp/WebContent/web-language.js
 !MistApp/WebContent/Equipment/
 !MistApp/WebContent/Spreadsheets/
 MistApp/WebContent/Spreadsheets/*
@@ -118,3 +120,6 @@ MistApp/MapEditor/dist/
 
 # Generated reports contain local game DB records.
 /scripts/sql/*_audit.json
+
+# Local agent instructions
+AGENTS.md
