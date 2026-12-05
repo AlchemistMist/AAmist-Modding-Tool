@@ -26,8 +26,12 @@ internal static class WorkspaceContentRegistration
         var itemService = new MistModules.Items.Services.ItemService(gameDb);
         var itemIcons = new MistCore.Data.Imaging.IconLoader(BootPaths.GameAssetsDir,
             Path.Combine(BootPaths.ExeDir, "Mist_game_data"));
-        System.Windows.Media.Imaging.BitmapSource? LoadIcon(string? filename) =>
-            itemIcons.Load(filename) is { } image ? MistModules.Items.Layout.DdsBitmap.Create(image) : null;
+        var iconService = new MistModules.Icons.Services.IconService(gameDb, itemIcons);
+        System.Windows.Media.Imaging.BitmapSource? LoadIcon(string? filename) => iconService.LoadForDisplay(filename);
+        contentRegistry.Register("icons", new DataWindowContentRegistration(new()
+        {
+            ["Browse"] = new DataWindowModeFactory { ViewFactory = () => new MistModules.Icons.Layout.IconsView(iconService) }
+        }));
         var information = new EntityInspectorHost(gameDb, itemIcons, (module, id) => router.Send(new OpenEntityEditorRequest(module, id)));
         contentRegistry.Register("items", new DataWindowContentRegistration(new()
         {

@@ -21,6 +21,7 @@
     <!-- Module plugs. Unplug a module = comment out its line. Nothing else references it. -->
     <ProjectReference Include="..\MistModules\Localisation\MistModules.Localisation.csproj" />
     <ProjectReference Include="..\MistModules\Items\MistModules.Items.csproj" />
+    <ProjectReference Include="..\MistModules\Icons\MistModules.Icons.csproj" />
     <ProjectReference Include="..\MistModules\Crafts\MistModules.Crafts.csproj" />
     <ProjectReference Include="..\MistModules\Loot\MistModules.Loot.csproj" />
     <ProjectReference Include="..\MistModules\Skills\MistModules.Skills.csproj" />

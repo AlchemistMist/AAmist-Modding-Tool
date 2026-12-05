@@ -7,6 +7,7 @@
   <Project Path="MistModules/Sample/MistModules.Sample.csproj" />
   <Project Path="MistModules/Localisation/MistModules.Localisation.csproj" />
   <Project Path="MistModules/Items/MistModules.Items.csproj" />
+  <Project Path="MistModules/Icons/MistModules.Icons.csproj" />
   <Project Path="MistModules/Crafts/MistModules.Crafts.csproj" />
   <Project Path="MistModules/Loot/MistModules.Loot.csproj" />
   <Project Path="MistModules/Skills/MistModules.Skills.csproj" />

@@ -17,8 +17,11 @@ public sealed class IconLoader
     public DdsImage? Load(string? filename)
     {
         if (string.IsNullOrWhiteSpace(filename)) return Cached("_bad.dds");
-        return Cached(filename) ?? Cached("_bad.dds");
+        return LoadExact(filename) ?? Cached("_bad.dds");
     }
+
+    /// <summary>Loads the requested image without substituting the missing-icon placeholder.</summary>
+    public DdsImage? LoadExact(string? filename) => string.IsNullOrWhiteSpace(filename) ? null : Cached(filename);
 
     private DdsImage? Cached(string filename)
     {
