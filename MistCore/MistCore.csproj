@@ -6,6 +6,8 @@
 
   <!-- Guard rule: zero WPF in this project. No UseWPF, no WPF assemblies. -->
   <ItemGroup>
+    <InternalsVisibleTo Include="MistModules.Items" />
+    <InternalsVisibleTo Include="MistModules.Localisation" />
     <ProjectReference Include="..\MistModules\Contracts\MistModules.Contracts.csproj" />
   </ItemGroup>
 

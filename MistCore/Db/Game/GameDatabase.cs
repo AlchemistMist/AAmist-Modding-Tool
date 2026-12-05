@@ -1,6 +1,9 @@
 // Author: AAmistAI
 
 using Microsoft.Data.Sqlite;
+using MistCore.Db.App;
+using MistCore.Db.Game.Editing;
+using MistCore.Localisation;
 
 namespace MistCore.Db.Game;
 
@@ -19,6 +22,8 @@ public sealed class GameDatabase : IDatabase, IDisposable
 {
     private SqliteConnection? _connection;
     private bool _disposed;
+    private readonly object _coverageLock = new();
+    private LocalisedWriteGuard.Coverage? _coverage;
 
     /// <summary>
     /// Absolute path to the game db file (mist_compact.sqlite3 by convention).
@@ -26,6 +31,21 @@ public sealed class GameDatabase : IDatabase, IDisposable
     public string FilePath { get; }
 
     public string Name => "game";
+
+    public GameLocalisation Localisation { get; }
+    public LocalisedTextWriter Text { get; }
+    private readonly TranslationReviewStore? _reviews;
+    internal string? TranslationReviewPath => _reviews?.CompactPath;
+    public bool CanEditSource => Localisation.PreferredColumn == Localisation.BaseColumn;
+    public const string TranslationOnlyMessage =
+        "This source edit is locked. Set the Compact display language to the base language to edit existing source records.";
+
+    public static string SourceEditLockedMessage => UiText.GetOrDefault("Compact.SourceEditLocked", TranslationOnlyMessage);
+
+    public void RequireSourceEdits()
+    {
+        if (!CanEditSource) throw new InvalidOperationException(SourceEditLockedMessage);
+    }
 
     public bool IsOpen => _connection is not null
         && _connection.State == System.Data.ConnectionState.Open
@@ -43,12 +63,16 @@ public sealed class GameDatabase : IDatabase, IDisposable
     /// Call <see cref="Open"/> to attempt opening (tolerates missing file).
     /// </summary>
     /// <param name="filePath">Full path to the game db file.</param>
-    public GameDatabase(string filePath)
+    public GameDatabase(string filePath, string? displayLanguage = null, string? baseLanguage = null,
+        AppDatabase? appDatabase = null)
     {
         if (string.IsNullOrWhiteSpace(filePath))
-            throw new ArgumentException("File path must not be empty.", nameof(filePath));
+            throw new ArgumentException(UiText.Get("Compact.EmptyDatabaseFilePath"), nameof(filePath));
 
         FilePath = Path.GetFullPath(filePath);
+        if (appDatabase is not null) _reviews = new(appDatabase.FilePath, FilePath);
+        Localisation = new(displayLanguage, baseLanguage);
+        Text = new(this);
     }
 
     /// <summary>
@@ -70,16 +94,23 @@ public sealed class GameDatabase : IDatabase, IDisposable
         var csb = new SqliteConnectionStringBuilder
         {
             DataSource = FilePath,
-            Mode = SqliteOpenMode.ReadWrite,
+            Mode = CanEditSource ? SqliteOpenMode.ReadWrite : SqliteOpenMode.ReadOnly,
             Pooling = false
         };
 
         var conn = new SqliteConnection(csb.ConnectionString);
-        conn.Open();
-
-        EnablePragmas(conn);
-
-        _connection = conn;
+        try
+        {
+            conn.Open();
+            if (CanEditSource) EnablePragmas(conn);
+            _reviews?.MigrateLegacy(conn);
+            _connection = conn;
+        }
+        catch
+        {
+            conn.Dispose();
+            throw;
+        }
     }
 
     /// <summary>
@@ -95,13 +126,51 @@ public sealed class GameDatabase : IDatabase, IDisposable
 
         _connection.Dispose();
         _connection = null;
+        lock (_coverageLock) _coverage = null;
     }
 
     /// <summary>Creates a scoped connection for a query or transaction, including background work.</summary>
     public SqliteConnection OpenConnection(bool readOnly = true)
     {
+        if (!readOnly) RequireSourceEdits();
+        return OpenScopedConnection(readOnly);
+    }
+
+    /// <summary>Opens a guarded connection for the text writer's new-record operations in any display language.</summary>
+    public SqliteConnection OpenCreationConnection() => OpenScopedConnection(readOnly: false);
+
+    internal SqliteConnection OpenTranslationConnection() => OpenScopedConnection(readOnly: false);
+
+    public SqliteConnection OpenTranslationReadConnection() => OpenScopedConnection(readOnly: true, includeReviews: true);
+
+    internal void ClearTranslationReviews() => _reviews?.ClearCompact();
+
+    private LocalisedWriteGuard.Coverage GetCoverage(SqliteConnection connection)
+    {
+        lock (_coverageLock)
+        {
+            if (_coverage is not null) return _coverage;
+            var coverage = new LocalisedWriteGuard.Coverage();
+            foreach (var field in LocalisedFieldCatalog.Read(connection))
+            {
+                coverage.Register(field.Table, field.Field);
+                if (field.SourceKey is not null) coverage.Register(field.Table, field.SourceKey);
+            }
+            // Editors support these fields even on a Compact with no translation rows for them yet.
+            foreach (var (table, field) in LocalisedSchemaFields.Known)
+            {
+                if (LocalisedFieldCatalog.GetSourceKey(connection, null, table, field) is not { } key) continue;
+                coverage.Register(table, field);
+                coverage.Register(table, key);
+            }
+            return _coverage = coverage;
+        }
+    }
+
+    private SqliteConnection OpenScopedConnection(bool readOnly, bool includeReviews = false)
+    {
         ObjectDisposedException.ThrowIf(_disposed, this);
-        if (!IsOpen) throw new InvalidOperationException("The game database is not loaded.");
+        if (!IsOpen) throw new InvalidOperationException(UiText.Get("Compact.GameDatabaseNotLoaded"));
         var connection = new SqliteConnection(new SqliteConnectionStringBuilder
         {
             DataSource = FilePath,
@@ -111,7 +180,13 @@ public sealed class GameDatabase : IDatabase, IDisposable
         try
         {
             connection.Open();
-            if (!readOnly) EnablePragmas(connection);
+            if (!readOnly || includeReviews) _reviews?.Attach(connection);
+            if (!readOnly)
+            {
+                EnablePragmas(connection);
+                LocalisedWriteGuard.Attach(connection, GetCoverage(connection), CanEditSource, Localisation.BaseColumn,
+                    _reviews?.CompactPath);
+            }
             return connection;
         }
         catch

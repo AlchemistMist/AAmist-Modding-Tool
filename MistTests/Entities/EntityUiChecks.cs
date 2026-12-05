@@ -11,6 +11,8 @@ using MistCore.Db.Game.Editing;
 using MistModules.Doodads.Services;
 using MistModules.Skills.Services;
 
+using MistTests.Helpers;
+
 namespace MistTests.Entities;
 
 internal static class EntityUiChecks
@@ -65,7 +67,7 @@ internal static class EntityUiChecks
                 Click(view, "EditToggle");
                 Field("name").Value = "Stale draft";
                 state = view.CaptureState();
-                using (var c = db.OpenConnection(false))
+                using (var c = CompactFixture.OpenSeedConnection(db))
                 using (var cmd = c.CreateCommand())
                 {
                     cmd.CommandText = $"UPDATE {service.Profile.Root} SET name='External edit' WHERE id=1"; cmd.ExecuteNonQuery();

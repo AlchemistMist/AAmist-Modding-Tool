@@ -2,12 +2,13 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Text.Json;
-using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows;
 using MistCore.Db.Game.Editing;
+using MistCore.Localisation;
 using MistModules.Contracts;
 
 namespace MistApp.Shell;
@@ -47,13 +48,13 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
     public void SetUsageContent(FrameworkElement content) => UsageContent.Content = content;
     public void SetDetailContent(FrameworkElement content)
     {
-        if (!_browseOnly) throw new InvalidOperationException("Custom information content requires a read-only browser.");
+        if (!_browseOnly) throw new InvalidOperationException(UiText.Get("Entities.CustomInformationRequiresReadOnlyBrowserError"));
         _customDetailContent = true;
         DefinitionContent.Children.Clear();
         DefinitionContent.ColumnDefinitions.Clear();
         DefinitionContent.Children.Add(content);
         NotesExpander.Visibility = Visibility.Collapsed;
-        DiscardButton.Content = "Reload";
+        DiscardButton.Content = UiText.Get("Entities.ReloadDefinitionButton");
     }
     public async Task<bool> SearchWithFilterAsync(Action configure)
     {
@@ -76,12 +77,14 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
             SearchPaneColumn.Width = new GridLength(250);
             RecordsPaneColumn.Width = new GridLength(160);
         }
-        SearchTitle.Text = service.Profile.Title; Title.Text = "Select a result to view its definition";
+        SearchTitle.Text = service.Profile.Title; Title.Text = UiText.Get("Entities.SelectDefinitionEmptyState");
         Results.ItemsSource = _results;
         Results.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(Results_ScrollChanged));
         Loaded += OnLoaded;
         Update();
     }
+    private void ShowFailure(string key, Exception exception)
+        => Status.Text = UiText.Format("Entities.ExceptionWithTechnicalDetails", UiText.Get(key), exception.Message);
     private bool Dirty => _fields.Values.SelectMany(f => f).Any(f => f.Dirty);
     private (IReadOnlyList<SearchResult> Rows, long Total) SearchRows(string query, long? after = null, bool includeTotal = true)
     {
@@ -98,10 +101,12 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
         // Disabling the grid from SelectionChanged interrupts DataGrid.OnKeyDown.
         Results.IsEnabled = !_busy || _loadingSelection;
         Records.IsEnabled = !_busy;
-        Count.Text = _searched ? $"{_results.Count:N0} of {_total:N0} results" + (_loadingMore ? " - loading..." : "") : "No search yet";
+        Count.Text = _searched
+            ? UiText.Format(_loadingMore ? "Entities.SearchResultCountWhileLoading" : "Entities.SearchResultCount", _results.Count, _total)
+            : UiText.Get("Entities.NoSearchYetStatus");
         EditToggle.IsEnabled = !_busy && !_conflicted && _detail is not null;
         EditToggle.IsChecked = _editing;
-        EditToggle.Content = _editing ? "Edit" : "View";
+        EditToggle.Content = UiText.Get(_editing ? "Common.Edit" : "Common.View");
         ApplyButton.IsEnabled = !_busy && !_conflicted && _editing && Dirty;
         DiscardButton.IsEnabled = !_busy && _detail is not null;
         foreach (var field in _fields.Values.SelectMany(f => f)) field.SetEditing(_editing && !_busy && !_conflicted);
@@ -129,7 +134,7 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
             if (!state.Conflicted && !state.Fields.Values.SelectMany(f => f).Any(f =>
                 f.Value != f.Original || f.IsNull != f.OriginalNull))
             {
-                _editing = state.Editing; RestoreRecordPresentation(state); Status.Text = "Workspace refreshed."; return;
+                _editing = state.Editing; RestoreRecordPresentation(state); Status.Text = UiText.Get("Entities.WorkspaceRefreshedStatus"); return;
             }
             _conflicted = state.Conflicted;
             foreach (var row in state.Fields)
@@ -146,9 +151,9 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
             if (_conflicted) _conflictState = state with { Conflicted = true };
             _editing = state.Editing;
             RestoreRecordPresentation(state);
-            Status.Text = _conflicted ? "The saved definition changed. Restored changes are shown for review; discard and reload before editing." : "Workspace restored.";
+            Status.Text = UiText.Get(_conflicted ? "Entities.RestoredDraftConflictStatus" : "Entities.WorkspaceRestoredStatus");
         }
-        catch (Exception ex) { Status.Text = ex.Message; }
+        catch (Exception ex) { ShowFailure("Entities.WorkspaceLoadFailedStatus", ex); }
         finally { _busy = false; Update(); }
     }
     private async void Search_Click(object sender, RoutedEventArgs e)
@@ -164,7 +169,7 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
     private async Task SearchAsync()
     {
         var version = ++_version; _busy = true; _loadingMore = _hasMore = false; Update();
-        Status.Text = "Searching...";
+        Status.Text = UiText.Get("Entities.SearchingDefinitionsStatus");
         try
         {
             var page = await Task.Run(() => SearchRows(_query));
@@ -172,9 +177,9 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
             _setting = true; _results.Clear(); foreach (var row in page.Rows) _results.Add(row); _setting = false;
             _total = page.Total; _searched = true; _hasMore = page.Rows.Count == 500 && _results.Count < _total;
             Show(null); if (_results.Count > 0) Results.ScrollIntoView(_results[0]);
-            Status.Text = page.Total == 0 ? "No matching definitions." : "Select a result to view its definition.";
+            Status.Text = UiText.Get(page.Total == 0 ? "Entities.NoMatchingDefinitionsStatus" : "Entities.SelectDefinitionResultStatus");
         }
-        catch (Exception ex) { Status.Text = ex.Message; }
+        catch (Exception ex) { ShowFailure("Entities.DefinitionSearchFailedStatus", ex); }
         finally { _setting = false; _busy = false; Update(); }
     }
     private async void Results_ScrollChanged(object sender, ScrollChangedEventArgs e)
@@ -190,7 +195,7 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
             foreach (var row in page.Rows) _results.Add(row);
             _hasMore = page.Rows.Count == 500 && _results.Count < _total;
         }
-        catch (Exception ex) { if (version == _version) { Status.Text = ex.Message; _hasMore = false; } }
+        catch (Exception ex) { if (version == _version) { ShowFailure("Entities.DefinitionSearchFailedStatus", ex); _hasMore = false; } }
         finally { if (version == _version) { _loadingMore = false; Update(); } }
     }
     private async void Results_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -208,7 +213,7 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
             while (_pendingSelection is { } id)
             {
                 _pendingSelection = null;
-                Status.Text = "Loading related definitions...";
+                Status.Text = UiText.Get("Entities.LoadingRelatedDefinitionsStatus");
                 try
                 {
                     var detail = await LoadForViewAsync(id);
@@ -216,12 +221,12 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
                     // Only display the latest selection; do not refocus an older row.
                     if (_pendingSelection is not null) continue;
                     Show(detail);
-                    Status.Text = _customDetailContent ? "Quest information. Reload to refresh." : _browseOnly ? "Select a related definition to inspect its fields." : "View mode. Choose Edit to change values.";
+                    Status.Text = UiText.Get(_customDetailContent ? "Entities.QuestInformationLoadedStatus" : _browseOnly ? "Entities.SelectRelatedDefinitionStatus" : "Entities.ViewModeEditHint");
                 }
                 catch (Exception ex)
                 {
                     if (_pendingSelection is not null) continue;
-                    Show(null); Status.Text = ex.Message;
+                    Show(null); ShowFailure("Entities.DefinitionLoadFailedStatus", ex);
                 }
             }
         }
@@ -229,9 +234,9 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
     }
     private async Task LoadAsync(long id)
     {
-        _busy = true; Update(); Status.Text = "Loading related definitions...";
-        try { Show(await LoadForViewAsync(id)); Status.Text = _customDetailContent ? "Quest information. Reload to refresh." : _browseOnly ? "Select a related definition to inspect its fields." : "View mode. Choose Edit to change values."; }
-        catch (Exception ex) { Show(null); Status.Text = ex.Message; }
+        _busy = true; Update(); Status.Text = UiText.Get("Entities.LoadingRelatedDefinitionsStatus");
+        try { Show(await LoadForViewAsync(id)); Status.Text = UiText.Get(_customDetailContent ? "Entities.QuestInformationLoadedStatus" : _browseOnly ? "Entities.SelectRelatedDefinitionStatus" : "Entities.ViewModeEditHint"); }
+        catch (Exception ex) { Show(null); ShowFailure("Entities.DefinitionLoadFailedStatus", ex); }
         finally { _busy = false; Update(); }
     }
     private async Task<EntityDetail> LoadForViewAsync(long id)
@@ -244,11 +249,11 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
     {
         _detail = detail; _editing = _conflicted = false; _conflictState = null; _fields.Clear(); Records.Items.Clear(); RecordPanels.Children.Clear(); _fieldViews.Clear();
         _selectedRecord = "";
-        Title.Text = detail is null ? "Select a result to view its definition" : $"#{detail.Id} - {detail.Name}";
-        Notes.ItemsSource = detail?.Notes; NotesExpander.Header = $"Relationships and usage ({detail?.Notes.Count ?? 0})";
+        Title.Text = detail is null ? UiText.Get("Entities.SelectDefinitionEmptyState") : UiText.Format("Entities.DefinitionTitleWithId", detail.Id, detail.Name);
+        Notes.ItemsSource = detail?.Notes; NotesExpander.Header = UiText.Format("Entities.RelationshipsAndUsageCount", detail?.Notes.Count ?? 0);
         foreach (var group in (detail?.Records ?? []).GroupBy(r => r.Table))
         {
-            var node = new TreeViewItem { Header = $"{group.Key} ({group.Count()})", Tag = group.Key };
+            var node = new TreeViewItem { Header = UiText.Format("Entities.RecordTableCount", group.Key, group.Count()), Tag = group.Key };
             foreach (var row in group)
             {
                 var editors = row.Columns.Select(col => new FieldEditor(col, row.Values[col.Name], _service.IsReadOnly(row, col),
@@ -318,7 +323,7 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
         if (EditToggle.IsChecked == true)
         {
             _editing = true; Update();
-            Status.Text = "Editing a draft. Apply changes to save to the game database.";
+            Status.Text = UiText.Get("Entities.EditingDraftSaveHint");
         }
         else if (CanLeave() && _detail is not null) await LoadAsync(_detail.Id);
         else Update();
@@ -332,7 +337,7 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
         {
             edited = original.Records.Select(row => row with { Values = _fields[row.Key].ToDictionary(f => f.Name, f => f.Capture()) }).ToList();
         }
-        catch (Exception ex) { Status.Text = ex.Message; return; }
+        catch (Exception ex) { ShowFailure("Entities.DefinitionSaveFailedStatus", ex); return; }
         _busy = true; Update();
         try
         {
@@ -340,7 +345,7 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
             var applied = await Task.Run(() => _service.Apply(original, edited));
             _presentations = await Task.Run(() => _service.GetFieldPresentations(applied));
             Show(applied); SelectRecord(key);
-            Status.Text = "Changes saved to the game database.";
+            Status.Text = UiText.Get("Entities.DefinitionChangesSavedStatus");
             var root = _results.FirstOrDefault(r => r.Id == _detail!.Id);
             if (root is not null)
             {
@@ -349,7 +354,7 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
                 _setting = true; _results[_results.IndexOf(root)] = new(id, _detail.Name, icon); _setting = false;
             }
         }
-        catch (Exception ex) { Status.Text = ex.Message; }
+        catch (Exception ex) { ShowFailure("Entities.DefinitionSaveFailedStatus", ex); }
         finally { _busy = false; Update(); }
     }
     private async void Discard_Click(object sender, RoutedEventArgs e)
@@ -357,7 +362,7 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
         if (_detail is null || !CanLeave()) return;
         await LoadAsync(_detail.Id);
     }
-    private bool CanLeave() => !Dirty || MessageBox.Show(Window.GetWindow(this), "Discard unapplied changes?", _service.Profile.Title,
+    private bool CanLeave() => !Dirty || MessageBox.Show(Window.GetWindow(this), UiText.Get("Entities.DiscardUnappliedDefinitionChangesPrompt"), _service.Profile.Title,
         MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
     public bool CanClose() => !_busy && CanLeave();
     public string CaptureState() => JsonSerializer.Serialize(_restore ?? _conflictState ?? new EditorState(_query, _searched, _detail?.Id, _selectedRecord, _editing,
@@ -396,7 +401,7 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
         private void EnsureEnumValue()
         {
             if (HasEnum && long.TryParse(Value, out var id) && EnumOptions.All(o => o.Id != id))
-                EnumOptions.Add(new(id, "Unknown value - retained"));
+                EnumOptions.Add(new(id, UiText.Get("Entities.UnknownEnumValueRetainedLabel")));
         }
         public string Name => column.Name;
         public string OriginalText => EntityValue.Format(original);
@@ -405,8 +410,8 @@ public partial class EntityEditorView : UserControl, IDataWindowSessionContent, 
         public bool IsReadOnly => locked || !_editing;
         public bool CanSetNull => !IsReadOnly && !column.NotNull;
         public bool HasValue => !IsNull;
-        public string Hint => (presentation?.Definition.Description ?? "No field description has been supplied by this module.")
-            + "\n" + Name + " - " + column.Type + (locked ? " - identity or relationship (read-only)" : "");
+        public string Hint => (presentation?.Definition.Description ?? UiText.Get("Entities.NoFieldDescriptionHint"))
+            + "\n" + UiText.Format(locked ? "Entities.FieldSchemaAndReadOnlyReasonHint" : "Entities.FieldSchemaAndTypeHint", Name, column.Type);
         public string Value { get => _value; set { if (_value == value) return; _value = value; EnsureEnumValue(); Changed(nameof(Value)); Changed(nameof(EnumChoice)); } }
         public bool IsNull { get => _isNull; set { if (_isNull == value) return; _isNull = value; Changed(nameof(IsNull)); Changed(nameof(HasValue)); Changed(nameof(CanChooseEnum)); } }
         public void SetEditing(bool editing)

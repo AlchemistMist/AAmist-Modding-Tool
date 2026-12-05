@@ -1,6 +1,7 @@
 // Author: AAmistAI
-using System.Windows;
 using System.Windows.Controls;
+using System.Windows;
+using MistCore.Localisation;
 using MistModules.Contracts;
 
 namespace MistUi.Information;
@@ -37,7 +38,7 @@ public sealed class EnumPicker : ComboBox
         {
             var options = Options?.ToList() ?? [];
             var hasId = long.TryParse(Value, out var id);
-            if (hasId && options.All(o => o.Id != id)) options.Add(new(id, "Unknown value - retained"));
+            if (hasId && options.All(o => o.Id != id)) options.Add(new(id, UiText.Get("Entities.UnknownEnumValueRetainedLabel")));
             ItemsSource = options; SelectedItem = hasId ? options.First(o => o.Id == id) : null;
         }
         finally { _synchronizing = false; }

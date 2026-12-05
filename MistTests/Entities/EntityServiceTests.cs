@@ -1,9 +1,12 @@
 // Author: AAmistAI
 using Microsoft.Data.Sqlite;
+using MistCore.Db.App;
 using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
 using MistModules.Doodads.Services;
 using MistModules.Skills.Services;
+
+using MistTests.Helpers;
 
 namespace MistTests.Entities;
 
@@ -11,11 +14,14 @@ public sealed class EntityServiceTests : IDisposable
 {
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "MistEntities_" + Guid.NewGuid());
     private readonly GameDatabase _db;
+    private readonly AppDatabase _app;
     public EntityServiceTests()
     {
         Directory.CreateDirectory(_folder);
+        _app = new AppDatabase(Path.Combine(_folder, "app.sqlite3"));
+        _app.Open();
         var path = Path.Combine(_folder, "entities.sqlite3"); CreateDatabase(path);
-        _db = new(path); _db.Open();
+        _db = new(path, appDatabase: _app); _db.Open();
     }
     internal static void CreateDatabase(string path)
     {
@@ -79,10 +85,30 @@ public sealed class EntityServiceTests : IDisposable
     }
     private void Execute(string sql)
     {
-        using var c = _db.OpenConnection(false); using var cmd = c.CreateCommand(); cmd.CommandText = sql; cmd.ExecuteNonQuery();
+        using var c = CompactFixture.OpenSeedConnection(_db); using var cmd = c.CreateCommand(); cmd.CommandText = sql; cmd.ExecuteNonQuery();
     }
     private static List<EntityRecord> Edit(EntityDetail original, string key, string column, object? value) => original.Records
         .Select(row => row with { Values = row.Values.ToDictionary(v => v.Key, v => row.Key == key && v.Key == column ? value : v.Value) }).ToList();
+    [Fact]
+    public void SharedEntityEditorProtectsSourceRowsAndUsesTheCommonNameWriter()
+    {
+        using var translationDb = new GameDatabase(_db.FilePath, "ko", appDatabase: _app);
+        translationDb.Open();
+        var service = new SkillsService(translationDb);
+        var original = service.Load(1);
+        var root = original.Records.Single(r => r.Key == "skills:1");
+        Assert.True(service.IsReadOnly(root, root.Columns.Single(c => c.Name == "mana_cost")));
+        Assert.Throws<InvalidOperationException>(() => service.Apply(original, Edit(original, "skills:1", "mana_cost", 25L)));
+
+        new SkillsService(_db).Apply(original, Edit(original, "skills:1", "name", "New base skill"));
+        original = service.Load(1);
+        var saved = service.Apply(original, Edit(original, "localized_texts:1", "ko", "New translated skill"));
+        Assert.Equal("New base skill", saved.Records.Single(r => r.Key == "skills:1").Values["name"]);
+        var flags = new MistModules.Localisation.TranslationService(translationDb).Load("skills", 1, "ko");
+        Assert.False(Assert.Single(flags, r => r.Id == 1).NeedsReview);
+        Assert.True(Assert.Single(flags, r => r.Id == 4).NeedsReview);
+    }
+
     [Theory]
     [InlineData(1, false)]
     [InlineData(1, true)]
@@ -233,5 +259,6 @@ public sealed class EntityServiceTests : IDisposable
         Execute("UPDATE effects SET actual_type='DamageEffect',actual_id=999 WHERE id=20");
         Assert.Contains(s.Load(1).Notes, n => n.Contains("Missing behavior"));
     }
-    public void Dispose() { _db.Dispose(); Directory.Delete(_folder, true); }
+    public void Dispose() { _db.Dispose();
+        _app.Dispose(); Directory.Delete(_folder, true); }
 }

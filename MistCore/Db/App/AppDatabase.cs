@@ -192,6 +192,8 @@ public sealed class AppDatabase : IDatabase, IDisposable
             );
             """;
         cmd.ExecuteNonQuery();
+        cmd.CommandText = TranslationReviewStore.CreateTable;
+        cmd.ExecuteNonQuery();
     }
 }
 

@@ -1,5 +1,6 @@
 // Author: AAmistAI
 using Microsoft.Data.Sqlite;
+using MistCore.Localisation;
 using MistModules.Contracts;
 
 namespace MistCore.Db.Game.Editing;
@@ -47,10 +48,11 @@ public partial class EntityService(GameDatabase database, EntityProfile profile)
         using var c = database.OpenConnection();
         using var tx = c.BeginTransaction(deferred: true);
         var cols = Columns(c, tx, Profile.Root);
-        if (!cols.Any(col => col.Name == "id")) throw new InvalidOperationException($"The database is missing {Profile.Root}.");
-        var loc = Columns(c, tx, "localized_texts").Any(col => col.Name == "en_us");
+        if (!cols.Any(col => col.Name == "id")) throw new InvalidOperationException(UiText.Format("Entities.DefinitionTableMissingError", Profile.Root));
+        var nameColumns = GameLocalisation.AvailableColumns(c, tx);
+        var loc = nameColumns.Count != 0;
         var rawName = cols.Any(col => col.Name == "name") ? "p.name" : "''";
-        var prefix = loc ? "WITH names AS MATERIALIZED (SELECT idx,MAX(NULLIF(en_us,'')) AS name FROM localized_texts WHERE tbl_name=$table AND tbl_column_name='name' GROUP BY idx) " : "";
+        var prefix = loc ? $"WITH names AS MATERIALIZED (SELECT idx,{database.Localisation.SqlAggregate(nameColumns)} AS name FROM localized_texts WHERE tbl_name=$table AND tbl_column_name='name' GROUP BY idx) " : "";
         var from = $"FROM {Q(Profile.Root)} p " + (loc ? "LEFT JOIN names n ON n.idx=p.id " : "");
         var title = loc ? $"COALESCE(n.name,{rawName},'')" : $"COALESCE({rawName},'')";
         var where = $"WHERE ($query='' OR p.id=$id OR {rawName} LIKE $pattern ESCAPE '!'" + (loc ? " OR n.name LIKE $pattern ESCAPE '!'" : "") + ")";
@@ -77,6 +79,8 @@ public partial class EntityService(GameDatabase database, EntityProfile profile)
     protected EntityDetail Load(SqliteConnection c, SqliteTransaction tx, long id)
     {
         var records = new Dictionary<string, EntityRecord>(); var notes = new HashSet<string>();
+        var behaviorNotes = new List<string>();
+        void AddBehaviorNote(string note) { if (notes.Add(note)) behaviorNotes.Add(note); }
         var schema = new Dictionary<string, List<EntityColumn>>();
         List<EntityColumn> GetColumns(string table)
         {
@@ -88,7 +92,7 @@ public partial class EntityService(GameDatabase database, EntityProfile profile)
             var columns = GetColumns(table);
             if (!columns.Any(col => col.Name == "id") || !columns.Any(col => col.Name == column)
                 || (filter is not null && !columns.Any(col => col.Name == filter)))
-            { notes.Add($"Unavailable relationship: {table}.{column}"); return; }
+            { notes.Add(UiText.Format("Entities.UnavailableRelationshipNote", table, column)); return; }
             using var cmd = Command(c, tx, $"SELECT * FROM {Q(table)} WHERE {Q(column)}=$id"
                 + (filter is null ? "" : $" AND {Q(filter)}=$filter") + " ORDER BY id");
             cmd.Parameters.AddWithValue("$id", value);
@@ -102,7 +106,7 @@ public partial class EntityService(GameDatabase database, EntityProfile profile)
             }
         }
         Read(Profile.Root, "id", id);
-        if (!records.TryGetValue($"{Profile.Root}:{id}", out var root)) throw new InvalidOperationException("The selected record no longer exists.");
+        if (!records.TryGetValue($"{Profile.Root}:{id}", out var root)) throw new InvalidOperationException(UiText.Get("Entities.SelectedRecordMissingError"));
         // Revisit edges until no new records are discovered. Keys also stop cycles and shared-row duplication.
         var visited = new HashSet<string>();
         bool expanded;
@@ -124,11 +128,11 @@ public partial class EntityService(GameDatabase database, EntityProfile profile)
                     var type = EntityValue.Format(row.Values.GetValueOrDefault(dispatch.TypeColumn));
                     var actualId = EntityValue.Number(row, dispatch.IdColumn);
                     if (actualId <= 0 && type.Length == 0) continue;
-                    if (!dispatch.Tables.TryGetValue(type, out var target)) notes.Add($"Unmapped behavior: {row.Label} -> {type} #{actualId}");
+                    if (!dispatch.Tables.TryGetValue(type, out var target)) AddBehaviorNote(UiText.Format("Entities.UnmappedBehaviorNote", row.Label, type, actualId));
                     else
                     {
                         Read(target, "id", actualId);
-                        if (!records.ContainsKey($"{target}:{actualId}")) notes.Add($"Missing behavior: {row.Label} -> {target} #{actualId}");
+                        if (!records.ContainsKey($"{target}:{actualId}")) AddBehaviorNote(UiText.Format("Entities.MissingBehaviorNote", row.Label, target, actualId));
                     }
                     expanded = true;
                 }
@@ -138,20 +142,25 @@ public partial class EntityService(GameDatabase database, EntityProfile profile)
         {
             Read("localized_texts", "idx", id, "tbl_name", Profile.Root);
         }
-        var name = records.Values.Where(r => r.Table == "localized_texts" && EntityValue.Format(r.Values.GetValueOrDefault("tbl_name")) == Profile.Root && EntityValue.Format(r.Values.GetValueOrDefault("tbl_column_name")) == "name")
-            .Select(r => EntityValue.Format(r.Values.GetValueOrDefault("en_us"))).FirstOrDefault(s => s.Length > 0)
-            ?? EntityValue.Format(root.Values.GetValueOrDefault("name"));
+        var nameRows = records.Values.Where(r => r.Table == "localized_texts" && EntityValue.Format(r.Values.GetValueOrDefault("tbl_name")) == Profile.Root && EntityValue.Format(r.Values.GetValueOrDefault("tbl_column_name")) == "name")
+            .Select(r => r.Values);
+        var name = database.Localisation.DisplayText(nameRows) ?? EntityValue.Format(root.Values.GetValueOrDefault("name"));
         foreach (var usage in Profile.Usage)
         {
             if (!GetColumns(usage.Table).Any(col => col.Name == usage.Column)) continue;
             using var cmd = Command(c, tx, $"SELECT COUNT(*) FROM {Q(usage.Table)} WHERE {Q(usage.Column)}=$id");
             cmd.Parameters.AddWithValue("$id", id); var count = (long)cmd.ExecuteScalar()!;
-            if (count > 0) notes.Add($"Used by {count:N0} row(s) in {usage.Table}.{usage.Column}");
+            if (count > 0) notes.Add(UiText.Format("Entities.RelationshipUsageNote", count, usage.Table, usage.Column));
         }
-        return new(id, name, records.Values.ToList(), notes.ToList());
+        return new(id, name, records.Values.ToList(), notes.ToList()) { BehaviorNotes = behaviorNotes };
     }
-    public bool IsReadOnly(EntityRecord row, EntityColumn column)
+    public bool IsReadOnly(EntityRecord row, EntityColumn column) => IsFieldReadOnly(row, column, newRecord: false);
+
+    protected bool IsFieldReadOnly(EntityRecord row, EntityColumn column, bool newRecord)
     {
+        if (!newRecord && !database.CanEditSource && (row.Table != "localized_texts"
+            || !GameLocalisation.IsLanguageColumn(column.Name) || column.Name == database.Localisation.BaseColumn))
+            return true;
         if (column.PrimaryKey || column.Name == "id") return true;
         if (row.Table == "localized_texts" && column.Name is "idx" or "tbl_name" or "tbl_column_name") return true;
         if (column.Name == "owner_type" || column.Name == "owner_id") return true;
@@ -165,27 +174,46 @@ public partial class EntityService(GameDatabase database, EntityProfile profile)
     private static bool Same(object? a, object? b) => (a is null) == (b is null) && EntityValue.Format(a) == EntityValue.Format(b);
     public EntityDetail Apply(EntityDetail original, IReadOnlyList<EntityRecord> edited)
     {
-        using var c = database.OpenConnection(false); using var tx = c.BeginTransaction();
+        using var c = database.OpenTranslationConnection(); using var tx = c.BeginTransaction();
         var result = Apply(c, tx, original, edited); tx.Commit(); return result;
     }
     protected EntityDetail Apply(SqliteConnection c, SqliteTransaction tx, EntityDetail original, IReadOnlyList<EntityRecord> edited)
     {
         var current = Load(c, tx, original.Id);
-        if (!SameSnapshot(original, current)) throw new InvalidOperationException("This definition changed in another editor. Discard and reload before applying.");
+        if (!SameSnapshot(original, current)) throw new InvalidOperationException(UiText.Get("Entities.ConcurrentDefinitionEditError"));
         if (edited.Count != current.Records.Count || edited.Select(r => r.Key).Distinct().Count() != edited.Count)
-            throw new ArgumentException("The draft must contain exactly the loaded records.");
+            throw new ArgumentException(UiText.Get("Entities.DraftRecordSetMismatchError"));
+        var textEdits = database.Text.BeginBatch(c, tx);
         foreach (var draft in edited)
         {
-            var before = current.Records.FirstOrDefault(r => r.Key == draft.Key) ?? throw new ArgumentException("Unrecognized draft record.");
+            var before = current.Records.FirstOrDefault(r => r.Key == draft.Key) ?? throw new ArgumentException(UiText.Get("Entities.UnrecognizedDraftRecordError"));
             if (draft.Values.Count != before.Values.Count || before.Columns.Any(col => !draft.Values.ContainsKey(col.Name)))
-                throw new ArgumentException("The draft fields do not match the database schema.");
+                throw new ArgumentException(UiText.Get("Entities.DraftFieldsSchemaMismatchError"));
+            if (draft.Table != before.Table || draft.Id != before.Id) throw new ArgumentException(UiText.Get("Entities.DraftChangedRecordIdentityError"));
             var changes = new Dictionary<string, object?>();
             foreach (var col in before.Columns)
             {
                 var value = draft.Values[col.Name]; var old = before.Values[col.Name];
                 if (Same(value, old)) continue;
-                if (IsReadOnly(before, col)) throw new ArgumentException($"{draft.Table}.{col.Name} is read-only.");
+                if (!database.CanEditSource && IsReadOnly(before, col)) database.RequireSourceEdits();
+                if (IsReadOnly(before, col)) throw new ArgumentException(UiText.Format("Entities.ReadOnlyDefinitionFieldError", draft.Table, col.Name));
                 changes[col.Name] = EntityValue.Parse(col, EntityValue.Format(value), value is null, old);
+            }
+            if (changes.Count == 0) continue;
+            if (before.Table == "localized_texts")
+            {
+                var table = EntityValue.Format(before.Values.GetValueOrDefault("tbl_name"));
+                var field = EntityValue.Format(before.Values.GetValueOrDefault("tbl_column_name"));
+                var id = EntityValue.Number(before, "idx");
+                foreach (var pair in changes) textEdits.SetTranslation(table, id, field, pair.Key, pair.Value, before.Id);
+                changes.Clear();
+            }
+            else foreach (var field in changes.Keys.ToArray())
+            {
+                if (!LocalisedTextWriter.IsMapped(c, before.Table, field)
+                    && !(before.Table == Profile.Root && field == "name")) continue;
+                textEdits.SetSource(before.Table, before.Id, field, changes[field]);
+                changes.Remove(field);
             }
             if (changes.Count == 0) continue;
             // References represented by outgoing graph edges must resolve before saving.
@@ -194,16 +222,16 @@ public partial class EntityService(GameDatabase database, EntityProfile profile)
                 if (!long.TryParse(EntityValue.Format(changes[edge.SourceColumn]), out var refId) || refId <= 0) continue;
                 using var check = Command(c, tx, $"SELECT COUNT(*) FROM {Q(edge.Target)} WHERE id=$id");
                 check.Parameters.AddWithValue("$id", refId);
-                if ((long)check.ExecuteScalar()! == 0) throw new ArgumentException($"{edge.SourceColumn} references missing {edge.Target} #{refId}.");
+                if ((long)check.ExecuteScalar()! == 0) throw new ArgumentException(UiText.Format("Entities.MissingReferencedDefinitionError", edge.SourceColumn, edge.Target, refId));
             }
             ValidateDoodadPhase(draft, changes, current);
             using var cmd = Command(c, tx, $"UPDATE {Q(draft.Table)} SET "
                 + string.Join(",", changes.Keys.Select((key, i) => $"{Q(key)}=$v{i}")) + " WHERE id=$id");
             cmd.Parameters.AddWithValue("$id", draft.Id);
             var index = 0; foreach (var value in changes.Values) cmd.Parameters.AddWithValue($"$v{index++}", value ?? DBNull.Value);
-            if (cmd.ExecuteNonQuery() != 1) throw new InvalidOperationException("The edited record no longer exists.");
+            if (cmd.ExecuteNonQuery() != 1) throw new InvalidOperationException(UiText.Get("Entities.EditedRecordMissingError"));
         }
-        SyncSkillNames(c, tx, original, edited, current);
+        textEdits.Apply();
         return Load(c, tx, original.Id);
     }
 }

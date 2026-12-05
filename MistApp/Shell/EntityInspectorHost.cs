@@ -1,14 +1,15 @@
 // Author: AAmistAI
-using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
+using System.Windows;
 using MistCore.Data.Imaging;
 using MistCore.DataWindow;
-using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
-using MistUi.Information;
+using MistCore.Db.Game;
+using MistCore.Localisation;
 using MistModules.Contracts;
+using MistUi.Information;
 
 namespace MistApp.Shell;
 
@@ -42,14 +43,14 @@ public sealed class EntityInspectorHost(GameDatabase database, IconLoader? icons
     {
         private readonly EntityInspectorHost _host;
         private readonly StackPanel _body = new();
-        private readonly Button _back = new() { Content = "Back", Margin = new Thickness(0, 0, 8, 0) };
-        private readonly Button _edit = new() { Content = "Open editor" };
+        private readonly Button _back = new() { Content = UiText.Get("Entities.InspectorBackButton"), Margin = new Thickness(0, 0, 8, 0) };
+        private readonly Button _edit = new() { Content = UiText.Get("Entities.OpenDefinitionEditorButton") };
         private readonly Stack<PinnedReference> _history = [];
         private PinnedReference? _current;
         private int _version;
         public Inspector(EntityInspectorHost host)
         {
-            _host = host; Title = "Information"; Width = 680; Height = 700; MinWidth = 440; MinHeight = 360;
+            _host = host; Title = UiText.Get("Entities.InspectorWindowTitle"); Width = 680; Height = 700; MinWidth = 440; MinHeight = 360;
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
             SetResourceReference(BackgroundProperty, "Theme.PanelBackground"); SetResourceReference(ForegroundProperty, "Theme.Text");
             var root = new DockPanel { Margin = new Thickness(12) }; var bar = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 10) };
@@ -67,7 +68,7 @@ public sealed class EntityInspectorHost(GameDatabase database, IconLoader? icons
         {
             if (remember && _current is { } previous && previous != reference) _history.Push(previous);
             _current = reference; var version = ++_version;
-            _back.IsEnabled = _history.Count > 0; _edit.IsEnabled = false; _body.Children.Clear(); _body.Children.Add(new TextBlock { Text = "Loading information..." });
+            _back.IsEnabled = _history.Count > 0; _edit.IsEnabled = false; _body.Children.Clear(); _body.Children.Add(new TextBlock { Text = UiText.Get("Entities.InspectorLoadingStatus") });
             try
             {
                 var loaded = await Task.Run(() =>
@@ -85,10 +86,10 @@ public sealed class EntityInspectorHost(GameDatabase database, IconLoader? icons
                     return (Entity: entity, Detail: detail, Fields: fields, Links: links, Icon: _host.Icon(entity.Icon));
                 });
                 if (version != _version || !IsVisible) return;
-                _body.Children.Clear(); Title = $"{loaded.Entity.Name} (#{reference.Id})";
+                _body.Children.Clear(); Title = UiText.Format("Entities.DefinitionNameWithId", loaded.Entity.Name, reference.Id);
                 _body.Children.Add(new TextBlock { Text = Title, FontSize = 20, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) });
                 if (loaded.Icon is { } image) _body.Children.Add(new Image { Source = image, Width = 48, Height = 48, HorizontalAlignment = HorizontalAlignment.Left });
-                if (loaded.Detail is null) { _body.Children.Add(new TextBlock { Text = "This definition is unavailable in the current database." }); return; }
+                if (loaded.Detail is null) { _body.Children.Add(new TextBlock { Text = UiText.Get("Entities.DefinitionUnavailableNotice") }); return; }
                 _edit.IsEnabled = _host._openEditor is not null && _host._editorModules.ContainsKey(reference.Table);
                 var root = loaded.Detail.Records.Single(r => r.Table == reference.Table && r.Id == reference.Id);
                 TextBlock Field(EntityRecord row, string name)
@@ -96,11 +97,11 @@ public sealed class EntityInspectorHost(GameDatabase database, IconLoader? icons
                     var value = EntityValue.Format(row.Values.GetValueOrDefault(name));
                     var metadata = loaded.Fields.GetValueOrDefault(row.Table + "." + name);
                     if (metadata?.Definition.EnumTable is not null && long.TryParse(value, out var id))
-                        value = $"{metadata.Options.FirstOrDefault(o => o.Id == id)?.Name ?? "Unknown value"} (#{id})";
-                    var field = new TextBlock { Text = $"{GameInformationReader.Humanize(name)}: {value}", TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4) };
+                        value = UiText.Format("Entities.DefinitionNameWithId", metadata.Options.FirstOrDefault(o => o.Id == id)?.Name ?? UiText.Get("Entities.UnknownEnumValueLabel"), id);
+                    var field = new TextBlock { Text = UiText.Format("Entities.InspectorFieldWithValue", GameInformationReader.FieldCaption(name), value), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4) };
                     if (loaded.Links.GetValueOrDefault(row.Key + "." + name) is { } entity)
                     {
-                        field.Text = ""; field.Inlines.Add(new Run(GameInformationReader.Humanize(name) + ": "));
+                        field.Text = ""; field.Inlines.Add(new Run(UiText.Format("Entities.InspectorFieldWithLinkPrefix", GameInformationReader.FieldCaption(name))));
                         field.Inlines.Add(EntityLink.Create(entity, next => Navigate(next), _host.Icon));
                     }
                     FieldHelp.Apply(field, metadata?.Definition.Description ?? $"{row.Table}.{name}");
@@ -112,10 +113,10 @@ public sealed class EntityInspectorHost(GameDatabase database, IconLoader? icons
                 {
                     var panel = new StackPanel();
                     foreach (var column in row.Columns) panel.Children.Add(Field(row, column.Name));
-                    _body.Children.Add(new Expander { Header = $"{GameInformationReader.Humanize(row.Table)} #{row.Id}", Content = panel, Margin = new Thickness(0, 8, 0, 0) });
+                    _body.Children.Add(new Expander { Header = UiText.Format("Entities.InspectorTableTitleWithId", GameInformationReader.Humanize(row.Table), row.Id), Content = panel, Margin = new Thickness(0, 8, 0, 0) });
                 }
             }
-            catch (Exception ex) { if (version == _version && IsVisible) { _body.Children.Clear(); _body.Children.Add(new TextBlock { Text = ex.Message, TextWrapping = TextWrapping.Wrap }); } }
+            catch (Exception ex) { if (version == _version && IsVisible) { _body.Children.Clear(); _body.Children.Add(new TextBlock { Text = UiText.Format("Entities.ExceptionWithTechnicalDetails", UiText.Get("Entities.InspectorLoadFailedStatus"), ex.Message), TextWrapping = TextWrapping.Wrap }); } }
         }
     }
 }
