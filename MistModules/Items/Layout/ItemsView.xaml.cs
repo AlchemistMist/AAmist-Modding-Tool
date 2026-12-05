@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -10,6 +11,7 @@ using MistCore.Data.Imaging;
 using MistModules.Contracts;
 using MistModules.Items.Services;
 using System.Collections.ObjectModel;
+using MistUi;
 
 namespace MistModules.Items.Layout;
 
@@ -20,9 +22,9 @@ public partial class ItemsView : UserControl, IItemContextContent
     private ItemDetail? _detail;
     private List<ItemField> _fields = [];
     private bool _editing, _busy, _settingSelection;
-    private readonly ObservableCollection<SearchRow> _results = [];
+    private VirtualSearchResults<SearchRow>? _results;
     private long? _category;
-    private bool _loadingMore, _hasMore, _filtersReady, _loadedHandlerRunning;
+    private bool _filtersReady, _loadedHandlerRunning;
     private long _total;
     private string _query = "";
     private int? _type;
@@ -63,8 +65,8 @@ public partial class ItemsView : UserControl, IItemContextContent
         if (selectionOnly) DetailsToggle.Visibility = Visibility.Collapsed;
         if (assetLookup)
         {
-            SearchHeading.Text = "Find items by asset";
-            SearchText.ToolTip = "Search by asset filename or path, for example hm_cloth252";
+            SearchHeading.Text = UiText.Get("Items.FindByAssetHeading");
+            SearchText.ToolTip = UiText.Get("Items.AssetFilenameSearchTooltip");
         }
         SetListColumns(listColumns ?? ["Icon", "Id", "Name", "Level"]);
         SetDetailsVisible(detailsVisible && !selectionOnly);
@@ -73,18 +75,17 @@ public partial class ItemsView : UserControl, IItemContextContent
         _clipboard = clipboard ?? new WindowsTextClipboard();
         Results.MouseDoubleClick += (_, e) =>
         {
-            if (ItemsControl.ContainerFromElement(Results, e.OriginalSource as DependencyObject) is DataGridRow && Results.SelectedItem is SearchRow row) ItemActivated?.Invoke(row.Id);
+            if (ItemsControl.ContainerFromElement(Results, e.OriginalSource as DependencyObject) is DataGridRow && Results.SelectedItem is VirtualSearchResults<SearchRow>.Slot { Row: { } row }) ItemActivated?.Invoke(row.Id);
         };
         PinnedResults.MouseDoubleClick += (_, e) =>
         {
             if (ItemsControl.ContainerFromElement(PinnedResults, e.OriginalSource as DependencyObject) is DataGridRow && PinnedResults.SelectedItem is SearchRow row) ItemActivated?.Invoke(row.Id);
         };
-        Results.ItemsSource = _results;
         PinnedResults.ItemsSource = _pins;
         Results.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(Results_ScrollChanged));
-        CategoryFilter.ItemsSource = new List<ItemCategory> { new(-1, "All categories") };
+        CategoryFilter.ItemsSource = new List<ItemCategory> { new(-1, UiText.Get("Items.AllItemCategoriesFilter")) };
         CategoryFilter.SelectedIndex = 0;
-        TypeFilter.ItemsSource = new[] { new ItemType(-1, "All item types", null, null) }
+        TypeFilter.ItemsSource = new[] { new ItemType(-1, UiText.Get("Items.AllItemTypesFilter"), null, null) }
             .Concat(service.Types).ToList();
         TypeFilter.SelectedIndex = 0;
         Loaded += async (_, _) =>
@@ -122,11 +123,15 @@ public partial class ItemsView : UserControl, IItemContextContent
             if (state.HasSearched)
             {
                 await SearchAsync();
-                while (_hasMore && _results.Count < Math.Max(500, state.LoadedCount)) await LoadMoreAsync();
+                if (_results is { } restored)
+                {
+                    await restored.LoadRangeAsync(state.SearchOffset);
+                    if (state.SelectedResultIndex is { } index) await restored.LoadRangeAsync(index);
+                }
             }
             _selectedFromPins = state.SelectedFromPins;
             _settingSelection = true;
-            Results.SelectedItem = _selectedFromPins ? null : _results.FirstOrDefault(r => r.Id == state.ItemId);
+            Results.SelectedItem = _selectedFromPins ? null : _results?.Find(r => r.Id == state.ItemId);
             PinnedResults.SelectedItem = _selectedFromPins ? _pins.FirstOrDefault(r => r.Id == state.ItemId) : null;
             _settingSelection = false;
             if (state.ItemId is { } id && _detail?.Id != id) await LoadItemAsync(id);
@@ -149,11 +154,11 @@ public partial class ItemsView : UserControl, IItemContextContent
                 _editing = true;
                 UpdateControls();
                 if (_conflictedDrafts is not null)
-                    Status.Text = "The item changed since this draft was saved. Discard and reload before editing again.";
+                    Status.Text = UiText.Get("Items.RestoredDraftEditConflictStatus");
             }
             if (state.SearchOffset > 0) _ = Dispatcher.BeginInvoke(() => FindScrollViewer(Results)?.ScrollToVerticalOffset(state.SearchOffset));
             }
-            catch (Exception ex) { Status.Text = ex.Message; SetBusy(false); }
+            catch (Exception ex) { Status.Text = UiText.Format("Items.LoadItemsWorkspaceError", ex.Message); SetBusy(false); }
             finally { _loadedHandlerRunning = false; }
         };
         UpdateControls();
@@ -169,7 +174,7 @@ public partial class ItemsView : UserControl, IItemContextContent
             _filterCatalog = await Task.Run(() => _service.GetFilterCatalog(_query, _assetLookup));
             UpdateItemFilters();
         }
-        catch (Exception ex) { Status.Text = ex.Message; return; }
+        catch (Exception ex) { Status.Text = UiText.Format("Items.LoadItemFiltersError", ex.Message); return; }
         finally { SetBusy(false); }
         _type = TypeFilter.SelectedItem is ItemType { Id: >= 0 } t ? t.Id : null;
         _category = CategoryFilter.SelectedItem is ItemCategory { Id: >= 0 } category ? category.Id : null;
@@ -183,72 +188,72 @@ public partial class ItemsView : UserControl, IItemContextContent
 
     private async void Results_ScrollChanged(object sender, ScrollChangedEventArgs e)
     {
-        if (!_busy && !_loadingMore && _hasMore && e.ViewportHeight > 0 && e.ExtentHeight > 0
-            && e.VerticalOffset + e.ViewportHeight >= e.ExtentHeight - 5)
-            await LoadMoreAsync();
-    }
-
-    private async Task LoadMoreAsync()
-    {
-        if (_loadingMore || !_hasMore || _results.Count == 0) return;
-        var version = _requestVersion;
-        var afterId = _results[^1].Id;
-        var query = _query; var type = _type; var category = _category; var assetLookup = _assetLookup;
-        _loadingMore = true;
-        UpdateControls();
-        try
-        {
-            var rows = await Task.Run(() => _service.Search(query, type, 1, categoryId: category,
-                afterId: afterId, includeTotal: false, assetLookup: assetLookup).Rows.Select(r => new SearchRow(r, LoadIcon(r.IconFilename))).ToList());
-            if (version != _requestVersion) return;
-            foreach (var row in rows) _results.Add(row);
-            _hasMore = rows.Count == 500 && _results.Count < _total;
-        }
-        catch (Exception ex)
-        {
-            if (version == _requestVersion) { _hasMore = false; Status.Text = ex.Message; }
-        }
-        finally { if (version == _requestVersion) { _loadingMore = false; UpdateControls(); } }
+        if (_results is { } rows && ReferenceEquals(e.OriginalSource, FindScrollViewer(Results)))
+            await rows.LoadViewportAsync(e);
     }
 
     private async Task SearchAsync(long? selectId = null)
     {
         var version = ++_requestVersion;
-        _loadingMore = false;
-        _hasMore = false;
         SetBusy(true);
-        Status.Text = "Searching items...";
+        Status.Text = UiText.Get("Items.SearchingItemsStatus");
         try
         {
             var query = _query; var type = _type; var category = _category; var assetLookup = _assetLookup;
             var (result, rows) = await Task.Run(() =>
             {
-                var found = _service.Search(query, type, 1, categoryId: category, assetLookup: assetLookup);
+                var found = _service.Search(query, type, 1, VirtualSearchResults<SearchRow>.PageSize, categoryId: category, assetLookup: assetLookup);
                 return (found, found.Rows.Select(r => new SearchRow(r, LoadIcon(r.IconFilename))).ToList());
             });
             if (version != _requestVersion) return;
             _total = result.Total;
             _hasSearched = true;
             _settingSelection = true;
-            _results.Clear();
-            foreach (var row in rows) _results.Add(row);
-            Results.SelectedItem = rows.FirstOrDefault(r => r.Id == selectId);
+            _results = new(result.Total, rows, async page => await Task.Run(() =>
+                _service.Search(query, type, page, VirtualSearchResults<SearchRow>.PageSize, categoryId: category, includeTotal: false, assetLookup: assetLookup)
+                    .Rows.Select(r => new SearchRow(r, LoadIcon(r.IconFilename))).ToList()),
+                ex => { if (version == _requestVersion) Status.Text = UiText.Format("Items.LoadItemSearchPageError", ex.Message); });
+            Results.ItemsSource = _results;
+            Results.SelectedItem = _results.Find(r => r.Id == selectId);
             PinnedResults.SelectedItem = null;
             _selectedFromPins = false;
             _settingSelection = false;
-            _hasMore = rows.Count == 500 && _results.Count < _total;
             FindScrollViewer(Results)?.ScrollToTop();
             ShowDetail(null);
-            Status.Text = $"{result.Total:N0} matching items.";
+            Status.Text = UiText.Format("Items.MatchingItemsStatus", result.Total);
             if (selectId is { } id) await LoadItemAsync(id);
         }
-        catch (Exception ex) { Status.Text = ex.Message; }
+        catch (Exception ex) { Status.Text = UiText.Format("Items.SearchItemsError", ex.Message); }
         finally { if (version == _requestVersion) SetBusy(false); }
+    }
+
+    private async void NewItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy || !CanLeaveItem()) return;
+        try
+        {
+            SetBusy(true);
+            var categories = await Task.Run(() => _service.GetCategories());
+            var window = new ItemCreateWindow(categories, _service.CanEditSource, _service.EditLanguage) { Owner = Window.GetWindow(this) };
+            if (window.ShowDialog() != true) return;
+            var name = window.ItemName;
+            var description = window.Description;
+            var category = window.CategoryId;
+            var id = await Task.Run(() => _service.CreateItem(name, description, category));
+            _selectedFromPins = false;
+            await LoadItemAsync(id);
+            if (_detail?.Id == id) Status.Text = UiText.Format("Items.ItemCreatedStatus", id);
+        }
+        catch (Exception ex) { Status.Text = UiText.Format("Items.CreateItemError", ex.Message); }
+        finally { SetBusy(false); }
     }
 
     private async void Results_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_settingSelection || Results.SelectedItem is not SearchRow row) return;
+        if (_settingSelection || _results is not { } results
+            || Results.SelectedItem is not VirtualSearchResults<SearchRow>.Slot slot) return;
+        if (slot.Row is null) await results.LoadRangeAsync(slot.Index);
+        if (!ReferenceEquals(Results.SelectedItem, slot) || slot.Row is not { } row || _busy) return;
         await SelectItemAsync(row, fromPins: false);
     }
 
@@ -256,7 +261,7 @@ public partial class ItemsView : UserControl, IItemContextContent
     {
         if (_selectionOnly)
         {
-            _selectedContextItemId = id; SelectedItemChanged?.Invoke(id); Status.Text = $"Item {id} selected. Double-click to add it to the material target."; UpdateControls(); return;
+            _selectedContextItemId = id; SelectedItemChanged?.Invoke(id); Status.Text = UiText.Format("Items.ItemSelectedForMaterialStatus", id); UpdateControls(); return;
         }
         SetBusy(true);
         try
@@ -270,9 +275,9 @@ public partial class ItemsView : UserControl, IItemContextContent
             });
             ShowDetail(detail);
             DetailIcon.Source = icon;
-            Status.Text = "Item loaded. Switch to Edit to make changes.";
+            Status.Text = UiText.Get("Items.ItemLoadedStatus");
         }
-        catch (Exception ex) { ShowDetail(null); Status.Text = ex.Message; }
+        catch (Exception ex) { ShowDetail(null); Status.Text = UiText.Format("Items.LoadItemDetailsError", ex.Message); }
         finally { SetBusy(false); }
     }
 
@@ -294,8 +299,8 @@ public partial class ItemsView : UserControl, IItemContextContent
         {
             if (e.PropertyName is nameof(ItemField.Value) or nameof(ItemField.IsNull)) UpdateControls();
         };
-        NameEditor.DataContext = _fields.FirstOrDefault(f => f.RecordKey == "localized:name" && f.Name == "en_us");
-        DescriptionEditor.DataContext = _fields.FirstOrDefault(f => f.RecordKey == "localized:description" && f.Name == "en_us");
+        NameEditor.DataContext = _fields.FirstOrDefault(f => f.RecordKey == "localized:name" && f.Name == _service.EditLanguage);
+        DescriptionEditor.DataContext = _fields.FirstOrDefault(f => f.RecordKey == "localized:description" && f.Name == _service.EditLanguage);
         var view = new ListCollectionView(_fields.Where(f => f.Table != "localized_texts"
             && !(f.Table == "items" && f.Name is "name" or "description")).ToList());
         view.GroupDescriptions.Add(new PropertyGroupDescription(nameof(ItemField.Group)));
@@ -303,13 +308,13 @@ public partial class ItemsView : UserControl, IItemContextContent
         References.ItemsSource = detail?.References;
         AssetResults.ItemsSource = detail?.Assets?.Assets;
         var armorIds = detail?.Assets?.ArmorAssetIds;
-        ArmorAssetIdsText.Text = armorIds is { Count: > 0 } ? "Armor asset IDs: " + string.Join(", ", armorIds) : "";
+        ArmorAssetIdsText.Text = armorIds is { Count: > 0 } ? UiText.Format("Items.ArmorAssetIdsLabel", string.Join(", ", armorIds)) : "";
         ArmorAssetIdsText.Visibility = armorIds is { Count: > 0 } ? Visibility.Visible : Visibility.Collapsed;
         AssetSection.Visibility = detail?.Assets is { } assets && (assets.ArmorAssetIds.Count > 0 || assets.Assets.Count > 0)
             ? Visibility.Visible : Visibility.Collapsed;
-        ItemTitle.Text = detail?.Name ?? "Select an item to see its details";
-        ItemIdText.Text = detail is null ? "" : $"Item #{detail.Id}";
-        var description = detail?.Records.First(r => r.Key == "localized:description").Values.GetValueOrDefault("en_us");
+        ItemTitle.Text = detail?.Name ?? UiText.Get("Items.SelectItemForDetailsHint");
+        ItemIdText.Text = detail is null ? "" : UiText.Format("Items.ItemIdDetailLabel", detail.Id);
+        var description = detail is null ? null : _service.DisplayText(detail.Records.First(r => r.Key == "localized:description").Values);
         DescriptionText.Text = ItemField.Format(description);
         if (string.IsNullOrEmpty(DescriptionText.Text))
             DescriptionText.Text = ItemField.Format(detail?.Records[0].Values.GetValueOrDefault("description"));
@@ -326,15 +331,15 @@ public partial class ItemsView : UserControl, IItemContextContent
         if (_detail is not null)
         {
             try { ShowDetail(_service.Load(_detail.Id)); }
-            catch (Exception ex) { Status.Text = ex.Message; ModeToggle.IsChecked = true; }
+            catch (Exception ex) { Status.Text = UiText.Format("Items.ReturnToItemViewModeError", ex.Message); ModeToggle.IsChecked = true; }
         }
     }
     private void Apply_Click(object sender, RoutedEventArgs e) => ApplyChanges();
     private void Discard_Click(object sender, RoutedEventArgs e)
     {
         if (_detail is null) return;
-        try { ShowDetail(_service.Load(_detail.Id)); Status.Text = "Changes discarded; item reloaded."; }
-        catch (Exception ex) { Status.Text = ex.Message; }
+        try { ShowDetail(_service.Load(_detail.Id)); Status.Text = UiText.Get("Items.DiscardedItemChangesStatus"); }
+        catch (Exception ex) { Status.Text = UiText.Format("Items.DiscardItemChangesError", ex.Message); }
     }
 
     private bool ApplyChanges()
@@ -343,7 +348,7 @@ public partial class ItemsView : UserControl, IItemContextContent
         if (_detail is null) return true;
         if (_conflictedDrafts is not null)
         {
-            Status.Text = "The item changed since this draft was saved. Discard and reload before applying.";
+            Status.Text = UiText.Get("Items.RestoredDraftApplyConflictStatus");
             return false;
         }
         try
@@ -354,10 +359,10 @@ public partial class ItemsView : UserControl, IItemContextContent
             ShowDetail(_service.Load(_detail.Id));
             // Update the visible result immediately after a localized name edit.
             RefreshItemRows();
-            Status.Text = "Changes applied to the game database.";
+            Status.Text = UiText.Get("Items.AppliedItemChangesStatus");
             return true;
         }
-        catch (Exception ex) { Status.Text = ex.Message; return false; }
+        catch (Exception ex) { Status.Text = UiText.Format("Items.ApplyItemChangesError", ex.Message); return false; }
     }
 
     private void SetNull_Click(object sender, RoutedEventArgs e)
@@ -383,12 +388,12 @@ public partial class ItemsView : UserControl, IItemContextContent
     {
         CommitFields();
         if (!HasChanges && _conflictedDrafts is null) return true;
-        var result = MessageBox.Show(Window.GetWindow(this), "Apply changes to this item before leaving it?",
-            "Unsaved item changes", MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
+        var result = MessageBox.Show(Window.GetWindow(this), UiText.Get("Items.ConfirmApplyItemChanges"),
+            UiText.Get("Items.UnsavedItemChangesDialogTitle"), MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
         return result == MessageBoxResult.No || (result == MessageBoxResult.Yes && ApplyChanges());
     }
 
-    public bool IsBusy => _busy || _loadingMore;
+    public bool IsBusy => _busy;
     public bool CanClose() => CanLeaveItem();
 
     private void SetBusy(bool busy) { _busy = busy; UpdateControls(); }
@@ -413,30 +418,36 @@ public partial class ItemsView : UserControl, IItemContextContent
         try
         {
             _clipboard.SetText(ItemCommandRun.Text);
-            Status.Text = "Copied item command to the clipboard.";
+            Status.Text = UiText.Get("Items.CopiedItemCommandStatus");
         }
-        catch (Exception ex) { Status.Text = $"Could not copy item command: {ex.Message}"; }
+        catch (Exception ex) { Status.Text = UiText.Format("Items.CopyItemCommandError", ex.Message); }
     }
 
     private void UpdateControls()
     {
         SearchButton.IsEnabled = !_busy && _filtersReady;
+        NewItemButton.Visibility = _assetLookup || _selectionOnly ? Visibility.Collapsed : Visibility.Visible;
+        NewItemButton.IsEnabled = !_busy && _filtersReady;
         // Keep text selection and its context menu available during a search.
         // The in-flight request uses _query, not edits to the visible text box.
         TypeFilter.IsEnabled = CategoryFilter.IsEnabled = Results.IsEnabled = PinnedResults.IsEnabled = !_busy;
-        SearchCount.Text = !_hasSearched ? "No search yet" : $"{_results.Count:N0} of {_total:N0} items" + (_loadingMore ? " - loading..." : "");
+        SearchCount.Text = !_hasSearched ? UiText.Get("Items.NoSearchYetStatus") : _total == 1 ? UiText.Get("Items.SingleItemResultCount") : UiText.Format("Items.MultipleItemResultCount", _total);
         UpdateItemCommand();
         ModeToggle.IsEnabled = !_busy && _detail is not null;
         ModeToggle.IsChecked = _editing;
-        ModeToggle.Content = _editing ? "Edit" : "View";
+        ModeToggle.Content = _editing ? UiText.Get("Common.Edit") : UiText.Get("Common.View");
         ApplyButton.IsEnabled = !_busy && _editing && HasChanges;
         DiscardButton.IsEnabled = !_busy && _editing;
-        foreach (var field in _fields) field.IsEditing = _editing && !_busy;
-        ModeText.Text = HasChanges ? "Unsaved changes" : "Item details";
+        foreach (var field in _fields)
+              field.IsEditing = _editing && !_busy && (_service.CanEditSource || field.Table == "localized_texts");
+        ModeText.Text = HasChanges ? UiText.Get("Items.UnsavedItemChangesStatus") : _service.CanEditSource ? UiText.Get("Items.ItemDetailsHeading") : UiText.Get("Items.ItemTranslationsAndDraftsModeNote");
         ItemTitle.Visibility = _editing ? Visibility.Collapsed : Visibility.Visible;
         DescriptionText.Visibility = _editing ? Visibility.Collapsed : Visibility.Visible;
         UpdatePinControls();
     }
+
+    private int? ResultIndex => Results.SelectedItem is VirtualSearchResults<SearchRow>.Slot { Row: not null } slot
+        ? slot.Index : null;
 
     public string CaptureState()
     {
@@ -448,8 +459,9 @@ public partial class ItemsView : UserControl, IItemContextContent
             _conflictedDrafts ?? _fields.Where(f => f.IsDirty).Select(f => new Draft(f.RecordKey, f.Name,
                 f.Value, f.IsNull, ItemField.Format(f.Original), f.Original is null)).ToList(),
             CategoryFilter.SelectedItem is ItemCategory { Id: >= 0 } category ? category.Id : null,
-            _category, _pins.Select(p => p.Id).ToList(), _selectedFromPins, _results.Count,
-            FindScrollViewer(Results)?.VerticalOffset ?? 0, DetailsVisible));
+            _category, _pins.Select(p => p.Id).ToList(), _selectedFromPins, 0,
+            FindScrollViewer(Results)?.VerticalOffset ?? 0, DetailsVisible,
+            ResultIndex));
     }
 
     public void RestoreState(string state) => _pendingRestore = JsonSerializer.Deserialize<ViewState>(state);
@@ -458,7 +470,7 @@ public partial class ItemsView : UserControl, IItemContextContent
     public sealed record ViewState(string Search, int? Type, string Query, int? AppliedType,
         int Page, bool HasSearched, long? ItemId, bool Editing, List<Draft> Drafts,
         long? Category = null, long? AppliedCategory = null, List<long>? PinnedIds = null,
-        bool SelectedFromPins = false, int LoadedCount = 500, double SearchOffset = 0, bool DetailsVisible = true);
+        bool SelectedFromPins = false, int LoadedCount = 500, double SearchOffset = 0, bool DetailsVisible = true, int? SelectedResultIndex = null);
 
     private BitmapSource? LoadIcon(string? filename)
     {

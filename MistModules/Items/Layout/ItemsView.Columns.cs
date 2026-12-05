@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Windows.Controls;
 
 namespace MistModules.Items.Layout;
@@ -12,9 +13,9 @@ public partial class ItemsView
         string[] available = ["Icon", "Id", "Name", "Level"];
         var requested = columns.Select(c => available.FirstOrDefault(a =>
             string.Equals(a, c, StringComparison.OrdinalIgnoreCase))
-            ?? throw new ArgumentException($"Unknown item list column: {c}", nameof(columns))).ToList();
+            ?? throw new ArgumentException(UiText.Format("Items.UnknownItemListColumnError", c), nameof(columns))).ToList();
         if (requested.Count == 0 || requested.Distinct().Count() != requested.Count)
-            throw new ArgumentException("Choose at least one column, without duplicates.", nameof(columns));
+            throw new ArgumentException(UiText.Get("Items.InvalidItemListColumnSelectionError"), nameof(columns));
         foreach (var grid in new[] { Results, PinnedResults })
         {
             // Keep the original column instances so templates and bindings remain intact.

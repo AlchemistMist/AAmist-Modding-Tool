@@ -17,8 +17,14 @@ public sealed record ItemDetail(long Id, string Name, List<ItemRecord> Records,
     List<ItemReference>? References = null, ItemAssetSummary? Assets = null);
 public sealed record ItemAsset(long Id, string Filename, string? Path = null);
 public sealed record ItemAssetSummary(List<long> ArmorAssetIds, List<ItemAsset> Assets);
-public sealed record ReferenceValue(string Name, string Value);
-public sealed record ItemReference(string Title, string Table, List<ReferenceValue> Fields);
+public sealed record ReferenceValue(string Name, string Value)
+{
+    public string DisplayName { get; init; } = Name;
+}
+public sealed record ItemReference(string Title, string Table, List<ReferenceValue> Fields)
+{
+    public string DisplayTitle { get; init; } = Title;
+}
 public sealed record ItemChange(string RecordKey, string Column, object? Value);
 
 public sealed class ItemField : INotifyPropertyChanged
@@ -28,15 +34,9 @@ public sealed class ItemField : INotifyPropertyChanged
     public required ItemColumn Column { get; init; }
     public object? Original { get; init; }
     public string Name => Column.Name;
-    public string DisplayName => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Name.Replace('_', ' '));
+    public string DisplayName => ItemDisplayText.FieldLabel(Name);
     public string Type => Column.Type;
-    public string Group => RecordKey switch
-    {
-        "localized:name" => "Localized name",
-        "localized:description" => "Localized description",
-        "items" => "Item properties",
-        _ => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(RecordKey.Replace("item_", "").Replace('_', ' ')) + " properties"
-    };
+    public string Group => ItemDisplayText.PropertyGroupLabel(RecordKey);
     public bool IsReadOnly => Column.PrimaryKey || Name is "item_id" or "impl_id"
         || (Table == "localized_texts" && Name is "tbl_name" or "tbl_column_name" or "idx");
     private string _value = "";

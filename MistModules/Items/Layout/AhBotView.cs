@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Data;
 using System.IO;
 using System.Text.Json;
@@ -20,8 +21,8 @@ public sealed class AhBotView : UserControl, IDataWindowSessionContent
     private readonly ComboBox _files = new() { MinWidth = 240, Margin = new Thickness(4) };
     private readonly DataGrid _sheet = new() { AutoGenerateColumns = false, SelectionUnit = DataGridSelectionUnit.Cell, IsReadOnly = true, CanUserAddRows = false, CanUserDeleteRows = false };
     private readonly TextBlock _status = new() { Margin = new Thickness(8), TextWrapping = TextWrapping.Wrap };
-    private readonly TextBox _name = new() { Width = 160, Margin = new Thickness(4), ToolTip = "New CSV filename" };
-    private readonly Button _edit = new() { Content = "Edit" }, _apply = new() { Content = "Apply" }, _discard = new() { Content = "Discard" }, _insert = new() { Content = "Add item to selected cell" };
+    private readonly TextBox _name = new() { Width = 160, Margin = new Thickness(4), ToolTip = UiText.Get("Items.AhBotCsvFilenameTooltip") };
+    private readonly Button _edit = new() { Content = UiText.Get("Common.Edit") }, _apply = new() { Content = UiText.Get("Common.Apply") }, _discard = new() { Content = UiText.Get("Common.Discard") }, _insert = new() { Content = UiText.Get("Items.AhBotAddItemToSelectedCellAction") };
     private DataTable? _table;
     private string? _current;
     private string _original = "";
@@ -37,8 +38,8 @@ public sealed class AhBotView : UserControl, IDataWindowSessionContent
         var bar = new WrapPanel(); DockPanel.SetDock(bar, Dock.Top); right.Children.Add(bar);
         bar.Children.Add(_files); bar.Children.Add(_name);
         Button Add(string label, Action action) { var b = new Button { Content = label, Margin = new Thickness(4), Padding = new Thickness(8, 4, 8, 4) }; b.Click += (_, _) => Run(action); bar.Children.Add(b); return b; }
-        Add("New CSV", () => { if (!Leave()) return; var name = _name.Text.Trim(); if (!name.EndsWith(".csv", StringComparison.OrdinalIgnoreCase)) name += ".csv"; _service.Create(name); Refresh(name); });
-        Add("View", () => { if (Leave()) Load(_current); });
+        Add(UiText.Get("Items.AhBotCreateCsvAction"), () => { if (!Leave()) return; var name = _name.Text.Trim(); if (!name.EndsWith(".csv", StringComparison.OrdinalIgnoreCase)) name += ".csv"; _service.Create(name); Refresh(name); });
+        Add(UiText.Get("Common.View"), () => { if (Leave()) Load(_current); });
         foreach (var b in new[] { _edit, _apply, _discard }) { b.Margin = new Thickness(4); b.Padding = new Thickness(8, 4, 8, 4); bar.Children.Add(b); }
         DockPanel.SetDock(_status, Dock.Bottom); right.Children.Add(_status); right.Children.Add(_sheet); Content = root;
         _files.SelectionChanged += (_, _) => Run(() => { if (_changing) return; var next = _files.SelectedItem as string; if (!Leave()) { _changing = true; _files.SelectedItem = _current; _changing = false; return; } Load(next); });
@@ -49,14 +50,14 @@ public sealed class AhBotView : UserControl, IDataWindowSessionContent
         {
             try
             {
-                if (_sheet.IsReadOnly || _search.SelectedItemId is not { } id || _sheet.CurrentCell.Item is not DataRowView row || _sheet.CurrentColumn?.SortMemberPath != "ItemTemplateId") { _status.Text = "In Edit mode, select an ItemTemplateId cell and an item on the left."; return; }
+                if (_sheet.IsReadOnly || _search.SelectedItemId is not { } id || _sheet.CurrentCell.Item is not DataRowView row || _sheet.CurrentColumn?.SortMemberPath != "ItemTemplateId") { _status.Text = UiText.Get("Items.AhBotSelectItemCellHint"); return; }
                 var item = await Task.Run(() => _items.Search(id.ToString(), null, 1).Rows.First(r => r.Id == id));
                 row["ItemTemplateId"] = id.ToString(); row["Name"] = item.Name; UpdateIcons();
             }
-            catch (Exception ex) { _status.Text = ex.Message; }
+            catch (Exception ex) { _status.Text = UiText.Format("Items.AhBotInsertItemError", ex.Message); }
         };
-        Add("Add row", () => { if (_sheet.IsReadOnly || _table is null) return; var row = _table.Rows.Add(AhBotService.Defaults()); _sheet.ScrollIntoView(_table.DefaultView[_table.Rows.IndexOf(row)]); });
-        Add("Delete selected row", () => { if (!_sheet.IsReadOnly && _sheet.CurrentCell.Item is DataRowView row) row.Delete(); });
+        Add(UiText.Get("Items.AhBotAddCsvRowAction"), () => { if (_sheet.IsReadOnly || _table is null) return; var row = _table.Rows.Add(AhBotService.Defaults()); _sheet.ScrollIntoView(_table.DefaultView[_table.Rows.IndexOf(row)]); });
+        Add(UiText.Get("Items.AhBotDeleteSelectedCsvRowAction"), () => { if (!_sheet.IsReadOnly && _sheet.CurrentCell.Item is DataRowView row) row.Delete(); });
         _sheet.CellEditEnding += (_, e) =>
         {
             if (e.Column.SortMemberPath == "ItemTemplateId")
@@ -64,7 +65,7 @@ public sealed class AhBotView : UserControl, IDataWindowSessionContent
         };
         Run(() => Refresh(null));
     }
-    private void Run(Action action) { try { action(); } catch (Exception ex) { _status.Text = ex.Message; } }
+    private void Run(Action action) { try { action(); } catch (Exception ex) { _status.Text = UiText.Format("Items.AhBotCsvOperationError", ex.Message); } }
     private void Refresh(string? selected) { _changing = true; _files.ItemsSource = _service.Files(); _files.SelectedItem = selected ?? (_files.ItemsSource as string[])?.FirstOrDefault(); _changing = false; Load(_files.SelectedItem as string); }
     private void Load(string? file)
     {
@@ -73,12 +74,12 @@ public sealed class AhBotView : UserControl, IDataWindowSessionContent
         _current = file; _table = table; _original = original;
         _sheet.Columns.Clear();
         var factory = new FrameworkElementFactory(typeof(Image)); factory.SetValue(Image.WidthProperty, 28d); factory.SetValue(Image.HeightProperty, 28d); factory.SetBinding(Image.SourceProperty, new Binding("[Icon]"));
-        _sheet.Columns.Add(new DataGridTemplateColumn { Header = "Icon", IsReadOnly = true, CellTemplate = new DataTemplate { VisualTree = factory } });
-        foreach (DataColumn column in table.Columns) _sheet.Columns.Add(new DataGridTextColumn { Header = column.ColumnName, SortMemberPath = column.ColumnName, Binding = new Binding("[" + column.ColumnName + "]") { UpdateSourceTrigger = UpdateSourceTrigger.LostFocus }, MinWidth = 90 });
+        _sheet.Columns.Add(new DataGridTemplateColumn { Header = UiText.Get("Items.AhBotIconColumnHeading"), IsReadOnly = true, CellTemplate = new DataTemplate { VisualTree = factory } });
+        foreach (DataColumn column in table.Columns) _sheet.Columns.Add(new DataGridTextColumn { Header = ItemDisplayText.AhBotColumnHeading(column.ColumnName), SortMemberPath = column.ColumnName, Binding = new Binding("[" + column.ColumnName + "]") { UpdateSourceTrigger = UpdateSourceTrigger.LostFocus }, MinWidth = 90 });
         table.Columns.Add("Icon", typeof(System.Windows.Media.ImageSource));
         _sheet.ItemsSource = table.DefaultView; _sheet.IsReadOnly = true;
         UpdateIcons(); table.AcceptChanges(); Update();
-        _status.Text = $"{file} - {table.Rows.Count} rows. Prices are gold. {_service.DirectoryPath}";
+        _status.Text = UiText.Format("Items.AhBotOpenedCsvStatus", file, table.Rows.Count, _service.DirectoryPath);
     }
     private void UpdateIcons()
     {
@@ -96,18 +97,18 @@ public sealed class AhBotView : UserControl, IDataWindowSessionContent
         _sheet.CommitEdit(DataGridEditingUnit.Cell, true); _sheet.CommitEdit(DataGridEditingUnit.Row, true);
         if (_table is null || _current is null) return;
         var export = _table.Copy(); export.Columns.Remove("Icon");
-        _service.Save(_current, export, _original); Load(_current); _status.Text = "CSV saved. Crafts can read the updated prices.";
+        _service.Save(_current, export, _original); Load(_current); _status.Text = UiText.Get("Items.AhBotSavedCsvStatus");
     }
     private bool Leave()
     {
         _sheet.CommitEdit(DataGridEditingUnit.Cell, true); _sheet.CommitEdit(DataGridEditingUnit.Row, true);
         if (_table?.GetChanges() is null) return true;
-        var choice = MessageBox.Show("Apply CSV changes? Choose No to discard them.", "AH bot", MessageBoxButton.YesNoCancel);
+        var choice = MessageBox.Show(UiText.Get("Items.AhBotConfirmApplyCsvChanges"), UiText.Get("Items.AhBotSaveChangesDialogTitle"), MessageBoxButton.YesNoCancel);
         if (choice == MessageBoxResult.Cancel) return false;
         if (choice == MessageBoxResult.Yes) Save();
         return true;
     }
-    public bool CanClose() { try { return Leave(); } catch (Exception ex) { _status.Text = ex.Message; return false; } }
+    public bool CanClose() { try { return Leave(); } catch (Exception ex) { _status.Text = UiText.Format("Items.AhBotCloseEditorError", ex.Message); return false; } }
     public sealed record SavedState(string? File, string Original, bool Editing, string[][] Rows);
     public string CaptureState()
     {

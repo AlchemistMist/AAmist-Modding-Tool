@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Windows;
 using MistCore.Data.Assets;
 using MistModules.Items.Services;
@@ -31,8 +32,8 @@ public partial class ItemsView
         var asset = assets.ElementAtOrDefault(_previewIndex);
         PreviewFront.Source = asset is null ? null : EquipmentImages.Default.Load(asset, female, false);
         PreviewBack.Source = asset is null ? null : EquipmentImages.Default.Load(asset, female, true);
-        PreviewLabel.Text = asset is null ? "No asset for this gender" : $"{AssetRelations.AssetName(asset)}  ({_previewIndex + 1}/{assets.Count})";
-        PreviewMissing.Text = PreviewFront.Source is null && PreviewBack.Source is null ? "No rendered images available" : "";
+        PreviewLabel.Text = asset is null ? UiText.Get("Items.NoPreviewAssetForGenderStatus") : UiText.Format("Items.PreviewAssetWithPageCount", AssetRelations.AssetName(asset), _previewIndex + 1, assets.Count);
+        PreviewMissing.Text = PreviewFront.Source is null && PreviewBack.Source is null ? UiText.Get("Items.PreviewImagesUnavailableStatus") : "";
         PreviewPrevious.IsEnabled = PreviewNext.IsEnabled = assets.Count > 1;
         PreviewBox.Tag = assets.Count;
     }

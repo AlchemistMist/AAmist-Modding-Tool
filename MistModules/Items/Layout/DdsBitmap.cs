@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using MistCore.Data.Imaging;
@@ -36,7 +37,7 @@ public static class DdsBitmap
             DdsPixelFormat.Rgb555 => PixelFormats.Bgr555,
             DdsPixelFormat.Grayscale8 => PixelFormats.Gray8,
             DdsPixelFormat.Grayscale16 => PixelFormats.Gray16,
-            _ => throw new NotSupportedException($"DDS pixel format {image.Format} requires conversion.")
+            _ => throw new NotSupportedException(UiText.Format("Items.DdsFormatRequiresConversionError", image.Format))
         };
         var result = BitmapSource.Create(mip.Width, mip.Height, 96, 96, format, null, mip.Data, mip.Stride);
         result.Freeze();

@@ -1,5 +1,5 @@
 // Author: AAmistAI
-using System.Collections.ObjectModel;
+using MistCore.Localisation;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -13,21 +13,21 @@ namespace MistModules.Items.Layout;
 public partial class AssetRelationsWindow : Window
 {
     private string[] _paths = [];
-    private List<RelationRow> _all = [];
-    private readonly ObservableCollection<RelationRow> _visible = [];
+    private readonly AssetRelations _relations;
     private int _version;
     private int _wheelDelta;
-    public AssetRelationsWindow()
+    public AssetRelationsWindow() : this(AssetRelations.Default) { }
+    public AssetRelationsWindow(AssetRelations relations)
     {
+        _relations = relations;
         InitializeComponent();
-        RowsList.ItemsSource = _visible;
-        AssetRelations.Default.Changed += IndexChanged;
-        Closed += (_, _) => { _version++; AssetRelations.Default.Changed -= IndexChanged; };
+        _relations.Changed += IndexChanged;
+        Closed += (_, _) => { _version++; _relations.Changed -= IndexChanged; };
     }
     private void IndexChanged() => Dispatcher.InvokeAsync(async () => await RefreshAsync());
     public void SetItem(string? name, string[] paths, string query)
     {
-        ContextLabel.Text = name is null ? "Find assets sharing a CHR mesh" : "Related to: " + name;
+        ContextLabel.Text = name is null ? UiText.Get("Items.FindSharedChrMeshesHeading") : UiText.Format("Items.RelatedAssetContextHeading", name);
         _paths = paths;
         Query.Text = query;
         _ = RefreshAsync();
@@ -37,28 +37,26 @@ public partial class AssetRelationsWindow : Window
         var version = ++_version;
         var paths = searchOnly ? Array.Empty<string>() : _paths;
         var query = Query.Text;
-        Summary.Text = "Finding shared meshes...";
+        Summary.Text = UiText.Get("Items.FindingSharedMeshesStatus");
         try
         {
-            var rows = await Task.Run(() => AssetRelations.Default.Related(paths, query)
+            var rows = await Task.Run(() => _relations.Related(paths, query)
                 .GroupBy(r => r.Asset, StringComparer.OrdinalIgnoreCase)
                 .OrderBy(g => g.Key, StringComparer.OrdinalIgnoreCase)
                 .Select(g => new RelationRow(g.ToList())).ToList());
             if (version != _version) return;
-            _all = rows;
-            _visible.Clear();
-            LoadMore();
-            if (rows.Count == 0) Summary.Text = System.IO.File.Exists(AssetRelations.Default.CsvPath)
-                ? "No shared CHR matches. Search an asset name or select another item."
-                : "Asset relations CSV is missing. Use Assets > Update asset relations.";
-            RowsList.ScrollIntoView(_visible.FirstOrDefault());
+            // The index already provides all metadata. WPF realizes only nearby rows and images.
+            RowsList.ItemsSource = rows;
+            if (rows.Count > 0)
+            {
+                Summary.Text = UiText.Format("Items.SharedMeshMatchesSummary", rows.Count);
+                RowsList.ScrollIntoView(rows[0]);
+            }
+            else Summary.Text = System.IO.File.Exists(_relations.CsvPath)
+                ? UiText.Get("Items.NoSharedChrMatchesStatus")
+                : UiText.Get("Items.AssetRelationsCsvMissingError");
         }
-        catch (Exception ex) { if (version == _version) { _all = []; _visible.Clear(); Summary.Text = ex.Message; } }
-    }
-    private void LoadMore()
-    {
-        foreach (var row in _all.Skip(_visible.Count).Take(500)) _visible.Add(row);
-        Summary.Text = $"{_visible.Count:N0} of {_all.Count:N0} assets. Empty images mean no render is available. Gender variants with different names appear under their own asset names.";
+        catch (Exception ex) { if (version == _version) { RowsList.ItemsSource = null; Summary.Text = UiText.Format("Items.RelatedAssetSearchError", ex.Message); } }
     }
     private void Rows_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
     {
@@ -83,10 +81,6 @@ public partial class AssetRelationsWindow : Window
             if (FindRowsScrollViewer(VisualTreeHelper.GetChild(parent, i)) is { } child) return child;
         return null;
     }
-    private void Rows_ScrollChanged(object sender, ScrollChangedEventArgs e)
-    {
-        if (_visible.Count < _all.Count && e.VerticalOffset + e.ViewportHeight >= e.ExtentHeight - 5) LoadMore();
-    }
     private async void Search_Click(object sender, RoutedEventArgs e) => await RefreshAsync(searchOnly: true);
     private async void Query_KeyDown(object sender, KeyEventArgs e)
     {
@@ -95,10 +89,10 @@ public partial class AssetRelationsWindow : Window
     public sealed class RelationRow(List<AssetRelation> links)
     {
         public string Label => links[0].Asset;
-        public string Races => "Races: " + string.Join(", ", links.Select(r => r.Race).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase));
-        public string Meshes => string.Join("\n", links.Select(r => r.Gender + ": " + r.Chr).Distinct());
-        public string MaleLabel => links.Any(r => r.Gender == "male") ? links[0].Asset : "No matching male CDF";
-        public string FemaleLabel => links.Any(r => r.Gender == "female") ? links[0].Asset : "No matching female CDF";
+        public string Races => UiText.Format("Items.RelatedAssetRacesLabel", string.Join(", ", links.Select(r => r.Race).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase)));
+        public string Meshes => string.Join("\n", links.Select(r => UiText.Format("Items.RelatedAssetGenderMeshLabel", r.Gender switch { "male" => UiText.Get("Items.PreviewMaleOption"), "female" => UiText.Get("Items.PreviewFemaleOption"), _ => r.Gender }, r.Chr)).Distinct());
+        public string MaleLabel => links.Any(r => r.Gender == "male") ? links[0].Asset : UiText.Get("Items.NoMatchingMaleCdfStatus");
+        public string FemaleLabel => links.Any(r => r.Gender == "female") ? links[0].Asset : UiText.Get("Items.NoMatchingFemaleCdfStatus");
         private BitmapSource? Image(bool female, bool back) => links.Any(r => r.Gender == (female ? "female" : "male"))
             ? EquipmentImages.Default.Load(links[0].Asset, female, back) : null;
         public BitmapSource? MaleFront => Image(false, false);

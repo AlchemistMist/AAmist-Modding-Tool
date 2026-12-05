@@ -1,5 +1,6 @@
 // Author: AAmistAI
 using System.Windows;
+using MistUi;
 using System.Windows.Controls;
 using AvalonDock;
 using AvalonDock.Layout;
@@ -119,7 +120,7 @@ internal static class ItemsUiChecks
         ((Button)assetView.FindName("SearchButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         var assetResults = (DataGrid)assetView.FindName("Results");
         PumpUntil(() => assetResults.Items.Count == 1 && !assetView.IsBusy);
-        Assert.Equal(1, Assert.IsType<ItemsView.SearchRow>(assetResults.Items[0]).Id);
+        Assert.Equal(1, Assert.IsType<VirtualSearchResults<ItemsView.SearchRow>.Slot>(assetResults.Items[0]).Row!.Id);
         assetResults.SelectedIndex = 0;
         PumpUntil(() => assetView.SelectedItemId == 1 && !assetView.IsBusy);
         ((System.Windows.Documents.Hyperlink)assetView.FindName("ItemCommandLink"))
@@ -155,17 +156,21 @@ internal static class ItemsUiChecks
         categoryFilter.SelectedIndex = 0;
         searchText.Text = "";
         ((Button)itemsView.FindName("SearchButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        PumpUntil(() => results.Items.Count == 500 && results.IsEnabled);
+        PumpUntil(() => results.Items.Count == 1008 && results.IsEnabled);
         results.SelectedIndex = 0;
         PumpUntil(() => editButton.IsEnabled);
         editor.UpdateLayout();
         var searchScroll = FindVisual<ScrollViewer>(results)!;
+        var extent = searchScroll.ExtentHeight;
+        Assert.Equal(1008, extent);
+        var last = Assert.IsType<VirtualSearchResults<ItemsView.SearchRow>.Slot>(results.Items[1007]);
+        Assert.Null(last.Row);
         searchScroll.ScrollToEnd();
-        PumpUntil(() => results.Items.Count >= 1000);
-        searchScroll.ScrollToEnd();
-        PumpUntil(() => results.Items.Count == 1008);
-        Assert.Equal(1008, results.Items.Cast<ItemsView.SearchRow>().Select(r => r.Id).Distinct().Count());
-        Assert.Equal(1, Assert.IsType<ItemsView.SearchRow>(results.SelectedItem).Id);
+        PumpUntil(() => last.Row is not null);
+        Assert.Equal(extent, searchScroll.ExtentHeight);
+        Assert.Equal(searchScroll.ScrollableHeight, searchScroll.VerticalOffset);
+        Assert.Null(Assert.IsType<VirtualSearchResults<ItemsView.SearchRow>.Slot>(results.Items[500]).Row);
+        Assert.Equal(1, Assert.IsType<VirtualSearchResults<ItemsView.SearchRow>.Slot>(results.SelectedItem).Row!.Id);
         searchText.Text = "Sword";
         ((Button)itemsView.FindName("SearchButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         PumpUntil(() => results.Items.Count == 1 && results.IsEnabled);

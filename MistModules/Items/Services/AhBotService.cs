@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using System.Data;
 using System.Globalization;
@@ -16,21 +17,21 @@ public sealed class AhBotService(string directory) : IAhBotPrices
     private string Resolve(string name)
     {
         if (string.IsNullOrWhiteSpace(name) || name != Path.GetFileName(name) || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || !name.EndsWith(".csv", StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("Use a CSV filename without a folder.");
+            throw new ArgumentException(UiText.Get("Items.AhBotCsvFilenameError"));
         return Path.Combine(directory, name);
     }
     public DataTable Load(string name)
     {
         using var parser = new TextFieldParser(Resolve(name), Encoding.UTF8);
         parser.SetDelimiters(","); parser.HasFieldsEnclosedInQuotes = true; parser.TrimWhiteSpace = false;
-        var headers = parser.ReadFields() ?? throw new InvalidDataException("CSV header is missing.");
-        if (!headers.SequenceEqual(Header.Split(','))) throw new InvalidDataException("CSV columns do not match the AH bot server format.");
+        var headers = parser.ReadFields() ?? throw new InvalidDataException(UiText.Get("Items.AhBotCsvHeaderMissingError"));
+        if (!headers.SequenceEqual(Header.Split(','))) throw new InvalidDataException(UiText.Get("Items.AhBotCsvHeadersMismatchError"));
         var table = new DataTable();
         foreach (var header in headers) table.Columns.Add(header);
         while (!parser.EndOfData)
         {
             var values = parser.ReadFields()!;
-            if (values.Length != headers.Length) throw new InvalidDataException($"Incorrect column count near line {parser.LineNumber}.");
+            if (values.Length != headers.Length) throw new InvalidDataException(UiText.Format("Items.AhBotCsvColumnCountError", parser.LineNumber));
             table.Rows.Add(values);
         }
         table.AcceptChanges(); return table;
@@ -46,7 +47,7 @@ public sealed class AhBotService(string directory) : IAhBotPrices
     {
         Validate(table);
         var path = Resolve(name);
-        if (File.ReadAllText(path) != original) throw new IOException("This CSV changed on disk. Discard and reload before applying.");
+        if (File.ReadAllText(path) != original) throw new IOException(UiText.Get("Items.AhBotCsvChangedOnDiskError"));
         static string Quote(string value) => value.IndexOfAny([',', '"', '\r', '\n']) >= 0 ? "\"" + value.Replace("\"", "\"\"") + "\"" : value;
         var text = Header + "\r\n" + string.Concat(table.Rows.Cast<DataRow>().Where(r => r.RowState != DataRowState.Deleted)
             .Select(r => string.Join(",", r.ItemArray.Select(v => Quote(Convert.ToString(v, CultureInfo.InvariantCulture) ?? ""))) + "\r\n"));
@@ -63,14 +64,14 @@ public sealed class AhBotService(string directory) : IAhBotPrices
             string S(string key) => row[key].ToString()!;
             long Integer(string key, long min, long max = long.MaxValue)
             {
-                if (!long.TryParse(S(key), out var n) || n < min || n > max) throw new InvalidDataException($"Row {table.Rows.IndexOf(row) + 1}: invalid {key}.");
+                if (!long.TryParse(S(key), out var n) || n < min || n > max) throw new InvalidDataException(UiText.Format("Items.AhBotCsvInvalidIntegerError", table.Rows.IndexOf(row) + 1, key));
                 return n;
             }
             var id = Integer("ItemTemplateId", 1); var grade = Integer("GradeId", 0, 12);
-            if (!keys.Add((id, grade))) throw new InvalidDataException($"Duplicate item {id}, grade {grade}.");
-            foreach (var key in new[] { "Enabled", "BuyEnabled", "SellEnabled" }) if (!bool.TryParse(S(key), out _)) throw new InvalidDataException($"Item {id}: {key} must be true or false.");
-            decimal Price(string key) => decimal.TryParse(S(key), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var p) && p >= 0 ? p : throw new InvalidDataException($"Item {id}: invalid {key}.");
-            if (Price("PriceFloorGold") > Price("PriceCeilingGold")) throw new InvalidDataException($"Item {id}: price floor exceeds ceiling.");
+            if (!keys.Add((id, grade))) throw new InvalidDataException(UiText.Format("Items.AhBotCsvDuplicateItemGradeError", id, grade));
+            foreach (var key in new[] { "Enabled", "BuyEnabled", "SellEnabled" }) if (!bool.TryParse(S(key), out _)) throw new InvalidDataException(UiText.Format("Items.AhBotCsvInvalidBooleanError", id, key));
+            decimal Price(string key) => decimal.TryParse(S(key), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var p) && p >= 0 ? p : throw new InvalidDataException(UiText.Format("Items.AhBotCsvInvalidPriceError", id, key));
+            if (Price("PriceFloorGold") > Price("PriceCeilingGold")) throw new InvalidDataException(UiText.Format("Items.AhBotCsvInvertedPriceRangeError", id));
             var levels = Integer("PriceLevelCount", 1);
             Integer("InitialPriceStep", 0, levels - 1);
             foreach (var key in new[] { "UnitsPerBucket", "UnitsPerStack", "NumberOfStacks" }) Integer(key, 1);

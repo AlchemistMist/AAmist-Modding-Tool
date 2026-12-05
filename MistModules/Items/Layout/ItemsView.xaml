@@ -1,6 +1,7 @@
 <UserControl x:Class="MistModules.Items.Layout.ItemsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:MistUi.Localisation;assembly=MistUi"
              Background="{DynamicResource Theme.BackgroundDeep}">
     <UserControl.Resources>
         <Style x:Key="PreviewGenderButton" TargetType="RadioButton">
@@ -22,8 +23,8 @@
             </Style.Triggers>
         </Style>
         <ContextMenu x:Key="NullMenu" x:Shared="False" DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-            <MenuItem Header="Set to NULL" IsEnabled="{Binding CanSetNull}" Click="SetNull_Click" />
-            <MenuItem Header="Use empty value" IsEnabled="{Binding CanSetNull}" Click="SetEmpty_Click" />
+            <MenuItem Header="{loc:Text Items.FieldSetNullAction}" IsEnabled="{Binding CanSetNull}" Click="SetNull_Click" />
+            <MenuItem Header="{loc:Text Items.FieldUseEmptyValueAction}" IsEnabled="{Binding CanSetNull}" Click="SetEmpty_Click" />
         </ContextMenu>
         <Style x:Key="ReadValue" TargetType="TextBlock">
             <Setter Property="Text" Value="{Binding DisplayValue}" />
@@ -68,23 +69,26 @@
         <DockPanel Grid.Column="0" Margin="0,0,8,0">
             <StackPanel DockPanel.Dock="Top">
                 <DockPanel Margin="0,0,0,12">
-                    <CheckBox x:Name="DetailsToggle" DockPanel.Dock="Right" Content="Details" IsChecked="True" Click="DetailsToggle_Click" VerticalAlignment="Center" ToolTip="Show or hide the item view/edit panel" />
-                    <TextBlock x:Name="SearchHeading" Text="Find an item" FontSize="18" />
+                    <CheckBox x:Name="DetailsToggle" DockPanel.Dock="Right" Content="{loc:Text Common.Details}" IsChecked="True" Click="DetailsToggle_Click" VerticalAlignment="Center" ToolTip="{loc:Text Items.ToggleItemDetailsTooltip}" />
+                    <Button x:Name="NewItemButton" DockPanel.Dock="Right" Content="{loc:Text Items.NewItemButton}"
+                            Margin="0,0,8,0" Padding="8,4" Click="NewItem_Click"
+                            AutomationProperties.AutomationId="ItemsCreate" />
+                    <TextBlock x:Name="SearchHeading" Text="{loc:Text Items.FindItemHeading}" FontSize="18" />
                 </DockPanel>
                 <Grid>
                     <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                    <TextBox x:Name="SearchText" ToolTip="Search by item ID or name" KeyDown="SearchText_KeyDown" AutomationProperties.AutomationId="ItemsSearchText" Padding="6" />
-                    <Button x:Name="SearchButton" Grid.Column="1" Content="Search" Margin="6,0,0,0" Padding="12,6" Click="Search_Click" AutomationProperties.AutomationId="ItemsSearch" />
+                    <TextBox x:Name="SearchText" ToolTip="{loc:Text Items.SearchItemByIdOrNameTooltip}" KeyDown="SearchText_KeyDown" AutomationProperties.AutomationId="ItemsSearchText" Padding="6" />
+                    <Button x:Name="SearchButton" Grid.Column="1" Content="{loc:Text Common.Search}" Margin="6,0,0,0" Padding="12,6" Click="Search_Click" AutomationProperties.AutomationId="ItemsSearch" />
                 </Grid>
-                <ComboBox x:Name="TypeFilter" DisplayMemberPath="Name" Margin="0,8,0,6" ToolTip="Item type" SelectionChanged="ItemFilter_SelectionChanged" AutomationProperties.AutomationId="ItemsType" />
-                <ComboBox x:Name="CategoryFilter" DisplayMemberPath="Name" Margin="0,0,0,12" ToolTip="Item category" SelectionChanged="ItemFilter_SelectionChanged" AutomationProperties.AutomationId="ItemsCategory" />
+                <ComboBox x:Name="TypeFilter" DisplayMemberPath="Name" Margin="0,8,0,6" ToolTip="{loc:Text Items.ItemTypeFilterTooltip}" SelectionChanged="ItemFilter_SelectionChanged" AutomationProperties.AutomationId="ItemsType" />
+                <ComboBox x:Name="CategoryFilter" DisplayMemberPath="Name" Margin="0,0,0,12" ToolTip="{loc:Text Items.ItemCategoryFilterTooltip}" SelectionChanged="ItemFilter_SelectionChanged" AutomationProperties.AutomationId="ItemsCategory" />
             </StackPanel>
             <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
                 <Grid Margin="0,0,0,8">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /></Grid.ColumnDefinitions>
-                    <TextBlock x:Name="SearchCount" Text="No search yet" Foreground="{DynamicResource Theme.TextMuted}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="SearchCount" Text="{loc:Text Items.NoSearchYetStatus}" Foreground="{DynamicResource Theme.TextMuted}" VerticalAlignment="Center" />
                     <TextBlock x:Name="ItemCommandText" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0" TextWrapping="Wrap" TextAlignment="Right" Visibility="Collapsed">
-                        <Hyperlink x:Name="ItemCommandLink" Click="CopyItemCommand_Click" Foreground="{DynamicResource Theme.TextDim}" ToolTip="Click to copy the item command" AutomationProperties.AutomationId="ItemsCopyCommand">
+                        <Hyperlink x:Name="ItemCommandLink" Click="CopyItemCommand_Click" Foreground="{DynamicResource Theme.TextDim}" ToolTip="{loc:Text Items.CopyItemCommandTooltip}" AutomationProperties.AutomationId="ItemsCopyCommand">
                             <Run x:Name="ItemCommandRun" />
                         </Hyperlink>
                     </TextBlock>
@@ -93,12 +97,12 @@
                     <StackPanel>
                         <Grid Margin="0,0,0,4">
                             <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                            <TextBlock x:Name="PinnedLabel" Text="Pinned (0)" VerticalAlignment="Center" />
-                            <Button x:Name="PinButton" Grid.Column="1" Content="Pin" Click="Pin_Click" Padding="8,3" FontSize="11" Margin="4,0" IsEnabled="False" ToolTip="Pin the selected item in this tab" />
-                            <Button x:Name="UnpinButton" Grid.Column="2" Content="&#x00D7;" Click="Unpin_Click" Padding="6,3" FontSize="11" IsEnabled="False" ToolTip="Unpin the selected pinned item" />
-                            <Button x:Name="CopyPinnedButton" Grid.Column="3" Content="Copy" Click="CopyPinned_Click" Padding="6,3" FontSize="11" Margin="4,0" IsEnabled="False" ToolTip="Copy pinned (table, id) entries" />
-                            <Button x:Name="PastePinnedButton" Grid.Column="4" Content="Paste" Click="PastePinned_Click" Padding="6,3" FontSize="11" ToolTip="Paste (items, id) entries as pins" />
-                            <Button x:Name="ClearPinnedButton" Grid.Column="5" Content="Clear" Click="ClearPinned_Click" Padding="6,3" FontSize="11" Margin="4,0,0,0" IsEnabled="False" ToolTip="Clear all pinned items" />
+                            <TextBlock x:Name="PinnedLabel"  VerticalAlignment="Center" />
+                            <Button x:Name="PinButton" Grid.Column="1" Content="{loc:Text Items.PinItemButton}" Click="Pin_Click" Padding="8,3" FontSize="11" Margin="4,0" IsEnabled="False" ToolTip="{loc:Text Items.PinSelectedItemTooltip}" />
+                            <Button x:Name="UnpinButton" Grid.Column="2" Content="&#x00D7;" Click="Unpin_Click" Padding="6,3" FontSize="11" IsEnabled="False" ToolTip="{loc:Text Items.UnpinSelectedItemAutomationName}" AutomationProperties.Name="{loc:Text Items.UnpinSelectedItemAutomationName}" />
+                            <Button x:Name="CopyPinnedButton" Grid.Column="3" Content="{loc:Text Common.Copy}" Click="CopyPinned_Click" Padding="6,3" FontSize="11" Margin="4,0" IsEnabled="False" ToolTip="{loc:Text Items.CopyPinnedItemsTooltip}" />
+                            <Button x:Name="PastePinnedButton" Grid.Column="4" Content="{loc:Text Common.Paste}" Click="PastePinned_Click" Padding="6,3" FontSize="11" ToolTip="{loc:Text Items.PastePinnedItemsTooltip}" />
+                            <Button x:Name="ClearPinnedButton" Grid.Column="5" Content="{loc:Text Common.Clear}" Click="ClearPinned_Click" Padding="6,3" FontSize="11" Margin="4,0,0,0" IsEnabled="False" ToolTip="{loc:Text Items.ClearPinnedItemsTooltip}" />
                         </Grid>
                         <DataGrid x:Name="PinnedResults" AutoGenerateColumns="False" IsReadOnly="True" RowHeight="42" HeadersVisibility="None"
                                   Visibility="Collapsed" SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" CanUserDeleteRows="False"
@@ -114,12 +118,12 @@
                     </StackPanel>
                 </Border>
             </StackPanel>
-            <DataGrid x:Name="Results" AutoGenerateColumns="False" IsReadOnly="True" RowHeight="42" SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False" EnableRowVirtualization="True" SelectionChanged="Results_SelectionChanged" AutomationProperties.AutomationId="ItemsResults">
+            <DataGrid x:Name="Results" ScrollViewer.CanContentScroll="True" VirtualizingPanel.ScrollUnit="Item" VirtualizingPanel.VirtualizationMode="Recycling" AutoGenerateColumns="False" IsReadOnly="True" RowHeight="42" SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False" EnableRowVirtualization="True" SelectionChanged="Results_SelectionChanged" AutomationProperties.AutomationId="ItemsResults">
                 <DataGrid.Columns>
-                    <DataGridTemplateColumn Header="" Width="44"><DataGridTemplateColumn.CellTemplate><DataTemplate><Image Source="{Binding Icon}" Width="36" Height="36" Stretch="Uniform" /></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
-                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="75" />
-                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
-                    <DataGridTextColumn Header="Level" Binding="{Binding Level}" Width="55" />
+                    <DataGridTemplateColumn Header="" Width="44"><DataGridTemplateColumn.CellTemplate><DataTemplate><Image Source="{Binding Row.Icon}" Width="36" Height="36" Stretch="Uniform" /></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                    <DataGridTextColumn Header="{loc:Text Common.Id}" Binding="{Binding Row.Id}" Width="75" />
+                    <DataGridTextColumn Header="{loc:Text Common.Name}" Binding="{Binding Row.Name}" Width="*" />
+                    <DataGridTextColumn Header="{loc:Text Common.Level}" Binding="{Binding Row.Level}" Width="55" />
                 </DataGrid.Columns>
             </DataGrid>
         </DockPanel>
@@ -128,11 +132,11 @@
             <Border DockPanel.Dock="Top" Background="{DynamicResource Theme.PanelBackground}" Padding="8" Margin="0,0,0,10">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                        <ToggleButton x:Name="ModeToggle" Content="View" Style="{DynamicResource Theme.ViewEditToggle}" Click="Mode_Click" IsEnabled="False" Padding="12,5" ToolTip="Switch between viewing and editing" AutomationProperties.AutomationId="ItemsViewEdit" />
-                        <Button x:Name="ApplyButton" Content="Apply" Click="Apply_Click" IsEnabled="False" Margin="6,0,0,0" Padding="12,5" />
-                        <Button x:Name="DiscardButton" Content="Discard" Click="Discard_Click" IsEnabled="False" Margin="6,0,0,0" Padding="12,5" />
+                        <ToggleButton x:Name="ModeToggle" Content="{loc:Text Common.View}" Style="{DynamicResource Theme.ViewEditToggle}" Click="Mode_Click" IsEnabled="False" Padding="12,5" ToolTip="{loc:Text Items.ToggleViewEditTooltip}" AutomationProperties.AutomationId="ItemsViewEdit" />
+                        <Button x:Name="ApplyButton" Content="{loc:Text Common.Apply}" Click="Apply_Click" IsEnabled="False" Margin="6,0,0,0" Padding="12,5" />
+                        <Button x:Name="DiscardButton" Content="{loc:Text Common.Discard}" Click="Discard_Click" IsEnabled="False" Margin="6,0,0,0" Padding="12,5" />
                     </StackPanel>
-                    <TextBlock x:Name="ModeText" Text="Item details" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock x:Name="ModeText" Text="{loc:Text Items.ItemDetailsHeading}" VerticalAlignment="Center" Margin="0,0,8,0" />
                 </DockPanel>
             </Border>
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -141,8 +145,8 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /></Grid.ColumnDefinitions>
                         <Image x:Name="DetailIcon" Width="48" Height="48" VerticalAlignment="Top" Margin="0,0,10,0" Stretch="Uniform" />
                         <StackPanel Grid.Column="1">
-                            <TextBlock x:Name="ItemTitle" Text="Select an item to see its details" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
-                            <TextBox x:Name="NameEditor" Style="{StaticResource EditValue}" Margin="0,6,0,0" ToolTip="English item name" />
+                            <TextBlock x:Name="ItemTitle" Text="{loc:Text Items.SelectItemForDetailsHint}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <TextBox x:Name="NameEditor" Style="{StaticResource EditValue}" Margin="0,6,0,0" ToolTip="{loc:Text Items.EditCompactItemNameTooltip}" />
                             <TextBlock x:Name="ItemIdText" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,4,0,0" />
                         </StackPanel>
                     </Grid>
@@ -151,28 +155,28 @@
                             <DockPanel>
                                 <Border DockPanel.Dock="Right" BorderBrush="{DynamicResource Theme.BorderLight}" BorderThickness="1">
                                     <StackPanel Orientation="Horizontal">
-                                        <RadioButton x:Name="PreviewMale" Style="{StaticResource PreviewGenderButton}" Content="Male" IsChecked="True" Click="PreviewGender_Click" ToolTip="Show male equipment" />
-                                        <RadioButton x:Name="PreviewFemale" Style="{StaticResource PreviewGenderButton}" Content="Female" Click="PreviewGender_Click" ToolTip="Show female equipment" />
+                                        <RadioButton x:Name="PreviewMale" Style="{StaticResource PreviewGenderButton}" Content="{loc:Text Items.PreviewMaleOption}" IsChecked="True" Click="PreviewGender_Click" ToolTip="{loc:Text Items.PreviewShowMaleEquipmentTooltip}" />
+                                        <RadioButton x:Name="PreviewFemale" Style="{StaticResource PreviewGenderButton}" Content="{loc:Text Items.PreviewFemaleOption}" Click="PreviewGender_Click" ToolTip="{loc:Text Items.PreviewShowFemaleEquipmentTooltip}" />
                                     </StackPanel>
                                 </Border>
-                                <TextBlock Text="Equipment preview" VerticalAlignment="Center" />
+                                <TextBlock Text="{loc:Text Items.EquipmentPreviewHeading}" VerticalAlignment="Center" />
                             </DockPanel>
                             <Grid Height="230" Margin="0,6">
                                 <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
-                                <Image x:Name="PreviewFront" Stretch="Uniform" ToolTip="Front" />
-                                <Image x:Name="PreviewBack" Grid.Column="1" Stretch="Uniform" ToolTip="Back" />
+                                <Image x:Name="PreviewFront" Stretch="Uniform" ToolTip="{loc:Text Items.PreviewFrontTooltip}" />
+                                <Image x:Name="PreviewBack" Grid.Column="1" Stretch="Uniform" ToolTip="{loc:Text Items.PreviewBackTooltip}" />
                                 <TextBlock x:Name="PreviewMissing" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Theme.TextMuted}" />
                             </Grid>
                             <DockPanel>
-                                <Button x:Name="PreviewPrevious" DockPanel.Dock="Left" Content="Back" Click="PreviewPrevious_Click" Padding="8,3" />
-                                <Button x:Name="PreviewNext" DockPanel.Dock="Right" Content="Next" Click="PreviewNext_Click" Padding="8,3" />
+                                <Button x:Name="PreviewPrevious" DockPanel.Dock="Left" Content="{loc:Text Items.PreviewPreviousAssetButton}" Click="PreviewPrevious_Click" Padding="8,3" />
+                                <Button x:Name="PreviewNext" DockPanel.Dock="Right" Content="{loc:Text Items.PreviewNextAssetButton}" Click="PreviewNext_Click" Padding="8,3" />
                                 <TextBlock x:Name="PreviewLabel" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Margin="6,0" />
                             </DockPanel>
                         </StackPanel>
                     </Border>
-                    <Button x:Name="RelatedAssetsButton" Content="Show related assets (shared CHR)" Click="ShowRelated_Click" HorizontalAlignment="Left" Padding="10,4" Margin="0,0,0,12" />
+                    <Button x:Name="RelatedAssetsButton" Content="{loc:Text Items.ShowSharedChrAssetsButton}" Click="ShowRelated_Click" HorizontalAlignment="Left" Padding="10,4" Margin="0,0,0,12" />
                     <TextBlock x:Name="DescriptionText" TextWrapping="Wrap" Margin="0,0,0,12" />
-                    <TextBox x:Name="DescriptionEditor" Style="{StaticResource EditValue}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" Margin="0,0,0,12" ToolTip="English item description" />
+                    <TextBox x:Name="DescriptionEditor" Style="{StaticResource EditValue}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" Margin="0,0,0,12" ToolTip="{loc:Text Items.EditCompactItemDescriptionTooltip}" />
                     <ItemsControl x:Name="Fields" ItemTemplate="{StaticResource FieldTemplate}">
                         <ItemsControl.GroupStyle>
                             <GroupStyle>
@@ -192,14 +196,14 @@
                             </GroupStyle>
                         </ItemsControl.GroupStyle>
                     </ItemsControl>
-                    <Expander x:Name="AssetSection" Header="Assets" IsExpanded="True" Visibility="Collapsed" Margin="0,16,0,0" Padding="4">
+                    <Expander x:Name="AssetSection" Header="{loc:Text Items.ItemAssetsSectionHeading}" IsExpanded="True" Visibility="Collapsed" Margin="0,16,0,0" Padding="4">
                         <StackPanel>
                             <TextBlock x:Name="ArmorAssetIdsText" Margin="4,4,4,8" TextWrapping="Wrap" />
                             <DataGrid x:Name="AssetResults" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False"
                                       HeadersVisibility="Column" SelectionMode="Single" SelectionUnit="Cell" AutomationProperties.AutomationId="ItemsAssets">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Asset ID" Binding="{Binding Id}" Width="85" />
-                                    <DataGridTextColumn Header="Model filename" Binding="{Binding Filename}" Width="*">
+                                    <DataGridTextColumn Header="{loc:Text Items.AssetIdColumnHeading}" Binding="{Binding Id}" Width="85" />
+                                    <DataGridTextColumn Header="{loc:Text Items.AssetModelFilenameColumnHeading}" Binding="{Binding Filename}" Width="*">
                                         <DataGridTextColumn.ElementStyle>
                                             <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap" /><Setter Property="Padding" Value="4,2" /></Style>
                                         </DataGridTextColumn.ElementStyle>
@@ -210,11 +214,11 @@
                     </Expander>
                     <ItemsControl x:Name="References" Margin="0,16,0,0">
                         <ItemsControl.ItemTemplate><DataTemplate>
-                            <Expander Header="{Binding Title}" Margin="0,4" Padding="4" ToolTip="Related record - view only">
+                            <Expander Header="{Binding DisplayTitle}" Margin="0,4" Padding="4" ToolTip="{loc:Text Items.RelatedRecordReadOnlyTooltip}">
                                 <ItemsControl ItemsSource="{Binding Fields}"><ItemsControl.ItemTemplate><DataTemplate>
                                     <Grid Margin="4,3">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="160" /><ColumnDefinition /></Grid.ColumnDefinitions>
-                                        <TextBlock Text="{Binding Name}" Foreground="{DynamicResource Theme.TextMuted}" TextWrapping="Wrap" Margin="0,0,12,0" />
+                                        <TextBlock Text="{Binding DisplayName}" Foreground="{DynamicResource Theme.TextMuted}" TextWrapping="Wrap" Margin="0,0,12,0" />
                                         <TextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" />
                                     </Grid>
                                 </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
@@ -224,6 +228,6 @@
                 </StackPanel>
             </ScrollViewer>
         </DockPanel>
-        <TextBlock x:Name="Status" Grid.Row="1" Grid.ColumnSpan="3" Margin="0,10,0,0" TextWrapping="Wrap" Text="Search by name or ID, or choose a type and press Search." Foreground="{DynamicResource Theme.TextMuted}" />
+        <TextBlock x:Name="Status" Grid.Row="1" Grid.ColumnSpan="3" Margin="0,10,0,0" TextWrapping="Wrap" Text="{loc:Text Items.FindItemInstructions}" Foreground="{DynamicResource Theme.TextMuted}" />
     </Grid>
 </UserControl>

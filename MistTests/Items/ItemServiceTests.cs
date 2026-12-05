@@ -1,5 +1,6 @@
 // Author: AAmistAI
 using Microsoft.Data.Sqlite;
+using MistCore.Db.App;
 using MistCore.Db.Game;
 using MistModules.Items.Services;
 using MistTests.Helpers;
@@ -10,14 +11,17 @@ public sealed class ItemServiceTests : IDisposable
 {
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "MistItems_" + Guid.NewGuid());
     private readonly GameDatabase _database;
+    private readonly AppDatabase _app;
     private readonly ItemService _service;
 
     public ItemServiceTests()
     {
         Directory.CreateDirectory(_folder);
+        _app = new AppDatabase(Path.Combine(_folder, "app.sqlite3"));
+        _app.Open();
         var path = Path.Combine(_folder, "test.sqlite3");
         CreateDatabase(path);
-        _database = new GameDatabase(path);
+        _database = new GameDatabase(path, appDatabase: _app);
         _database.Open();
         _service = new ItemService(_database);
     }
@@ -47,6 +51,186 @@ public sealed class ItemServiceTests : IDisposable
                 (13,'item_categories','name',10,'Weapons','');
             """;
         command.ExecuteNonQuery();
+    }
+
+    [Fact]
+    public void NewItemInTheBaseLanguageGetsMatchingNameAndDescription()
+    {
+        var id = _service.CreateItem("New sword", "Sharp blade", 10);
+        var item = _service.Load(id);
+        Assert.Equal("New sword", item.Records.Single(r => r.Key == "items").Values["name"]);
+        Assert.Equal("New sword", item.Records.Single(r => r.Key == "localized:name").Values["en_us"]);
+        Assert.Equal("Sharp blade", item.Records.Single(r => r.Key == "localized:description").Values["en_us"]);
+    }
+
+    [Fact]
+    public void DraftItemHandsOverEachFieldAndKeepsOtherSourceEditsLocked()
+    {
+        using (var connection = _database.OpenConnection(false))
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText = "ALTER TABLE localized_texts ADD COLUMN fr TEXT DEFAULT ''";
+            command.ExecuteNonQuery();
+        }
+        using var french = new GameDatabase(_database.FilePath, "fr", appDatabase: _app);
+        french.Open();
+        var items = new ItemService(french);
+        var id = items.CreateItem("Grande epee", "Lame aiguisee", 10);
+        object? Raw(string field) => items.Load(id).Records.Single(r => r.Key == "items").Values[field];
+        var translations = new MistModules.Localisation.TranslationService(french);
+
+        Assert.Equal("FR: Grande epee", Raw("name"));
+        Assert.Equal("FR: Lame aiguisee", Raw("description"));
+        var name = Assert.Single(translations.Load("items", id, "fr"), r => r.Field == "name");
+        Assert.Equal("fr", name.DraftLanguage);
+        Assert.Equal("Grande epee", name.Text);
+        Assert.Empty(name.BaseText);
+
+        items.Apply(items.Load(id), [new("localized:name", "fr", "Plus grande epee")]);
+        Assert.Equal("FR: Plus grande epee", Raw("name"));
+        Assert.Throws<InvalidOperationException>(() => items.Apply(items.Load(id), [new("items", "level", 7L)]));
+        _service.Apply(_service.Load(id), [new("localized:name", "en_us", "Bigger Sword")]);
+        Assert.Equal("Bigger Sword", Raw("name"));
+        Assert.Equal("FR: Lame aiguisee", Raw("description"));
+        var after = translations.Load("items", id, "fr");
+        Assert.Null(Assert.Single(after, r => r.Field == "name").DraftLanguage);
+        Assert.True(Assert.Single(after, r => r.Field == "name").NeedsReview);
+        Assert.Equal("fr", Assert.Single(after, r => r.Field == "description").DraftLanguage);
+
+        items.Apply(items.Load(id), [new("localized:name", "fr", "Epee"),
+            new("localized:description", "fr", "Autre lame")]);
+        Assert.Equal("Bigger Sword", Raw("name"));
+        Assert.Equal("FR: Autre lame", Raw("description"));
+    }
+
+    [Fact]
+    public void DisplayLanguageChangesSearchAndLookupWithoutChangingEnglishEdits()
+    {
+        using var database = new GameDatabase(_database.FilePath, "ko", appDatabase: _app);
+        database.Open();
+        var service = new ItemService(database);
+
+        Assert.Equal("sword ko", Assert.Single(service.Search("sword ko", null, 1).Rows).Name);
+        Assert.Equal("sword ko", service.Load(1).Name);
+        Assert.Equal("sword ko", Assert.Single(service.FindItems([1])).Name);
+        Assert.Equal("Healing Potion", service.Load(2).Name); // Empty translation: English.
+        Assert.Equal("100%_name", service.Load(3).Name); // No translation row: base name.
+        Assert.Equal("Iron Sword", _service.Load(1).Name); // Same DB, separate preference.
+
+        Assert.Throws<InvalidOperationException>(() =>
+            service.Apply(service.Load(1), [new("localized:name", "en_us", "Blocked base edit")]));
+        _service.Apply(_service.Load(1), [new("localized:name", "en_us", "Renamed Sword")]);
+        Assert.Equal("sword ko", service.Load(1).Name);
+        Assert.Equal("Renamed Sword", _service.Load(1).Name);
+    }
+
+    [Fact]
+    public void TranslationEditorWritesOnlySelectedLanguageAndRejectsAnOutOfDateDraft()
+    {
+        var translations = new MistModules.Localisation.TranslationService(_database);
+        var rows = translations.Load("items", 1, "ko");
+        var name = Assert.Single(rows, r => r.Field == "name");
+        Assert.Equal("Iron Sword", name.BaseText);
+        Assert.Equal("sword ko", name.Text);
+        Assert.Contains("ko", translations.Languages());
+        Assert.DoesNotContain("fr", translations.Languages());
+        Assert.Throws<ArgumentException>(() => translations.Load("items", 1, "fr"));
+
+        Assert.True(translations.Save(name, "new translation"));
+        Assert.False(translations.Save(name, "stale edit"));
+        Assert.Equal("Iron Sword", _service.Load(1).Name);
+        Assert.Equal("new translation", translations.Load("items", 1, "ko").Single(r => r.Id == name.Id).Text);
+        Assert.Empty(translations.Load("skills", 1, "ko"));
+    }
+
+    [Fact]
+    public void BaseRenameSynchronizesTheSourceAndFlagsEachOtherLanguageUntilReviewed()
+    {
+        using (var connection = _database.OpenConnection(false))
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText = "ALTER TABLE localized_texts ADD COLUMN fr TEXT NOT NULL DEFAULT ''";
+            command.ExecuteNonQuery();
+        }
+        var service = new MistModules.Localisation.TranslationService(_database);
+        var oldKorean = Assert.Single(service.Load("items", 1, "ko"), row => row.Field == "name");
+        var english = Assert.Single(service.Load("items", 1, "en_us"), row => row.Field == "name");
+        Assert.True(service.Save(english, "Iron Blade"));
+        Assert.Equal("Iron Blade", _service.Load(1).Records.Single(row => row.Key == "items").Values["name"]);
+
+        _database.Close();
+        _database.Open();
+        Assert.False(service.Save(oldKorean, "Translation of the old name"));
+        var korean = Assert.Single(service.Load("items", 1, "ko"), row => row.Field == "name");
+        Assert.True(korean.NeedsReview);
+        Assert.Equal("sword ko", korean.Text);
+        Assert.True(service.Save(korean, korean.Text));
+        Assert.False(Assert.Single(service.Load("items", 1, "ko"), row => row.Field == "name").NeedsReview);
+        Assert.True(Assert.Single(service.Load("items", 1, "fr"), row => row.Field == "name").NeedsReview);
+        Assert.False(Assert.Single(service.Load("items", 1, "fr"), row => row.Field == "description").NeedsReview);
+    }
+
+    [Fact]
+    public void ConfiguredBaseLanguageControlsWhichNameWritesCanChangeTheSource()
+    {
+        using var database = new GameDatabase(_database.FilePath, displayLanguage: "ko", baseLanguage: "ko", appDatabase: _app);
+        database.Open();
+        var translations = new MistModules.Localisation.TranslationService(database);
+        var items = new ItemService(database);
+
+        Assert.Equal("raw sword", items.Load(1).Records.Single(r => r.Key == "items").Values["name"]);
+        items.Apply(items.Load(1), [new("localized:name", "en_us", "English only")]);
+        Assert.Equal("raw sword", items.Load(1).Records.Single(r => r.Key == "items").Values["name"]);
+
+        var korean = Assert.Single(translations.Load("items", 1, "ko"), row => row.Field == "name");
+        Assert.True(translations.Save(korean, "Korean base name"));
+        var english = Assert.Single(translations.Load("items", 1, "en_us"), row => row.Field == "name");
+        Assert.True(english.NeedsReview);
+        Assert.Equal("English only", english.Text);
+        Assert.Equal("Korean base name", english.BaseText);
+        Assert.Equal("Korean base name", items.Load(1).Records.Single(r => r.Key == "items").Values["name"]);
+
+        items.Apply(items.Load(1), [new("items", "name", "Renamed from source")]);
+        korean = Assert.Single(translations.Load("items", 1, "ko"), row => row.Field == "name");
+        Assert.Equal("Renamed from source", korean.Text);
+        Assert.False(korean.NeedsReview);
+    }
+
+    [Fact]
+    public void TranslationOnlyModeAllowsNewRowsAndRejectsAllSourceEdits()
+    {
+        using var database = new GameDatabase(_database.FilePath, displayLanguage: "ko", appDatabase: _app);
+        database.Open();
+        var items = new ItemService(database);
+        var translations = new MistModules.Localisation.TranslationService(database);
+
+        Assert.False(database.CanEditSource);
+        Assert.Throws<InvalidOperationException>(() => database.OpenConnection(false));
+        Assert.Throws<InvalidOperationException>(() => items.Apply(items.Load(1),
+            [new("items", "level", 9L), new("localized:name", "ko", "Do not save partial batch")]));
+        Assert.Throws<InvalidOperationException>(() => items.Apply(items.Load(1), [new("items", "name", "Blocked")]));
+        Assert.Equal("sword ko", items.Load(1).Name);
+
+        _service.Apply(_service.Load(1), [new("localized:name", "en_us", "English base")]);
+        items.Apply(items.Load(1),
+            [new("localized:name", "ko", "Updated translation"), new("localized:description", "ko", "Translated description")]);
+        var name = Assert.Single(translations.Load("items", 1, "ko"), row => row.Field == "name");
+        Assert.Equal("Updated translation", name.Text);
+        Assert.False(name.NeedsReview);
+        var english = Assert.Single(translations.Load("items", 1, "en_us"), row => row.Field == "name");
+        Assert.Throws<InvalidOperationException>(() => translations.Save(english, "Blocked base cell"));
+
+        var id = translations.AddField("items", 3, "name", "ko");
+        var added = Assert.Single(translations.Load("items", 3, "ko"), row => row.Id == id);
+        Assert.True(translations.Save(added, "New translation"));
+        items.Apply(items.Load(3), [new("localized:description", "ko", "New translated description")]);
+        Assert.Equal("New translation", items.Load(3).Name);
+        var raw = _service.Load(3).Records.Single(r => r.Key == "items").Values;
+        Assert.Equal("100%_name", raw["name"]);
+        Assert.Empty((string)raw["description"]!);
+        Assert.Throws<InvalidOperationException>(() => translations.AddField("items", 3, "name", "ko"));
+        Assert.Throws<InvalidOperationException>(() => translations.AddField("items", 99999, "name", "ko"));
+        Assert.Throws<ArgumentException>(() => translations.AddField("items", 3, "level", "ko"));
     }
 
     [Theory]
@@ -250,12 +434,17 @@ public sealed class ItemServiceTests : IDisposable
     public void Apply_NullValidationAndMissingLocalization()
     {
         Assert.Throws<ArgumentException>(() => _service.Apply(_service.Load(2), [new("items", "level", null)]));
-        _service.Apply(_service.Load(2), [new("items", "description", null),
-            new("localized:description", "en_us", "Heals you.")]);
+        Assert.Throws<ArgumentException>(() => _service.Apply(_service.Load(2),
+            [new("items", "description", null), new("localized:description", "en_us", "Heals you.")]));
+        _service.Apply(_service.Load(2), [new("localized:description", "en_us", "Heals you.")]);
         var saved = _service.Load(2);
-        Assert.Null(saved.Records[0].Values["description"]);
+        Assert.Equal("Heals you.", saved.Records[0].Values["description"]);
         Assert.True(saved.Records.Single(r => r.Key == "localized:description").Exists);
         Assert.Equal("Heals you.", saved.Records.Single(r => r.Key == "localized:description").Values["en_us"]);
+        _service.Apply(saved, [new("items", "description", null)]);
+        var cleared = _service.Load(2);
+        Assert.Null(cleared.Records[0].Values["description"]);
+        Assert.Null(cleared.Records.Single(r => r.Key == "localized:description").Values["en_us"]);
     }
 
     [Fact]
@@ -286,6 +475,7 @@ public sealed class ItemServiceTests : IDisposable
     public void Dispose()
     {
         _database.Dispose();
+        _app.Dispose();
         Directory.Delete(_folder, true);
     }
 }

@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Text.Json;
 using System.Globalization;
 using Microsoft.Data.Sqlite;
@@ -64,7 +65,7 @@ public sealed partial class ItemService
         }
         // Keep referenced IDs visible even when the asset record is missing.
         foreach (var id in assetIds.Where(id => assets.All(a => a.Id != id)))
-            assets.Add(new ItemAsset(id, "(missing asset)"));
+            assets.Add(new ItemAsset(id, UiText.Get("Items.MissingAssetFallback")));
         return new ItemAssetSummary(armorIds.Order().ToList(), assets.OrderBy(a => a.Id).ToList());
     }
 
@@ -92,7 +93,7 @@ public sealed partial class ItemService
                 command.CommandText = $"SELECT * FROM {Quote(table)} WHERE {Quote(column)}=$id LIMIT 20";
                 command.Parameters.AddWithValue("$id", key);
                 using var reader = command.ExecuteReader();
-                while (reader.Read()) references.Add((link.Name.Replace("_id", "").Replace('_', ' '), table, Values(reader)));
+                while (reader.Read()) references.Add((link.Name, table, Values(reader)));
             }
         }
         var localized = new Dictionary<(string, string, long), string>();
@@ -116,11 +117,20 @@ public sealed partial class ItemService
         {
             var id = r.Values.TryGetValue("id", out var key) ? Convert.ToInt64(key) : 0;
             string Text(string column, object? raw) => localized.GetValueOrDefault((r.Table, column, id), ItemField.Format(raw));
-            var title = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(r.Label);
-            if (r.Values.TryGetValue("name", out var name)) title += " - " + Text("name", name);
+            var title = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(r.Label.Replace("_id", "").Replace('_', ' '));
+            var displayTitle = ItemDisplayText.RelationshipLabel(r.Label, title);
+            if (r.Values.TryGetValue("name", out var name))
+            {
+                var targetName = Text("name", name);
+                title += " - " + targetName;
+                displayTitle = UiText.Format("Items.ItemReferenceHeading", displayTitle, targetName);
+            }
             return new ItemReference(title, r.Table, r.Values.Select(v => new ReferenceValue(
                 CultureInfo.InvariantCulture.TextInfo.ToTitleCase(v.Key.Replace('_', ' ')),
-                v.Value is null ? "NULL" : Text(v.Key, v.Value))).ToList());
+                v.Value is null ? "NULL" : Text(v.Key, v.Value))
+                {
+                    DisplayName = ItemDisplayText.FieldLabel(v.Key)
+                }).ToList()) { DisplayTitle = displayTitle };
         }).ToList();
     }
 }

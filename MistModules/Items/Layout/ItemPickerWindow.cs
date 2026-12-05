@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Windows;
 using System.Windows.Controls;
 using MistCore.Data.Imaging;
@@ -12,10 +13,10 @@ public sealed class ItemPickerWindow : Window
     public long? SelectedItemId { get; private set; }
     public ItemPickerWindow(GameDatabase database,IconLoader icons,bool allowRemove = false)
     {
-        Title="Choose equipment item";Width=1000;Height=720;MinWidth=650;MinHeight=450;WindowStartupLocation=WindowStartupLocation.CenterOwner;
+        Title=UiText.Get("Items.ChooseEquipmentItemDialogTitle");Width=1000;Height=720;MinWidth=650;MinHeight=450;WindowStartupLocation=WindowStartupLocation.CenterOwner;
         var root=new DockPanel();var bar=new StackPanel{Orientation=Orientation.Horizontal};DockPanel.SetDock(bar,Dock.Bottom);
-        var select=new Button{Content="Use selected item",Margin=new Thickness(6),IsEnabled=false};var cancel=new Button{Content="Cancel",Margin=new Thickness(6),IsCancel=true};bar.Children.Add(select);
-        if(allowRemove){var remove=new Button{Content="Remove item",Margin=new Thickness(6),ToolTip="Set this pack slot to item ID 0"};remove.Click+=(_,_)=>{SelectedItemId=0;DialogResult=true;};bar.Children.Add(remove);}
+        var select=new Button{Content=UiText.Get("Items.ConfirmSelectedEquipmentItemAction"),Margin=new Thickness(6),IsEnabled=false};var cancel=new Button{Content=UiText.Get("Common.Cancel"),Margin=new Thickness(6),IsCancel=true};bar.Children.Add(select);
+        if(allowRemove){var remove=new Button{Content=UiText.Get("Items.RemoveEquipmentItemAction"),Margin=new Thickness(6),ToolTip=UiText.Get("Items.RemoveEquipmentItemTooltip")};remove.Click+=(_,_)=>{SelectedItemId=0;DialogResult=true;};bar.Children.Add(remove);}
         bar.Children.Add(cancel);root.Children.Add(bar);
         var picker=new ItemsView(new ItemService(database),icons,listColumns:["Icon","Id","Name"],detailsVisible:false,selectionOnly:true);root.Children.Add(picker);Content=root;
         picker.SelectedItemChanged+=id=>select.IsEnabled=id.HasValue;

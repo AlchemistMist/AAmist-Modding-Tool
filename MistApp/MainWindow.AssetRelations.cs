@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
@@ -10,18 +11,18 @@ public partial class MainWindow
 {
     private async void UpdateAssetRelations_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new OpenFolderDialog { Title = "Choose extracted game files or the characters folder" };
+        var picker = new OpenFolderDialog { Title = UiText.Get("Shell.ChooseExtractedAssetsFolderTitle") };
         if (picker.ShowDialog(this) != true) return;
         var menu = (MenuItem)sender;
         menu.IsEnabled = false;
-        var progress = new Progress<int>(count => StatusText.Text = $"Scanning asset relations: {count:N0} CDF files...");
-        StatusText.Text = "Scanning asset relations...";
+        var progress = new Progress<int>(count => StatusText.Text = UiText.Format("Shell.AssetRelationsScanProgressStatus", count));
+        StatusText.Text = UiText.Get("Shell.AssetRelationsScanStartingStatus");
         try
         {
             var result = await Task.Run(() => AssetRelations.Default.Rebuild(picker.FolderName, progress));
-            StatusText.Text = $"Asset relations updated: {result.Links:N0} links from {result.Files:N0} CDF files; {result.Failed:N0} unreadable files skipped.";
+            StatusText.Text = UiText.Format("Shell.AssetRelationsScanCompleteStatus", result.Links, result.Files, result.Failed);
         }
-        catch (Exception ex) { StatusText.Text = "Could not update asset relations: " + ex.Message; }
+        catch (Exception ex) { StatusText.Text = UiText.Format("Shell.AssetRelationsScanFailedStatus", ex.Message); }
         finally { menu.IsEnabled = true; }
     }
 }

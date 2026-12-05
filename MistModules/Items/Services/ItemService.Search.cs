@@ -1,5 +1,8 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using Microsoft.Data.Sqlite;
+using MistCore.Db.Game;
+using MistModules.Contracts;
 
 namespace MistModules.Items.Services;
 
@@ -11,9 +14,10 @@ public sealed partial class ItemService
         if (page < 1 || pageSize < 1 || pageSize > 500) throw new ArgumentOutOfRangeException(nameof(page));
         using var connection = _database.OpenConnection();
         // Materialize localization once: this database does not have lookup indexes.
-        var from = """
+        var name = _database.Localisation.SqlAggregate(GameLocalisation.AvailableColumns(connection));
+        var from = $"""
             WITH names AS MATERIALIZED (
-                SELECT idx, MAX(NULLIF(en_us, '')) AS en
+                SELECT idx, {name} AS en
                 FROM localized_texts WHERE tbl_name = 'items' AND tbl_column_name = 'name'
                 GROUP BY idx)
             """;
@@ -65,9 +69,10 @@ public sealed partial class ItemService
     {
         using var connection = _database.OpenConnection();
         using var command = connection.CreateCommand();
-        command.CommandText = """
+        var name = _database.Localisation.SqlAggregate(GameLocalisation.AvailableColumns(connection));
+        command.CommandText = $"""
             WITH names AS MATERIALIZED (
-                SELECT idx, MAX(NULLIF(en_us,'')) AS name FROM localized_texts
+                SELECT idx, {name} AS name FROM localized_texts
                 WHERE tbl_name='item_categories' AND tbl_column_name='name' GROUP BY idx)
             SELECT c.id, COALESCE(n.name,c.name) FROM item_categories c
             LEFT JOIN names n ON n.idx=c.id ORDER BY COALESCE(n.name,c.name), c.id
@@ -82,9 +87,10 @@ public sealed partial class ItemService
     {
         using var connection = _database.OpenConnection();
         using var command = connection.CreateCommand();
-        var from = """
+        var name = _database.Localisation.SqlAggregate(GameLocalisation.AvailableColumns(connection));
+        var from = $"""
             WITH names AS MATERIALIZED (
-                SELECT idx, MAX(NULLIF(en_us,'')) AS name FROM localized_texts
+                SELECT idx, {name} AS name FROM localized_texts
                 WHERE tbl_name='items' AND tbl_column_name='name' GROUP BY idx)
             """;
         if (assetLookup) from += BuildAssetLookup(connection);
@@ -105,10 +111,10 @@ public sealed partial class ItemService
             while (reader.Read()) counts.Add(new(reader.GetInt32(0), reader.GetInt64(1), reader.GetInt64(2)));
         var categories = GetCategories();
         foreach (var category in counts.Select(c => c.CategoryId).Distinct().Where(id => categories.All(c => c.Id != id)))
-            categories.Add(new(category, $"Category #{category}"));
+            categories.Add(new(category, UiText.Format("Items.UnknownCategoryFallback", category)));
         var types = Types.ToList();
         foreach (var type in counts.Select(c => c.TypeId).Distinct().Where(id => types.All(t => t.Id != id)))
-            types.Add(new(type, $"Implementation #{type}", null, null));
+            types.Add(new(type, UiText.Format("Items.UnknownImplementationFallback", type), null, null));
         return new(categories, types, counts);
     }
 
@@ -159,11 +165,18 @@ public sealed partial class ItemService
     }
 
     public List<ItemRow> GetItemsByIds(IEnumerable<long> itemIds)
+        => FindItems(itemIds).Select(row => new ItemRow(row.Id, row.Name, row.ImplId, row.CategoryId, row.Level,
+            row.IconId, row.IconFilename)).ToList();
+
+    public IReadOnlyList<ItemLookupRow> FindItems(IEnumerable<long> itemIds)
     {
-        var ids = itemIds.Distinct().ToList();
-        var found = new Dictionary<long, ItemRow>();
+        var ids = itemIds.Distinct().ToArray();
+        if (ids.Length == 0) return [];
+        var found = new Dictionary<long, ItemLookupRow>();
         using var connection = _database.OpenConnection();
         using var transaction = connection.BeginTransaction(deferred: true);
+        var quest = ReadColumns(connection, transaction, "items").Any(c => c.Name == "loot_quest_id") ? "COALESCE(i.loot_quest_id,0)" : "0";
+        var name = _database.Localisation.SqlAggregate(GameLocalisation.AvailableColumns(connection, transaction));
         foreach (var batch in ids.Chunk(200))
         {
             using var command = connection.CreateCommand();
@@ -171,17 +184,18 @@ public sealed partial class ItemService
             var parameters = string.Join(',', batch.Select((_, i) => "$id" + i));
             command.CommandText = $"""
                 WITH names AS MATERIALIZED (
-                    SELECT idx, MAX(NULLIF(en_us,'')) AS name FROM localized_texts
+                    SELECT idx, {name} AS name FROM localized_texts
                     WHERE tbl_name='items' AND tbl_column_name='name' AND idx IN ({parameters}) GROUP BY idx)
-                SELECT i.id, COALESCE(n.name,i.name), i.impl_id, i.category_id, i.level, i.icon_id, ic.filename
+                SELECT i.id, COALESCE(n.name,i.name,$unnamedItem), i.impl_id, i.category_id, i.level, i.icon_id, ic.filename, {quest}
                 FROM items i LEFT JOIN names n ON n.idx=i.id LEFT JOIN icons ic ON ic.id=i.icon_id
                 WHERE i.id IN ({parameters})
                 """;
+            command.Parameters.AddWithValue("$unnamedItem", UiText.Get("Items.UnnamedItemFallback"));
             for (var i = 0; i < batch.Length; i++) command.Parameters.AddWithValue("$id" + i, batch[i]);
             using var reader = command.ExecuteReader();
-            while (reader.Read()) found[reader.GetInt64(0)] = new ItemRow(reader.GetInt64(0), reader.GetString(1),
+            while (reader.Read()) found[reader.GetInt64(0)] = new ItemLookupRow(reader.GetInt64(0), reader.GetString(1),
                 reader.GetInt64(2), reader.GetInt64(3), reader.GetInt64(4),
-                reader.IsDBNull(5) ? null : reader.GetInt64(5), reader.IsDBNull(6) ? null : reader.GetString(6));
+                reader.IsDBNull(5) ? null : reader.GetInt64(5), reader.IsDBNull(6) ? null : reader.GetString(6), reader.GetInt64(7));
         }
         transaction.Commit();
         return ids.Where(found.ContainsKey).Select(id => found[id]).ToList();

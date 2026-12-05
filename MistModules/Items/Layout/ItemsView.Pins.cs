@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -20,7 +21,7 @@ public partial class ItemsView
     {
         if (_selectionOnly)
         {
-            if (Results.SelectedItem is SearchRow selected && !_pins.Any(p => p.Id == selected.Id)) { _pins.Add(selected); UpdateControls(); }
+            if (Results.SelectedItem is MistUi.VirtualSearchResults<SearchRow>.Slot { Row: { } selected } && !_pins.Any(p => p.Id == selected.Id)) { _pins.Add(selected); UpdateControls(); }
             return;
         }
         if (_detail is null || _pins.Any(p => p.Id == _detail.Id)) return;
@@ -30,7 +31,7 @@ public partial class ItemsView
             values.GetValueOrDefault("icon_id") is { } icon ? Convert.ToInt64(icon) : null);
         _pins.Add(new SearchRow(row, DetailIcon.Source as BitmapSource));
         UpdateControls();
-        Status.Text = $"Pinned item {_detail.Id} in this tab.";
+        Status.Text = UiText.Format("Items.PinnedItemStatus", _detail.Id);
     }
 
     private async void PinnedResults_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -58,7 +59,7 @@ public partial class ItemsView
     private void RestoreSelection()
     {
         _settingSelection = true;
-        Results.SelectedItem = _selectedFromPins ? null : _results.FirstOrDefault(r => r.Id == SelectedItemId);
+        Results.SelectedItem = _selectedFromPins ? null : _results?.Find(r => r.Id == SelectedItemId);
         PinnedResults.SelectedItem = _selectedFromPins ? _pins.FirstOrDefault(r => r.Id == SelectedItemId) : null;
         _settingSelection = false;
     }
@@ -84,9 +85,9 @@ public partial class ItemsView
         try
         {
             _clipboard.SetText(PinnedReferenceText.Format(_pins.Select(p => new PinnedReference("items", p.Id))));
-            Status.Text = $"Copied {_pins.Count:N0} pinned item IDs.";
+            Status.Text = UiText.Format("Items.CopiedPinnedItemIdsStatus", _pins.Count);
         }
-        catch (Exception ex) { Status.Text = $"Could not copy pins: {ex.Message}"; }
+        catch (Exception ex) { Status.Text = UiText.Format("Items.CouldNotCopyPinnedItemIdsError", ex.Message); }
     }
 
     private void ClearPinned_Click(object sender, RoutedEventArgs e)
@@ -102,7 +103,7 @@ public partial class ItemsView
             ShowDetail(null);
         }
         UpdateControls();
-        Status.Text = "Cleared all pinned items.";
+        Status.Text = UiText.Get("Items.ClearedPinnedItemsStatus");
     }
 
     private async void PastePinned_Click(object sender, RoutedEventArgs e)
@@ -111,16 +112,17 @@ public partial class ItemsView
         {
             var references = PinnedReferenceText.Parse(_clipboard.GetText());
             if (references.Any(r => !string.Equals(r.Table, "items", StringComparison.OrdinalIgnoreCase)))
-                throw new FormatException("The Items module only accepts (items, id) entries. No pins were added.");
-            if (references.Count == 0) { Status.Text = "The clipboard contains no pinned entries."; return; }
+                throw new FormatException(UiText.Get("Items.InvalidPinnedTableError"));
+            if (references.Count == 0) { Status.Text = UiText.Get("Items.NoPinnedItemsInClipboardStatus"); return; }
             var existing = _pins.Select(p => p.Id).ToHashSet();
             var ids = references.Select(r => r.Id).Distinct().Where(id => !existing.Contains(id)).ToList();
-            if (ids.Count == 0) { Status.Text = "Those items are already pinned in this tab."; return; }
+            if (ids.Count == 0) { Status.Text = UiText.Get("Items.ItemsAlreadyPinnedStatus"); return; }
             SetBusy(true);
             var added = await RestorePinsAsync(ids);
-            Status.Text = $"Added {added:N0} pins." + (added < ids.Count ? $" {ids.Count - added:N0} item IDs were not found." : "");
+            Status.Text = added < ids.Count ? UiText.Format("Items.AddedPinnedAndMissingCountsStatus", added, ids.Count - added)
+                : UiText.Format("Items.AddedPinnedItemCountStatus", added);
         }
-        catch (Exception ex) { Status.Text = $"Could not paste pins: {ex.Message}"; }
+        catch (Exception ex) { Status.Text = UiText.Format("Items.CouldNotPastePinnedItemIdsError", ex.Message); }
         finally { SetBusy(false); }
     }
 
@@ -143,7 +145,7 @@ public partial class ItemsView
 
     private void UpdatePinControls()
     {
-        PinnedLabel.Text = $"Pinned ({_pins.Count:N0})";
+        PinnedLabel.Text = UiText.Format("Items.PinnedItemCount", _pins.Count);
         PinnedResults.Visibility = _pins.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
         PinnedResults.Height = Math.Min(4, _pins.Count) * 42 + 2;
         PinButton.IsEnabled = !_busy && SelectedItemId is { } selectedId && !_pins.Any(p => p.Id == selectedId);
@@ -163,10 +165,8 @@ public partial class ItemsView
             Convert.ToInt64(values["category_id"]), Convert.ToInt64(values["level"]),
             iconId is null ? null : Convert.ToInt64(iconId), filename), LoadIcon(filename));
         _settingSelection = true;
-        foreach (var rows in new[] { _results, _pins })
-        {
-            for (var i = 0; i < rows.Count; i++) if (rows[i].Id == updated.Id) rows[i] = updated;
-        }
+        _results?.Update(r => r.Id == updated.Id, updated);
+        for (var i = 0; i < _pins.Count; i++) if (_pins[i].Id == updated.Id) _pins[i] = updated;
         RestoreSelection();
         _settingSelection = false;
         DetailIcon.Source = updated.Icon;
