@@ -4,7 +4,8 @@
         xmlns:ad="https://github.com/Dirkster99/AvalonDock"
         xmlns:layout="clr-namespace:AvalonDock.Layout;assembly=AvalonDock"
         xmlns:themes="clr-namespace:AvalonDock.Themes;assembly=AvalonDock.Themes.VS2013"
-        Title="Mist Map Window" Width="1200" Height="800" MinWidth="640" MinHeight="420"
+        xmlns:loc="clr-namespace:MistUi.Localisation;assembly=MistUi"
+        Title="{loc:Text Shell.MapWindowTitle}" Width="1200" Height="800" MinWidth="640" MinHeight="420"
         Icon="Assets/mist-logo-ocean.ico">
     <DockPanel>
         <Border DockPanel.Dock="Top" Background="{DynamicResource Theme.PanelBackground}"
@@ -13,7 +14,7 @@
                 <StackPanel x:Name="ModuleBarPanel" Orientation="Horizontal" AutomationProperties.AutomationId="MapModuleBar" />
             </ScrollViewer>
         </Border>
-        <StatusBar DockPanel.Dock="Bottom"><TextBlock x:Name="StatusText" Text="Choose a module to open a map workspace." /></StatusBar>
+        <StatusBar DockPanel.Dock="Bottom"><TextBlock x:Name="StatusText" Text="{loc:Text Shell.MapWorkspaceWelcomeStatus}" /></StatusBar>
         <ad:DockingManager x:Name="DockManager">
             <ad:DockingManager.Theme><themes:Vs2013DarkTheme /></ad:DockingManager.Theme>
             <ad:DockingManager.DocumentHeaderTemplate>

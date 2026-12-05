@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using MistModules.Contracts;
+using MistCore.Localisation;
 
 namespace MistApp.Shell;
 
@@ -21,11 +22,11 @@ public sealed class MapModuleModeHost : UserControl, IDisposable
         var root = new DockPanel();
         var bar = new WrapPanel { Margin = new Thickness(8, 5, 8, 5) };
         DockPanel.SetDock(bar, Dock.Top);
-        bar.Children.Add(new TextBlock { Text = "Mode", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) });
+        bar.Children.Add(new TextBlock { Text = MistApp.Localisation.UiText.Get("Mode"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) });
         foreach (var mode in descriptor.Modes)
         {
             var name = mode.Name;
-            var button = new Button { Content = name, Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 6, 0) };
+            var button = new Button { Content = ShellLabels.ModeLabel(name), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 6, 0) };
             button.Click += (_, _) => Switch(name);
             _buttons.Add(name, button);
             bar.Children.Add(button);
@@ -34,7 +35,7 @@ public sealed class MapModuleModeHost : UserControl, IDisposable
         root.Children.Add(_content);
         Content = root;
         if (descriptor.Modes.FirstOrDefault() is { } first) Switch(first.Name);
-        else _content.Content = new TextBlock { Text = "This module defines no map modes.", Margin = new Thickness(24) };
+        else _content.Content = new TextBlock { Text = UiText.Get("Shell.ModuleHasNoMapModesPlaceholder"), Margin = new Thickness(24) };
     }
 
     public void Switch(string name)
@@ -45,13 +46,13 @@ public sealed class MapModuleModeHost : UserControl, IDisposable
         {
             try
             {
-                var factory = _registration.GetMode(name) ?? throw new InvalidOperationException($"No map content registered for '{name}'.");
-                view = factory.ViewFactory() ?? throw new InvalidOperationException("The map factory returned no content.");
+                var factory = _registration.GetMode(name) ?? throw new InvalidOperationException(UiText.Format("Shell.MissingMapModeRegistration", ShellLabels.ModeLabel(name)));
+                view = factory.ViewFactory() ?? throw new InvalidOperationException(UiText.Get("Shell.MapFactoryReturnedNoContent"));
                 _views.Add(name, view);
             }
             catch (Exception ex)
             {
-                _content.Content = new TextBlock { Text = $"Unable to open map mode: {ex.Message}", Margin = new Thickness(24), TextWrapping = TextWrapping.Wrap };
+                _content.Content = new TextBlock { Text = UiText.Format("Shell.OpenMapModeFailedStatus", ex.Message), Margin = new Thickness(24), TextWrapping = TextWrapping.Wrap };
                 return;
             }
         }

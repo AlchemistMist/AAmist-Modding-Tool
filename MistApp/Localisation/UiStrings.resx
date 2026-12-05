@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Localisation" xml:space="preserve">
+    <value>Localisation</value>
+  </data>
+  <data name="LocalisationMenu" xml:space="preserve">
+    <value>Localisation…</value>
+  </data>
+  <data name="UiLanguage" xml:space="preserve">
+    <value>App interface language</value>
+  </data>
+  <data name="GameLanguage" xml:space="preserve">
+    <value>Mist Compact display language</value>
+  </data>
+  <data name="GameUnavailable" xml:space="preserve">
+    <value>No game languages are available in the loaded database.</value>
+  </data>
+  <data name="Restart" xml:space="preserve">
+    <value>Restart the app to apply language changes.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>Could not save language settings: {0}</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Could not open language settings: {0}</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Language settings saved. Restart the app to apply them.</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Mist Modding Tool</value>
+  </data>
+  <data name="Windows" xml:space="preserve">
+    <value>Windows</value>
+  </data>
+  <data name="Assets" xml:space="preserve">
+    <value>Assets</value>
+  </data>
+  <data name="UpdateRelations" xml:space="preserve">
+    <value>Update asset relations...</value>
+  </data>
+  <data name="MapWindow" xml:space="preserve">
+    <value>Map window</value>
+  </data>
+  <data name="ReloadDb" xml:space="preserve">
+    <value>Reload DB</value>
+  </data>
+  <data name="ReloadTooltip" xml:space="preserve">
+    <value>Reopen the game database and refresh module workspaces, preserving drafts</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Welcome</value>
+  </data>
+  <data name="RestoreSession" xml:space="preserve">
+    <value>Restore last session</value>
+  </data>
+  <data name="DbLoaded" xml:space="preserve">
+    <value>Game database loaded.</value>
+  </data>
+  <data name="DbMissing" xml:space="preserve">
+    <value>Game database not found. Expected path: {0}</value>
+  </data>
+  <data name="EditTranslations" xml:space="preserve">
+    <value>Edit translations</value>
+  </data>
+  <data name="EditorHelp" xml:space="preserve">
+    <value>Enter a table and record ID to edit its existing translation fields.</value>
+  </data>
+  <data name="SourceTable" xml:space="preserve">
+    <value>Table</value>
+  </data>
+  <data name="RecordId" xml:space="preserve">
+    <value>Record ID</value>
+  </data>
+  <data name="TargetLanguage" xml:space="preserve">
+    <value>Language to edit</value>
+  </data>
+  <data name="LoadRecord" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="TranslationText" xml:space="preserve">
+    <value>Translation</value>
+  </data>
+  <data name="Revert" xml:space="preserve">
+    <value>Revert</value>
+  </data>
+  <data name="TranslationField" xml:space="preserve">
+    <value>Field</value>
+  </data>
+  <data name="InvalidRecord" xml:space="preserve">
+    <value>Enter a table, a numeric record ID, and a language.</value>
+  </data>
+  <data name="NoTranslationRows" xml:space="preserve">
+    <value>No translation fields exist for this record.</value>
+  </data>
+  <data name="LoadedTranslations" xml:space="preserve">
+    <value>{0}, record {1}: {2}</value>
+  </data>
+  <data name="TranslationLoadFailed" xml:space="preserve">
+    <value>Could not load translations: {0}</value>
+  </data>
+  <data name="TranslationConflict" xml:space="preserve">
+    <value>The translation changed or was removed. Copy your draft before you load the record again.</value>
+  </data>
+  <data name="TranslationSaved" xml:space="preserve">
+    <value>Translation saved.</value>
+  </data>
+  <data name="TranslationSaveFailed" xml:space="preserve">
+    <value>Could not save the translation: {0}</value>
+  </data>
+  <data name="DiscardTranslation" xml:space="preserve">
+    <value>Discard the unsaved translation?</value>
+  </data>
+  <data name="DraftRestored" xml:space="preserve">
+    <value>Unsaved translation restored.</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="BaseLanguage" xml:space="preserve">
+    <value>Compact base language</value>
+  </data>
+  <data name="BaseReference" xml:space="preserve">
+    <value>Base-language text</value>
+  </data>
+  <data name="NeedsReview" xml:space="preserve">
+    <value>The base text changed. Review this translation before marking it up to date.</value>
+  </data>
+  <data name="MarkReviewed" xml:space="preserve">
+    <value>Mark as reviewed</value>
+  </data>
+  <data name="ReviewStatus" xml:space="preserve">
+    <value>Needs review</value>
+  </data>
+  <data name="BaseReadOnly" xml:space="preserve">
+    <value>The base language is read-only while Compact uses another display language.</value>
+  </data>
+  <data name="NewField" xml:space="preserve">
+    <value>New translation field</value>
+  </data>
+  <data name="AddField" xml:space="preserve">
+    <value>Add field</value>
+  </data>
+  <data name="EnterField" xml:space="preserve">
+    <value>Enter the name of an existing text field, such as name or description.</value>
+  </data>
+  <data name="TranslationOnlyStatus" xml:space="preserve">
+    <value>Game database loaded. Non-base language mode.</value>
+  </data>
+  <data name="DraftOwner" xml:space="preserve">
+    <value>This source text follows the {0} draft until base text is saved.</value>
+  </data>
+  <data name="HandOverDraft" xml:space="preserve">
+    <value>Use base text</value>
+  </data>
+  <data name="UnlockCompactBaseLanguageButton" xml:space="preserve">
+    <value>Unlock</value>
+  </data>
+  <data name="LockCompactBaseLanguageButton" xml:space="preserve">
+    <value>Lock</value>
+  </data>
+  <data name="CompactBaseLanguageUnlockTitle" xml:space="preserve">
+    <value>Unlock Compact base language</value>
+  </data>
+  <data name="ConfirmCompactBaseLanguageUnlock" xml:space="preserve">
+    <value>Compact base language should not change from English for ArcheAge Mist. Are you sure you want to change it?</value>
+  </data>
+  <data name="CompactDisplayLanguageHelp" xml:space="preserve">
+    <value>When the display language differs from the base language, edits to translated text on existing records normally update only the localisation table (localized_texts). New text starts as a draft in the display language and stays editable in that language until its base-language text is saved.</value>
+  </data>
+  <data name="CompactBaseLanguageHelp" xml:space="preserve">
+    <value>The base language is used for source text in the Compact database tables. When the display and base languages match, adding or editing translated text updates both the source table and the localisation table. Changing the base language does not rewrite any rows. It only affects future edits and additions.</value>
+  </data>
+  <data name="BlenderSettingsMenu" xml:space="preserve">
+    <value>Blender...</value>
+  </data>
+  <data name="BlenderSettingsTitle" xml:space="preserve">
+    <value>Blender settings</value>
+  </data>
+  <data name="BlenderExecutablePath" xml:space="preserve">
+    <value>Path to blender.exe</value>
+  </data>
+  <data name="BlenderBrowse" xml:space="preserve">
+    <value>Browse...</value>
+  </data>
+  <data name="BlenderExecutableHelp" xml:space="preserve">
+    <value>Leave this field blank to detect Blender automatically. Restart the app after you change the path.</value>
+  </data>
+  <data name="BlenderEquipmentWorkers" xml:space="preserve">
+    <value>Equipment thumbnail workers</value>
+  </data>
+  <data name="BlenderWorkersHelp" xml:space="preserve">
+    <value>This sets how many Blender processes run in parallel for equipment thumbnails. Changes apply to the next batch.</value>
+  </data>
+  <data name="BlenderExecutableInvalid" xml:space="preserve">
+    <value>Enter the full path to an existing blender.exe file, or leave the field blank.</value>
+  </data>
+  <data name="BlenderSettingsSaved" xml:space="preserve">
+    <value>Blender settings saved.</value>
+  </data>
+  <data name="BlenderSettingsLoadFailed" xml:space="preserve">
+    <value>Could not open Blender settings: {0}</value>
+  </data>
+  <data name="BlenderSettingsSaveFailed" xml:space="preserve">
+    <value>Could not save Blender settings: {0}</value>
+  </data>
+</root>

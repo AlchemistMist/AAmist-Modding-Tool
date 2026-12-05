@@ -1,11 +1,14 @@
 // Author: AAmistAI
+using SharedText = MistCore.Localisation.UiText;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
+using MistApp.Localisation;
+using MistApp.Shell;
+using System.Windows.Automation;
 using System.Xml.Linq;
 using AvalonDock.Layout;
-using MistApp.Shell;
 using MistModules.Contracts;
 
 namespace MistApp;
@@ -51,8 +54,8 @@ public partial class MainWindow
         catch (Exception ex)
         {
             Trace.TraceWarning($"Could not save session: {ex.Message}");
-            MessageBox.Show(this, $"Could not save the session:\n{ex.Message}",
-                "Mist Modding Tool", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, SharedText.Format("Shell.SessionSaveFailedMessage", ex.Message),
+                UiText.Get("WindowTitle"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -99,7 +102,12 @@ public partial class MainWindow
                 var doc = DockManager.Layout.Descendents().OfType<LayoutDocument>()
                     .FirstOrDefault(d => d.ContentId == info.InstanceId);
                 if (doc is null) continue;
-                _instanceTracker.Restore(info);
+                var descriptor = _modules.GetById(info.ModuleId)!.DataWindow!;
+                var title = ShellLabels.ModuleTitle(info.ModuleId, descriptor.DisplayName);
+                doc.Title = descriptor.SingleInstance ? title : $"{title}-{info.InstanceNumber}";
+                AutomationProperties.SetName(doc, doc.Title);
+                if (doc.Content is FrameworkElement element) AutomationProperties.SetName(element, doc.Title);
+                _instanceTracker.Restore(info with { Title = doc.Title });
                 _instanceDocs.Add(info.InstanceId, doc);
                 AttachContentCloseGuard(doc);
                 var id = info.InstanceId;
@@ -112,16 +120,17 @@ public partial class MainWindow
             var welcome = DockManager.Layout.Descendents().OfType<LayoutDocument>()
                 .First(d => d.ContentId == "WelcomeDoc");
             welcome.CanClose = false;
+            welcome.Title = UiText.Get("Welcome");
             RestoreWindowBounds(saved);
             _sessionStarted = true;
             RestoreSessionButton.IsEnabled = false;
-            StatusText.Text = "Last session restored.";
+            StatusText.Text = SharedText.Get("Shell.SessionRestoreSucceededStatus");
         }
         catch (Exception ex)
         {
             DockManager.Layout = previousLayout;
             Trace.TraceWarning($"Could not restore session: {ex.Message}");
-            StatusText.Text = "Could not restore the saved session.";
+            StatusText.Text = SharedText.Get("Shell.SessionRestoreFailedStatus");
         }
     }
 

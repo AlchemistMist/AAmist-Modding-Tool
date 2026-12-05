@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Windows;
 using AvalonDock.Layout;
 using MistModules.Contracts;
@@ -11,7 +12,7 @@ public partial class MainWindow
     {
         if (_instanceDocs.Values.Select(d => d.Content).OfType<IDataWindowSessionContent>().Any(c => c.IsBusy))
         {
-            StatusText.Text = "Wait for module operations to finish before reloading the database.";
+            StatusText.Text = UiText.Get("Shell.WaitForWorkspacesBeforeReloadStatus");
             return;
         }
         ReloadDbButton.IsEnabled = false;
@@ -23,7 +24,7 @@ public partial class MainWindow
             _gameDb.Close(); _gameDb.Open();
             if (!_gameDb.IsOpen)
             {
-                StatusText.Text = "The game database file is missing. Module workspaces have been kept.";
+                StatusText.Text = UiText.Get("Shell.DatabaseMissingDuringReloadStatus");
                 return;
             }
             var replacements = new List<(LayoutDocument Document, object Content)>();
@@ -39,9 +40,10 @@ public partial class MainWindow
             }
             foreach (var replacement in replacements) replacement.Document.Content = replacement.Content;
             UpdateStatus(_gameDb);
-            StatusText.Text = "Game database reloaded. Module workspaces refreshed; unapplied drafts preserved.";
+            if (_gameDb.CanEditSource)
+                StatusText.Text = UiText.Get("Shell.DatabaseReloadedWithDraftsStatus");
         }
-        catch (Exception ex) { StatusText.Text = $"Could not reload the game database: {ex.Message}"; }
+        catch (Exception ex) { StatusText.Text = UiText.Format("Shell.DatabaseReloadFailedStatus", ex.Message); }
         finally { ReloadDbButton.IsEnabled = true; }
     }
 }

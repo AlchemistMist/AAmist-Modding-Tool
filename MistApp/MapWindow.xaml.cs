@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using AvalonDock.Layout;
 using MistApp.Shell;
 using MistCore;
+using MistCore.Localisation;
 using MistCore.DataWindow;
 using MistModules.Contracts;
 
@@ -36,7 +37,7 @@ public partial class MapWindow : Window
                 continue;
             }
             var id = entry.ModuleId;
-            var button = new Button { Content = entry.DisplayName, Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 2, 0) };
+            var button = new Button { Content = ShellLabels.ModuleTitle(id, entry.DisplayName), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 2, 0) };
             AutomationProperties.SetAutomationId(button, $"MapModuleBar_{id}");
             button.Click += (_, _) => OpenOrFocusInstance(id);
             ModuleBarPanel.Children.Add(button);
@@ -55,18 +56,18 @@ public partial class MapWindow : Window
         var module = _modules.GetById(moduleId);
         if (module is not { UsesMap: true, MapWindow: { } descriptor })
         {
-            StatusText.Text = $"Module '{moduleId}' has no map workspace.";
+            StatusText.Text = UiText.Format("Shell.ModuleHasNoMapWorkspaceStatus", moduleId);
             return;
         }
         var registration = _registry.Get(moduleId);
         if (registration == null)
         {
-            StatusText.Text = $"Map content registration not found for '{descriptor.DisplayName}'.";
+            StatusText.Text = UiText.Format("Shell.MapWorkspaceRegistrationMissingStatus", ShellLabels.ModuleTitle(moduleId, descriptor.DisplayName));
             return;
         }
         var pane = DockManager.Layout.Descendents().OfType<LayoutDocumentPane>().FirstOrDefault();
         if (pane == null) return;
-        var (result, instance) = _instances.Open(moduleId, descriptor.DisplayName, descriptor.SingleInstance);
+        var (result, instance) = _instances.Open(moduleId, ShellLabels.ModuleTitle(moduleId, descriptor.DisplayName), descriptor.SingleInstance);
         if (result == InstanceTracker.OpenResult.FocusExisting)
         {
             if (_documents.TryGetValue(instance.InstanceId, out var existing)) { existing.IsSelected = true; existing.IsActive = true; }
@@ -77,7 +78,7 @@ public partial class MapWindow : Window
         catch (Exception ex)
         {
             _instances.Close(instance.InstanceId);
-            StatusText.Text = $"Unable to open {descriptor.DisplayName}: {ex.Message}";
+            StatusText.Text = UiText.Format("Shell.OpenMapWorkspaceFailedStatus", ShellLabels.ModuleTitle(moduleId, descriptor.DisplayName), ex.Message);
             return;
         }
         var doc = new LayoutDocument { Title = instance.Title, ContentId = $"map_{instance.InstanceId}", Content = host };
@@ -87,6 +88,6 @@ public partial class MapWindow : Window
         pane.Children.Add(doc);
         doc.IsSelected = true;
         doc.IsActive = true;
-        StatusText.Text = $"Opened {instance.Title}";
+        StatusText.Text = UiText.Format("Shell.WorkspaceOpenedStatus", instance.Title);
     }
 }

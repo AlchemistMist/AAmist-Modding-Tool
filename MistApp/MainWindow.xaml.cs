@@ -7,6 +7,9 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using AvalonDock.Layout;
 using MistApp.Shell;
+using MistApp.Localisation;
+using SharedText = MistCore.Localisation.UiText;
+using MistCore.Db.App;
 using MistCore;
 using MistCore.DataWindow;
 using MistCore.Db.Game;
@@ -33,7 +36,8 @@ public partial class MainWindow : Window
         ModuleRegistry modules,
         DataWindowContentRegistry contentRegistry,
         string? sessionPath = null,
-        MapWindowContentRegistry? mapContentRegistry = null)
+        MapWindowContentRegistry? mapContentRegistry = null,
+        AppDatabase? appDatabase = null)
     {
         InitializeComponent();
 
@@ -45,6 +49,7 @@ public partial class MainWindow : Window
         _sessionPath = sessionPath ?? System.IO.Path.Combine(BootPaths.ExeDir, "session.json");
 
         BuildMenu();
+        if (appDatabase is not null) AddSettingsMenu(appDatabase);
         PopulateModuleBar();
         UpdateStatus(gameDb);
         InitializeSession();
@@ -65,15 +70,15 @@ public partial class MainWindow : Window
     /// </summary>
     private void BuildMenu()
     {
-        var windowsMenu = new MenuItem { Header = "Windows" };
-        var mapMenu = new MenuItem { Header = "Map window" };
+        var windowsMenu = new MenuItem { Header = UiText.Get("Windows"), Tag = "Windows" };
+        var mapMenu = new MenuItem { Header = UiText.Get("MapWindow") };
         AutomationProperties.SetAutomationId(mapMenu, "OpenMapWindow");
         mapMenu.Click += (_, _) => OpenMapWindow();
         windowsMenu.Items.Add(mapMenu);
         MainMenu.Items.Add(windowsMenu);
 
-        var assetsMenu = new MenuItem { Header = "Assets" };
-        var updateRelations = new MenuItem { Header = "Update asset relations..." };
+        var assetsMenu = new MenuItem { Header = UiText.Get("Assets"), Tag = "Assets" };
+        var updateRelations = new MenuItem { Header = UiText.Get("UpdateRelations") };
         updateRelations.Click += UpdateAssetRelations_Click;
         assetsMenu.Items.Add(updateRelations);
         MainMenu.Items.Add(assetsMenu);
@@ -93,14 +98,14 @@ public partial class MainWindow : Window
                 }
                 else
                 {
-                    var parent = new MenuItem { Header = segments[i] };
+                    var parent = new MenuItem { Header = ShellLabels.ToolMenuSegment(segments[i]), Tag = segments[i] };
                     target.Add(parent);
                     target = parent.Items;
                 }
             }
 
             // Leaf item - clicking opens a ToolDialog for this tool.
-            var leaf = new MenuItem { Header = segments[^1] };
+            var leaf = new MenuItem { Header = ShellLabels.ToolMenuSegment(segments[^1]) };
             var capturedTool = tool;
             leaf.Click += (_, _) => OpenToolDialog(capturedTool);
             target.Add(leaf);
@@ -130,7 +135,7 @@ public partial class MainWindow : Window
         foreach (var item in items)
         {
             if (item is MenuItem mi
-                && string.Equals(mi.Header?.ToString(), header, StringComparison.Ordinal))
+                && string.Equals(mi.Tag as string, header, StringComparison.Ordinal))
             {
                 return mi;
             }
@@ -183,7 +188,7 @@ public partial class MainWindow : Window
 
             var btn = new Button
             {
-                Content = entry.DisplayName,
+                Content = ShellLabels.ModuleTitle(entry.ModuleId, entry.DisplayName),
                 Padding = new Thickness(12, 5, 12, 5),
                 Margin = new Thickness(0, 0, 2, 0),
                 FontSize = 12,
@@ -221,7 +226,7 @@ public partial class MainWindow : Window
         var module = _modules.GetById(moduleId);
         if (module?.DataWindow == null)
         {
-            StatusText.Text = $"Module '{moduleId}' has no data window descriptor.";
+            StatusText.Text = SharedText.Format("Shell.ModuleHasNoDataWindowStatus", moduleId);
             return null;
         }
 
@@ -229,7 +234,7 @@ public partial class MainWindow : Window
         _sessionStarted = true;
         RestoreSessionButton.IsEnabled = false;
         var (result, info) = _instanceTracker.Open(
-            moduleId, descriptor.DisplayName, descriptor.SingleInstance);
+            moduleId, ShellLabels.ModuleTitle(moduleId, descriptor.DisplayName), descriptor.SingleInstance);
 
         if (result == InstanceTracker.OpenResult.FocusExisting)
         {
@@ -272,7 +277,7 @@ public partial class MainWindow : Window
         doc.IsSelected = true;
         _instanceDocs[info.InstanceId] = doc;
 
-        StatusText.Text = $"Opened {info.Title}";
+        StatusText.Text = SharedText.Format("Shell.WorkspaceOpenedStatus", info.Title);
         return doc;
     }
     private async void OpenEntityEditor(OpenEntityEditorRequest request)
@@ -281,9 +286,9 @@ public partial class MainWindow : Window
         {
             if (OpenOrFocusInstance(request.ModuleId)?.Content is IEntityNavigationContent navigation)
                 await navigation.NavigateToAsync(request.Id);
-            else StatusText.Text = "This module does not support opening a definition by ID.";
+            else StatusText.Text = SharedText.Get("Shell.DefinitionNavigationNotSupportedStatus");
         }
-        catch (Exception ex) { StatusText.Text = "Unable to open definition: " + ex.Message; }
+        catch (Exception ex) { StatusText.Text = SharedText.Format("Shell.OpenDefinitionFailedStatus", ex.Message); }
     }
 
     private static void AttachContentCloseGuard(LayoutDocument doc)
@@ -314,22 +319,22 @@ public partial class MainWindow : Window
             Trace.TraceWarning(
                 $"Module '{moduleId}' has a descriptor but no content " +
                 "registration. Showing placeholder.");
-            return BuildPlaceholder(descriptor.DisplayName,
-                "Content registration not found.");
+            return BuildPlaceholder(ShellLabels.ModuleTitle(moduleId, descriptor.DisplayName),
+                SharedText.Get("Shell.MissingContentRegistrationPlaceholder"));
         }
 
         var firstMode = descriptor.Modes.FirstOrDefault();
         if (firstMode == null)
         {
-            return BuildPlaceholder(descriptor.DisplayName,
-                "Module defines no modes.");
+            return BuildPlaceholder(ShellLabels.ModuleTitle(moduleId, descriptor.DisplayName),
+                SharedText.Get("Shell.ModuleHasNoModesPlaceholder"));
         }
 
         var modeFactory = registration.GetMode(firstMode.Name);
         if (modeFactory == null)
         {
-            return BuildPlaceholder(descriptor.DisplayName,
-                $"No factory registered for mode '{firstMode.Name}'.");
+            return BuildPlaceholder(ShellLabels.ModuleTitle(moduleId, descriptor.DisplayName),
+                SharedText.Format("Shell.MissingModeFactoryPlaceholder", ShellLabels.ModeLabel(firstMode.Name)));
         }
 
         try
@@ -338,9 +343,9 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            StatusText.Text = $"Failed to create {descriptor.DisplayName}: {ex.Message}";
-            return BuildPlaceholder(descriptor.DisplayName,
-                $"Factory error: {ex.Message}");
+            StatusText.Text = SharedText.Format("Shell.CreateWorkspaceFailedStatus", ShellLabels.ModuleTitle(moduleId, descriptor.DisplayName), ex.Message);
+            return BuildPlaceholder(ShellLabels.ModuleTitle(moduleId, descriptor.DisplayName),
+                SharedText.Format("Shell.ModeFactoryErrorPlaceholder", ex.Message));
         }
     }
 
@@ -426,13 +431,13 @@ public partial class MainWindow : Window
     {
         if (gameDb.IsOpen)
         {
-            StatusText.Text = "Game database loaded.";
+            StatusText.Text = UiText.Get(gameDb.CanEditSource ? "DbLoaded" : "TranslationOnlyStatus");
             StatusText.ClearValue(ForegroundProperty);
         }
         else
         {
             StatusText.Text =
-                $"No game db found. Expected: {gameDb.FilePath}. Game db tooling arrives in a later update.";
+                string.Format(UiText.Get("DbMissing"), gameDb.FilePath);
             if (TryFindResource("Theme.Warning") is Brush warningBrush)
                 StatusText.Foreground = warningBrush;
         }

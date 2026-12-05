@@ -1,8 +1,12 @@
 ﻿// Author: AAmistAI
 
+using SharedText = MistCore.Localisation.UiText;
 using System.Diagnostics;
 using System.IO;
+using System.Globalization;
+using MistApp.Localisation;
 using System.Windows;
+using System.Windows.Threading;
 using MistCore;
 using MistCore.Db;
 using MistCore.Db.App;
@@ -34,6 +38,7 @@ public partial class App : Application
         // Dispatcher crash guard. Binding-time and render-time exceptions
         // bypass local try/catch and kill the process. Log them, tell the
         // user, keep running.
+        var crashDialogPending = false;
         DispatcherUnhandledException += (_, args) =>
         {
             try
@@ -45,12 +50,20 @@ public partial class App : Application
             }
             catch { /* logging must not throw from the crash handler */ }
 
-            MessageBox.Show(
-                $"Unexpected error:\n{args.Exception.Message}\n\nDetails written to logs\\crash.log.",
-                "Mist Modding Tool",
-                MessageBoxButton.OK,
-                MessageBoxImage.Error);
             args.Handled = true;
+            if (crashDialogPending) return;
+            crashDialogPending = true;
+            var message = args.Exception.GetBaseException().Message;
+            // A modal dialog pumps the dispatcher. Keep logging further errors without opening nested dialogs.
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
+            {
+                try
+                {
+                    MessageBox.Show(SharedText.Format("Shell.UnexpectedErrorLoggedMessage", message),
+                        UiText.Get("WindowTitle"), MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                finally { crashDialogPending = false; }
+            }));
         };
 
         // ---------------------------------------------------------------
@@ -67,12 +80,15 @@ public partial class App : Application
         try
         {
             appDb.Open();
+            // Recovery can still need the original table schemas and rows.
+            if (Equipment.EquipmentApplyService.FindInterrupted(BootPaths.GameAssetsDir) == null)
+                Equipment.EquipmentDatabase.RemoveRetiredSorterTables(appDb.FilePath);
         }
         catch (Exception ex)
         {
             MessageBox.Show(
-                $"Failed to open app database:\n{ex.Message}\n\nPath: {BootPaths.AppDatabase}",
-                "Mist Modding Tool - Fatal Error",
+                SharedText.Format("Shell.AppDatabaseOpenFailedMessage", ex.Message, BootPaths.AppDatabase),
+                SharedText.Get("Shell.StartupFailureDialogTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
             Shutdown();
@@ -80,7 +96,10 @@ public partial class App : Application
         }
 
         // 3. Open GameDatabase (tolerate absent file, not an error)
-        var gameDb = new GameDatabase(BootPaths.GameDatabase);
+        var preferences = LanguagePreferences.Read(appDb);
+        MistUi.Blender.BlenderExecutablePicker.PreferredPath = Settings.BlenderPreferences.ReadExecutable(appDb);
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(preferences.Interface);
+        var gameDb = new GameDatabase(BootPaths.GameDatabase, preferences.Game, preferences.Base, appDb);
         dbRegistry.Register(gameDb);
         gameDb.Open();
 
@@ -102,7 +121,9 @@ public partial class App : Application
         // 6. Create ModuleRegistry, register modules
         var modules = new ModuleRegistry();
         modules.Register(new MistModules.Maps.MapsModule());
+        modules.Register(new MistModules.Localisation.LocalisationModule(UiText.Get("Localisation")));
         modules.Register(new MistModules.Items.ItemsModule());
+        modules.Register(new MistModules.Icons.IconsModule());
         modules.Register(new MistApp.Equipment.EquipmentModule());
         modules.Register(new MistApp.Spreadsheets.SpreadsheetModule());
         modules.Register(new MistModules.Crafts.CraftsModule());
@@ -129,7 +150,7 @@ public partial class App : Application
 
         // 9. Build MainWindow and show
         var mainWindow = new MainWindow(catalog, gameDb, router, modules, contentRegistry,
-            mapContentRegistry: mapContentRegistry);
+            mapContentRegistry: mapContentRegistry, appDatabase: appDb);
         mainWindow.Show();
 
         // Stash references for OnExit cleanup

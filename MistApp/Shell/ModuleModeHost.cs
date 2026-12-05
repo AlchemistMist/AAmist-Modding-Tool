@@ -3,6 +3,8 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using MistModules.Contracts;
+using MistApp.Localisation;
+using SharedText = MistCore.Localisation.UiText;
 
 namespace MistApp.Shell;
 
@@ -25,11 +27,11 @@ public sealed class ModuleModeHost : UserControl, IDataWindowSessionContent, IEn
         var root = new DockPanel();
         var bar = new WrapPanel { Margin = new Thickness(8, 5, 8, 5) };
         DockPanel.SetDock(bar, Dock.Top);
-        bar.Children.Add(new TextBlock { Text = "Mode", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) });
+        bar.Children.Add(new TextBlock { Text = UiText.Get("Mode"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) });
         foreach (var mode in descriptor.Modes)
         {
             var name = mode.Name;
-            var button = new Button { Content = name, Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 6, 0) };
+            var button = new Button { Content = ShellLabels.ModeLabel(name), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 6, 0) };
             button.Click += (_, _) => Switch(name);
             _buttons.Add(name, button); bar.Children.Add(button);
         }
@@ -42,7 +44,7 @@ public sealed class ModuleModeHost : UserControl, IDataWindowSessionContent, IEn
         // Drafts stay with their mode, so switching never discards work.
         if (!_views.TryGetValue(name, out var view))
         {
-            var factory = _registration.GetMode(name) ?? throw new InvalidOperationException($"Missing mode {name}.");
+            var factory = _registration.GetMode(name) ?? throw new InvalidOperationException(SharedText.Format("Shell.MissingModeStatus", ShellLabels.ModeLabel(name)));
             view = factory.ViewFactory(); _views.Add(name, view);
         }
         if (_pendingStates.Remove(name, out var state) && view is IDataWindowSessionContent session) session.RestoreState(state);
@@ -83,7 +85,7 @@ public sealed class ModuleModeHost : UserControl, IDataWindowSessionContent, IEn
     {
         if (_buttons.ContainsKey("Browse")) Switch("Browse");
         if (ActiveContent is IEntityNavigationContent navigation) await navigation.NavigateToAsync(id);
-        else throw new InvalidOperationException("This mode does not support opening a definition by ID.");
+        else throw new InvalidOperationException(SharedText.Get("Shell.ModeDefinitionNavigationNotSupportedStatus"));
     }
     public sealed record ModeState(string Active, Dictionary<string, string> ModeStates);
 }

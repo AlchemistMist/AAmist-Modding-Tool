@@ -1,0 +1,45 @@
+<Window x:Class="MistApp.Localisation.LocalisationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:MistApp.Localisation"
+        Title="{loc:Text Settings}" Width="500" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <TextBlock Text="{loc:Text Restart}" TextWrapping="Wrap" Margin="0,0,0,12" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{loc:Text Save}" x:Name="SaveButton" Click="Save_Click"
+                        IsDefault="True" MinWidth="96" Margin="0,0,8,0" />
+                <Button Content="{loc:Text Cancel}" IsCancel="True" MinWidth="96" />
+            </StackPanel>
+        </StackPanel>
+        <TabControl>
+            <TabItem Header="{loc:Text Localisation}">
+                <StackPanel Margin="12">
+                    <Label x:Name="InterfaceLabel" Content="{loc:Text UiLanguage}" Target="{Binding ElementName=InterfacePicker}" />
+                    <ComboBox x:Name="InterfacePicker" DisplayMemberPath="Name" SelectedValuePath="Code"
+                              AutomationProperties.LabeledBy="{Binding ElementName=InterfaceLabel}"
+                              SelectionChanged="SelectionChanged" />
+                    <Label x:Name="GameLabel" Content="{loc:Text GameLanguage}" Target="{Binding ElementName=GamePicker}" Margin="0,10,0,0" />
+                    <ComboBox x:Name="GamePicker" DisplayMemberPath="Name" SelectedValuePath="Code"
+                              AutomationProperties.LabeledBy="{Binding ElementName=GameLabel}"
+                              SelectionChanged="SelectionChanged" />
+                    <TextBlock Text="{loc:Text CompactDisplayLanguageHelp}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                    <Label x:Name="BaseLabel" Content="{loc:Text BaseLanguage}" Target="{Binding ElementName=BasePicker}" Margin="0,10,0,0" />
+                    <DockPanel>
+                        <Button x:Name="BaseLanguageLockButton" DockPanel.Dock="Right"
+                                Content="{loc:Text UnlockCompactBaseLanguageButton}"
+                                Margin="8,0,0,0" Padding="8,2" Click="BaseLanguageLock_Click" />
+                        <ComboBox x:Name="BasePicker" DisplayMemberPath="Name" SelectedValuePath="Code"
+                                  IsEnabled="False" VerticalAlignment="Center"
+                                  AutomationProperties.LabeledBy="{Binding ElementName=BaseLabel}"
+                                  SelectionChanged="SelectionChanged" />
+                    </DockPanel>
+                    <TextBlock Text="{loc:Text CompactBaseLanguageHelp}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                    <TextBlock x:Name="UnavailableNote" Text="{loc:Text GameUnavailable}"
+                               Visibility="Collapsed" TextWrapping="Wrap" Margin="0,8,0,0" />
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

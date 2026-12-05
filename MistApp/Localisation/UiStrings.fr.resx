@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Settings" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="Localisation" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="LocalisationMenu" xml:space="preserve">
+    <value>Langue…</value>
+  </data>
+  <data name="UiLanguage" xml:space="preserve">
+    <value>Langue de l’interface</value>
+  </data>
+  <data name="GameLanguage" xml:space="preserve">
+    <value>Langue d’affichage de Mist Compact</value>
+  </data>
+  <data name="GameUnavailable" xml:space="preserve">
+    <value>Aucune langue de jeu n’est disponible dans la base chargée.</value>
+  </data>
+  <data name="Restart" xml:space="preserve">
+    <value>Redémarrez l’application pour appliquer les changements de langue.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>Impossible d’enregistrer les paramètres de langue : {0}</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Impossible d’ouvrir les paramètres de langue : {0}</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Paramètres de langue enregistrés. Redémarrez l’application pour les appliquer.</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Mist Modding Tool</value>
+  </data>
+  <data name="Windows" xml:space="preserve">
+    <value>Fenêtres</value>
+  </data>
+  <data name="Assets" xml:space="preserve">
+    <value>Ressources</value>
+  </data>
+  <data name="UpdateRelations" xml:space="preserve">
+    <value>Mettre à jour les liens entre ressources…</value>
+  </data>
+  <data name="MapWindow" xml:space="preserve">
+    <value>Fenêtre de carte</value>
+  </data>
+  <data name="ReloadDb" xml:space="preserve">
+    <value>Recharger la base</value>
+  </data>
+  <data name="ReloadTooltip" xml:space="preserve">
+    <value>Rouvre la base de jeu et actualise les espaces de travail sans perdre les brouillons</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Bienvenue</value>
+  </data>
+  <data name="RestoreSession" xml:space="preserve">
+    <value>Restaurer la dernière session</value>
+  </data>
+  <data name="DbLoaded" xml:space="preserve">
+    <value>Base de jeu chargée.</value>
+  </data>
+  <data name="DbMissing" xml:space="preserve">
+    <value>Base de jeu introuvable. Chemin attendu : {0}</value>
+  </data>
+  <data name="EditTranslations" xml:space="preserve">
+    <value>Modifier les traductions</value>
+  </data>
+  <data name="EditorHelp" xml:space="preserve">
+    <value>Saisissez une table et un identifiant pour modifier les champs de traduction existants.</value>
+  </data>
+  <data name="SourceTable" xml:space="preserve">
+    <value>Table</value>
+  </data>
+  <data name="RecordId" xml:space="preserve">
+    <value>Identifiant</value>
+  </data>
+  <data name="TargetLanguage" xml:space="preserve">
+    <value>Langue à modifier</value>
+  </data>
+  <data name="LoadRecord" xml:space="preserve">
+    <value>Charger</value>
+  </data>
+  <data name="TranslationText" xml:space="preserve">
+    <value>Traduction</value>
+  </data>
+  <data name="Revert" xml:space="preserve">
+    <value>Annuler les modifications</value>
+  </data>
+  <data name="TranslationField" xml:space="preserve">
+    <value>Champ</value>
+  </data>
+  <data name="InvalidRecord" xml:space="preserve">
+    <value>Saisissez une table, un identifiant numérique et une langue.</value>
+  </data>
+  <data name="NoTranslationRows" xml:space="preserve">
+    <value>Aucun champ de traduction n’existe pour cet enregistrement.</value>
+  </data>
+  <data name="LoadedTranslations" xml:space="preserve">
+    <value>{0}, enregistrement {1} : {2}</value>
+  </data>
+  <data name="TranslationLoadFailed" xml:space="preserve">
+    <value>Impossible de charger les traductions : {0}</value>
+  </data>
+  <data name="TranslationConflict" xml:space="preserve">
+    <value>La traduction a été modifiée ou supprimée. Copiez votre brouillon avant de recharger l’enregistrement.</value>
+  </data>
+  <data name="TranslationSaved" xml:space="preserve">
+    <value>Traduction enregistrée.</value>
+  </data>
+  <data name="TranslationSaveFailed" xml:space="preserve">
+    <value>Impossible d’enregistrer la traduction : {0}</value>
+  </data>
+  <data name="DiscardTranslation" xml:space="preserve">
+    <value>Abandonner la traduction non enregistrée ?</value>
+  </data>
+  <data name="DraftRestored" xml:space="preserve">
+    <value>Traduction non enregistrée restaurée.</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="BaseLanguage" xml:space="preserve">
+    <value>Langue de base de Mist Compact</value>
+  </data>
+  <data name="BaseReference" xml:space="preserve">
+    <value>Texte dans la langue de base</value>
+  </data>
+  <data name="NeedsReview" xml:space="preserve">
+    <value>Le texte de base a changé. Vérifiez cette traduction avant de la marquer comme à jour.</value>
+  </data>
+  <data name="MarkReviewed" xml:space="preserve">
+    <value>Marquer comme vérifiée</value>
+  </data>
+  <data name="ReviewStatus" xml:space="preserve">
+    <value>À vérifier</value>
+  </data>
+  <data name="BaseReadOnly" xml:space="preserve">
+    <value>La langue de base est en lecture seule lorsque Mist Compact utilise une autre langue d’affichage.</value>
+  </data>
+  <data name="NewField" xml:space="preserve">
+    <value>Nouveau champ de traduction</value>
+  </data>
+  <data name="AddField" xml:space="preserve">
+    <value>Ajouter le champ</value>
+  </data>
+  <data name="EnterField" xml:space="preserve">
+    <value>Saisissez le nom d’un champ texte existant, par exemple name ou description.</value>
+  </data>
+  <data name="TranslationOnlyStatus" xml:space="preserve">
+    <value>Base de jeu chargée. Une langue autre que la langue de base est active.</value>
+  </data>
+  <data name="DraftOwner" xml:space="preserve">
+    <value>Ce texte source suit le brouillon en {0} jusqu’à l’enregistrement du texte de base.</value>
+  </data>
+  <data name="HandOverDraft" xml:space="preserve">
+    <value>Utiliser le texte de base</value>
+  </data>
+  <data name="UnlockCompactBaseLanguageButton" xml:space="preserve">
+    <value>Déverrouiller</value>
+  </data>
+  <data name="LockCompactBaseLanguageButton" xml:space="preserve">
+    <value>Verrouiller</value>
+  </data>
+  <data name="CompactBaseLanguageUnlockTitle" xml:space="preserve">
+    <value>Déverrouiller la langue de base de Compact</value>
+  </data>
+  <data name="ConfirmCompactBaseLanguageUnlock" xml:space="preserve">
+    <value>Pour ArcheAge Mist, la langue de base de Compact doit rester l’anglais. Voulez-vous vraiment la changer ?</value>
+  </data>
+  <data name="CompactDisplayLanguageHelp" xml:space="preserve">
+    <value>Quand la langue d’affichage diffère de la langue de base, les modifications du texte traduisible des entrées existantes ne touchent normalement que la table de localisation (localized_texts). Le nouveau texte est enregistré comme brouillon dans la langue d’affichage. Il reste modifiable dans cette langue jusqu’à l’enregistrement de son texte dans la langue de base.</value>
+  </data>
+  <data name="CompactBaseLanguageHelp" xml:space="preserve">
+    <value>La langue de base sert au texte source dans les tables de la base de données Compact. Quand la langue d’affichage et la langue de base sont identiques, l’ajout ou la modification d’un texte traduisible met à jour la table source et la table de localisation. Changer la langue de base ne réécrit aucune ligne. Seuls les futurs ajouts et modifications sont concernés.</value>
+  </data>
+  <data name="BlenderSettingsMenu" xml:space="preserve">
+    <value>Blender...</value>
+  </data>
+  <data name="BlenderSettingsTitle" xml:space="preserve">
+    <value>Paramètres de Blender</value>
+  </data>
+  <data name="BlenderExecutablePath" xml:space="preserve">
+    <value>Chemin vers blender.exe</value>
+  </data>
+  <data name="BlenderBrowse" xml:space="preserve">
+    <value>Parcourir...</value>
+  </data>
+  <data name="BlenderExecutableHelp" xml:space="preserve">
+    <value>Laissez ce champ vide pour détecter Blender automatiquement. Redémarrez l’application après avoir modifié le chemin.</value>
+  </data>
+  <data name="BlenderEquipmentWorkers" xml:space="preserve">
+    <value>Processus de rendu des miniatures d’équipement</value>
+  </data>
+  <data name="BlenderWorkersHelp" xml:space="preserve">
+    <value>Ce nombre indique combien de processus Blender génèrent les miniatures d’équipement en parallèle. La modification s’applique au prochain lot.</value>
+  </data>
+  <data name="BlenderExecutableInvalid" xml:space="preserve">
+    <value>Saisissez le chemin complet vers un fichier blender.exe existant ou laissez le champ vide.</value>
+  </data>
+  <data name="BlenderSettingsSaved" xml:space="preserve">
+    <value>Paramètres de Blender enregistrés.</value>
+  </data>
+  <data name="BlenderSettingsLoadFailed" xml:space="preserve">
+    <value>Impossible d’ouvrir les paramètres de Blender : {0}</value>
+  </data>
+  <data name="BlenderSettingsSaveFailed" xml:space="preserve">
+    <value>Impossible d’enregistrer les paramètres de Blender : {0}</value>
+  </data>
+</root>

@@ -1,0 +1,56 @@
+<UserControl x:Class="MistApp.Localisation.TranslationEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:MistApp.Localisation">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{loc:Text EditTranslations}" FontSize="17" Margin="0,0,0,6" />
+            <TextBlock Text="{loc:Text EditorHelp}" TextWrapping="Wrap" Margin="0,0,0,10" />
+            <WrapPanel Margin="0,0,0,8">
+                <StackPanel Width="190" Margin="0,0,8,0">
+                    <Label Content="{loc:Text SourceTable}" Target="{Binding ElementName=TableInput}" />
+                    <TextBox x:Name="TableInput" Text="items" />
+                </StackPanel>
+                <StackPanel Width="130" Margin="0,0,8,0">
+                    <Label Content="{loc:Text RecordId}" Target="{Binding ElementName=IdInput}" />
+                    <TextBox x:Name="IdInput" />
+                </StackPanel>
+                <StackPanel Width="180" Margin="0,0,8,0">
+                    <Label Content="{loc:Text TargetLanguage}" Target="{Binding ElementName=LanguagePicker}" />
+                    <ComboBox x:Name="LanguagePicker" DisplayMemberPath="Name" SelectedValuePath="Code" />
+                </StackPanel>
+                <Button Content="{loc:Text LoadRecord}" x:Name="LoadButton" Click="Load_Click"
+                        VerticalAlignment="Bottom" />
+            </WrapPanel>
+            <WrapPanel Margin="0,0,0,8">
+                <StackPanel Width="190" Margin="0,0,8,0">
+                    <Label Content="{loc:Text NewField}" Target="{Binding ElementName=NewFieldInput}" />
+                    <TextBox x:Name="NewFieldInput" />
+                </StackPanel>
+                <Button x:Name="AddFieldButton" Content="{loc:Text AddField}" Click="AddField_Click" VerticalAlignment="Bottom" />
+            </WrapPanel>
+            <TextBlock x:Name="Feedback" TextWrapping="Wrap" Margin="0,4,0,8" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <TextBlock x:Name="ReadOnlyNote" Text="{loc:Text BaseReadOnly}" TextWrapping="Wrap" Visibility="Collapsed" />
+            <TextBlock x:Name="DraftNote" TextWrapping="Wrap" Visibility="Collapsed" />
+            <TextBlock x:Name="ReviewNote" Text="{loc:Text NeedsReview}" TextWrapping="Wrap" Visibility="Collapsed" />
+            <Label Content="{loc:Text TranslationText}" Target="{Binding ElementName=TranslationInput}" />
+            <TextBox x:Name="TranslationInput" AcceptsReturn="True" TextWrapping="Wrap" Height="90"
+                     VerticalScrollBarVisibility="Auto" TextChanged="Translation_Changed" />
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button x:Name="SaveButton" Content="{loc:Text Save}" Click="Save_Click" Margin="0,0,8,0" />
+                <Button x:Name="RevertButton" Content="{loc:Text Revert}" Click="Revert_Click" />
+            </StackPanel>
+        </StackPanel>
+        <DataGrid x:Name="Fields" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single"
+                  SelectionChanged="Field_Changed" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{loc:Text TranslationField}" Binding="{Binding Field}" Width="150" />
+                <DataGridTextColumn Header="{loc:Text BaseReference}" Binding="{Binding BaseText}" Width="*" />
+                <DataGridTextColumn Header="{loc:Text TranslationText}" Binding="{Binding Text}" Width="*" />
+                <DataGridCheckBoxColumn Header="{loc:Text ReviewStatus}" Binding="{Binding NeedsReview}" Width="Auto" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Windows;
 using MistModules.Contracts;
 namespace MistApp;
@@ -14,7 +15,8 @@ public partial class MainWindow
         RenderStatusItem.Visibility=Visibility.Visible;
         RenderProgressBar.IsIndeterminate=active.Length>0 && total==0;
         RenderProgressBar.Maximum=Math.Max(1,total);RenderProgressBar.Value=processed;
-        var label=active.Length>1?$"Rendering {active.Length} jobs":jobs[0].Label;
-        RenderProgressText.Text=$"{label}: {processed:N0} / {total:N0} processed | {jobs.Sum(j=>j.Rendered):N0} rendered | {jobs.Sum(j=>j.Reused):N0} reused | {jobs.Sum(j=>j.Failed):N0} failed | {jobs.Sum(j=>j.Warned):N0} warnings";
+        var label=active.Length>1?UiText.Format("Shell.RenderingMultipleJobsLabel", active.Length):jobs[0].Label;
+        RenderProgressText.Text=UiText.Format("Shell.RenderingProgressSummary", label, processed, total,
+            jobs.Sum(j => j.Rendered), jobs.Sum(j => j.Reused), jobs.Sum(j => j.Failed), jobs.Sum(j => j.Warned));
     }
 }

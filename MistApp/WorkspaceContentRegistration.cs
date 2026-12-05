@@ -34,6 +34,14 @@ internal static class WorkspaceContentRegistration
             ["Browse"] = new DataWindowModeFactory { ViewFactory = () => new MistModules.Icons.Layout.IconsView(iconService) }
         }));
         var information = new EntityInspectorHost(gameDb, itemIcons, (module, id) => router.Send(new OpenEntityEditorRequest(module, id)));
+        contentRegistry.Register(MistModules.Localisation.LocalisationModule.Id, new DataWindowContentRegistration(new()
+        {
+            [MistModules.Localisation.LocalisationModule.EditMode] = new DataWindowModeFactory
+            {
+                ViewFactory = () => new MistApp.Localisation.TranslationEditor(
+                    new MistModules.Localisation.TranslationService(gameDb), gameDb.Localisation.PreferredColumn)
+            }
+        }));
         contentRegistry.Register("items", new DataWindowContentRegistration(new()
         {
             ["Browse"] = new DataWindowModeFactory
