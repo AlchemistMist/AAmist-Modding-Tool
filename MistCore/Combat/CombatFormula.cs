@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Globalization;
 
 namespace MistCore.Combat;
@@ -10,12 +11,12 @@ public static class CombatFormula
     {
         ArgumentNullException.ThrowIfNull(expression);
         ArgumentNullException.ThrowIfNull(variables);
-        if (expression.Length > 4096) throw new FormatException("Formula is too long.");
+        if (expression.Length > 4096) throw new FormatException(UiText.Get("Simulator.FormulaTooLong"));
         var parser = new Parser(expression, variables);
         var value = parser.Expression();
         parser.ExpectEnd();
         var result = (float)value;
-        if (!float.IsFinite(result)) throw new FormatException("Formula did not produce a finite value.");
+        if (!float.IsFinite(result)) throw new FormatException(UiText.Get("Simulator.FormulaResultNotFinite"));
         return result;
     }
 
@@ -24,7 +25,7 @@ public static class CombatFormula
         private int _position, _depth;
         public double Expression()
         {
-            if (++_depth > 64) throw new FormatException("Formula nesting is too deep.");
+            if (++_depth > 64) throw new FormatException(UiText.Get("Simulator.FormulaNestingTooDeep"));
             try
             {
                 var value = Product();
@@ -49,7 +50,7 @@ public static class CombatFormula
         }
         private double Unary()
         {
-            if (++_depth > 64) throw new FormatException("Formula nesting is too deep.");
+            if (++_depth > 64) throw new FormatException(UiText.Get("Simulator.FormulaNestingTooDeep"));
             try
             {
                 if (Take('+')) return Unary();
@@ -69,7 +70,7 @@ public static class CombatFormula
                 while (_position < text.Length && (char.IsLetterOrDigit(text[_position]) || text[_position] == '_')) _position++;
                 var name = text[start.._position];
                 if (!Take('(')) return variables.TryGetValue(name, out var value) && double.IsFinite(value)
-                    ? value : throw new FormatException($"Unsupported formula variable: {name}.");
+                    ? value : throw new FormatException(UiText.Format("Simulator.UnsupportedFormulaVariableFormat", name));
                 var a = Expression();
                 double? b = Take(',') ? Expression() : null;
                 Expect(')');
@@ -78,7 +79,7 @@ public static class CombatFormula
                     ("floor", null) => Math.Floor(a), ("ceil", null) => Math.Ceiling(a),
                     ("abs", null) => Math.Abs(a), ("sqrt", null) => Math.Sqrt(a),
                     ("min", { } v) => Math.Min(a, v), ("max", { } v) => Math.Max(a, v),
-                    _ => throw new FormatException($"Unsupported formula function: {name}.")
+                    _ => throw new FormatException(UiText.Format("Simulator.UnsupportedFormulaFunctionFormat", name))
                 };
             }
             while (_position < text.Length && (char.IsDigit(text[_position]) || text[_position] == '.')) _position++;
@@ -90,7 +91,7 @@ public static class CombatFormula
             }
             if (start == _position || !double.TryParse(text[start.._position], NumberStyles.Float,
                     CultureInfo.InvariantCulture, out var number))
-                throw new FormatException($"Invalid formula near position {_position}.");
+                throw new FormatException(UiText.Format("Simulator.InvalidFormulaPositionFormat", _position));
             return number;
         }
         private void Skip() { while (_position < text.Length && char.IsWhiteSpace(text[_position])) _position++; }
@@ -100,7 +101,7 @@ public static class CombatFormula
             if (_position >= text.Length || text[_position] != token) return false;
             _position++; return true;
         }
-        private void Expect(char token) { if (!Take(token)) throw new FormatException($"Expected '{token}' in formula."); }
-        public void ExpectEnd() { Skip(); if (_position != text.Length) throw new FormatException("Unexpected formula content."); }
+        private void Expect(char token) { if (!Take(token)) throw new FormatException(UiText.Format("Simulator.ExpectedFormulaTokenFormat", token)); }
+        public void ExpectEnd() { Skip(); if (_position != text.Length) throw new FormatException(UiText.Get("Simulator.UnexpectedFormulaContent")); }
     }
 }

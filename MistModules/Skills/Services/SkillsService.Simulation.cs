@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using MistCore.Combat;
 using MistCore.Db.Game.Editing;
 
@@ -47,7 +48,7 @@ public sealed partial class SkillsService : ISkillSimulationSource
             using var cmd = c.CreateCommand();
             cmd.CommandText = "SELECT COUNT(*) FROM pragma_table_info('np_skills') WHERE name='skill_id'";
             if (Convert.ToInt64(cmd.ExecuteScalar()) == 0)
-                throw new InvalidOperationException("NPC skill assignments (np_skills) are not available in this database.");
+                throw new InvalidOperationException(UiText.Get("Simulator.NpcAssignmentsUnavailable"));
             where += " AND EXISTS (SELECT 1 FROM np_skills ns WHERE ns.skill_id=p.id)";
         }
         return SearchFiltered(query, afterId, includeTotal, where, parameters);
@@ -60,44 +61,44 @@ public sealed partial class SkillsService : ISkillSimulationSource
         var root = records[$"skills:{id}"];
         var hits = new List<SimulationEffect>();
         var notes = new List<string>();
-        void Add(string type, long actualId, string origin, int min, int max, bool enabled, string conditions)
+        void Add(string type, long actualId, string origin, int min, int max, bool enabled, string conditions, bool isDirect)
         {
             var table = type switch { "DamageEffect" => "damage_effects", "HealEffect" => "heal_effects", _ => null };
             if (table is null)
             {
-                if (type == "BuffEffect") notes.Add($"{origin}: buff/debuff #{actualId}; periodic damage and healing are not simulated yet.");
+                if (type == "BuffEffect") notes.Add(UiText.Format("Simulator.BuffNotSimulatedFormat", origin, actualId));
                 return;
             }
-            hits.Add(new(origin, type, actualId, records.GetValueOrDefault($"{table}:{actualId}"), min, max, enabled, conditions));
+            hits.Add(new(origin, type, actualId, records.GetValueOrDefault($"{table}:{actualId}"), min, max, enabled, conditions) { IsDirect = isDirect });
         }
         foreach (var link in detail.Records.Where(r => r.Table == "skill_effects"))
         {
             var effectId = EntityValue.Number(link, "effect_id");
             if (!records.TryGetValue($"effects:{effectId}", out var effect))
-            { notes.Add($"Missing effect #{effectId} for skill effect #{link.Id}."); continue; }
+            { notes.Add(UiText.Format("Simulator.MissingSimulationEffectFormat", effectId, link.Id)); continue; }
             var conditions = new List<string>();
             foreach (var column in new[] { "target_buff_tag_id", "target_nobuff_tag_id", "source_buff_tag_id", "source_nobuff_tag_id", "target_npc_tag_id", "item_set_id" })
                 if (EntityValue.Number(link, column) > 0) conditions.Add($"{column} #{EntityValue.Number(link, column)}");
             var chance = Number(link, "chance", 100);
-            if (chance != 100) conditions.Add($"{chance}% effect chance");
-            if (Flag(link, "friendly", true) != Flag(link, "non_friendly", true)) conditions.Add(Flag(link, "friendly", true) ? "Friendly target" : "Hostile target");
-            if (Flag(link, "front", true) != Flag(link, "back", true)) conditions.Add(Flag(link, "front", true) ? "Front only" : "Back only");
+            if (chance != 100) conditions.Add(UiText.Format("Simulator.EffectChanceConditionFormat", chance));
+            if (Flag(link, "friendly", true) != Flag(link, "non_friendly", true)) conditions.Add(Flag(link, "friendly", true) ? UiText.Get("Simulator.FriendlyTargetCondition") : UiText.Get("Simulator.HostileTargetCondition"));
+            if (Flag(link, "front", true) != Flag(link, "back", true)) conditions.Add(Flag(link, "front", true) ? UiText.Get("Simulator.FrontOnlyCondition") : UiText.Get("Simulator.BackOnlyCondition"));
             if (link.Values.Keys.Any(column => (column.Contains("stack_count") || column.Contains("combat_resource"))
-                    && EntityValue.Number(link, column) > 0)) conditions.Add("Stack or combat resource condition");
+                    && EntityValue.Number(link, column) > 0)) conditions.Add(UiText.Get("Simulator.StackOrResourceCondition"));
             Add(EntityValue.Format(effect.Values.GetValueOrDefault("actual_type")), EntityValue.Number(effect, "actual_id"),
-                $"Direct #{link.Id}", Number(link, "start_level", 1), Number(link, "end_level", 255),
-                Flag(link, "enable", true), string.Join("; ", conditions));
+                UiText.Format("Simulator.DirectEffectOriginFormat", link.Id), Number(link, "start_level", 1), Number(link, "end_level", 255),
+                Flag(link, "enable", true), string.Join("; ", conditions), isDirect: true);
         }
         foreach (var link in detail.Records.Where(r => r.Table == "plot_effects").OrderBy(r => EntityValue.Number(r, "event_id")).ThenBy(r => EntityValue.Number(r, "position")))
             Add(EntityValue.Format(link.Values.GetValueOrDefault("actual_type")), EntityValue.Number(link, "actual_id"),
-                $"Plot event #{EntityValue.Number(link, "event_id")} / effect #{link.Id}", 1, 255, true,
-                "Plot branch; target, event conditions and repeat timing are not simulated");
+                UiText.Format("Simulator.PlotEffectOriginFormat", EntityValue.Number(link, "event_id"), link.Id), 1, 255, true,
+                UiText.Get("Simulator.PlotBranchNotSimulatedNote"), isDirect: false);
         var ignored = detail.Records.Count(r => (r.Table is "plot_effects" or "effects")
             && EntityValue.Format(r.Values.GetValueOrDefault("actual_type")) is not ("DamageEffect" or "HealEffect" or "BuffEffect"));
-        if (ignored > 0) notes.Add($"{ignored} other effect definitions are outside this damage/healing preview.");
+        if (ignored > 0) notes.Add(UiText.Format("Simulator.UnsimulatedEffectsCountFormat", ignored));
         if (detail.Records.Any(r => r.Table is "skill_modifiers" or "unit_modifiers"))
-            notes.Add("Skill and unit modifier definitions are not applied to this base-effect preview.");
-        notes.AddRange(detail.Notes.Where(n => n.StartsWith("Missing behavior:") || n.StartsWith("Unmapped behavior:")));
+            notes.Add(UiText.Get("Simulator.BaseEffectIgnoresModifiersNote"));
+        notes.AddRange(detail.BehaviorNotes);
         string? formula = null;
         using (var c = _database.OpenConnection())
         using (var cmd = c.CreateCommand())

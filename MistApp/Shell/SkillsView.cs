@@ -1,9 +1,10 @@
 // Author: AAmistAI
 using System.Text.Json;
-using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows;
 using MistCore.Data.Imaging;
+using MistCore.Localisation;
 using MistModules.Contracts;
 using MistModules.Skills.Services;
 
@@ -31,9 +32,9 @@ public sealed class SkillsView : UserControl, IDataWindowSessionContent
                 ? (ImageSource?)MistUi.MapViewport.DdsBitmap.Create(image) : null);
         });
         var filters = new StackPanel { Margin = new Thickness(0, 8, 0, 0) };
-        filters.Children.Add(new TextBlock { Text = "Ability (ability_id)", Margin = new Thickness(0, 0, 0, 4) });
+        filters.Children.Add(new TextBlock { Text = UiText.Get("Entities.SkillAbilityFilterLabel"), Margin = new Thickness(0, 0, 0, 4) });
         filters.Children.Add(_ability);
-        filters.Children.Add(new TextBlock { Text = "Skill tag", Margin = new Thickness(0, 0, 0, 4) });
+        filters.Children.Add(new TextBlock { Text = UiText.Get("Entities.SkillTagFilterLabel"), Margin = new Thickness(0, 0, 0, 4) });
         filters.Children.Add(_tag); filters.Children.Add(_status);
         _editor.SetSearchFilters(filters); Content = _editor;
         _editor.SearchStarting += () => _service.Filter = Selected;
@@ -65,7 +66,7 @@ public sealed class SkillsView : UserControl, IDataWindowSessionContent
             }
             _status.Text = ""; _editor.IsEnabled = true;
         }
-        catch (Exception ex) { _status.Text = ex.Message; }
+        catch (Exception ex) { _status.Text = UiText.Format("Entities.ExceptionWithTechnicalDetails", UiText.Get("Entities.SkillFiltersLoadFailedStatus"), ex.Message); }
         finally { _loading = false; _ability.IsEnabled = _tag.IsEnabled = !IsBusy; }
     }
     public bool CanClose() => !IsBusy && _editor.CanClose();

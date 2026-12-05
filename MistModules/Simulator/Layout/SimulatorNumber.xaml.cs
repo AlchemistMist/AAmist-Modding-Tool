@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
@@ -44,7 +45,7 @@ public partial class SimulatorNumber : UserControl
         if (_setting) return;
         IsValid = double.TryParse(AmountBox.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
             && double.IsFinite(value) && value >= Minimum && value <= Maximum;
-        AmountBox.ToolTip = IsValid ? null : $"Enter a number between {Minimum} and {Maximum}.";
+        AmountBox.ToolTip = IsValid ? null : UiText.Format("Simulator.NumberRangeHintFormat", Minimum, Maximum);
         if (IsValid)
         {
             _typing = true;

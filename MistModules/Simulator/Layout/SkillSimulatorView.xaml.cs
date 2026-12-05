@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Windows;
@@ -76,20 +77,20 @@ public partial class SkillSimulatorView : UserControl, IDataWindowSessionContent
         _appliedNpc = NpcOnly.IsChecked == true;
         var query = _appliedQuery; var ability = _appliedAbility; var npc = _appliedNpc;
         _hasMore = false; _rows.Clear(); _skill = null;
-        Title.Text = "Skill damage and healing";
-        Timing.Text = "Choose a skill on the left to preview its hits.";
+        Title.Text = UiText.Get("Simulator.SkillDamageHealingHeading");
+        Timing.Text = UiText.Get("Simulator.ChooseSkillPreviewHint");
         Hits.ItemsSource = null; Notes.ItemsSource = null; Rank.Text = "";
-        BaseRankHint.Text = "Select a skill to see its base rank.";
-        Count.Text = "Loading skills..."; _operations++;
+        BaseRankHint.Text = UiText.Get("Simulator.ChooseSkillForBaseRankHint");
+        Count.Text = UiText.Get("Simulator.LoadingSkillsStatus"); _operations++;
         try
         {
             var (page, rows) = await Task.Run(() => SearchRows(query, ability, npc));
             if (version != _searchVersion) return;
             foreach (var row in rows) _rows.Add(row);
             _total = page.Total; _hasMore = _rows.Count < _total && page.Rows.Count > 0;
-            UpdateCount(); Status.Text = "Select a skill. Inputs update the preview immediately.";
+            UpdateCount(); Status.Text = UiText.Get("Simulator.SelectSkillInputsHint");
         }
-        catch (Exception ex) { if (version == _searchVersion) { Status.Text = ex.Message; Count.Text = "Search unavailable"; } }
+        catch (Exception ex) { if (version == _searchVersion) { Status.Text = ex.Message; Count.Text = UiText.Get("Simulator.SearchUnavailableStatus"); } }
         finally { _operations--; }
     }
     private async void Skills_ScrollChanged(object sender, ScrollChangedEventArgs e)
@@ -110,7 +111,7 @@ public partial class SkillSimulatorView : UserControl, IDataWindowSessionContent
         catch (Exception ex) { if (version == _searchVersion) Status.Text = ex.Message; }
         finally { _paging = false; _operations--; }
     }
-    private void UpdateCount() => Count.Text = $"{_rows.Count:N0} of {_total:N0} skills";
+    private void UpdateCount() => Count.Text = UiText.Format("Simulator.SkillResultsCountFormat", _rows.Count, _total);
     private async void Skill_Changed(object sender, SelectionChangedEventArgs e)
     { if (!_setting && Skills.SelectedItem is SkillSearchResult row) await SelectAsync(row.Id); }
 
@@ -132,18 +133,19 @@ public partial class SkillSimulatorView : UserControl, IDataWindowSessionContent
         var version = ++_selectionVersion;
         _operations++; _skill = null;
         Hits.ItemsSource = null; Notes.ItemsSource = null; Rank.Text = "";
-        Title.Text = $"Loading skill #{id}..."; Timing.Text = "";
+        Title.Text = UiText.Format("Simulator.LoadingSkillFormat", id); Timing.Text = "";
         try
         {
             var skill = await Task.Run(() => _source.LoadSimulationSkill(id));
             if (version != _selectionVersion) return;
             _skill = skill; Title.Text = $"{skill.Name} (#{skill.Id})";
-            Timing.Text = $"Ability #{skill.AbilityId}  |  Unlock at {(skill.AbilityId == 0 ? "caster" : "class")} level {skill.RequiredAbilityLevel}  |  Template cast {(skill.CastingMilliseconds == 0 ? "instant" : $"{skill.CastingMilliseconds / 1000d:0.###} s")}  |  Template cooldown {skill.CooldownMilliseconds / 1000d:0.###} s";
-            CharacterLevel.Label = "Character level";
+            Timing.Text = UiText.Format(skill.AbilityId == 0 ? "Simulator.CasterUnlockTimingFormat" : "Simulator.ClassUnlockTimingFormat",
+                skill.AbilityId, skill.RequiredAbilityLevel, skill.CastingMilliseconds == 0 ? UiText.Get("Simulator.InstantCastLabel") : UiText.Format("Simulator.CastSecondsFormat", skill.CastingMilliseconds / 1000d), skill.CooldownMilliseconds / 1000d);
+            CharacterLevel.Label = UiText.Get("Simulator.CharacterLevelLabel");
             _setting = true; Skills.SelectedItem = _rows.FirstOrDefault(r => r.Id == id); _setting = false;
             Recalculate();
         }
-        catch (Exception ex) { if (version == _selectionVersion) { Title.Text = $"Skill #{id} unavailable"; Status.Text = ex.Message; } }
+        catch (Exception ex) { if (version == _selectionVersion) { Title.Text = UiText.Format("Simulator.UnavailableSkillFormat", id); Status.Text = ex.Message; } }
         finally { _setting = false; _operations--; }
     }
     private void Inputs_Changed(object sender, EventArgs e)
@@ -164,21 +166,21 @@ public partial class SkillSimulatorView : UserControl, IDataWindowSessionContent
         var invalid = Inputs.FirstOrDefault(i => !i.IsValid);
         if (invalid is not null || AbLevel.Value % 1 != 0 || CharacterLevel.Value % 1 != 0 || WeaponSpeed.Value % 1 != 0)
         {
-            Hits.ItemsSource = null; Rank.Text = "Correct the input to see results."; BaseRankHint.Text = "Correct the level inputs.";
-            Status.Text = invalid is null ? "Levels and weapon speed must be whole numbers." : $"Check {invalid.Label}: enter a value from {invalid.Minimum} to {invalid.Maximum}.";
+            Hits.ItemsSource = null; Rank.Text = UiText.Get("Simulator.CorrectSkillInputHint"); BaseRankHint.Text = UiText.Get("Simulator.CorrectSkillLevelsHint");
+            Status.Text = invalid is null ? UiText.Get("Simulator.WholeSkillLevelAndSpeedRequired") : UiText.Format("Simulator.InvalidSpecificInputFormat", invalid.Label, invalid.Minimum, invalid.Maximum);
             return;
         }
         var result = SkillSimulationCalculator.Calculate(_skill, ReadInputs());
         BaseRankHint.Text = result.BaseRank is { } baseRank
-            ? $"Base rank {baseRank} after unlock. " + (_skill.AbilityId != 0 && _skill.LevelStep > 0
-                ? "Equipment and passives supply added ranks." : _skill.LevelStep == 0
-                    ? "Step 0 keeps formula level at unlock; bonus ranks are ignored." : "General skills ignore equipment/passive bonus ranks.")
-            : "Base rank unavailable; check the calculation notes.";
+            ? UiText.Format("Simulator.RankAfterUnlockFormat", baseRank) + (_skill.AbilityId != 0 && _skill.LevelStep > 0
+                ? UiText.Get("Simulator.EquipmentPassivesAddRanksHint") : _skill.LevelStep == 0
+                    ? UiText.Get("Simulator.ZeroStepIgnoresBonusRanksHint") : UiText.Get("Simulator.GeneralSkillIgnoresBonusRanksHint"))
+            : UiText.Get("Simulator.BaseRankUnavailableStatus");
         Rank.Text = result.Rank is { } rank
-            ? $"Base rank {result.BaseRank}; total skill rank {rank}; formula AB level {result.FormulaLevel}"
-            : "Skill rank unavailable - see calculation notes";
+            ? UiText.Format("Simulator.SkillRankSummaryFormat", result.BaseRank, rank, result.FormulaLevel)
+            : UiText.Get("Simulator.SkillRankUnavailableStatus");
         Hits.ItemsSource = result.Hits.OrderByDescending(h => h.Range is not null).ToArray(); Notes.ItemsSource = result.Notes;
-        Status.Text = $"{result.Hits.Count(h => h.Range is not null)} per-hit previews. Simulation does not change game data.";
+        Status.Text = UiText.Format("Simulator.PerHitPreviewCountFormat", result.Hits.Count(h => h.Range is not null));
     }
     private void ApplyInputs(SkillSimulationInputs i)
     {
@@ -192,7 +194,7 @@ public partial class SkillSimulatorView : UserControl, IDataWindowSessionContent
         (Ability.SelectedItem as SimulationAbility)?.Id, NpcOnly.IsChecked == true, _skill?.Id, ReadInputs()));
     public void RestoreState(string state)
     {
-        _restore = JsonSerializer.Deserialize<SimulatorState>(state) ?? throw new ArgumentException("Invalid simulator state.");
+        _restore = JsonSerializer.Deserialize<SimulatorState>(state) ?? throw new ArgumentException(UiText.Get("Simulator.InvalidSavedSimulatorState"));
         _ready = false;
         if (IsLoaded) OnLoaded(this, new RoutedEventArgs());
     }

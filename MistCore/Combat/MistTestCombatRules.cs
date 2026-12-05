@@ -1,4 +1,6 @@
 // Author: AAmistAI
+using MistCore.Localisation;
+
 namespace MistCore.Combat;
 
 public enum CombatDamageType { Melee, Ranged, Magic, Heal, Siege, Other }
@@ -20,7 +22,7 @@ public static class MistTestCombatRules
         NonNegative(requiredAbilityLevel, nameof(requiredAbilityLevel));
         NonNegative(levelStep, nameof(levelStep));
         if (abilityLevel < requiredAbilityLevel)
-            throw new ArgumentOutOfRangeException(nameof(abilityLevel), "Skill is not unlocked at this ability level.");
+            throw new ArgumentOutOfRangeException(nameof(abilityLevel), UiText.Get("Simulator.SkillNotUnlocked"));
         return levelStep == 0 ? (byte)1 : checked((byte)((abilityLevel - requiredAbilityLevel) / levelStep + 1));
     }
 
@@ -174,7 +176,7 @@ public static class MistTestCombatRules
         {
             if (!double.IsFinite(value)) throw new ArgumentOutOfRangeException(nameof(value));
             result += percent ? result * value / 100f : value;
-            if (!double.IsFinite(result)) throw new OverflowException("Stat bonuses exceeded the finite numeric range.");
+            if (!double.IsFinite(result)) throw new OverflowException(UiText.Get("Simulator.StatBonusesOverflow"));
         }
     }
 

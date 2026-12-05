@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Globalization;
 using MistCore.Db.Game.Editing;
 
@@ -14,9 +15,9 @@ public static class SkillSimulationCalculator
         var notes = skill.Notes.ToList();
         var hits = new List<SimulationHit>();
         if (inputs.CharacterLevel < 1 || inputs.CharacterLevel > 255)
-            return new(null, [], [.. notes, "Character level must be between 1 and 255."]);
+            return new(null, [], [.. notes, UiText.Get("Simulator.CharacterLevelOutOfRange")]);
         if (inputs.BonusAbilityLevels < 0 || inputs.BonusAbilityLevels > 254)
-            return new(null, [], [.. notes, "Bonus AB levels must be between 0 and 254."]);
+            return new(null, [], [.. notes, UiText.Get("Simulator.BonusLevelsOutOfRange")]);
         byte rank, baseRank;
         int formulaLevel;
         try
@@ -27,29 +28,29 @@ public static class SkillSimulationCalculator
             formulaLevel = MistTestCombatRules.SkillFormulaLevel(rank, skill.RequiredAbilityLevel, skill.LevelStep);
         }
         catch (Exception ex) when (ex is ArgumentException or OverflowException)
-        { return new(null, [], [.. notes, $"Skill unavailable: {ex.Message}"]); }
+        { return new(null, [], [.. notes, UiText.Format("Simulator.SkillCalculationUnavailableFormat", ex.Message)]); }
         var growth = MistTestCombatRules.CastGrowth(formulaLevel, skill.RequiredAbilityLevel, skill.CastingIncrement);
         var nominalCastTime = MistTestCombatRules.NominalCastTime(skill.CastingMilliseconds, growth);
         var effectLevel = skill.AbilityId != 0 && skill.LevelStep > 0 ? formulaLevel : inputs.CharacterLevel;
         if (inputs.BonusAbilityLevels > 0 && (skill.AbilityId == 0 || skill.LevelStep == 0))
-            notes.Add("General and zero-step skills ignore equipment/passive bonus ranks.");
+            notes.Add(UiText.Get("Simulator.GeneralAndZeroStepIgnoreBonus"));
         foreach (var occurrence in skill.Effects)
         {
-            var kind = occurrence.Kind == "HealEffect" ? "Healing" : "Damage";
+            var kind = occurrence.Kind == "HealEffect" ? UiText.Get("Simulator.HealingEffectKind") : UiText.Get("Simulator.DamageEffectKind");
             string powerType = "";
             float power = 0;
             var details = occurrence.Conditions;
-            if (!occurrence.Enabled || occurrence.Origin.StartsWith("Direct") && skill.PlotOnly
-                || occurrence.Origin.StartsWith("Direct") && (effectLevel < occurrence.MinimumLevel || effectLevel > occurrence.MaximumLevel))
+            if (!occurrence.Enabled || occurrence.IsDirect && skill.PlotOnly
+                || occurrence.IsDirect && (effectLevel < occurrence.MinimumLevel || effectLevel > occurrence.MaximumLevel))
             {
-                var status = !occurrence.Enabled ? "Disabled effect" : occurrence.Origin.StartsWith("Direct") && skill.PlotOnly
-                    ? "Inactive: plot-only skill" : $"Requires effect level {occurrence.MinimumLevel} - {occurrence.MaximumLevel} (current {effectLevel})";
+                var status = !occurrence.Enabled ? UiText.Get("Simulator.EffectDisabledStatus") : occurrence.IsDirect && skill.PlotOnly
+                    ? UiText.Get("Simulator.PlotOnlyEffectInactive") : UiText.Format("Simulator.EffectRequiredLevelFormat", occurrence.MinimumLevel, occurrence.MaximumLevel, effectLevel);
                 hits.Add(new(occurrence.Origin, kind, occurrence.DefinitionId, "", 0, null, status, details));
                 continue;
             }
             try
             {
-                var row = occurrence.Definition ?? throw new InvalidOperationException("Effect definition is missing.");
+                var row = occurrence.Definition ?? throw new InvalidOperationException(UiText.Get("Simulator.EffectDefinitionMissing"));
                 var heal = occurrence.Kind == "HealEffect";
                 var weaponFactor = MistTestCombatRules.WeaponEffectFactor(skill.WeaponGcdId,
                     Integer(row, "weapon_slot_id", -1), inputs.WeaponSpeedMilliseconds);
@@ -58,12 +59,12 @@ public static class SkillSimulationCalculator
                 {
                     1 => CombatDamageType.Melee, 2 => CombatDamageType.Magic, 3 => CombatDamageType.Siege,
                     4 => CombatDamageType.Ranged, 5 => CombatDamageType.Heal,
-                    _ => throw new InvalidOperationException("Unsupported damage type.")
+                    _ => throw new InvalidOperationException(UiText.Get("Simulator.DamageTypeUnsupported"))
                 };
                 powerType = damageType switch
                 {
-                    CombatDamageType.Melee => "Melee", CombatDamageType.Ranged => "Ranged",
-                    CombatDamageType.Magic => "Magic", CombatDamageType.Heal => "Heal", _ => "Siege"
+                    CombatDamageType.Melee => UiText.Get("Simulator.MeleePowerKind"), CombatDamageType.Ranged => UiText.Get("Simulator.RangedPowerKind"),
+                    CombatDamageType.Magic => UiText.Get("Simulator.MagicPowerKind"), CombatDamageType.Heal => UiText.Get("Simulator.HealingPowerKind"), _ => UiText.Get("Simulator.SiegePowerKind")
                 };
                 power = damageType switch
                 {
@@ -82,25 +83,25 @@ public static class SkillSimulationCalculator
                         var bounds = range.ToPacketBounds();
                         range = new(bounds.Minimum, bounds.Maximum);
                     }
-                    details = Join(details, "Fixed amount; power and level do not scale this effect");
+                    details = Join(details, UiText.Get("Simulator.FixedAmountIgnoresPowerAndLevel"));
                 }
                 else
                 {
                     if (Flag(row, heal ? "percent" : "use_percent_damage"))
-                        throw new InvalidOperationException("Health/percentage-based effects need target health and are not supported yet.");
+                        throw new InvalidOperationException(UiText.Get("Simulator.HealthScaledEffectUnsupported"));
                     if (damageType == CombatDamageType.Siege)
-                        throw new InvalidOperationException("Siege power is outside this first mode.");
+                        throw new InvalidOperationException(UiText.Get("Simulator.SiegeUnsupportedInPreview"));
                     var levelDamage = new DamageRange(0, 0);
                     if (Flag(row, heal ? "use_level_heal" : "use_level_damage"))
                     {
                         if (string.IsNullOrWhiteSpace(skill.LevelDpsFormula))
-                            throw new InvalidOperationException("Character LevelDps formula is unavailable.");
+                            throw new InvalidOperationException(UiText.Get("Simulator.LevelDpsFormulaUnavailable"));
                         // GetLevelDpsAtLevel binds both level and ab_level to the accepted cast's formula level.
                         var levelDps = CombatFormula.Evaluate(skill.LevelDpsFormula,
                             new Dictionary<string, double> { ["level"] = formulaLevel, ["ab_level"] = formulaLevel, ["heir_level"] = 0 });
                         levelDamage = MistTestCombatRules.LevelDamage(rank, levelDps, Real(row, "level_md"),
                             Integer(row, "level_va_start"), Integer(row, "level_va_end"), (float)growth);
-                        details = Join(details, $"Level contribution {levelDamage.Minimum:N1} - {levelDamage.Maximum:N1}");
+                        details = Join(details, UiText.Format("Simulator.EffectLevelContributionFormat", levelDamage.Minimum, levelDamage.Maximum));
                     }
                     if (heal)
                     {
@@ -128,42 +129,42 @@ public static class SkillSimulationCalculator
                         range = MistTestCombatRules.ComposeDamage(levelDamage, variable,
                             Integer(row, "weapon_slot_id") >= 0, true, inputs.WeaponVariancePercent,
                             Real(row, "multiplier"), 1, weaponFactor: weaponFactor);
-                        details = Join(details, $"DPS contribution {variable:N1}; usable weapon assumed");
+                        details = Join(details, UiText.Format("Simulator.EffectDpsContributionFormat", variable));
                     }
                     if (Flag(row, "use_charged_buff") || Flag(row, "use_target_charged_buff"))
-                        details = Join(details, "Charge bonuses excluded (zero charges)");
+                        details = Join(details, UiText.Get("Simulator.ChargesExcludedDetail"));
                     if (Integer(row, "target_buff_tag_id", 0) > 0)
-                        details = Join(details, "Target buff bonus excluded (no buffs)");
+                        details = Join(details, UiText.Get("Simulator.TargetBuffExcludedDetail"));
                     if (Integer(row, "actability_group_id", 0) > 0)
-                        details = Join(details, "Proficiency bonus excluded");
+                        details = Join(details, UiText.Get("Simulator.ProficiencyExcludedDetail"));
                 }
-                if (range.Minimum < 0) throw new InvalidOperationException("The authored formula produced negative damage/healing bounds.");
+                if (range.Minimum < 0) throw new InvalidOperationException(UiText.Get("Simulator.NegativeDamageOrHealingBounds"));
                 hits.Add(new(occurrence.Origin, kind, occurrence.DefinitionId, powerType, power, range,
-                    occurrence.Conditions.Length > 0 ? "Conditional preview" : "Normal hit", details));
+                    occurrence.Conditions.Length > 0 ? UiText.Get("Simulator.ConditionalHitStatus") : UiText.Get("Simulator.NormalHitStatus"), details));
             }
             catch (Exception ex) when (ex is ArgumentException or FormatException or OverflowException or InvalidOperationException)
             { hits.Add(new(occurrence.Origin, kind, occurrence.DefinitionId, powerType, power, null, ex.Message, details)); }
         }
-        if (hits.Count == 0) notes.Add("No direct damage or healing definitions found. Buffs, debuffs and triggered skills may carry the effect.");
+        if (hits.Count == 0) notes.Add(UiText.Get("Simulator.NoDamageOrHealingEffects"));
         return new(rank, hits, notes.Distinct().ToArray(), baseRank, inputs.BonusAbilityLevels, formulaLevel);
     }
 
     private static int ServerPower(float power)
     {
-        if (!float.IsFinite(power) || power < 0) throw new ArgumentOutOfRangeException(nameof(power), "Power must be finite and non-negative.");
+        if (!float.IsFinite(power) || power < 0) throw new ArgumentOutOfRangeException(nameof(power), UiText.Get("Simulator.FiniteNonNegativePowerRequired"));
         return checked((int)(power * 1000));
     }
     private static float Real(EntityRecord row, string key, float? fallback = null)
     {
         if (!row.Values.TryGetValue(key, out var value) || value is null)
-            return fallback ?? throw new InvalidOperationException($"Missing calculation field: {key}.");
+            return fallback ?? throw new InvalidOperationException(UiText.Format("Simulator.MissingCalculationFieldFormat", key));
         var result = Convert.ToSingle(value, CultureInfo.InvariantCulture);
-        if (!float.IsFinite(result)) throw new InvalidOperationException($"Invalid calculation field: {key}.");
+        if (!float.IsFinite(result)) throw new InvalidOperationException(UiText.Format("Simulator.InvalidCalculationFieldFormat", key));
         return result;
     }
     private static int Integer(EntityRecord row, string key, int? fallback = null) =>
         row.Values.GetValueOrDefault(key) is { } value ? checked(Convert.ToInt32(value, CultureInfo.InvariantCulture))
-            : fallback ?? throw new InvalidOperationException($"Missing calculation field: {key}.");
+            : fallback ?? throw new InvalidOperationException(UiText.Format("Simulator.MissingCalculationFieldFormat", key));
     private static bool Flag(EntityRecord row, string key) =>
         EntityValue.Format(row.Values.GetValueOrDefault(key)).ToLowerInvariant() is "t" or "true" or "1";
     private static string Join(string a, string b) => a.Length == 0 ? b : a + "; " + b;

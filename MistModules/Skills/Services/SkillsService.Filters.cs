@@ -1,5 +1,6 @@
 // Author: AAmistAI
 using MistCore.Db.Game.Editing;
+using MistCore.Localisation;
 
 namespace MistModules.Skills.Services;
 
@@ -55,25 +56,26 @@ public sealed partial class SkillsService
                     + "FROM localized_texts WHERE tbl_name=$table AND tbl_column_name='name' GROUP BY idx) ";
                 name = $"COALESCE(n.name,{name})";
             }
-            cmd.CommandText = prefix + $"SELECT s.id,COALESCE({name},'Unnamed') FROM ({source}) s "
+            cmd.CommandText = prefix + $"SELECT s.id,COALESCE({name},$unnamed) FROM ({source}) s "
                 + (named ? $"LEFT JOIN {table} d ON d.id=s.id " : "")
                 + (localized ? "LEFT JOIN names n ON n.idx=s.id " : "")
                 + "WHERE s.id IS NOT NULL ORDER BY s.id";
             cmd.Parameters.AddWithValue("$table", table);
+            cmd.Parameters.AddWithValue("$unnamed", UiText.Get("Entities.UnnamedDefinitionLabel"));
             using var r = cmd.ExecuteReader();
             while (r.Read())
             {
                 var id = r.GetInt64(0); var label = r.GetString(1);
-                options.Add(new(id, ability ? $"{id} - {label}" : $"{label} (#{id})"));
+                options.Add(new(id, ability ? UiText.Format("Entities.SkillAbilityFilterValue", id, label) : UiText.Format("Entities.SkillTagFilterValue", label, id)));
             }
             return options;
         }
         var abilities = HasColumn("skills", "ability_id")
-            ? Read("enum_abilities", "SELECT DISTINCT ability_id AS id FROM skills", "All abilities", true)
-            : [new SkillFilterOption(null, "All abilities")];
+            ? Read("enum_abilities", "SELECT DISTINCT ability_id AS id FROM skills", UiText.Get("Entities.AllAbilitiesFilterOption"), true)
+            : [new SkillFilterOption(null, UiText.Get("Entities.AllAbilitiesFilterOption"))];
         var tags = HasColumn("tagged_skills", "tag_id") && HasColumn("tagged_skills", "skill_id")
-            ? Read("tags", "SELECT DISTINCT ts.tag_id AS id FROM tagged_skills ts WHERE EXISTS (SELECT 1 FROM skills s WHERE s.id=ts.skill_id)", "All skill tags", false)
-            : [new SkillFilterOption(null, "All skill tags")];
+            ? Read("tags", "SELECT DISTINCT ts.tag_id AS id FROM tagged_skills ts WHERE EXISTS (SELECT 1 FROM skills s WHERE s.id=ts.skill_id)", UiText.Get("Entities.AllSkillTagsFilterOption"), false)
+            : [new SkillFilterOption(null, UiText.Get("Entities.AllSkillTagsFilterOption"))];
         tx.Commit(); return (abilities, tags);
     }
 }

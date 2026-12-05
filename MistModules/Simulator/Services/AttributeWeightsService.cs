@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using MistCore.Db.Game;
 namespace MistModules.Simulator.Services;
 public sealed record AttributeSlot(string Name, bool Weapon, float Factor);
@@ -40,8 +41,8 @@ public sealed record AttributeWeight(long Id, int[] Values, string Alias = "")
             return seen.Count != names.Length;
         }
     }
-    public string AliasTooltip => $"Alias: {Alias}" + (AliasMismatch
-        ? $"\nAlias does not match stored weights.\nStored: str:{Values[0]},dex:{Values[1]},sta:{Values[2]},int:{Values[3]},spi:{Values[4]}"
+    public string AliasTooltip => UiText.Format("Simulator.AliasTooltipFormat", Alias) + (AliasMismatch
+        ? "\n" + UiText.Format("Simulator.AliasMismatchTooltipFormat", Values[0], Values[1], Values[2], Values[3], Values[4])
         : "");
     public string Percentage(int index) => $"{(Values.Sum() > 0 ? Values[index] * 100d / Values.Sum() : 0):0.##}%";
     public string Str => Percentage(0);
@@ -61,15 +62,15 @@ public sealed class AttributeWeightsService(GameDatabase database)
         float item, wearable, holdable, exponent;
         using (var r = command.ExecuteReader())
         {
-            if (!r.Read()) throw new InvalidOperationException("Item stat configuration is missing.");
+            if (!r.Read()) throw new InvalidOperationException(UiText.Get("Simulator.ItemStatConfigurationMissing"));
             item = r.GetFloat(0); wearable = r.GetFloat(1); holdable = r.GetFloat(2); exponent = r.GetFloat(3);
-            if (exponent <= 0) throw new InvalidOperationException("Stat value constant must be positive.");
+            if (exponent <= 0) throw new InvalidOperationException(UiText.Get("Simulator.StatValueConstantMustBePositive"));
         }
         List<AttributeSlot> slots = []; List<AttributeGrade> grades = []; List<AttributeWeight> weights = [];
         command.CommandText = "SELECT e.name, w.coverage FROM wearable_slots w JOIN enum_equip_slot_types e ON e.id=w.slot_type_id ORDER BY w.slot_type_id";
         using (var r = command.ExecuteReader()) while (r.Read()) slots.Add(new(r.GetString(0), false, r.GetFloat(1)));
         command.CommandText = "SELECT DISTINCT name, stat_multiplier FROM holdables WHERE id > 0 ORDER BY name, stat_multiplier";
-        using (var r = command.ExecuteReader()) while (r.Read()) slots.Add(new($"{r.GetString(0)} ({r.GetFloat(1):0}% weapon)", true, r.GetFloat(1)));
+        using (var r = command.ExecuteReader()) while (r.Read()) slots.Add(new(UiText.Format("Simulator.WeaponSlotMultiplierFormat", r.GetString(0), r.GetFloat(1)), true, r.GetFloat(1)));
         command.CommandText = "SELECT name, stat_multiplier FROM item_grades ORDER BY id";
         using (var r = command.ExecuteReader()) while (r.Read()) grades.Add(new(r.GetString(0), r.GetFloat(1)));
         command.CommandText = "SELECT id, str_weight, dex_weight, sta_weight, int_weight, spi_weight, alias FROM equip_item_attr_modifiers ORDER BY id";

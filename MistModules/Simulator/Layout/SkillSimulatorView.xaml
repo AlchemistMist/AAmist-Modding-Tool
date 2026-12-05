@@ -1,6 +1,6 @@
 <UserControl x:Class="MistModules.Simulator.Layout.SkillSimulatorView"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
- xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:loc="clr-namespace:MistUi.Localisation;assembly=MistUi"
  xmlns:local="clr-namespace:MistModules.Simulator.Layout"
  Background="{DynamicResource Theme.PanelBackground}">
  <Grid Margin="12">
@@ -8,75 +8,75 @@
   <Grid.ColumnDefinitions><ColumnDefinition Width="290" MinWidth="230"/><ColumnDefinition Width="6"/><ColumnDefinition Width="*" MinWidth="430"/></Grid.ColumnDefinitions>
   <DockPanel Margin="0,0,8,0">
    <StackPanel DockPanel.Dock="Top">
-    <TextBlock Text="Select a skill" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12"/>
-    <TextBlock Text="Ability / class ID" Margin="0,0,0,4"/>
+    <TextBlock Text="{loc:Text Simulator.SelectSkillHeading}" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12"/>
+    <TextBlock Text="{loc:Text Simulator.AbilityClassIdLabel}" Margin="0,0,0,4"/>
     <ComboBox x:Name="Ability" DisplayMemberPath="Label" SelectionChanged="Filters_Changed" Margin="0,0,0,8"/>
-    <CheckBox x:Name="NpcOnly" Content="NPC skills only (np_skills)" Checked="Filters_Changed" Unchecked="Filters_Changed" Margin="0,0,0,10"/>
-    <TextBlock Text="Skill ID or name" Margin="0,0,0,4"/>
-    <DockPanel><Button x:Name="SearchButton" DockPanel.Dock="Right" Content="Search" Click="Search_Click" Padding="10,5" Margin="6,0,0,0"/><TextBox x:Name="Query" Padding="5" KeyDown="Query_KeyDown"/></DockPanel>
+    <CheckBox x:Name="NpcOnly" Content="{loc:Text Simulator.NpcSkillsOnlyOption}" Checked="Filters_Changed" Unchecked="Filters_Changed" Margin="0,0,0,10"/>
+    <TextBlock Text="{loc:Text Simulator.SkillIdOrNameSearchLabel}" Margin="0,0,0,4"/>
+    <DockPanel><Button x:Name="SearchButton" DockPanel.Dock="Right" Content="{loc:Text Common.Search}" Click="Search_Click" Padding="10,5" Margin="6,0,0,0"/><TextBox x:Name="Query" Padding="5" KeyDown="Query_KeyDown"/></DockPanel>
     <TextBlock x:Name="Count" Margin="0,8" Foreground="{DynamicResource Theme.TextMuted}"/>
    </StackPanel>
    <DataGrid x:Name="Skills" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" RowHeight="38"
     SelectionMode="Single" SelectionUnit="FullRow" SelectionChanged="Skill_Changed" EnableRowVirtualization="True" ScrollViewer.CanContentScroll="True">
     <DataGrid.Columns>
      <DataGridTemplateColumn Width="38" MinWidth="38"><DataGridTemplateColumn.CellTemplate><DataTemplate><Image Source="{Binding Icon}" Width="32" Height="32" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
-     <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="70" MinWidth="70"/><DataGridTextColumn Header="Skill" Binding="{Binding Name}" Width="*" MinWidth="120"/>
+     <DataGridTextColumn Header="{loc:Text Common.Id}" Binding="{Binding Id}" Width="70" MinWidth="70"/><DataGridTextColumn Header="{loc:Text Simulator.SkillColumn}" Binding="{Binding Name}" Width="*" MinWidth="120"/>
     </DataGrid.Columns>
    </DataGrid>
   </DockPanel>
   <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch"/>
   <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="12,0,0,0">
    <StackPanel>
-    <TextBlock x:Name="Title" Text="Skill damage and healing" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap"/>
-    <TextBlock x:Name="Timing" Text="Choose a skill on the left to preview its hits." TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,5,0,12"/>
+    <TextBlock x:Name="Title" Text="{loc:Text Simulator.SkillDamageHealingHeading}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap"/>
+    <TextBlock x:Name="Timing" Text="{loc:Text Simulator.ChooseSkillPreviewHint}" TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,5,0,12"/>
     <Border Background="{DynamicResource Theme.ControlBackground}" BorderBrush="{DynamicResource Theme.Border}" BorderThickness="1" Padding="12" CornerRadius="4">
      <Grid>
       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
       <StackPanel>
-       <local:SimulatorNumber x:Name="AbLevel" Label="Equipment / passive bonus ranks" Minimum="0" Maximum="100" Value="0" ValueEdited="Inputs_Changed"/>
-       <local:SimulatorNumber x:Name="Melee" Label="Melee power" Value="500" ValueEdited="Inputs_Changed"/>
-       <local:SimulatorNumber x:Name="Magic" Label="Magic power" Value="500" ValueEdited="Inputs_Changed"/>
+       <local:SimulatorNumber x:Name="AbLevel" Label="{loc:Text Simulator.EquipmentPassiveBonusRanksLabel}" Minimum="0" Maximum="100" Value="0" ValueEdited="Inputs_Changed"/>
+       <local:SimulatorNumber x:Name="Melee" Label="{loc:Text Simulator.MeleePowerLabel}" Value="500" ValueEdited="Inputs_Changed"/>
+       <local:SimulatorNumber x:Name="Magic" Label="{loc:Text Simulator.MagicPowerLabel}" Value="500" ValueEdited="Inputs_Changed"/>
       </StackPanel>
       <StackPanel Grid.Column="2">
-       <local:SimulatorNumber x:Name="CharacterLevel" Label="Character level" Minimum="1" Maximum="100" Value="55" ValueEdited="Inputs_Changed"/>
-       <TextBlock x:Name="BaseRankHint" Text="Select a skill to see its base rank." TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,0,0,5"/>
-       <local:SimulatorNumber x:Name="Ranged" Label="Ranged power" Value="500" ValueEdited="Inputs_Changed"/>
-       <local:SimulatorNumber x:Name="Heal" Label="Heal power" Value="500" ValueEdited="Inputs_Changed"/>
+       <local:SimulatorNumber x:Name="CharacterLevel" Label="{loc:Text Simulator.CharacterLevelLabel}" Minimum="1" Maximum="100" Value="55" ValueEdited="Inputs_Changed"/>
+       <TextBlock x:Name="BaseRankHint" Text="{loc:Text Simulator.ChooseSkillForBaseRankHint}" TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,0,0,5"/>
+       <local:SimulatorNumber x:Name="Ranged" Label="{loc:Text Simulator.RangedPowerLabel}" Value="500" ValueEdited="Inputs_Changed"/>
+       <local:SimulatorNumber x:Name="Heal" Label="{loc:Text Simulator.HealingPowerLabel}" Value="500" ValueEdited="Inputs_Changed"/>
       </StackPanel>
      </Grid>
     </Border>
-    <Expander Header="Extra power and weapon spread" Margin="0,8,0,8">
+    <Expander Header="{loc:Text Simulator.ExtraPowerWeaponSpreadHeading}" Margin="0,8,0,8">
      <StackPanel Margin="10,8">
-      <TextBlock Text="Power inputs supply resolved weapon attributes: mainhand, ranged, magic and heal DPS. Enter separate stat power in the Extra fields. Weapon speed is the selected holdable's speed; 1000 ms is neutral. NPC assignments filter the list; this preview uses player rules." TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,0,0,8"/>
+      <TextBlock Text="{loc:Text Simulator.SkillPowerInputsHint}" TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,0,0,8"/>
       <Grid>
        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
        <StackPanel>
-        <local:SimulatorNumber x:Name="Offhand" Label="Offhand power" ValueEdited="Inputs_Changed"/>
-        <local:SimulatorNumber x:Name="MeleeExtra" Label="Extra melee power (DpsInc)" ValueEdited="Inputs_Changed"/>
-        <local:SimulatorNumber x:Name="MagicExtra" Label="Extra magic power (MDpsInc)" ValueEdited="Inputs_Changed"/>
-        <local:SimulatorNumber x:Name="WeaponSpeed" Label="Weapon speed (ms, 1000 = neutral)" Maximum="10000" Value="1000" ValueEdited="Inputs_Changed"/>
+        <local:SimulatorNumber x:Name="Offhand" Label="{loc:Text Simulator.OffHandPowerLabel}" ValueEdited="Inputs_Changed"/>
+        <local:SimulatorNumber x:Name="MeleeExtra" Label="{loc:Text Simulator.ExtraMeleePowerLabel}" ValueEdited="Inputs_Changed"/>
+        <local:SimulatorNumber x:Name="MagicExtra" Label="{loc:Text Simulator.ExtraMagicPowerLabel}" ValueEdited="Inputs_Changed"/>
+        <local:SimulatorNumber x:Name="WeaponSpeed" Label="{loc:Text Simulator.WeaponSpeedLabel}" Maximum="10000" Value="1000" ValueEdited="Inputs_Changed"/>
        </StackPanel>
        <StackPanel Grid.Column="2">
-        <local:SimulatorNumber x:Name="Spread" Label="Weapon spread (%)" Maximum="100" ValueEdited="Inputs_Changed"/>
-        <local:SimulatorNumber x:Name="RangedExtra" Label="Extra ranged power (RangedDpsInc)" ValueEdited="Inputs_Changed"/>
-        <local:SimulatorNumber x:Name="HealExtra" Label="Extra heal power (HDpsInc)" ValueEdited="Inputs_Changed"/>
-        <CheckBox x:Name="SelfTarget" Content="Healing self" Checked="Inputs_Changed" Unchecked="Inputs_Changed" Margin="0,8,0,0"/>
+        <local:SimulatorNumber x:Name="Spread" Label="{loc:Text Simulator.WeaponSpreadPercentLabel}" Maximum="100" ValueEdited="Inputs_Changed"/>
+        <local:SimulatorNumber x:Name="RangedExtra" Label="{loc:Text Simulator.ExtraRangedPowerLabel}" ValueEdited="Inputs_Changed"/>
+        <local:SimulatorNumber x:Name="HealExtra" Label="{loc:Text Simulator.ExtraHealingPowerLabel}" ValueEdited="Inputs_Changed"/>
+        <CheckBox x:Name="SelfTarget" Content="{loc:Text Simulator.HealingSelfOption}" Checked="Inputs_Changed" Unchecked="Inputs_Changed" Margin="0,8,0,0"/>
        </StackPanel>
       </Grid>
      </StackPanel>
     </Expander>
     <TextBlock x:Name="Rank" FontWeight="SemiBold" Margin="0,0,0,6"/>
-    <TextBlock Text="Normal hits against a neutral target, with manual bonus ranks and weapon speed. Defence, criticals, buffs and other equipment modifiers are excluded. Each row previews one effect; conditional branches are not a combined cast total." TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,0,0,10"/>
-    <TextBlock Text="NPC assignments filter the list. Calculations use player rules and chosen powers; NPC combat scaling is not included." TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,0,0,10">
+    <TextBlock Text="{loc:Text Simulator.NormalHitPreviewLimitsHint}" TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,0,0,10"/>
+    <TextBlock Text="{loc:Text Simulator.NpcSkillPreviewLimitsHint}" TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,0,0,10">
      <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding IsChecked, ElementName=NpcOnly}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
     </TextBlock>
-    <TextBlock Text="Damage / healing per hit" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8"/>
+    <TextBlock Text="{loc:Text Simulator.PerHitDamageHealingHeading}" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8"/>
     <ItemsControl x:Name="Hits">
      <ItemsControl.ItemTemplate><DataTemplate>
       <Border Background="{DynamicResource Theme.ControlBackground}" BorderBrush="{DynamicResource Theme.Border}" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,8">
        <StackPanel>
         <DockPanel><TextBlock Text="{Binding PerHit}" DockPanel.Dock="Right" FontSize="24" FontWeight="SemiBold" Margin="12,0,0,0"/><StackPanel><TextBlock Text="{Binding Kind}" FontSize="16" FontWeight="SemiBold"/><TextBlock Text="{Binding Origin}" TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}"/></StackPanel></DockPanel>
-        <WrapPanel Margin="0,7,0,4"><TextBlock Text="Effect #"/><TextBlock Text="{Binding EffectId}" Margin="0,0,14,0"/><TextBlock Text="{Binding PowerType}"/><TextBlock Text=" power " /><TextBlock Text="{Binding Power, StringFormat={}{0:0.###}}" Margin="0,0,14,0"/><TextBlock Text="Midpoint "/><TextBlock Text="{Binding Average}"/></WrapPanel>
+        <WrapPanel Margin="0,7,0,4"><TextBlock Text="{loc:Text Simulator.EffectIdPrefix}"/><TextBlock Text="{Binding EffectId}" Margin="0,0,14,0"/><TextBlock Text="{Binding PowerType}"/><TextBlock Text="{loc:Text Simulator.PowerLabel}" /><TextBlock Text="{Binding Power, StringFormat={}{0:0.###}}" Margin="0,0,14,0"/><TextBlock Text="{loc:Text Simulator.MidpointLabel}"/><TextBlock Text="{Binding Average}"/></WrapPanel>
         <TextBlock Text="{Binding Status}" FontWeight="SemiBold" TextWrapping="Wrap"/>
         <TextBlock Text="{Binding Details}" TextWrapping="Wrap" Foreground="{DynamicResource Theme.TextMuted}" Margin="0,4,0,0"/>
        </StackPanel>

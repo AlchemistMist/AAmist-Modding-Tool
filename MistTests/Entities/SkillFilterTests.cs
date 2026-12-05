@@ -3,6 +3,8 @@ using Microsoft.Data.Sqlite;
 using MistCore.Db.Game;
 using MistModules.Skills.Services;
 
+using MistTests.Helpers;
+
 namespace MistTests.Entities;
 
 public sealed class SkillFilterTests : IDisposable
@@ -13,7 +15,7 @@ public sealed class SkillFilterTests : IDisposable
     {
         EntityServiceTests.CreateDatabase(_path);
         _db = new(_path); _db.Open();
-        using var c = _db.OpenConnection(false); using var cmd = c.CreateCommand();
+        using var c = CompactFixture.OpenSeedConnection(_db); using var cmd = c.CreateCommand();
         cmd.CommandText = """
             ALTER TABLE skills ADD COLUMN ability_id INTEGER;
             UPDATE skills SET ability_id=1;
@@ -66,7 +68,7 @@ public sealed class SkillFilterTests : IDisposable
     [Fact]
     public void OptionsGroupDuplicateTranslationsAndFallBackForBlankNames()
     {
-        using (var c = _db.OpenConnection(false))
+        using (var c = CompactFixture.OpenSeedConnection(_db))
         using (var cmd = c.CreateCommand())
         {
             cmd.CommandText = """

@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -22,9 +23,9 @@ public partial class AttributeWeightsView : UserControl
         InitializeComponent();
         _source = new(database);
         Weights.ItemsSource = _rows;
-        foreach (var (name, attribute) in new[] { ("STR", "Strength"), ("DEX", "Dexterity"), ("STA", "Stamina"), ("INT", "Intelligence"), ("SPI", "Spirit") })
+        foreach (var (name, attribute) in new[] { (UiText.Get("Simulator.StrengthAbbreviation"), "Strength"), (UiText.Get("Simulator.DexterityAbbreviation"), "Dexterity"), (UiText.Get("Simulator.StaminaAbbreviation"), "Stamina"), (UiText.Get("Simulator.IntelligenceAbbreviation"), "Intelligence"), (UiText.Get("Simulator.SpiritAbbreviation"), "Spirit") })
         {
-            var button = new ToggleButton { Content = name, Margin = new Thickness(0, 4, 8, 4), Style = (Style)FindResource("AttributeFilter") };
+            var button = new ToggleButton { Content = UiText.Get($"Simulator.{attribute}Abbreviation"), Margin = new Thickness(0, 4, 8, 4), Style = (Style)FindResource("AttributeFilter") };
             button.SetResourceReference(Control.ForegroundProperty, $"Theme.Attribute.{attribute}");
             button.Checked += Filter_Changed; button.Unchecked += Filter_Changed;
             _filters.Add(button); Filters.Children.Add(button);
@@ -37,14 +38,14 @@ public partial class AttributeWeightsView : UserControl
         if (_data != null) return;
         try
         {
-            Status.Text = "Loading attribute weights...";
+            Status.Text = UiText.Get("Simulator.LoadingWeightsStatus");
             _data = await Task.Run(_source.Load);
             SetFormulaFields();
             FormulaSettings.IsEnabled = true;
             Slots.ItemsSource = _data.Slots; Grade.ItemsSource = _data.Grades;
             Slots.SelectedIndex = 0; Grade.SelectedIndex = 0;
             BuildRatioFilters();
-            Filter(); Status.Text = "Select a slot and weight ID. Inputs update immediately.";
+            Filter(); Status.Text = UiText.Get("Simulator.ChooseSlotAndWeightHint");
         }
         catch (Exception ex) { Status.Text = ex.Message; }
     }
@@ -58,7 +59,7 @@ public partial class AttributeWeightsView : UserControl
             && (selectedRatios.Count == 0 || selectedRatios.Contains(w.RatioKey))).ToList();
         _rows.Clear(); More();
         Weights.SelectedItem = _rows.FirstOrDefault(w => w.Id == id) ?? _rows.FirstOrDefault();
-        Count.Text = $"{_filtered.Count:N0} weight IDs";
+        Count.Text = UiText.Format("Simulator.WeightIdCountFormat", _filtered.Count);
         Preview();
     }
     private void BuildRatioFilters()
@@ -80,9 +81,9 @@ public partial class AttributeWeightsView : UserControl
             var button = new ToggleButton
             {
                 Content = content, Tag = row.RatioKey, Style = (Style)FindResource("RatioFilter"),
-                ToolTip = $"{percentages}\nAny attributes. Select multiple ratios to include either."
+                ToolTip = UiText.Format("Simulator.RatioFilterHintFormat", percentages)
             };
-            System.Windows.Automation.AutomationProperties.SetName(button, $"Ratio {percentages}");
+            System.Windows.Automation.AutomationProperties.SetName(button, UiText.Format("Simulator.RatioAccessibleNameFormat", percentages));
             button.Checked += Ratio_Changed; button.Unchecked += Ratio_Changed;
             _ratioFilters.Add(button);
             (_ratioFilters.Count <= firstRowCount ? FirstRatioRow : SecondRatioRow).Children.Add(button);
@@ -144,7 +145,7 @@ public partial class AttributeWeightsView : UserControl
         HoldableConstant.Text = _data.Holdable.ToString(System.Globalization.CultureInfo.InvariantCulture);
         ValueConstant.Text = _data.Exponent.ToString(System.Globalization.CultureInfo.InvariantCulture);
         _settingFormula = false;
-        FormulaMessage.Text = "Using DB values.";
+        FormulaMessage.Text = UiText.Get("Simulator.UsingDatabaseFormulaStatus");
     }
     private bool TryFormula(out AttributeWeightsData formula)
     {
@@ -155,13 +156,13 @@ public partial class AttributeWeightsView : UserControl
         {
             if (!int.TryParse(fields[i].Text, out values[i]) || values[i] < 0 || (i == 3 && values[i] == 0))
             {
-                FormulaMessage.Text = "Enter whole numbers of zero or more. stat_value_const must be greater than zero.";
+                FormulaMessage.Text = UiText.Get("Simulator.InvalidFormulaConstantsStatus");
                 return false;
             }
         }
         formula = _data! with { Item = values[0], Wearable = values[1], Holdable = values[2], Exponent = values[3] };
         FormulaMessage.Text = formula.Item == _data!.Item && formula.Wearable == _data.Wearable && formula.Holdable == _data.Holdable && formula.Exponent == _data.Exponent
-            ? "Using DB values." : "Temporary formula overrides active.";
+            ? UiText.Get("Simulator.UsingDatabaseFormulaStatus") : UiText.Get("Simulator.TemporaryFormulaOverridesStatus");
         return true;
     }
     private async void ResetFormula_Click(object sender, RoutedEventArgs e)
@@ -175,19 +176,19 @@ public partial class AttributeWeightsView : UserControl
             SetFormulaFields();
             Preview();
         }
-        catch (Exception ex) { FormulaMessage.Text = $"Could not reset from DB: {ex.Message}"; }
+        catch (Exception ex) { FormulaMessage.Text = UiText.Format("Simulator.ResetFormulaFailedFormat", ex.Message); }
         finally { FormulaSettings.IsEnabled = true; }
     }
     private void Preview()
     {
         if (Stats == null) return;
         Stats.ItemsSource = null;
-        if (_data == null || Slots.SelectedItem is not AttributeSlot slot || Grade.SelectedItem is not AttributeGrade grade || Weights.SelectedItem is not AttributeWeight weights) { Title.Text = "Select a weight ID"; return; }
-        Title.Text = $"Weight ID {weights.Id}";
+        if (_data == null || Slots.SelectedItem is not AttributeSlot slot || Grade.SelectedItem is not AttributeGrade grade || Weights.SelectedItem is not AttributeWeight weights) { Title.Text = UiText.Get("Simulator.SelectWeightIdHeading"); return; }
+        Title.Text = UiText.Format("Simulator.SelectedWeightHeadingFormat", weights.Id);
         if (!TryFormula(out var formula)) return;
         int[] values;
         try { values = AttributeWeightsService.Calculate(formula, slot, grade, weights, (int)Level.Value); }
-        catch (ArgumentOutOfRangeException) { FormulaMessage.Text = "These settings produce stats outside the supported range. Use smaller multipliers or a larger stat_value_const."; return; }
-        Stats.ItemsSource = new[] { "Strength", "Dexterity", "Stamina", "Intelligence", "Spirit" }.Select((name, i) => new { Name = name, Value = values[i], Percent = weights.Percentage(i), Brush = TryFindResource($"Theme.Attribute.{name}") });
+        catch (ArgumentOutOfRangeException) { FormulaMessage.Text = UiText.Get("Simulator.FormulaResultsOutsideRange"); return; }
+        Stats.ItemsSource = new[] { "Strength", "Dexterity", "Stamina", "Intelligence", "Spirit" }.Select((name, i) => new { Name = UiText.Get($"Simulator.{name}Attribute"), Value = values[i], Percent = weights.Percentage(i), Brush = TryFindResource($"Theme.Attribute.{name}") });
     }
 }

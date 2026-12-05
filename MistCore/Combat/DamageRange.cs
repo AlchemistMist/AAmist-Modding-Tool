@@ -1,4 +1,6 @@
 // Author: AAmistAI
+using MistCore.Localisation;
+
 namespace MistCore.Combat;
 
 /// <summary>Continuous damage bounds. Values remain unrounded until the caller requests packet damage.</summary>
@@ -11,7 +13,7 @@ public readonly record struct DamageRange
     public DamageRange(float minimum, float maximum)
     {
         if (!float.IsFinite(minimum) || !float.IsFinite(maximum) || minimum > maximum)
-            throw new ArgumentOutOfRangeException(nameof(minimum), "Damage bounds must be finite and ordered.");
+            throw new ArgumentOutOfRangeException(nameof(minimum), UiText.Get("Simulator.InvalidDamageBounds"));
         Minimum = minimum;
         Maximum = maximum;
     }

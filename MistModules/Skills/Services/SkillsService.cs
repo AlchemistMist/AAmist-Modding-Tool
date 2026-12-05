@@ -1,7 +1,8 @@
 // Author: AAmistAI
 using System.Text.Json;
-using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
+using MistCore.Db.Game;
+using MistCore.Localisation;
 namespace MistModules.Skills.Services;
 
 public sealed partial class SkillsService : EntityService
@@ -36,7 +37,7 @@ public sealed partial class SkillsService : EntityService
             new("plot_event_conditions", "condition_id", "plot_conditions", "id"),
             new("plot_aoe_conditions", "condition_id", "plot_conditions", "id"),
             new("plot_conditions", "id", "unit_reqs", "owner_id", "owner_type", "PlotCondition")];
-        return new("Skills", "skills", edges,
+        return new(UiText.Get("Entities.SkillsBrowserTitle"), "skills", edges,
             [new("effects", "actual_type", "actual_id", maps["effects"]),
              new("plot_effects", "actual_type", "actual_id", maps["plot_effects"])],
             [new("items", "use_skill_id"), new("buff_skills", "skill_id"), new("doodad_funcs", "func_skill_id"), new("np_skills", "skill_id")]);

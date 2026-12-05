@@ -1,7 +1,8 @@
 // Author: AAmistAI
 using System.Text.Json;
-using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
+using MistCore.Db.Game;
+using MistCore.Localisation;
 namespace MistModules.Buffs.Services;
 
 public sealed class BuffsService : EntityService
@@ -38,7 +39,7 @@ public sealed class BuffsService : EntityService
             new("damage_effects", "id", "unit_modifiers", "owner_id", "owner_type", "DamageEffect"),
             new("heal_effects", "id", "unit_modifiers", "owner_id", "owner_type", "HealEffect"),
             new("buffs", "skill_controller_id", "skill_controllers", "id")];
-        return new("Buffs", "buffs", edges,
+        return new(UiText.Get("Entities.BuffsBrowserTitle"), "buffs", edges,
             [new("effects", "actual_type", "actual_id", effects)],
             [new("buff_effects", "buff_id"), new("passive_buffs", "buff_id"),
              new("buffs", "link_buff_id"),

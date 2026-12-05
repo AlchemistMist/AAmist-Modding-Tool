@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using MistCore.Db.Game.Editing;
 
 namespace MistCore.Combat;
@@ -14,7 +15,10 @@ public interface ISkillSimulationSource
 
 public sealed record SimulationAbility(long? Id, string Label);
 public sealed record SimulationEffect(string Origin, string Kind, long DefinitionId, EntityRecord? Definition,
-    int MinimumLevel, int MaximumLevel, bool Enabled, string Conditions);
+    int MinimumLevel, int MaximumLevel, bool Enabled, string Conditions)
+{
+    public bool IsDirect { get; init; } = true;
+}
 public sealed record SimulationSkill(long Id, string Name, int AbilityId, int RequiredAbilityLevel,
     int LevelStep, int CastingMilliseconds, int CooldownMilliseconds, bool PlotOnly,
     string? LevelDpsFormula, IReadOnlyList<SimulationEffect> Effects, IReadOnlyList<string> Notes,
@@ -45,8 +49,8 @@ public sealed record SimulationHit(string Origin, string Kind, long EffectId, st
     float Power, DamageRange? Range, string Status, string Details)
 {
     public string PerHit => Range is { } range
-        ? $"{range.ToPacketBounds().Minimum:N0} - {range.ToPacketBounds().Maximum:N0}" : "Unavailable";
-    public string Average => Range is { } range ? $"{range.Mean:N1}" : "";
+        ? UiText.Format("Simulator.HitRangeFormat", range.ToPacketBounds().Minimum, range.ToPacketBounds().Maximum) : UiText.Get("Simulator.HitRangeUnavailable");
+    public string Average => Range is { } range ? UiText.Format("Simulator.HitAverageFormat", range.Mean) : "";
 }
 
 public sealed record SkillSimulationResult(byte? Rank, IReadOnlyList<SimulationHit> Hits, IReadOnlyList<string> Notes,

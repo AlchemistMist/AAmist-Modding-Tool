@@ -1,7 +1,8 @@
 // Author: AAmistAI
 using System.Text.Json;
-using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
+using MistCore.Db.Game;
+using MistCore.Localisation;
 using MistModules.Contracts;
 namespace MistModules.Doodads.Services;
 
@@ -9,20 +10,20 @@ public sealed class DoodadsService(GameDatabase database) : EntityService(databa
 {
     public override IReadOnlyDictionary<string, FieldDefinition> FieldDefinitions { get; } = new Dictionary<string, FieldDefinition>
     {
-        ["doodad_almighties.name"] = new("Name of this doodad. English localization takes precedence in information views."),
-        ["doodad_almighties.group_id"] = new("Doodad grouping used by interactions and conditions.", ReferenceTable: "doodad_groups"),
-        ["doodad_almighties.model_kind_id"] = new("How the client treats this doodad's model.", "enum_doodad_model_kinds"),
-        ["doodad_almighties.faction_id"] = new("Faction assigned to this doodad.", ReferenceTable: "system_factions"),
-        ["doodad_funcs.next_phase"] = new("Next function group within this doodad. Zero means no next phase."),
-        ["doodad_funcs.actual_func_type"] = new("Handler type used to interpret the referenced function payload."),
-        ["doodad_funcs.actual_func_id"] = new("ID in the function payload table selected by Actual func type.")
+        ["doodad_almighties.name"] = new(UiText.Get("Entities.DoodadNameFieldHelp")),
+        ["doodad_almighties.group_id"] = new(UiText.Get("Entities.DoodadGroupFieldHelp"), ReferenceTable: "doodad_groups"),
+        ["doodad_almighties.model_kind_id"] = new(UiText.Get("Entities.DoodadModelKindFieldHelp"), "enum_doodad_model_kinds"),
+        ["doodad_almighties.faction_id"] = new(UiText.Get("Entities.DoodadFactionFieldHelp"), ReferenceTable: "system_factions"),
+        ["doodad_funcs.next_phase"] = new(UiText.Get("Entities.DoodadNextPhaseFieldHelp")),
+        ["doodad_funcs.actual_func_type"] = new(UiText.Get("Entities.DoodadHandlerTypeFieldHelp")),
+        ["doodad_funcs.actual_func_id"] = new(UiText.Get("Entities.DoodadFunctionPayloadIdFieldHelp"))
     };
     private static EntityProfile CreateProfile()
     {
         // Interaction and phase mappings stay separate, as documented in the old tool's database audit.
         using var stream = typeof(DoodadsService).Assembly.GetManifestResourceStream("MistModules.Doodads.Services.dispatch.json")!;
         var maps = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, string>>>(stream)!;
-        return new("Doodads", "doodad_almighties", [
+        return new(UiText.Get("Entities.DoodadsBrowserTitle"), "doodad_almighties", [
             new("doodad_almighties", "id", "doodad_func_groups", "doodad_almighty_id"),
             new("doodad_func_groups", "id", "doodad_funcs", "doodad_func_group_id"),
             new("doodad_func_groups", "id", "doodad_phase_funcs", "doodad_func_group_id"),

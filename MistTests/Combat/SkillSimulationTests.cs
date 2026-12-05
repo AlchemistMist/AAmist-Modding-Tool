@@ -1,5 +1,7 @@
 // Author: AAmistAI
+using System.Globalization;
 using MistCore.Combat;
+using MistCore.Localisation;
 using MistCore.Db.Game.Editing;
 
 namespace MistTests.Combat;
@@ -21,15 +23,35 @@ public sealed class SkillSimulationTests
         return new(table, 1, [], values);
     }
     private static SimulationEffect Occurrence(EntityRecord effect, string origin = "Direct #1", string conditions = "") =>
-        new(origin, effect.Table == "heal_effects" ? "HealEffect" : "DamageEffect", effect.Id, effect, 1, 99, true, conditions);
+        new(origin, effect.Table == "heal_effects" ? "HealEffect" : "DamageEffect", effect.Id, effect, 1, 99, true, conditions)
+        { IsDirect = !origin.StartsWith("Plot", StringComparison.Ordinal) };
     private static SimulationSkill Skill(params SimulationEffect[] effects) =>
         new(1, "Test", 7, 1, 1, 1000, 0, false, "(ab_level * 1.6 + 8) * 3", effects, []);
+
+    [Theory]
+    [InlineData("fr", "Inactif : compétence de scénario uniquement")]
+    [InlineData("de", "Inaktiv: Nur Skriptfertigkeit")]
+    public void LocalisedOriginLabelsDoNotChangePlotOnlyFiltering(string culture, string inactiveStatus)
+    {
+        var prior = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+            var direct = Occurrence(Effect("damage_effects"), UiText.Format("Simulator.DirectEffectOriginFormat", 1));
+            var plot = Occurrence(Effect("damage_effects"), UiText.Format("Simulator.PlotEffectOriginFormat", 2, 3)) with { IsDirect = false };
+            var result = SkillSimulationCalculator.Calculate(Skill(direct, plot) with { PlotOnly = true }, new());
+            Assert.Null(result.Hits[0].Range);
+            Assert.Equal(inactiveStatus, result.Hits[0].Status);
+            Assert.NotNull(result.Hits[1].Range);
+        }
+        finally { CultureInfo.CurrentUICulture = prior; }
+    }
 
     [Fact]
     public void MagicPowerChangesOneHitWithoutSummingBranchAlternatives()
     {
         var occurrence = Occurrence(Effect("damage_effects"));
-        var skill = Skill(occurrence, occurrence with { Origin = "Plot event #2", Conditions = "Plot branch" });
+        var skill = Skill(occurrence, occurrence with { Origin = "Plot event #2", Conditions = "Plot branch", IsDirect = false });
         var result = SkillSimulationCalculator.Calculate(skill, new() { MagicPower = 250 });
         Assert.Equal(2, result.Hits.Count);
         // Server float thousandths conversion puts the upper endpoint just over 500 before Ceiling.
