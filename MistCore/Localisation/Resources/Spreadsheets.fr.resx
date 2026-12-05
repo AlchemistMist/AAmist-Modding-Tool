@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data xml:space="preserve" name="Spreadsheets.ModuleTitle">
+    <value>Feuilles de calcul</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.LibraryModeLabel">
+    <value>Bibliothèque</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchTooltip">
+    <value>Rechercher dans les noms des classeurs et des onglets, le texte des cellules et les formules</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookLibraryLoading">
+    <value>Chargement des classeurs…</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.NewWorkbookButton">
+    <value>Nouveau classeur</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.ImportWorkbookButton">
+    <value>Importer un fichier XLSX ou natif</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.OpenWorkbookFolderButton">
+    <value>Ouvrir le dossier des classeurs</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchHint">
+    <value>Rechercher dans tous les classeurs enregistrés (noms, onglets et texte des cellules)</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SavedWorkbookListLoading">
+    <value>Chargement de la liste des classeurs enregistrés…</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SortColumnTooltip">
+    <value>Cliquez pour trier. Cliquez de nouveau pour inverser l’ordre.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.LocalFileModifiedTimeColumnTooltip">
+    <value>Date de modification du fichier local. Cliquez pour trier, puis de nouveau pour inverser l’ordre.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SavedWorkbookFileSizeColumnTooltip">
+    <value>Taille du fichier .univer.json enregistré</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.LastModifiedColumnHeading">
+    <value>Dernière modification</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.FileSizeColumnHeading">
+    <value>Taille</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SheetCountColumnHeading">
+    <value>Feuilles</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SheetNamesColumnHeading">
+    <value>Noms des feuilles</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SortHeaderDescending">
+    <value>{0} ↓</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SortHeaderAscending">
+    <value>{0} ↑</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.CheckingForWorkbookChanges">
+    <value>Recherche des fichiers de classeur modifiés…</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.RefreshWorkbooksFailed">
+    <value>Impossible d’actualiser les classeurs : {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchInProgress">
+    <value>Recherche en cours…</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchResultsLoading">
+    <value>Chargement des résultats…</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookResultCountOne">
+    <value>{0:N0} classeur</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookResultCountOther">
+    <value>{0:N0} classeurs</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookResultCountOneWithLoaded">
+    <value>{0:N0} classeur ({1:N0} chargé)</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookResultCountOtherWithLoaded">
+    <value>{0:N0} classeurs ({1:N0} chargés)</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookStorageFolderSummary">
+    <value>Un fichier par classeur, avec tous ses onglets. Enregistrement dans {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.FileIndexErrorsSummary">
+    <value>Certains fichiers n’ont pas pu être indexés :
+{0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.FileIndexErrorDetail">
+    <value>{0} : {1}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchFailed">
+    <value>La recherche a échoué : {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookActionFailed">
+    <value>Impossible de terminer cette action sur le classeur : {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.OpenWorkbookFailed">
+    <value>Impossible d’ouvrir le classeur : {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SpreadsheetImportFileFilter">
+    <value>Feuilles de calcul|*.xlsx;*.univer.json|Classeur Excel|*.xlsx|Classeur Univer|*.univer.json</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.UniverWorkbookExportFileFilter">
+    <value>Classeur Univer|*.univer.json</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.XlsxImportConfirmation">
+    <value>Importer les cellules simples, les formules, les polices, les couleurs RVB et les cellules fusionnées ? Les graphiques, images, mises en forme conditionnelles et autres fonctionnalités d’Excel ne sont pas importés. Votre fichier d’origine n’est pas modifié.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.XlsxImportDialogTitle">
+    <value>Importation XLSX</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.NewWorkbookWindowTitle">
+    <value>Nouvelle feuille de calcul</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.EditorStartupFailed">
+    <value>Impossible de démarrer l’éditeur de classeur : {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.DiscardUnsavedWorkbookConfirmation">
+    <value>Abandonner les modifications non enregistrées ? Pour les conserver, attendez la confirmation d’enregistrement local ou enregistrez le classeur maintenant.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookFileSizeBytes">
+    <value>{0:N0} o</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookFileSizeKilobytes">
+    <value>{0:N1} Ko</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookFileSizeMegabytes">
+    <value>{0:N1} Mo</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.CheckingSheetNames">
+    <value>Vérification…</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.InvalidWorkbookId">
+    <value>Identifiant de classeur non valide.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.InvalidWorkbookSnapshot">
+    <value>Classeur non valide.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.InvalidWorkbookSheetOrder">
+    <value>Le classeur doit contenir des feuilles valides et définir leur ordre.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookNameRequired">
+    <value>Saisissez un nom pour le classeur.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookChangedOutsideEditor">
+    <value>Ce classeur a été modifié dans une autre fenêtre ou sur le disque. Exportez vos modifications, puis rouvrez le classeur avant de l’enregistrer.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookAlreadyExists">
+    <value>Ce classeur existe déjà.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSavedByAnotherWindow">
+    <value>Ce classeur a été enregistré depuis une autre fenêtre. Exportez vos modifications, puis rouvrez le classeur avant de l’enregistrer.</value>
+  </data>
+</root>

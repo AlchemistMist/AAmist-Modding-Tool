@@ -1,0 +1,1700 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Equipment.AffixFilters.AllSlotsButton" xml:space="preserve">
+    <value>Tous</value>
+  </data>
+  <data name="Equipment.AffixFilters.CheckedAffixesHint" xml:space="preserve">
+    <value>Les affixes cochés affinent la recherche. Sans recherche, ils servent de termes de recherche.</value>
+  </data>
+  <data name="Equipment.AffixFilters.ClothAffixesAccessibleName" xml:space="preserve">
+    <value>Affixes de tissu</value>
+  </data>
+  <data name="Equipment.AffixFilters.ClothGroupHeader" xml:space="preserve">
+    <value>Tissu</value>
+  </data>
+  <data name="Equipment.AffixFilters.CosplaySlotUnsupportedHint" xml:space="preserve">
+    <value>Le catalogue d’équipement ne prend pas en charge l’emplacement de costume.</value>
+  </data>
+  <data name="Equipment.AffixFilters.GroupedAffixesAccessibleName" xml:space="preserve">
+    <value>Affixes regroupés par type</value>
+  </data>
+  <data name="Equipment.AffixFilters.LeatherAffixesAccessibleName" xml:space="preserve">
+    <value>Affixes de cuir</value>
+  </data>
+  <data name="Equipment.AffixFilters.LeatherGroupHeader" xml:space="preserve">
+    <value>Cuir</value>
+  </data>
+  <data name="Equipment.AffixFilters.MetalAffixesAccessibleName" xml:space="preserve">
+    <value>Affixes de métal</value>
+  </data>
+  <data name="Equipment.AffixFilters.MetalGroupHeader" xml:space="preserve">
+    <value>Métal</value>
+  </data>
+  <data name="Equipment.AffixFilters.OtherSlotsHint" xml:space="preserve">
+    <value>Afficher les affixes des emplacements non répertoriés ici.</value>
+  </data>
+  <data name="Equipment.AffixFilters.ShowAllSlotsAccessibleName" xml:space="preserve">
+    <value>Afficher tous les emplacements pris en charge</value>
+  </data>
+  <data name="Equipment.AffixFilters.ShowSlotsLabel" xml:space="preserve">
+    <value>Afficher les emplacements</value>
+  </data>
+  <data name="Equipment.AffixFilters.VisibleAffixCount" xml:space="preserve">
+    <value>{0:N0} affixes affichés sur {1:N0} indexés</value>
+  </data>
+  <data name="Equipment.AffixFilters.WearableListChangedDuringSearchError" xml:space="preserve">
+    <value>La liste d’équipement a changé. Relancez la recherche d’affixes.</value>
+  </data>
+  <data name="Equipment.AffixFilters.WindowTitle" xml:space="preserve">
+    <value>Filtres d’affixes d’équipement</value>
+  </data>
+  <data name="Equipment.Annotation.CircleTool" xml:space="preserve">
+    <value>Cercle</value>
+  </data>
+  <data name="Equipment.Annotation.EditInteractionHint" xml:space="preserve">
+    <value>Molette : zoomer. Déplacer et cercle : glisser. Texte : saisir ci-dessus, puis cliquer. Les annotations sont enregistrées à la fermeture.</value>
+  </data>
+  <data name="Equipment.Annotation.FitViewButton" xml:space="preserve">
+    <value>Ajuster</value>
+  </data>
+  <data name="Equipment.Annotation.PanTool" xml:space="preserve">
+    <value>Déplacer</value>
+  </data>
+  <data name="Equipment.Annotation.ReadOnlyInteractionHint" xml:space="preserve">
+    <value>Molette : zoomer. Glisser : déplacer. Activez le mode édition pour annoter.</value>
+  </data>
+  <data name="Equipment.Annotation.SaveAnnotationsError" xml:space="preserve">
+    <value>Impossible d’enregistrer les annotations : {0}</value>
+  </data>
+  <data name="Equipment.Annotation.SaveSvgButton" xml:space="preserve">
+    <value>Enregistrer le SVG</value>
+  </data>
+  <data name="Equipment.Annotation.SavedSvgForReviewStatus" xml:space="preserve">
+    <value>SVG enregistré avec la texture incorporée et les annotations JSON pour examen par l’agent.</value>
+  </data>
+  <data name="Equipment.Annotation.TextTool" xml:space="preserve">
+    <value>Texte</value>
+  </data>
+  <data name="Equipment.Annotation.UndoButton" xml:space="preserve">
+    <value>Annuler la dernière action</value>
+  </data>
+  <data name="Equipment.Apply.ApplyingReviewedPlanStatus" xml:space="preserve">
+    <value>Application du plan vérifié. Les sauvegardes et le journal de récupération sont conservés. Attendez la fin.</value>
+  </data>
+  <data name="Equipment.Apply.CancelledNoChangesStatus" xml:space="preserve">
+    <value>Application annulée. Les ressources du jeu et les bases de données n’ont pas changé. Rouvrez un aperçu pour reprendre le tri.</value>
+  </data>
+  <data name="Equipment.Apply.CloseEquipmentSheetError" xml:space="preserve">
+    <value>Fermez la feuille d’équipement avant l’application.</value>
+  </data>
+  <data name="Equipment.Apply.CloseSetPreviewsError" xml:space="preserve">
+    <value>Fermez les aperçus d’ensembles avant l’application.</value>
+  </data>
+  <data name="Equipment.Apply.CloseTextureReviewWindowsError" xml:space="preserve">
+    <value>Fermez les fenêtres de vérification des textures avant l’application. Leurs enregistrements doivent se terminer avant de préparer un plan en lecture seule.</value>
+  </data>
+  <data name="Equipment.Apply.CompletedDialogTitle" xml:space="preserve">
+    <value>Application terminée</value>
+  </data>
+  <data name="Equipment.Apply.CompletedWithBackupMessage" xml:space="preserve">
+    <value>Les modifications vérifiées ont été appliquées et contrôlées.
+
+Rouvrez la visionneuse ou l’aperçu pour charger les nouveaux chemins.
+
+Sauvegardes : {0}</value>
+  </data>
+  <data name="Equipment.Apply.CompletedWithBackupStatus" xml:space="preserve">
+    <value>Application terminée et vérifiée. Rouvrez la visionneuse ou l’aperçu pour charger les nouveaux chemins. Sauvegardes : {0}</value>
+  </data>
+  <data name="Equipment.Apply.OpenSheetToLoadPlanError" xml:space="preserve">
+    <value>Ouvrez la feuille d’équipement pour charger le plan enregistré avant l’application.</value>
+  </data>
+  <data name="Equipment.Apply.PreparingReadOnlyReviewStatus" xml:space="preserve">
+    <value>Préparation de la vérification complète. Contrôle des ressources, de leurs utilisations et des deux bases. Rien n’est appliqué.</value>
+  </data>
+  <data name="Equipment.Apply.RecoverInterruptedOperationBeforeApplyError" xml:space="preserve">
+    <value>Récupérez d’abord l’opération interrompue : {0}</value>
+  </data>
+  <data name="Equipment.Apply.ReviewReadyFilesUnchangedStatus" xml:space="preserve">
+    <value>Vérifiez les modifications prévues. Aucune ressource du jeu ni aucune base de données n’a changé.</value>
+  </data>
+  <data name="Equipment.Apply.SaveAndWaitPendingBeforeApplyError" xml:space="preserve">
+    <value>Enregistrez les modifications et attendez les opérations en cours avant d’appliquer.</value>
+  </data>
+  <data name="Equipment.Apply.SaveOrResetEquipmentChangesError" xml:space="preserve">
+    <value>Enregistrez ou réinitialisez les modifications d’équipement avant de les appliquer.</value>
+  </data>
+  <data name="Equipment.Apply.SorterChangedGenerateNewReviewError" xml:space="preserve">
+    <value>Les données du tri ont changé. Générez une nouvelle vérification.</value>
+  </data>
+  <data name="Equipment.Apply.WaitForBlenderStartupError" xml:space="preserve">
+    <value>Attendez le démarrage complet du service d’aperçu Blender.</value>
+  </data>
+  <data name="Equipment.Apply.WaitForPendingWorkStatus" xml:space="preserve">
+    <value>Attendez la fin des tâches en cours avant l’application.</value>
+  </data>
+  <data name="Equipment.ApplyEngine.EngineNotInstalledError" xml:space="preserve">
+    <value>Le moteur d’application d’équipement n’est pas installé.</value>
+  </data>
+  <data name="Equipment.ApplyEngine.EngineStartError" xml:space="preserve">
+    <value>Impossible de démarrer le moteur d’application d’équipement.</value>
+  </data>
+  <data name="Equipment.ApplyEngine.MissingCompletionStatusError" xml:space="preserve">
+    <value>L’application n’a pas signalé de fin. Consultez son journal de récupération.</value>
+  </data>
+  <data name="Equipment.ApplyEngine.MissingRollbackStatusError" xml:space="preserve">
+    <value>La récupération n’a pas signalé d’annulation complète.</value>
+  </data>
+  <data name="Equipment.ApplyEngine.PythonVersionNotFoundError" xml:space="preserve">
+    <value>L’application d’équipement nécessite Python 3.11 ou version ultérieure. Python est introuvable.</value>
+  </data>
+  <data name="Equipment.ApplyReview.ActionColumnHeading" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Equipment.ApplyReview.AfterValueColumnHeading" xml:space="preserve">
+    <value>Après</value>
+  </data>
+  <data name="Equipment.ApplyReview.ApplyBlockedStatus" xml:space="preserve">
+    <value>L’application est bloquée. Corrigez les problèmes et générez une nouvelle vérification.</value>
+  </data>
+  <data name="Equipment.ApplyReview.ApplyChangesWindowTitle" xml:space="preserve">
+    <value>Vérifier les modifications - appliquer aux ressources du jeu</value>
+  </data>
+  <data name="Equipment.ApplyReview.ApplyConfirmationLeavesFilesUnchangedHint" xml:space="preserve">
+    <value>Rien n’est appliqué avant votre confirmation. L’annulation ne modifie ni les ressources du jeu ni les bases de données.</value>
+  </data>
+  <data name="Equipment.ApplyReview.BackupPathLine" xml:space="preserve">
+    <value>Emplacement de la sauvegarde : {0}</value>
+  </data>
+  <data name="Equipment.ApplyReview.BeforeValueColumnHeading" xml:space="preserve">
+    <value>Avant</value>
+  </data>
+  <data name="Equipment.ApplyReview.ChangeCountAndCopyHint" xml:space="preserve">
+    <value>{0:N0} modifications. Sélectionnez des lignes et appuyez sur Ctrl+C pour copier leurs valeurs.</value>
+  </data>
+  <data name="Equipment.ApplyReview.CloseReviewButton" xml:space="preserve">
+    <value>Fermer la vérification</value>
+  </data>
+  <data name="Equipment.ApplyReview.CompactDatabasePathLine" xml:space="preserve">
+    <value>Base Compact : {0}</value>
+  </data>
+  <data name="Equipment.ApplyReview.ConfirmApplyButton" xml:space="preserve">
+    <value>Confirmer l’application</value>
+  </data>
+  <data name="Equipment.ApplyReview.CopyDraftPathButton" xml:space="preserve">
+    <value>Copier le chemin du brouillon</value>
+  </data>
+  <data name="Equipment.ApplyReview.DraftPathCopiedStatus" xml:space="preserve">
+    <value>Chemin copié</value>
+  </data>
+  <data name="Equipment.ApplyReview.DraftReviewDoesNotModifyFilesHint" xml:space="preserve">
+    <value>Vérification du brouillon uniquement. Aucun fichier du jeu ni aucune base de données n’est modifié.</value>
+  </data>
+  <data name="Equipment.ApplyReview.ExistingIssueAction" xml:space="preserve">
+    <value>Problème existant</value>
+  </data>
+  <data name="Equipment.ApplyReview.FamilyDraftWindowTitle" xml:space="preserve">
+    <value>Vérifier le brouillon de famille</value>
+  </data>
+  <data name="Equipment.ApplyReview.GameAssetsPathLine" xml:space="preserve">
+    <value>Ressources du jeu : {0}</value>
+  </data>
+  <data name="Equipment.ApplyReview.IncompletePlanBlocker" xml:space="preserve">
+    <value>Ce plan est incomplet. L’application n’est pas disponible.</value>
+  </data>
+  <data name="Equipment.ApplyReview.InspectBeforeAndAfterStatus" xml:space="preserve">
+    <value>Vérifiez les valeurs avant et après ci-dessous.</value>
+  </data>
+  <data name="Equipment.ApplyReview.NoChangesToApply" xml:space="preserve">
+    <value>Aucune modification à appliquer.</value>
+  </data>
+  <data name="Equipment.ApplyReview.NoDraftChangesToReview" xml:space="preserve">
+    <value>Aucune modification du brouillon à vérifier.</value>
+  </data>
+  <data name="Equipment.ApplyReview.PlanValidationError" xml:space="preserve">
+    <value>Impossible de valider le plan vérifié : {0}</value>
+  </data>
+  <data name="Equipment.ApplyReview.PlannedChangesHeading" xml:space="preserve">
+    <value>Vérifier toutes les modifications prévues</value>
+  </data>
+  <data name="Equipment.ApplyReview.PreExistingIssueNotRepairedHint" xml:space="preserve">
+    <value>L’application des modifications ne corrige pas automatiquement ce problème existant.</value>
+  </data>
+  <data name="Equipment.ApplyReview.PreflightWarningSubject" xml:space="preserve">
+    <value>Avertissement de la vérification préalable</value>
+  </data>
+  <data name="Equipment.ApplyReview.RevalidatingPlanStatus" xml:space="preserve">
+    <value>Vérification que le plan examiné est toujours à jour…</value>
+  </data>
+  <data name="Equipment.ApplyReview.ReviewFileAndDatabaseValuesHint" xml:space="preserve">
+    <value>Vérifiez toute la liste ci-dessous. Les chemins de fichier et les valeurs de la base sont affichés avant et après chaque modification.</value>
+  </data>
+  <data name="Equipment.ApplyReview.ReviewWithoutApplyConnectionBlocker" xml:space="preserve">
+    <value>L’application n’est pas connectée. Cette fenêtre sert uniquement à la vérification.</value>
+  </data>
+  <data name="Equipment.ApplyReview.ReviseFlaggedDraftIssuesStatus" xml:space="preserve">
+    <value>Vérifiez les problèmes signalés et révisez le brouillon.</value>
+  </data>
+  <data name="Equipment.ApplyReview.SavedDraftPathAccessibleName" xml:space="preserve">
+    <value>Chemin de la vérification enregistrée</value>
+  </data>
+  <data name="Equipment.ApplyReview.SubjectColumnHeading" xml:space="preserve">
+    <value>Fichier ou enregistrement de base</value>
+  </data>
+  <data name="Equipment.ApplyReview.UnchangedResult" xml:space="preserve">
+    <value>Inchangé</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixFiltersButtonWithCount" xml:space="preserve">
+    <value>Filtres d’affixes ({0:N0}) ↗</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixFiltersWindowButton" xml:space="preserve">
+    <value>Filtres d’affixes ↗</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixMatchCountPrefix" xml:space="preserve">
+    <value>{0:N0} résultats pour </value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixMatchEvidence" xml:space="preserve">
+    <value>{0}
+Dossier : {1}
+CDF : {2}
+CHR : {3}
+Origine : {4}
+Affixes : {5}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixResultGenderFilterAccessibleName" xml:space="preserve">
+    <value>Genre des résultats d’affixes</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixResultRaceFilterAccessibleName" xml:space="preserve">
+    <value>Race des résultats d’affixes</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixSearchEmptyHint" xml:space="preserve">
+    <value>Saisissez des affixes ou sélectionnez une pièce pour trouver des maillages apparentés.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AllGendersFilter" xml:space="preserve">
+    <value>Tous les genres</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AllRacesFilter" xml:space="preserve">
+    <value>Toutes</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AssembledSetTab" xml:space="preserve">
+    <value>Ensemble assemblé</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AssetWarningsButton" xml:space="preserve">
+    <value>Avertissements sur les ressources</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AvailableRaceVariantsLine" xml:space="preserve">
+    <value>Races disponibles : {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.BlankCdfCaption" xml:space="preserve">
+    <value>CDF vide</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.BlankCdfWithoutThumbnailHint" xml:space="preserve">
+    <value>CDF vide : ni modèle ni miniature.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CancelPreviewUpdateButton" xml:space="preserve">
+    <value>Annuler la mise à jour</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CandidatesCompactIdSuffix" xml:space="preserve">
+    <value> (correspondances possibles : {0})</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CapesFolderGroup" xml:space="preserve">
+    <value>Capes</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ChrDiffuseOwnerBadge" xml:space="preserve">
+    <value>Propriétaire du CHR et de la texture diffuse</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ChrOnlyOwnerBadge" xml:space="preserve">
+    <value>Propriétaire du CHR seulement</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ClearAffixAndGenderFiltersAccessibleName" xml:space="preserve">
+    <value>Effacer les filtres d’affixe et de genre</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ClearSetSelectionButton" xml:space="preserve">
+    <value>Effacer la sélection</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CloseDraftReviewBeforeChanges" xml:space="preserve">
+    <value>Fermez la vérification du brouillon avant de le modifier.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CommentActionBadge" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CommentNoteBadge" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CompactLinkLine" xml:space="preserve">
+    <value>Compact : {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CompactLinkReviewTab" xml:space="preserve">
+    <value>Vérification des liens Compact</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CosplaySlotLabel" xml:space="preserve">
+    <value>Cosplay</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CosplaySlotUnsupportedHint" xml:space="preserve">
+    <value>Emplacement de costume (_sk_). Il n’est pas encore pris en charge par le catalogue d’équipement. Il est distinct du dossier Cosplay.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CurrentOwnershipSuffix" xml:space="preserve">
+    <value> (propriétaire)</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DiffuseOnlyOwnerBadge" xml:space="preserve">
+    <value>Propriétaire de la texture diffuse seulement</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DraftFamilyAction" xml:space="preserve">
+    <value>Mettre cette famille en brouillon</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DraftPieceAction" xml:space="preserve">
+    <value>Mettre cette pièce en brouillon</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DraftPieceNoLongerInCatalogue" xml:space="preserve">
+    <value>Une de ces pièces n’est plus dans le catalogue.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DraftSetAction" xml:space="preserve">
+    <value>Mettre cet ensemble en brouillon</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DraftStagedFilesUnchangedStatus" xml:space="preserve">
+    <value>Brouillon préparé. Les fichiers du jeu restent inchangés.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DragToDraftHint" xml:space="preserve">
+    <value>Glissez une pièce sur le même emplacement et le même genre d’un autre ensemble. Les fichiers du jeu ne seront pas modifiés.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DragToDraftToggle" xml:space="preserve">
+    <value>Glisser vers le brouillon</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DropOntoSameRaceHint" xml:space="preserve">
+    <value>Déposez la pièce sur une ligne de la même race.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DuplicateCdfThumbnailNameWarning" xml:space="preserve">
+    <value>Plusieurs CDF partagent ce nom de miniature : {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.EnterAffixesOrSearchSelectedHint" xml:space="preserve">
+    <value>Saisissez des affixes ou utilisez Rechercher la sélection.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.EnterCompleteAffixHint" xml:space="preserve">
+    <value>Saisissez un affixe complet, par exemple 2pt001 ou metal012.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.FamilyColumnHeading" xml:space="preserve">
+    <value>Famille</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.FamilyDraftButtonWithCount" xml:space="preserve">
+    <value>Brouillon de la famille ({0:N0})</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.FamilyOrAssetSearchHint" xml:space="preserve">
+    <value>Recherchez une famille, un identifiant Compact ou un chemin CDF</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.FindFamilyOrAssetAccessibleName" xml:space="preserve">
+    <value>Rechercher une famille ou une ressource</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.FindingMatchingWearablesStatus" xml:space="preserve">
+    <value>Recherche de pièces d’équipement correspondantes…</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.GeneratePiecesForMissingThumbnailHint" xml:space="preserve">
+    <value>Aucune miniature en cache. Utilisez Générer les pièces.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.InspectDependenciesButton" xml:space="preserve">
+    <value>Examiner les dépendances</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.LoadingWearableFilesStatus" xml:space="preserve">
+    <value>Chargement des fichiers d’équipement…</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.LooseFilesFolderGroup" xml:space="preserve">
+    <value>Fichiers isolés</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.MatchingWearableCdfsAccessibleName" xml:space="preserve">
+    <value>CDF d’équipement correspondants</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.MeshAffixSearchAccessibleName" xml:space="preserve">
+    <value>Rechercher des affixes de maillage</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.MeshAffixSearchHint" xml:space="preserve">
+    <value>Saisissez des affixes comme 2pt001 ou metal012. Séparez les groupes exacts par un point-virgule.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.MissingRaceVariantsLine" xml:space="preserve">
+    <value>Races manquantes : {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.MissingSlotForRaceAndGender" xml:space="preserve">
+    <value>Emplacement {0} absent pour {1} ({2})</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ModeIntroduction" xml:space="preserve">
+    <value>Parcourez les familles d’équipement, prévisualisez leurs CDF et proposez des déplacements à vérifier. Cette vue ne modifie pas les fichiers du jeu.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.NoAffixesOnSelectedPiece" xml:space="preserve">
+    <value>Aucun affixe trouvé pour cette pièce.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.NoGeometryCheckWarningsHint" xml:space="preserve">
+    <value>Aucune géométrie à afficher. Consultez les avertissements sur les ressources.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.NoImageCaption" xml:space="preserve">
+    <value>Pas d’image</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.NoTextureMapsForPieceHint" xml:space="preserve">
+    <value>Aucune carte de texture trouvée pour cette pièce.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.NumberedWindowTitle" xml:space="preserve">
+    <value>Gestionnaire des ressources d’armures - {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.OpenArmourManagerButton" xml:space="preserve">
+    <value>Ouvrir le gestionnaire d’armures</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.OpenFamilyDraftButton" xml:space="preserve">
+    <value>Brouillon de la famille</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.OpenSharedChrAction" xml:space="preserve">
+    <value>Ouvrir les CHR partagés dans une nouvelle fenêtre</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.OpenSharedChrAndDiffuseAction" xml:space="preserve">
+    <value>Ouvrir les CHR et les textures diffuses partagés dans une nouvelle fenêtre</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.OtherRacesTileHint" xml:space="preserve">
+    <value>Autres
+races</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.PieceSummary" xml:space="preserve">
+    <value>{0}
+{1} | {2}
+
+{3}
+
+Compact : {4}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.PreviewUpdateCancelledStatus" xml:space="preserve">
+    <value>Mise à jour de l’aperçu annulée.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.PrimaryCompactIdLine" xml:space="preserve">
+    <value>
+Identifiant principal : {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.RaceFilterLabel" xml:space="preserve">
+    <value>Race</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ReadingSelectedPieceAffixesStatus" xml:space="preserve">
+    <value>Lecture des affixes de la pièce sélectionnée…</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ReadingWearableFilesStatus" xml:space="preserve">
+    <value>Lecture des fichiers d’équipement…</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ReadySelectMatchingPiecesHint" xml:space="preserve">
+    <value>Prêt. Sélectionnez des pièces compatibles pour assembler un aperçu.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ResetSetViewButton" xml:space="preserve">
+    <value>Réinitialiser la vue</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SecondaryCompactIdLine" xml:space="preserve">
+    <value>
+Identifiants secondaires : {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SecondaryCompactIdSuffix" xml:space="preserve">
+    <value> (secondaires : {0})</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SelectPiecesForSetHint" xml:space="preserve">
+    <value>Sélectionnez des pièces pour afficher l’ensemble.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SelectWearableForTexturesHint" xml:space="preserve">
+    <value>Sélectionnez une pièce d’équipement pour voir ses textures.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SetsFolderGroup" xml:space="preserve">
+    <value>Ensembles</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SharedChrAndDiffuseWindowSuffix" xml:space="preserve">
+    <value> - CHR et textures diffuses partagés</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SharedChrWindowSuffix" xml:space="preserve">
+    <value> - CHR partagés</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SlotFilterLabel" xml:space="preserve">
+    <value>Emplacements</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ToggleSlotForBothGendersHint" xml:space="preserve">
+    <value>Afficher les colonnes {0} pour les deux genres</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.UnknownRaceError" xml:space="preserve">
+    <value>Race inconnue.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.UnsortedFolderGroup" xml:space="preserve">
+    <value>Non triés</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.UpdatingAssembledSetStatus" xml:space="preserve">
+    <value>Actualisation de l’ensemble assemblé…</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.WearableFolderMissingError" xml:space="preserve">
+    <value>Dossier d’équipement introuvable : {0}</value>
+  </data>
+  <data name="Equipment.AssetBrowser.AffixMatchModeAccessibleName" xml:space="preserve">
+    <value>Mode de correspondance des affixes</value>
+  </data>
+  <data name="Equipment.AssetBrowser.AffixSearchTab" xml:space="preserve">
+    <value>Recherche d’affixes</value>
+  </data>
+  <data name="Equipment.AssetBrowser.AllFoldersFilter" xml:space="preserve">
+    <value>Tous les dossiers</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ApparelCapeSlot" xml:space="preserve">
+    <value>Cape</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ApparelChestSlot" xml:space="preserve">
+    <value>Torse</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ApparelFeetSlot" xml:space="preserve">
+    <value>Pieds</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ApparelGlovesSlot" xml:space="preserve">
+    <value>Gants</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ApparelHeadSlot" xml:space="preserve">
+    <value>Tête</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ApparelLegsSlot" xml:space="preserve">
+    <value>Jambes</value>
+  </data>
+  <data name="Equipment.AssetBrowser.AssetDetailsUnavailable" xml:space="preserve">
+    <value>Indisponible</value>
+  </data>
+  <data name="Equipment.AssetBrowser.AssetFileMissingDetails" xml:space="preserve">
+    <value>Indisponible (fichier de ressource introuvable)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.AssetReadFailureDetails" xml:space="preserve">
+    <value>Indisponible (échec de lecture de la ressource)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.CancelThumbnailGenerationButton" xml:space="preserve">
+    <value>Annuler la génération</value>
+  </data>
+  <data name="Equipment.AssetBrowser.CdfDiffuseLinkMissingDetails" xml:space="preserve">
+    <value>Indisponible (pas de lien de texture diffuse)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.CdfModelUnreadableDetails" xml:space="preserve">
+    <value>Indisponible (aucun lien de modèle CDF lisible)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ChrFileLine" xml:space="preserve">
+    <value>CHR : {0}</value>
+  </data>
+  <data name="Equipment.AssetBrowser.CleanUnusedThumbnailsButton" xml:space="preserve">
+    <value>Supprimer les miniatures inutilisées</value>
+  </data>
+  <data name="Equipment.AssetBrowser.CommentActionLine" xml:space="preserve">
+    <value>Action : {0}</value>
+  </data>
+  <data name="Equipment.AssetBrowser.CommentNoteLine" xml:space="preserve">
+    <value>Note : {0}</value>
+  </data>
+  <data name="Equipment.AssetBrowser.DiffuseFileLine" xml:space="preserve">
+    <value>Diffuse : {0}</value>
+  </data>
+  <data name="Equipment.AssetBrowser.EquipmentWorkspaceNotAvailable" xml:space="preserve">
+    <value>L’espace de gestion d’équipement n’est pas disponible.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.FemaleGenderLabel" xml:space="preserve">
+    <value>Féminin</value>
+  </data>
+  <data name="Equipment.AssetBrowser.FindAffixesButton" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="Equipment.AssetBrowser.FindingTextureMapsStatus" xml:space="preserve">
+    <value>Recherche des cartes de texture…</value>
+  </data>
+  <data name="Equipment.AssetBrowser.FoldersTab" xml:space="preserve">
+    <value>Dossiers</value>
+  </data>
+  <data name="Equipment.AssetBrowser.GameFilesReadOnlyLabel" xml:space="preserve">
+    <value>Fichiers du jeu (lecture seule)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.IndexingOriginalChrNamesStatus" xml:space="preserve">
+    <value>Indexation des noms CHR d’origine…</value>
+  </data>
+  <data name="Equipment.AssetBrowser.LoadingTextureStatus" xml:space="preserve">
+    <value>Chargement de la texture…</value>
+  </data>
+  <data name="Equipment.AssetBrowser.MaleGenderLabel" xml:space="preserve">
+    <value>Masculin</value>
+  </data>
+  <data name="Equipment.AssetBrowser.MatchAnySharedAffixOption" xml:space="preserve">
+    <value>Au moins un affixe commun</value>
+  </data>
+  <data name="Equipment.AssetBrowser.MatchCount" xml:space="preserve">
+    <value>{0:N0} résultats</value>
+  </data>
+  <data name="Equipment.AssetBrowser.MatchExactAffixSetOption" xml:space="preserve">
+    <value>Groupe d’affixes exact</value>
+  </data>
+  <data name="Equipment.AssetBrowser.MissingAssetNameSuffix" xml:space="preserve">
+    <value> (introuvable)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.NoAssetDetailsOutsideGameFolder" xml:space="preserve">
+    <value>Indisponible (hors du dossier du jeu)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.NoBlenderExecutableSelected" xml:space="preserve">
+    <value>Aucun exécutable Blender sélectionné.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.NoCdfMaterialLinkDetails" xml:space="preserve">
+    <value>Indisponible (pas de lien de matériau CDF)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.NoPreviewableGeometryHint" xml:space="preserve">
+    <value>Aucune géométrie à afficher.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.NoReadableChrOrDiffuseToCompareError" xml:space="preserve">
+    <value>La ressource sélectionnée n’a aucun CHR ou fichier de texture diffuse lisible à comparer.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.NoUvEdgesForMap" xml:space="preserve">
+    <value>Aucune arête UV trouvée pour cette carte.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.OpenNewWindow" xml:space="preserve">
+    <value>Nouvelle fenêtre</value>
+  </data>
+  <data name="Equipment.AssetBrowser.OrbitPanZoomHint" xml:space="preserve">
+    <value>Glissez pour tourner. Glissez avec Maj ou avec le bouton droit pour déplacer la vue. Zoomez avec la molette.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.OriginalChrNamesLine" xml:space="preserve">
+    <value>Nom CHR d’origine : {0}</value>
+  </data>
+  <data name="Equipment.AssetBrowser.PieceInfoTab" xml:space="preserve">
+    <value>Détails de la pièce</value>
+  </data>
+  <data name="Equipment.AssetBrowser.PreviewReadyStatus" xml:space="preserve">
+    <value>L’aperçu est prêt.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ReadingUvsStatus" xml:space="preserve">
+    <value>Lecture des UV…</value>
+  </data>
+  <data name="Equipment.AssetBrowser.RefreshAssetFilesButton" xml:space="preserve">
+    <value>Actualiser les fichiers</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ResultRowCount" xml:space="preserve">
+    <value>{0:N0} lignes</value>
+  </data>
+  <data name="Equipment.AssetBrowser.SearchSelectedAffixesButton" xml:space="preserve">
+    <value>Rechercher la sélection</value>
+  </data>
+  <data name="Equipment.AssetBrowser.SelectPieceToInspectHint" xml:space="preserve">
+    <value>Sélectionnez une pièce pour l’examiner.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.SelectTextureMapHint" xml:space="preserve">
+    <value>Sélectionnez une carte de texture.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.TextureMapAccessibleName" xml:space="preserve">
+    <value>Carte de texture</value>
+  </data>
+  <data name="Equipment.AssetBrowser.TextureNotAvailableHint" xml:space="preserve">
+    <value>La texture n’est pas disponible.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.TextureOutsideGameFolderError" xml:space="preserve">
+    <value>La texture se trouve hors du dossier du jeu.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.TexturePreviewTab" xml:space="preserve">
+    <value>Aperçu de la texture</value>
+  </data>
+  <data name="Equipment.AssetBrowser.UnknownValue" xml:space="preserve">
+    <value>inconnu</value>
+  </data>
+  <data name="Equipment.AssetBrowser.UpdatingBlenderPreviewStatus" xml:space="preserve">
+    <value>Actualisation de l’aperçu Blender…</value>
+  </data>
+  <data name="Equipment.AssetBrowser.UvOverlayToggle" xml:space="preserve">
+    <value>Superposition UV</value>
+  </data>
+  <data name="Equipment.AssetPlanning.DuplicateFamilyNameError" xml:space="preserve">
+    <value>Ce nom de famille existe déjà.</value>
+  </data>
+  <data name="Equipment.AssetPlanning.DuplicatePlannedAssetNameError" xml:space="preserve">
+    <value>Deux ressources différentes auraient le même nom prévu.</value>
+  </data>
+  <data name="Equipment.AssetPlanning.InvalidFamilyNameCharactersError" xml:space="preserve">
+    <value>Les noms de famille ne doivent contenir que des lettres, des chiffres et des tirets bas.</value>
+  </data>
+  <data name="Equipment.AssetPlanning.SourcePieceAssignedTwiceError" xml:space="preserve">
+    <value>Une pièce source est attribuée à plusieurs familles. Déplacez-la ou échangez-la sans la dupliquer.</value>
+  </data>
+  <data name="Equipment.AssetRecovery.EarlierToolJournalError" xml:space="preserve">
+    <value>Ce journal appartient à un ancien outil de configuration. Utilisez sa commande de récupération : {0}</value>
+  </data>
+  <data name="Equipment.AssetRecovery.ErrorDialogTitle" xml:space="preserve">
+    <value>Récupération des ressources</value>
+  </data>
+  <data name="Equipment.AssetRecovery.NoInterruptedOperationStatus" xml:space="preserve">
+    <value>Aucune opération interrompue n’a besoin d’être récupérée.</value>
+  </data>
+  <data name="Equipment.AssetRecovery.RestoreInterruptedApplyConfirmation" xml:space="preserve">
+    <value>Restaurer les fichiers et données modifiés par cette application interrompue ?
+
+Les modifications ultérieures en conflit bloqueront la récupération et ne seront pas écrasées.
+
+{0}</value>
+  </data>
+  <data name="Equipment.AssetRecovery.RestoredWithBackupStatus" xml:space="preserve">
+    <value>Application interrompue annulée et vérifiée. Rouvrez un aperçu pour continuer. Sauvegardes : {0}</value>
+  </data>
+  <data name="Equipment.AssetRecovery.VerificationInProgressStatus" xml:space="preserve">
+    <value>Récupération de l’application interrompue. Attendez la fin de la vérification des fichiers et des bases.</value>
+  </data>
+  <data name="Equipment.AssetRecovery.WaitForPendingWorkStatus" xml:space="preserve">
+    <value>Attendez la fin des tâches en cours avant la récupération.</value>
+  </data>
+  <data name="Equipment.Canvas.AgentUpdatePaneTitle" xml:space="preserve">
+    <value>Mise à jour de l’agent</value>
+  </data>
+  <data name="Equipment.Canvas.AnnotationControlsAndHint" xml:space="preserve">
+    <value>{0} | Molette : zoomer | {1}</value>
+  </data>
+  <data name="Equipment.Canvas.BrushSizeHint" xml:space="preserve">
+    <value>Taille du pinceau de masque (pixels de texture)</value>
+  </data>
+  <data name="Equipment.Canvas.EnableEditingToMarkHint" xml:space="preserve">
+    <value>Activez le mode édition pour marquer.</value>
+  </data>
+  <data name="Equipment.Canvas.EraseTool" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="Equipment.Canvas.FitImageToggle" xml:space="preserve">
+    <value>Ajuster l’image</value>
+  </data>
+  <data name="Equipment.Canvas.FitNewImageHint" xml:space="preserve">
+    <value>Ajuster chaque nouvelle image à la fenêtre au lieu de l’ouvrir à 100 %.</value>
+  </data>
+  <data name="Equipment.Canvas.MarkAreaControlsHint" xml:space="preserve">
+    <value>Molette : zoomer | Glisser : déplacer | Masque : marquer une zone pour l’agent</value>
+  </data>
+  <data name="Equipment.Canvas.MarkOrPanHint" xml:space="preserve">
+    <value>Glissez pour marquer ou déplacer. Le masque est un repère de vérification et ne modifie pas la texture.</value>
+  </data>
+  <data name="Equipment.Canvas.MarksSavedStatus" xml:space="preserve">
+    <value>Marques enregistrées pour l’agent.</value>
+  </data>
+  <data name="Equipment.Canvas.MaskTool" xml:space="preserve">
+    <value>Masque</value>
+  </data>
+  <data name="Equipment.Canvas.OriginalPaneTitle" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="Equipment.Canvas.PreviewZoomPercentage" xml:space="preserve">
+    <value>{0:0} % (aperçu)</value>
+  </data>
+  <data name="Equipment.Canvas.RectangleTool" xml:space="preserve">
+    <value>Rectangle</value>
+  </data>
+  <data name="Equipment.Canvas.RedoButton" xml:space="preserve">
+    <value>Rétablir</value>
+  </data>
+  <data name="Equipment.Canvas.SaveMarksButton" xml:space="preserve">
+    <value>Enregistrer les marques</value>
+  </data>
+  <data name="Equipment.Catalogue.AssetInWrongSlotError" xml:space="preserve">
+    <value>Emplacement incorrect : {0}</value>
+  </data>
+  <data name="Equipment.Catalogue.AssetPathOutsideGameError" xml:space="preserve">
+    <value>Le chemin de la ressource doit rester dans le dossier du jeu : {0}</value>
+  </data>
+  <data name="Equipment.Catalogue.UnresolvedAssetTokenError" xml:space="preserve">
+    <value>Référence de ressource introuvable : {0}</value>
+  </data>
+  <data name="Equipment.CompactStatus.Linked" xml:space="preserve">
+    <value>lié</value>
+  </data>
+  <data name="Equipment.CompactStatus.MissingFile" xml:space="preserve">
+    <value>fichier introuvable</value>
+  </data>
+  <data name="Equipment.CompactStatus.MissingOnDisk" xml:space="preserve">
+    <value>Introuvable sur le disque</value>
+  </data>
+  <data name="Equipment.CompactStatus.PossibleMove" xml:space="preserve">
+    <value>Déplacement possible</value>
+  </data>
+  <data name="Equipment.CompactStatus.RequiresReview" xml:space="preserve">
+    <value>à vérifier</value>
+  </data>
+  <data name="Equipment.CompactStatus.ReusedPath" xml:space="preserve">
+    <value>chemin réutilisé</value>
+  </data>
+  <data name="Equipment.CompactStatus.Unavailable" xml:space="preserve">
+    <value>indisponible</value>
+  </data>
+  <data name="Equipment.CompactStatus.Unlinked" xml:space="preserve">
+    <value>non lié</value>
+  </data>
+  <data name="Equipment.DependencyFinding.AssetCoverageIssueLine" xml:space="preserve">
+    <value>Problème de couverture : {0}</value>
+  </data>
+  <data name="Equipment.DependencyFinding.CompactPathsIncluded" xml:space="preserve">
+    <value>Les chemins des ressources d’objets Compact sont inclus.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.CompactPathsUnavailable" xml:space="preserve">
+    <value>Les chemins des ressources d’objets Compact sont indisponibles.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.IncomingReferencesHeading" xml:space="preserve">
+    <value>Références directes à ce fichier :</value>
+  </data>
+  <data name="Equipment.DependencyFinding.InvalidChunkDirectoryError" xml:space="preserve">
+    <value>Table des blocs du modèle non valide.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.InvalidEmbeddedMaterialFieldError" xml:space="preserve">
+    <value>Champ de matériau intégré non pris en charge ou non valide.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.InvalidMetadataChunkError" xml:space="preserve">
+    <value>Bloc de métadonnées du modèle non valide.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.MatchingFile" xml:space="preserve">
+    <value>Fichier correspondant</value>
+  </data>
+  <data name="Equipment.DependencyFinding.NoKnownIncomingReference" xml:space="preserve">
+    <value>Aucune référence entrante connue</value>
+  </data>
+  <data name="Equipment.DependencyFinding.NoKnownIncomingReferenceEvidence" xml:space="preserve">
+    <value>Aucune référence trouvée par l’analyse prise en charge.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.NoOutgoingLinksEvidence" xml:space="preserve">
+    <value>Aucun lien sortant vers une ressource trouvé.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.OnlyReferencedByUntracedChain" xml:space="preserve">
+    <value>Référencé uniquement par une chaîne non suivie</value>
+  </data>
+  <data name="Equipment.DependencyFinding.ScanCoverageCount" xml:space="preserve">
+    <value>Analyse des CDF, MTL, fragments de modèles pris en charge et textes isolés. {0:N0} fichiers de ressources illisibles ou non pris en charge ; {1:N0} fichiers texte isolés non analysés. {2} Les ressources empaquetées et les références dynamiques ne sont pas couvertes. Ce sont des résultats à vérifier, pas des suggestions de suppression sûre.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UnresolvedKind" xml:space="preserve">
+    <value>{0} non résolu</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UnresolvedReferenceNameEvidence" xml:space="preserve">
+    <value>Une référence non résolue utilise ce nom de fichier : {0}</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UnresolvedReferenceSuffix" xml:space="preserve">
+    <value> [non résolu]</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UnsupportedChunkDirectoryError" xml:space="preserve">
+    <value>Table des blocs du modèle non prise en charge.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UnsupportedModelSignatureError" xml:space="preserve">
+    <value>Signature de modèle non prise en charge.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UnterminatedEmbeddedMaterialFieldError" xml:space="preserve">
+    <value>Le champ de matériau intégré n’est pas terminé.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UsageUnresolved" xml:space="preserve">
+    <value>Utilisation non résolue</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UsesMatchingAsset" xml:space="preserve">
+    <value>Utilise une ressource correspondante</value>
+  </data>
+  <data name="Equipment.DependencyKind.AttachmentMaterialOverride" xml:space="preserve">
+    <value>Remplacement du matériau de la pièce jointe</value>
+  </data>
+  <data name="Equipment.DependencyKind.CdfAttachment" xml:space="preserve">
+    <value>Pièce jointe CDF</value>
+  </data>
+  <data name="Equipment.DependencyKind.CdfMaterialOverride" xml:space="preserve">
+    <value>Remplacement de matériau CDF</value>
+  </data>
+  <data name="Equipment.DependencyKind.CdfModel" xml:space="preserve">
+    <value>Modèle CDF</value>
+  </data>
+  <data name="Equipment.DependencyKind.CompactPath" xml:space="preserve">
+    <value>Chemin Compact</value>
+  </data>
+  <data name="Equipment.DependencyKind.EmbeddedModelMaterial" xml:space="preserve">
+    <value>Matériau incorporé au modèle</value>
+  </data>
+  <data name="Equipment.DependencyKind.EngineMap" xml:space="preserve">
+    <value>Carte du moteur</value>
+  </data>
+  <data name="Equipment.DependencyKind.LooseFileReference" xml:space="preserve">
+    <value>Référence dans un fichier non empaqueté</value>
+  </data>
+  <data name="Equipment.DependencyKind.ModelLodCompanion" xml:space="preserve">
+    <value>Fichier LOD associé au modèle</value>
+  </data>
+  <data name="Equipment.DependencyKind.TextureMap" xml:space="preserve">
+    <value>Carte de texture</value>
+  </data>
+  <data name="Equipment.FamilyDraft.CannotStageAssetFilenameError" xml:space="preserve">
+    <value>Impossible de préparer ce nom de fichier : {0}</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ChooseExactMultiVariantPathsError" xml:space="preserve">
+    <value>Cet emplacement possède plusieurs variantes pour une race. Utilisez Brouillon de la famille pour choisir les chemins exacts.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ChooseNamedWearableFolderError" xml:space="preserve">
+    <value>Choisissez une destination dans un dossier d’équipement nommé.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.DestinationEntryLabel" xml:space="preserve">
+    <value>Entrée de destination</value>
+  </data>
+  <data name="Equipment.FamilyDraft.DestinationFolderLabel" xml:space="preserve">
+    <value>Dossier de destination</value>
+  </data>
+  <data name="Equipment.FamilyDraft.DestinationOccupiedError" xml:space="preserve">
+    <value>Une des destinations est occupée. Vérifiez les chemins exacts dans Brouillon de la famille.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.EmptyDraftFilesUnchangedStatus" xml:space="preserve">
+    <value>Aucun déplacement prévu. Aucun fichier sur le disque n’a changé.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.MoveScopeLabel" xml:space="preserve">
+    <value>Portée</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ReadingSelectedCdfStatus" xml:space="preserve">
+    <value>Lecture du CDF sélectionné…</value>
+  </data>
+  <data name="Equipment.FamilyDraft.RemoveSelectedMovesButton" xml:space="preserve">
+    <value>Supprimer la sélection</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ReorderWithinOneFamilyError" xml:space="preserve">
+    <value>Modifiez l’ordre au sein d’un seul dossier de famille nommé.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ResetDraftButton" xml:space="preserve">
+    <value>Réinitialiser le brouillon</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ReviewCompleteNoChangesStatus" xml:space="preserve">
+    <value>Brouillon vérifié. Aucune modification n’a été appliquée.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ReviewDraftButton" xml:space="preserve">
+    <value>Vérifier le brouillon</value>
+  </data>
+  <data name="Equipment.FamilyDraft.SamePrefixAndNumberedIndexRequired" xml:space="preserve">
+    <value>Choisissez une autre entrée avec le même préfixe de nom et un indice numérique.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ScopeFamilyOption" xml:space="preserve">
+    <value>Famille</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ScopePieceOption" xml:space="preserve">
+    <value>Pièce</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ScopeSetOption" xml:space="preserve">
+    <value>Ensemble</value>
+  </data>
+  <data name="Equipment.FamilyDraft.SelectPieceInManagerHint" xml:space="preserve">
+    <value>Sélectionnez d’abord une pièce dans le gestionnaire d’armures.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.SelectedCdfNoLongerInCatalogue" xml:space="preserve">
+    <value>Le CDF sélectionné n’est plus dans le catalogue.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.SelectedPiecesHaveExistingDraftMove" xml:space="preserve">
+    <value>Ces pièces ont déjà un déplacement prévu. Supprimez-le d’abord dans Brouillon de la famille.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.SourceColumnHeading" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Equipment.FamilyDraft.StageMoveButton" xml:space="preserve">
+    <value>Préparer le déplacement</value>
+  </data>
+  <data name="Equipment.FamilyDraft.StageMultipleMovesHint" xml:space="preserve">
+    <value>Sélectionnez une autre pièce dans le gestionnaire pour préparer d’autres modifications. Pour échanger deux entrées, préparez les deux destinations avant la vérification.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.StagedMoveCountStatus" xml:space="preserve">
+    <value>{0:N0} déplacements de CDF préparés. Les CHR, matériaux et cartes restent en place dans ce brouillon.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.SwapRequiresNamedWearableFoldersError" xml:space="preserve">
+    <value>Un échange nécessite deux dossiers d’équipement nommés. Utilisez Brouillon de la famille pour déplacer la pièce non triée.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.TargetColumnHeading" xml:space="preserve">
+    <value>Destination</value>
+  </data>
+  <data name="Equipment.FamilyDraft.UnknownDraggedSlotError" xml:space="preserve">
+    <value>Impossible d’identifier l’emplacement déplacé.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.UseNamedFamilyFolderError" xml:space="preserve">
+    <value>Utilisez un dossier de famille d’équipement comme sets/common_plate.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ValidDestinationEntryCharactersError" xml:space="preserve">
+    <value>Utilisez uniquement des lettres, des chiffres et des tirets bas pour l’entrée de destination.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.VerifyingCdfsAndReferencesStatus" xml:space="preserve">
+    <value>Vérification des CDF, des références et des chemins Compact. Rien n’est appliqué.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.WindowTitle" xml:space="preserve">
+    <value>Brouillon de famille d’armures</value>
+  </data>
+  <data name="Equipment.Manager.ApplyGameAssetsButton" xml:space="preserve">
+    <value>Appliquer aux ressources du jeu</value>
+  </data>
+  <data name="Equipment.Manager.AssetViewerButton" xml:space="preserve">
+    <value>Visionneuse de ressources</value>
+  </data>
+  <data name="Equipment.Manager.BaselineAndGameSourceHint" xml:space="preserve">
+    <value>La référence et les modifications d’équipement sont stockées dans app.sqlite3. Ouvrez la visionneuse ou la feuille pour commencer. Source du jeu : {0}</value>
+  </data>
+  <data name="Equipment.Manager.BlenderNotSelectedHint" xml:space="preserve">
+    <value>Blender n’a pas été sélectionné. Ouvrez le gestionnaire d’armures pour le sélectionner plus tard.</value>
+  </data>
+  <data name="Equipment.Manager.BlenderReadyForArmourBrowserStatus" xml:space="preserve">
+    <value>Blender est prêt pour le gestionnaire d’armures.</value>
+  </data>
+  <data name="Equipment.Manager.BlenderStartupError" xml:space="preserve">
+    <value>Démarrage de Blender : {0}</value>
+  </data>
+  <data name="Equipment.Manager.BlenderWorkersLabel" xml:space="preserve">
+    <value>Processus Blender</value>
+  </data>
+  <data name="Equipment.Manager.ClosePreviewsBeforeRefreshingBaseline" xml:space="preserve">
+    <value>Fermez les aperçus d’ensembles avant d’actualiser la référence.</value>
+  </data>
+  <data name="Equipment.Manager.CompactBaselineRefreshedStatus" xml:space="preserve">
+    <value>Référence Compact actualisée. Les lignes modifiées et les familles renommées sont conservées.</value>
+  </data>
+  <data name="Equipment.Manager.EquipmentSheetButton" xml:space="preserve">
+    <value>Feuille d’équipement</value>
+  </data>
+  <data name="Equipment.Manager.FamiliesReadyStatus" xml:space="preserve">
+    <value>{0} familles. Les modifications sont enregistrées dans app.sqlite3, pas dans Compact. Générez les miniatures après avoir enregistré les modifications des pièces.</value>
+  </data>
+  <data name="Equipment.Manager.GenerateArmourThumbnailsButton" xml:space="preserve">
+    <value>Générer les miniatures des armures</value>
+  </data>
+  <data name="Equipment.Manager.GenerateEquipmentThumbnailsButton" xml:space="preserve">
+    <value>Générer les miniatures maintenant</value>
+  </data>
+  <data name="Equipment.Manager.LoadCompactBeforeOpeningError" xml:space="preserve">
+    <value>Chargez mist_compact avant d’ouvrir le gestionnaire d’équipement.</value>
+  </data>
+  <data name="Equipment.Manager.RecoverBeforeOpeningEquipmentError" xml:space="preserve">
+    <value>Récupérez l’opération interrompue avant d’ouvrir les vues d’équipement : {0}</value>
+  </data>
+  <data name="Equipment.Manager.RecoverInterruptedApplyButton" xml:space="preserve">
+    <value>Récupérer une application interrompue</value>
+  </data>
+  <data name="Equipment.Manager.RefreshCompactBaselineButton" xml:space="preserve">
+    <value>Actualiser la référence Compact</value>
+  </data>
+  <data name="Equipment.Manager.SaveAndCloseSheetBeforeRefreshingBaseline" xml:space="preserve">
+    <value>Enregistrez puis fermez la feuille d’équipement avant d’actualiser la référence.</value>
+  </data>
+  <data name="Equipment.Manager.SaveOrResetBeforeRefreshingBaseline" xml:space="preserve">
+    <value>Enregistrez les modifications ou réinitialisez le tri avant d’actualiser la référence.</value>
+  </data>
+  <data name="Equipment.Manager.StartingSharedBlenderStatus" xml:space="preserve">
+    <value>Démarrage du service d’aperçu Blender partagé…</value>
+  </data>
+  <data name="Equipment.Manager.TextureReviewButton" xml:space="preserve">
+    <value>Vérification des textures</value>
+  </data>
+  <data name="Equipment.Manager.WaitForPendingWork" xml:space="preserve">
+    <value>Attendez la fin des tâches en cours.</value>
+  </data>
+  <data name="Equipment.PreviewFiles.AssetDocumentTooLargeError" xml:space="preserve">
+    <value>Le document de ressource dépasse la limite de taille.</value>
+  </data>
+  <data name="Equipment.PreviewFiles.CdfOrMaterialReadFailureWarning" xml:space="preserve">
+    <value>Impossible de lire le CDF ou le MTL de {0}.</value>
+  </data>
+  <data name="Equipment.PreviewFiles.MissingAssetWarning" xml:space="preserve">
+    <value>Ressource introuvable : {0}</value>
+  </data>
+  <data name="Equipment.PreviewFiles.MissingCdfModelLinkWarning" xml:space="preserve">
+    <value>Le CDF n’a pas de lien vers un modèle.</value>
+  </data>
+  <data name="Equipment.PreviewFiles.MissingExplicitMaterialLinkWarning" xml:space="preserve">
+    <value>Le CDF n’a pas de lien explicite vers un matériau.</value>
+  </data>
+  <data name="Equipment.PreviewFiles.MissingMaterialWarning" xml:space="preserve">
+    <value>Matériau introuvable : {0}</value>
+  </data>
+  <data name="Equipment.PreviewFiles.MissingModelWarning" xml:space="preserve">
+    <value>Modèle introuvable : {0}</value>
+  </data>
+  <data name="Equipment.PreviewFiles.NoMaterialLinkForModelWarning" xml:space="preserve">
+    <value>Aucun lien de matériau CDF n’est disponible pour ce modèle.</value>
+  </data>
+  <data name="Equipment.SetPreview.OnePiecePerSlotError" xml:space="preserve">
+    <value>Ne sélectionnez qu’une pièce par emplacement d’équipement.</value>
+  </data>
+  <data name="Equipment.SetPreview.PieceDoesNotMatchRaceOrGenderError" xml:space="preserve">
+    <value>Cette pièce ne correspond pas à cette race ou à ce genre dans le catalogue actuel.</value>
+  </data>
+  <data name="Equipment.SetPreview.SelectAtLeastOnePieceError" xml:space="preserve">
+    <value>Sélectionnez au moins une pièce.</value>
+  </data>
+  <data name="Equipment.SetPreview.SinglePieceLimitError" xml:space="preserve">
+    <value>L’aperçu d’une pièce n’accepte qu’une seule pièce.</value>
+  </data>
+  <data name="Equipment.Sorter.ChooseAboveOrBelowError" xml:space="preserve">
+    <value>Choisissez au-dessus ou en dessous.</value>
+  </data>
+  <data name="Equipment.Sorter.ChooseGenderGroupError" xml:space="preserve">
+    <value>Choisissez Masculin, Féminin ou les deux.</value>
+  </data>
+  <data name="Equipment.Sorter.ChooseOneGenderError" xml:space="preserve">
+    <value>Choisissez Masculin ou Féminin.</value>
+  </data>
+  <data name="Equipment.Sorter.CommentSubjectUnavailableError" xml:space="preserve">
+    <value>Cette ressource ou cette famille n’est plus disponible.</value>
+  </data>
+  <data name="Equipment.Sorter.ConcurrentChangesReopenViewError" xml:space="preserve">
+    <value>L’équipement a changé dans une autre vue. Rouvrez cette vue avant d’enregistrer pour éviter d’écraser les modifications.</value>
+  </data>
+  <data name="Equipment.Sorter.ConcurrentEquipmentEditsError" xml:space="preserve">
+    <value>Les modifications d’équipement ont changé dans une autre fenêtre. Rouvrez le module avant d’enregistrer.</value>
+  </data>
+  <data name="Equipment.Sorter.ConcurrentOwnershipEditsError" xml:space="preserve">
+    <value>Le propriétaire du CHR a changé dans un autre gestionnaire. Rouvrez le module avant d’enregistrer.</value>
+  </data>
+  <data name="Equipment.Sorter.FamilyMissingReloadGridError" xml:space="preserve">
+    <value>Cette famille n’existe plus. Rechargez la grille.</value>
+  </data>
+  <data name="Equipment.Sorter.MultipleTargetVariantsUseShiftHint" xml:space="preserve">
+    <value>La destination contient plusieurs variantes. Maintenez Maj en déposant pour ajouter une variante au lieu d’effectuer un échange.</value>
+  </data>
+  <data name="Equipment.Sorter.NoLinkedNonNpcItemHint" xml:space="preserve">
+    <value>Aucun objet lié hors PNJ trouvé dans la base chargée ou les correspondances d’index disponibles.</value>
+  </data>
+  <data name="Equipment.Sorter.NumberedIndexRequiredError" xml:space="preserve">
+    <value>Cette famille doit avoir un indice numérique pour insérer ou réorganiser les lignes.</value>
+  </data>
+  <data name="Equipment.Sorter.OccupiedGenderGroupUseSwapError" xml:space="preserve">
+    <value>Ce genre a déjà des pièces dans la famille cible. Choisissez Échanger pour permuter les groupes de genre.</value>
+  </data>
+  <data name="Equipment.Sorter.OccupiedTargetSlotUseSwapHint" xml:space="preserve">
+    <value>L’emplacement de destination est occupé. Échangez les noms occupés ou glissez-déposez pour échanger les pièces.</value>
+  </data>
+  <data name="Equipment.Sorter.PieceUnavailableReloadSorterError" xml:space="preserve">
+    <value>Cette pièce n’est plus disponible. Rechargez le tri.</value>
+  </data>
+  <data name="Equipment.Sorter.PlannedChrOwnerNoLongerInSorterError" xml:space="preserve">
+    <value>Un propriétaire de CHR prévu n’est plus dans le tri.</value>
+  </data>
+  <data name="Equipment.Sorter.ReadableChrForOwnershipRequired" xml:space="preserve">
+    <value>Cette pièce n’a pas de CHR lisible à posséder.</value>
+  </data>
+  <data name="Equipment.Sorter.ReorderDuplicateSetWithSwapError" xml:space="preserve">
+    <value>Ce nom d’ensemble existe déjà. Choisissez d’échanger les noms occupés pour réorganiser les deux ensembles.</value>
+  </data>
+  <data name="Equipment.Sorter.ReorderWithinSameFamilyError" xml:space="preserve">
+    <value>Réorganisez au sein de la même famille nommée. Déplacez les pièces une à une pour regrouper des familles différentes.</value>
+  </data>
+  <data name="Equipment.Sorter.SaveOrResetSessionBeforeSheetError" xml:space="preserve">
+    <value>Enregistrez ou réinitialisez le tri avant d’enregistrer les modifications de la feuille.</value>
+  </data>
+  <data name="Equipment.Sorter.SelectCommentSubjectError" xml:space="preserve">
+    <value>Choisissez un commentaire de ressource ou de famille.</value>
+  </data>
+  <data name="Equipment.Sorter.SourcePieceMovedError" xml:space="preserve">
+    <value>Cette pièce source n’est plus dans cette famille.</value>
+  </data>
+  <data name="Equipment.Sorter.UnknownOrganizationOperationError" xml:space="preserve">
+    <value>Opération d’organisation inconnue.</value>
+  </data>
+  <data name="Equipment.TextureReview.AddIssueButton" xml:space="preserve">
+    <value>Ajouter un problème</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentAngleEvidenceTitle" xml:space="preserve">
+    <value>Vues de l’agent - angles de 45 degrés</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentFilesChangedError" xml:space="preserve">
+    <value>Les fichiers de l’agent ont changé. Actualisez et inspectez la nouvelle version avant de décider.</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentGalleryError" xml:space="preserve">
+    <value>Galerie de l’agent : {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentOrthogonalEvidenceTitle" xml:space="preserve">
+    <value>Vues de l’agent - face, côté et dos</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentUpdateApprovedStatus" xml:space="preserve">
+    <value>Approuvé - archivage par l’agent demandé</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentUpdateChangesRequestedStatus" xml:space="preserve">
+    <value>Modifications demandées</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentUpdateReadyStatus" xml:space="preserve">
+    <value>Mise à jour de l’agent prête à vérifier</value>
+  </data>
+  <data name="Equipment.TextureReview.AllFamiliesFilter" xml:space="preserve">
+    <value>Toutes les familles</value>
+  </data>
+  <data name="Equipment.TextureReview.AllMapsFilter" xml:space="preserve">
+    <value>Toutes les cartes</value>
+  </data>
+  <data name="Equipment.TextureReview.AllSlotsFilter" xml:space="preserve">
+    <value>Tous les emplacements</value>
+  </data>
+  <data name="Equipment.TextureReview.AngleEvidenceButton" xml:space="preserve">
+    <value>Vues à 45 degrés</value>
+  </data>
+  <data name="Equipment.TextureReview.ApproveUpdateButton" xml:space="preserve">
+    <value>Approuver la mise à jour</value>
+  </data>
+  <data name="Equipment.TextureReview.CheckingReviewGalleryStatus" xml:space="preserve">
+    <value>Vérification de la galerie de l’agent…</value>
+  </data>
+  <data name="Equipment.TextureReview.ChrUvOverlayToggle" xml:space="preserve">
+    <value>Superposition UV (CHR)</value>
+  </data>
+  <data name="Equipment.TextureReview.CommentOnMapButton" xml:space="preserve">
+    <value>Commenter cette carte</value>
+  </data>
+  <data name="Equipment.TextureReview.CommentSavedStatus" xml:space="preserve">
+    <value>Commentaire enregistré pour examen par l’agent.</value>
+  </data>
+  <data name="Equipment.TextureReview.CreateNumberedIssueButton" xml:space="preserve">
+    <value>Créer un problème numéroté</value>
+  </data>
+  <data name="Equipment.TextureReview.DefaultAnnotationText" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Equipment.TextureReview.DisplayTextureError" xml:space="preserve">
+    <value>Impossible d’afficher la texture : {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.EditModeToggle" xml:space="preserve">
+    <value>Mode édition</value>
+  </data>
+  <data name="Equipment.TextureReview.ExcludeCutShaderToggle" xml:space="preserve">
+    <value>Exclure le shader de découpe</value>
+  </data>
+  <data name="Equipment.TextureReview.ExcludeSkinShaderToggle" xml:space="preserve">
+    <value>Exclure le shader de peau</value>
+  </data>
+  <data name="Equipment.TextureReview.FilteredMapsAndExportStatus" xml:space="preserve">
+    <value>{0:N0} cartes. CSV pour l’agent : {1}</value>
+  </data>
+  <data name="Equipment.TextureReview.HideDuplicateTexturesHint" xml:space="preserve">
+    <value>Afficher chaque chemin de texture une seule fois dans les résultats filtrés.</value>
+  </data>
+  <data name="Equipment.TextureReview.HideDuplicateTexturesToggle" xml:space="preserve">
+    <value>Masquer les textures en double</value>
+  </data>
+  <data name="Equipment.TextureReview.MapDiffuseLabel" xml:space="preserve">
+    <value>Diffuse</value>
+  </data>
+  <data name="Equipment.TextureReview.MapNormalLabel" xml:space="preserve">
+    <value>Normales</value>
+  </data>
+  <data name="Equipment.TextureReview.MapSpecularLabel" xml:space="preserve">
+    <value>Spéculaire</value>
+  </data>
+  <data name="Equipment.TextureReview.ModelEvidenceButton" xml:space="preserve">
+    <value>Vues du modèle</value>
+  </data>
+  <data name="Equipment.TextureReview.ModelEvidenceError" xml:space="preserve">
+    <value>Vues du modèle : {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.NewIssueReuseDescriptionHint" xml:space="preserve">
+    <value>Une description réutilisable sur plusieurs cartes de texture.</value>
+  </data>
+  <data name="Equipment.TextureReview.NewTextureIssueWindowTitle" xml:space="preserve">
+    <value>Nouveau problème de texture</value>
+  </data>
+  <data name="Equipment.TextureReview.NoAgentUpdateWaitingStatus" xml:space="preserve">
+    <value>Aucune mise à jour de l’agent en attente</value>
+  </data>
+  <data name="Equipment.TextureReview.NoLocalSourceForMap" xml:space="preserve">
+    <value>Aucune source CHR/CGF locale n’est disponible pour cette carte.</value>
+  </data>
+  <data name="Equipment.TextureReview.NoLocalSourceForTexture" xml:space="preserve">
+    <value>Aucune source CHR/CGF locale trouvée pour cette texture.</value>
+  </data>
+  <data name="Equipment.TextureReview.NoMapsInSetStatus" xml:space="preserve">
+    <value>Aucune carte correspondante dans cette famille.</value>
+  </data>
+  <data name="Equipment.TextureReview.NumberedIssueTooltip" xml:space="preserve">
+    <value>Problème {0} : {1}</value>
+  </data>
+  <data name="Equipment.TextureReview.PendingUpdatePrefix" xml:space="preserve">
+    <value>[Mise à jour] </value>
+  </data>
+  <data name="Equipment.TextureReview.ReadingAssetLinksStatus" xml:space="preserve">
+    <value>Lecture des liens CDF, CHR et matériaux…</value>
+  </data>
+  <data name="Equipment.TextureReview.ReadingImageStatus" xml:space="preserve">
+    <value>Lecture de l’image : {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.ReadingModelEvidenceStatus" xml:space="preserve">
+    <value>Lecture des vues du modèle…</value>
+  </data>
+  <data name="Equipment.TextureReview.ReadingNativeModelUvsStatus" xml:space="preserve">
+    <value>Lecture des UV du modèle natif…</value>
+  </data>
+  <data name="Equipment.TextureReview.ReadingTextureSetStatus" xml:space="preserve">
+    <value>Lecture des images de l’ensemble de textures…</value>
+  </data>
+  <data name="Equipment.TextureReview.ReadingUvsForAssetStatus" xml:space="preserve">
+    <value>Lecture des UV : {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.RefreshGalleryButton" xml:space="preserve">
+    <value>Actualiser la vérification</value>
+  </data>
+  <data name="Equipment.TextureReview.RequestChangesButton" xml:space="preserve">
+    <value>Demander des modifications</value>
+  </data>
+  <data name="Equipment.TextureReview.ReviewHistoryHeading" xml:space="preserve">
+    <value>Historique des vérifications</value>
+  </data>
+  <data name="Equipment.TextureReview.SearchTextureLabel" xml:space="preserve">
+    <value>Rechercher une texture</value>
+  </data>
+  <data name="Equipment.TextureReview.SelectCurrentCdfMapError" xml:space="preserve">
+    <value>Sélectionnez une carte utilisée par le CDF actuel.</value>
+  </data>
+  <data name="Equipment.TextureReview.SelectTextureOrFamilyHint" xml:space="preserve">
+    <value>Sélectionnez une texture ou une famille pour comparer l’ensemble.</value>
+  </data>
+  <data name="Equipment.TextureReview.SendCommentButton" xml:space="preserve">
+    <value>Envoyer le commentaire</value>
+  </data>
+  <data name="Equipment.TextureReview.ShowSetButton" xml:space="preserve">
+    <value>Afficher l’ensemble</value>
+  </data>
+  <data name="Equipment.TextureReview.ShowSingleTextureButton" xml:space="preserve">
+    <value>Afficher une texture</value>
+  </data>
+  <data name="Equipment.TextureReview.TextureListIssueShortcutHint" xml:space="preserve">
+    <value>
+Raccourci : {0} (liste de textures)</value>
+  </data>
+  <data name="Equipment.TextureReview.TextureOutsideGameRootError" xml:space="preserve">
+    <value>La texture se trouve en dehors du dossier du jeu.</value>
+  </data>
+  <data name="Equipment.TextureReview.TextureSourceDescription" xml:space="preserve">
+    <value>{0}
+Source : {1}</value>
+  </data>
+  <data name="Equipment.TextureReview.TileUnavailableError" xml:space="preserve">
+    <value>
+Indisponible : {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.UvOverlayError" xml:space="preserve">
+    <value>Superposition UV : {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.UvOverlaySourceEdgesStatus" xml:space="preserve">
+    <value>Superposition UV : {0:N0} arêtes de {1}</value>
+  </data>
+  <data name="Equipment.TextureReview.UvSourceCountHeading" xml:space="preserve">
+    <value>Sources UV - {0:N0} modèles CHR/CGF</value>
+  </data>
+  <data name="Equipment.TextureReview.ViewUpdateBeforeApprovingError" xml:space="preserve">
+    <value>Affichez la mise à jour actuelle avant de l’approuver.</value>
+  </data>
+  <data name="Equipment.TextureReview.WindowTitle" xml:space="preserve">
+    <value>Gestionnaire d’équipement - Vérification des textures</value>
+  </data>
+  <data name="Equipment.Thumbnails.ArmourJobLabel" xml:space="preserve">
+    <value>Miniatures des armures</value>
+  </data>
+  <data name="Equipment.Thumbnails.CancelOrWaitBeforeClosing" xml:space="preserve">
+    <value>Annulez la génération ou attendez sa fin avant de fermer ce module.</value>
+  </data>
+  <data name="Equipment.Thumbnails.CheckAssetPathsAndHashesStatus" xml:space="preserve">
+    <value>Blender vérifie les chemins et les empreintes des dépendances.</value>
+  </data>
+  <data name="Equipment.Thumbnails.CheckUnusedImagesStatus" xml:space="preserve">
+    <value>Recherche des miniatures inutilisées dans les armures et les modèles d’objets…</value>
+  </data>
+  <data name="Equipment.Thumbnails.CheckWearableFilesAndDatesStatus" xml:space="preserve">
+    <value>Blender vérifie les dates et fichiers des miniatures d’équipement.</value>
+  </data>
+  <data name="Equipment.Thumbnails.CleanupStoppedError" xml:space="preserve">
+    <value>Suppression des miniatures interrompue : {0}</value>
+  </data>
+  <data name="Equipment.Thumbnails.EquipmentJobLabel" xml:space="preserve">
+    <value>Miniatures d’équipement</value>
+  </data>
+  <data name="Equipment.Thumbnails.GenerateForSavedPartsHint" xml:space="preserve">
+    <value>Générez les miniatures maintenant pour afficher ces pièces enregistrées.</value>
+  </data>
+  <data name="Equipment.Thumbnails.JobCompletedStatus" xml:space="preserve">
+    <value>{0} : terminé</value>
+  </data>
+  <data name="Equipment.Thumbnails.JobStoppedStatus" xml:space="preserve">
+    <value>{0} : arrêté</value>
+  </data>
+  <data name="Equipment.Thumbnails.NoItemModelsToRender" xml:space="preserve">
+    <value>Aucun modèle d’objet trouvé pour le rendu.</value>
+  </data>
+  <data name="Equipment.Thumbnails.ProgressCounts" xml:space="preserve">
+    <value>{0:N0} / {1:N0} traités | {2:N0} rendus | {3:N0} réutilisés | {4:N0} échecs | {5:N0} avertissements</value>
+  </data>
+  <data name="Equipment.Thumbnails.RecoverBeforeCleaningImagesError" xml:space="preserve">
+    <value>Récupérez l’opération interrompue avant de supprimer les miniatures : {0}</value>
+  </data>
+  <data name="Equipment.Thumbnails.RecoverBeforeReadingModelsError" xml:space="preserve">
+    <value>Récupérez l’opération interrompue avant de lire les modèles d’objets : {0}</value>
+  </data>
+  <data name="Equipment.Thumbnails.RemovedUnusedImagesStatus" xml:space="preserve">
+    <value>{0:N0} miniatures d’équipement inutilisées supprimées. Les fichiers du jeu sont inchangés.</value>
+  </data>
+  <data name="Equipment.Thumbnails.RenderingWithWorkersStatus" xml:space="preserve">
+    <value>Rendu avec {0} processus Blender. Les images en cache sont réutilisées.</value>
+  </data>
+  <data name="Equipment.Thumbnails.SaveSheetChangesBeforeGeneration" xml:space="preserve">
+    <value>Enregistrez les modifications de la feuille avant de générer les miniatures.</value>
+  </data>
+  <data name="Equipment.Thumbnails.SaveSorterChangesBeforeGeneration" xml:space="preserve">
+    <value>Enregistrez les modifications avant de générer les miniatures depuis le tri.</value>
+  </data>
+  <data name="Equipment.Thumbnails.ScanItemModelsStatus" xml:space="preserve">
+    <value>Lecture des modèles d’objets pour générer les miniatures…</value>
+  </data>
+  <data name="Equipment.Thumbnails.WaitForCurrentEquipmentOperation" xml:space="preserve">
+    <value>Attendez la fin de l’opération d’équipement en cours.</value>
+  </data>
+  <data name="Equipment.Thumbnails.WeaponJobLabel" xml:space="preserve">
+    <value>Miniatures des armes</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.AffixMatchCountAcrossFolders" xml:space="preserve">
+    <value>{0:N0} résultats dans tous les dossiers.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ApplyOrientationNextGenerationHint" xml:space="preserve">
+    <value>S’applique au type {0} lors de la prochaine génération.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.CompactAssetIdLine" xml:space="preserve">
+    <value>Ressource Compact nº {0}
+</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.CompactLinksUnavailableStatus" xml:space="preserve">
+    <value> Liens Compact indisponibles : {0}</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.DegreeUnitsSuffix" xml:space="preserve">
+    <value> (degrés)</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.EnterFilenameTokensHint" xml:space="preserve">
+    <value>Saisissez un ou plusieurs éléments du nom de fichier.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.FileMissingAtCompactPathStatus" xml:space="preserve">
+    <value>Introuvable au chemin Compact</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.FileOnDiskStatus" xml:space="preserve">
+    <value>Sur le disque</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.FilenameAffixSearchHint" xml:space="preserve">
+    <value>Recherchez des éléments du nom de fichier du modèle. Séparez les groupes exacts par un point-virgule.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.FindWeaponAssetAccessibleName" xml:space="preserve">
+    <value>Rechercher une ressource d’arme</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.GenerateThumbnailsButton" xml:space="preserve">
+    <value>Générer les miniatures des armes</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.InvalidThumbnailAnglesError" xml:space="preserve">
+    <value>Orientation de miniature non valide pour {0}. Saisissez trois angles entre -360 et 360.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.LoadingItemModelsStatus" xml:space="preserve">
+    <value>Chargement des modèles d’objets…</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.MissingCompactPathsFolder" xml:space="preserve">
+    <value>Chemins Compact introuvables</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ModeIntroduction" xml:space="preserve">
+    <value>Parcourez les modèles d’objets, vérifiez les liens Compact et réglez l’orientation des miniatures. Cette vue ne modifie pas les fichiers du jeu.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ModelDiskAndMissingCounts" xml:space="preserve">
+    <value>{0:N0} modèles sur le disque. {1:N0} chemins Compact introuvables.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoExactCompactLinkHint" xml:space="preserve">
+    <value>Aucun lien Compact exact.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoExactCompactLinkLabel" xml:space="preserve">
+    <value>Aucun lien Compact exact</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoExactFileAtCompactPath" xml:space="preserve">
+    <value>Aucun fichier ne correspond exactement à ce chemin Compact.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoLinkedWeaponItemLabel" xml:space="preserve">
+    <value>Aucune arme liée</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoLiveModelsToPruneError" xml:space="preserve">
+    <value>Aucun modèle trouvé dans les fichiers du jeu. Le cache des miniatures n’a pas été nettoyé : {0}</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoModelSelectedOnDiskHint" xml:space="preserve">
+    <value>Aucun modèle sur le disque sélectionné.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoTextureMapsForModelHint" xml:space="preserve">
+    <value>Aucune carte de texture trouvée pour ce modèle.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoThumbnailPreviewHint" xml:space="preserve">
+    <value>Pas de miniature. Générez les miniatures des armes ou ouvrez l’aperçu 3D.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.OpenWeaponManagerButton" xml:space="preserve">
+    <value>Ouvrir le gestionnaire d’armes</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.PitchAngleLabel" xml:space="preserve">
+    <value>Tangage</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ReadingItemModelsStatus" xml:space="preserve">
+    <value>Lecture des modèles d’objets…</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ReadingModelAffixesStatus" xml:space="preserve">
+    <value>Lecture des affixes du modèle…</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ResetThreeDimensionalViewButton" xml:space="preserve">
+    <value>Afficher ou réinitialiser la vue 3D</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.RollAngleLabel" xml:space="preserve">
+    <value>Roulis</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.SaveThumbOrientationButton" xml:space="preserve">
+    <value>Enregistrer l’orientation</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.SavedOrientationGenerateHint" xml:space="preserve">
+    <value>Orientation de {0} enregistrée. Générez les miniatures des armes pour l’appliquer.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.SearchAffixesAccessibleName" xml:space="preserve">
+    <value>Rechercher des affixes de modèles d’armes</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.SelectModelForTexturesHint" xml:space="preserve">
+    <value>Sélectionnez un modèle pour voir ses textures.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.SelectWeaponModelHint" xml:space="preserve">
+    <value>Sélectionnez un modèle d’arme pour l’afficher.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ThumbnailAngleRangeHint" xml:space="preserve">
+    <value>Saisissez des angles entre -360 et 360.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ThumbnailCacheIsLinkError" xml:space="preserve">
+    <value>Le cache des miniatures est un lien : {0}</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ThumbnailManifestIsLinkError" xml:space="preserve">
+    <value>Le manifeste des miniatures est un lien : {0}</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ThumbnailOrientationButton" xml:space="preserve">
+    <value>Orientation de la miniature</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ThumbnailOrientationWindowTitle" xml:space="preserve">
+    <value>Orientation de la miniature - {0}</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ThumbnailWarningsHeading" xml:space="preserve">
+    <value>Avertissements sur les miniatures</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.WeaponAssetSearchHint" xml:space="preserve">
+    <value>Recherchez un chemin de ressource, un identifiant de ressource Compact, un identifiant ou un nom d’objet, ou un type d’objet tenu</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.WeaponPieceSummary" xml:space="preserve">
+    <value>{0}
+
+Type : {1}
+Fichier : {2}
+</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.WeaponPreviewTab" xml:space="preserve">
+    <value>Aperçu de l’arme</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.WindowTitle" xml:space="preserve">
+    <value>Gestionnaire des ressources d’armes</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.YawAngleLabel" xml:space="preserve">
+    <value>Lacet</value>
+  </data>
+  <data name="Equipment.WearableReview.AppDatabaseUnavailableError" xml:space="preserve">
+    <value>La base de données de l’application n’est pas disponible.</value>
+  </data>
+  <data name="Equipment.WearableReview.AppLinkStoreUnavailableHint" xml:space="preserve">
+    <value> Liens indisponibles dans la base de l’application : {0}</value>
+  </data>
+  <data name="Equipment.WearableReview.ArmourAssetWarningsWindowTitle" xml:space="preserve">
+    <value>Avertissements sur les ressources d’armure</value>
+  </data>
+  <data name="Equipment.WearableReview.ArmourDependenciesWindowTitle" xml:space="preserve">
+    <value>Dépendances des armures</value>
+  </data>
+  <data name="Equipment.WearableReview.BlankCdfReservedWarning" xml:space="preserve">
+    <value>CDF vide : réservé sur le disque, sans modèle ni miniature.</value>
+  </data>
+  <data name="Equipment.WearableReview.CandidateIdAndModelLabel" xml:space="preserve">
+    <value>{0} (modèle {1})</value>
+  </data>
+  <data name="Equipment.WearableReview.CandidateModelAndRoleLine" xml:space="preserve">
+    <value>{0}  |  Modèle {1}  |  {2}</value>
+  </data>
+  <data name="Equipment.WearableReview.CdfNoLongerOnDiskError" xml:space="preserve">
+    <value>Ce CDF n’est plus sur le disque. Actualisez la liste des fichiers.</value>
+  </data>
+  <data name="Equipment.WearableReview.CheckingCurrentLinksStatus" xml:space="preserve">
+    <value>Vérification des liens actuels…</value>
+  </data>
+  <data name="Equipment.WearableReview.ClearManualChoicesButton" xml:space="preserve">
+    <value>Effacer les choix manuels</value>
+  </data>
+  <data name="Equipment.WearableReview.CompactAssetCandidateAccessibleName" xml:space="preserve">
+    <value>Identifiant de ressource Compact possible</value>
+  </data>
+  <data name="Equipment.WearableReview.CompactCandidatesHeading" xml:space="preserve">
+    <value>Correspondances Compact possibles :</value>
+  </data>
+  <data name="Equipment.WearableReview.CompactIdDoesNotPointToCdfError" xml:space="preserve">
+    <value>Cet identifiant Compact ne pointe pas vers ce CDF. Actualisez puis vérifiez les lignes Compact actuelles.</value>
+  </data>
+  <data name="Equipment.WearableReview.CompactStillReferencesMissingFileEvidence" xml:space="preserve">
+    <value>Compact pointe toujours vers ce chemin. Aucun fichier ni aucune ligne Compact n’a été modifié.</value>
+  </data>
+  <data name="Equipment.WearableReview.ConflictingThumbnailNameWarning" xml:space="preserve">
+    <value>Un autre CDF utilise le même nom de miniature.</value>
+  </data>
+  <data name="Equipment.WearableReview.DependencySearchLabel" xml:space="preserve">
+    <value>CDF ou dépendance</value>
+  </data>
+  <data name="Equipment.WearableReview.FilterLabel" xml:space="preserve">
+    <value>Filtrer</value>
+  </data>
+  <data name="Equipment.WearableReview.IncludeLinkedCdfsToggle" xml:space="preserve">
+    <value>Inclure les CDF liés</value>
+  </data>
+  <data name="Equipment.WearableReview.LiveFilesAndReadOnlyCompactHint" xml:space="preserve">
+    <value>Les CDF présents sur disque déterminent l’inventaire. Compact est en lecture seule ici. Les rôles sont enregistrés uniquement dans la base de l’application.</value>
+  </data>
+  <data name="Equipment.WearableReview.LoadResultsError" xml:space="preserve">
+    <value>Impossible de charger les résultats : {0}</value>
+  </data>
+  <data name="Equipment.WearableReview.NoCompactCandidatesValue" xml:space="preserve">
+    <value> aucun</value>
+  </data>
+  <data name="Equipment.WearableReview.NoExactCompactPathMatchEvidence" xml:space="preserve">
+    <value>Aucun chemin Compact ne correspond exactement au CDF présent sur le disque.</value>
+  </data>
+  <data name="Equipment.WearableReview.PathReuseRequiresCurrentIdConfirmation" xml:space="preserve">
+    <value>Ce chemin était introuvable lors d’une analyse précédente. Confirmez un identifiant Compact actuel avant de réutiliser l’ancien lien.</value>
+  </data>
+  <data name="Equipment.WearableReview.PossibleMoveFilenameEvidence" xml:space="preserve">
+    <value>Même nom de fichier qu’un CDF introuvable. C’est un indice, pas un déplacement vérifié :</value>
+  </data>
+  <data name="Equipment.WearableReview.PreviouslySeenFileHistoryEvidence" xml:space="preserve">
+    <value>Déjà vu par l’application. Conservé dans l’historique, pas comme CDF actif.</value>
+  </data>
+  <data name="Equipment.WearableReview.PrimaryCandidateRole" xml:space="preserve">
+    <value>principal</value>
+  </data>
+  <data name="Equipment.WearableReview.ReadingDependencyIndexStatus" xml:space="preserve">
+    <value>Lecture de l’index des dépendances…</value>
+  </data>
+  <data name="Equipment.WearableReview.ResultDetailsAccessibleName" xml:space="preserve">
+    <value>Détails du résultat</value>
+  </data>
+  <data name="Equipment.WearableReview.ResultsAccessibleName" xml:space="preserve">
+    <value>Résultats</value>
+  </data>
+  <data name="Equipment.WearableReview.ReviewExactCurrentCompactCandidatesHint" xml:space="preserve">
+    <value>Vérifiez les correspondances Compact possibles. Seuls les chemins actuels exacts peuvent être attribués ici.</value>
+  </data>
+  <data name="Equipment.WearableReview.SaveLinkError" xml:space="preserve">
+    <value>Lien non enregistré : {0}</value>
+  </data>
+  <data name="Equipment.WearableReview.SecondaryCandidateRole" xml:space="preserve">
+    <value>secondaire</value>
+  </data>
+  <data name="Equipment.WearableReview.SelectResultEvidenceHint" xml:space="preserve">
+    <value>Sélectionnez un résultat pour voir les éléments justificatifs.</value>
+  </data>
+  <data name="Equipment.WearableReview.SetPrimaryLinkButton" xml:space="preserve">
+    <value>Définir comme lien principal (base de l’application)</value>
+  </data>
+  <data name="Equipment.WearableReview.SetSecondaryLinkButton" xml:space="preserve">
+    <value>Définir comme lien secondaire (base de l’application)</value>
+  </data>
+  <data name="Equipment.WearableReview.ShownResultCount" xml:space="preserve">
+    <value>{0:N0} résultats sur {1:N0}</value>
+  </data>
+  <data name="Equipment.WearableReview.ThumbnailNameEvidence" xml:space="preserve">
+    <value>Nom de la miniature : {0}</value>
+  </data>
+  <data name="Equipment.WearableReview.UnassignedCandidateRole" xml:space="preserve">
+    <value>non attribué</value>
+  </data>
+  <data name="Equipment.WearableReview.UnavailableCompactNoMissingLinksHint" xml:space="preserve">
+    <value>Mist Compact n’est pas disponible. Aucun lien Compact manquant ne peut être confirmé.</value>
+  </data>
+  <data name="Equipment.WearableReview.UnrecognizedCdfContextWarning" xml:space="preserve">
+    <value>Le nom du CDF n’identifie pas une race, un genre et un emplacement reconnus.</value>
+  </data>
+  <data name="Equipment.WearableReview.WearableListChangedDuringDraftEdit" xml:space="preserve">
+    <value>La liste des équipements a changé. Réessayez de modifier le brouillon.</value>
+  </data>
+  <data name="Equipment.Sorter.RetiredError" xml:space="preserve">
+    <value>L?ancien outil de tri d??quipement n?est plus disponible. Consultez les fichiers d?armure actuels dans le gestionnaire des ressources d?armure.</value>
+  </data>
+  <data name="Equipment.Manager.CurrentGameSourceHint" xml:space="preserve">
+    <value>Dossier des ressources du jeu : {0}</value>
+  </data>
+</root>

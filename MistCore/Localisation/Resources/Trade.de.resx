@@ -1,0 +1,435 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Trade.ModuleTitle" xml:space="preserve">
+    <value>Handel</value>
+  </data>
+  <data name="Trade.PackBrowserModeLabel" xml:space="preserve">
+    <value>Warenpakete durchsuchen</value>
+  </data>
+  <data name="Trade.TurnInBrowserModeLabel" xml:space="preserve">
+    <value>Abgabestellen durchsuchen</value>
+  </data>
+  <data name="Trade.CargoModeLabel" xml:space="preserve">
+    <value>Fracht</value>
+  </data>
+  <data name="Trade.PackPricesModeLabel" xml:space="preserve">
+    <value>Warenpaketpreise</value>
+  </data>
+  <data name="Trade.SearchHint" xml:space="preserve">
+    <value>Nach Namen, Gegenstands-ID, Rezept-ID oder Gebiet suchen</value>
+  </data>
+  <data name="Trade.OpenItemAction" xml:space="preserve">
+    <value>Gegenstand öffnen</value>
+  </data>
+  <data name="Trade.SelectResultHint" xml:space="preserve">
+    <value>Ergebnis auswählen</value>
+  </data>
+  <data name="Trade.CraftsAndIngredientsTab" xml:space="preserve">
+    <value>Rezepte und Zutaten</value>
+  </data>
+  <data name="Trade.OpenRecipeAction" xml:space="preserve">
+    <value>Rezept öffnen</value>
+  </data>
+  <data name="Trade.OpenIngredientAction" xml:space="preserve">
+    <value>Zutat öffnen</value>
+  </data>
+  <data name="Trade.TurnInNpcsTab" xml:space="preserve">
+    <value>Abgabe-NSCs</value>
+  </data>
+  <data name="Trade.OpenSelectedNpcAction" xml:space="preserve">
+    <value>Ausgewählten NSC öffnen</value>
+  </data>
+  <data name="Trade.NpcColumn" xml:space="preserve">
+    <value>NSC</value>
+  </data>
+  <data name="Trade.NpcIdColumn" xml:space="preserve">
+    <value>NSC-ID</value>
+  </data>
+  <data name="Trade.ZoneColumn" xml:space="preserve">
+    <value>Gebiet</value>
+  </data>
+  <data name="Trade.BundleColumn" xml:space="preserve">
+    <value>Paket</value>
+  </data>
+  <data name="Trade.RewardColumn" xml:space="preserve">
+    <value>Belohnung</value>
+  </data>
+  <data name="Trade.BuyerEnabledColumn" xml:space="preserve">
+    <value>Käufer aktiv</value>
+  </data>
+  <data name="Trade.SellsCargoColumn" xml:space="preserve">
+    <value>Verkauft Fracht</value>
+  </data>
+  <data name="Trade.AcceptedPacksTab" xml:space="preserve">
+    <value>Akzeptierte Warenpakete</value>
+  </data>
+  <data name="Trade.OpenSelectedPackAction" xml:space="preserve">
+    <value>Ausgewähltes Warenpaket öffnen</value>
+  </data>
+  <data name="Trade.PriceScenarioTab" xml:space="preserve">
+    <value>Preisszenario</value>
+  </data>
+  <data name="Trade.ScenarioInputsHeading" xml:space="preserve">
+    <value>Szenarioparameter</value>
+  </data>
+  <data name="Trade.TurnInNpcLabel" xml:space="preserve">
+    <value>Abgabe-NSC</value>
+  </data>
+  <data name="Trade.DemandPercentLabel" xml:space="preserve">
+    <value>Nachfrage (%)</value>
+  </data>
+  <data name="Trade.PackAgeSecondsLabel" xml:space="preserve">
+    <value>Alter des Warenpakets (Sekunden)</value>
+  </data>
+  <data name="Trade.EventMultiplierLabel" xml:space="preserve">
+    <value>Ereignismultiplikator</value>
+  </data>
+  <data name="Trade.MailInterestPercentLabel" xml:space="preserve">
+    <value>Postzinsen (%)</value>
+  </data>
+  <data name="Trade.ProfitSplitOption" xml:space="preserve">
+    <value>Verschiedene Hersteller und Verkäufer bei aktivierter Gewinnaufteilung auf dem Server</value>
+  </data>
+  <data name="Trade.CargoPurchaseHeading" xml:space="preserve">
+    <value>Frachtkauf</value>
+  </data>
+  <data name="Trade.CurrentCargoStockLabel" xml:space="preserve">
+    <value>Aktueller Frachtbestand</value>
+  </data>
+  <data name="Trade.StockThresholdColumn" xml:space="preserve">
+    <value>Bestandsschwelle</value>
+  </data>
+  <data name="Trade.SupplyLevelColumn" xml:space="preserve">
+    <value>Versorgungsstufe</value>
+  </data>
+  <data name="Trade.PriceIndexColumn" xml:space="preserve">
+    <value>Preisindex / 1000</value>
+  </data>
+  <data name="Trade.ChargeColumn" xml:space="preserve">
+    <value>Gebühr / 1000</value>
+  </data>
+  <data name="Trade.GoldPriceColumn" xml:space="preserve">
+    <value>Goldpreis</value>
+  </data>
+  <data name="Trade.PriceScenarioLimitationsHint" xml:space="preserve">
+    <value>Nachfrage, Bestand und Ereignisse sind hypothetisch. Genaue NSC-Koordinaten und die aktuelle Marktlage des Servers sind hier nicht verfügbar. Gebiet 0 erfordert einen Spawnpunkt. Die Kartenentfernung fließt nicht in die Preisformel des Servers ein.</value>
+  </data>
+  <data name="Trade.CargoProductionRulesTab" xml:space="preserve">
+    <value>Regeln für die Frachtproduktion</value>
+  </data>
+  <data name="Trade.CargoProductionRulesHint" xml:space="preserve">
+    <value>Jede Versorgungsmarke benötigt eine bestimmte Anzahl Warenpakete. Ein vollständiger Satz erzeugt eine Frachtcharge. Versorgungs-IDs sind Marken-IDs. Die zugehörigen Gegenstände stehen unter Versorgungspakete nach Marke. Ändere die Regeln und wähle Regeln speichern. Die verfügbare Versorgung ist ein Szenariowert.</value>
+  </data>
+  <data name="Trade.CargoPerBatchLabel" xml:space="preserve">
+    <value>Fracht pro Charge</value>
+  </data>
+  <data name="Trade.PriceRatioLabel" xml:space="preserve">
+    <value>Preisverhältnis / 1000</value>
+  </data>
+  <data name="Trade.CopperProfitLabel" xml:space="preserve">
+    <value>Gewinn (Kupfer)</value>
+  </data>
+  <data name="Trade.RowIdColumn" xml:space="preserve">
+    <value>Zeilen-ID</value>
+  </data>
+  <data name="Trade.SupplyTagIdColumn" xml:space="preserve">
+    <value>ID der Versorgungsmarke</value>
+  </data>
+  <data name="Trade.RequiredPacksColumn" xml:space="preserve">
+    <value>Benötigte Warenpakete</value>
+  </data>
+  <data name="Trade.AvailableSupplyColumn" xml:space="preserve">
+    <value>Verfügbare Versorgung (Szenario)</value>
+  </data>
+  <data name="Trade.AddSupplyAction" xml:space="preserve">
+    <value>Versorgung hinzufügen</value>
+  </data>
+  <data name="Trade.RemoveSupplyAction" xml:space="preserve">
+    <value>Versorgung entfernen</value>
+  </data>
+  <data name="Trade.SaveRulesAction" xml:space="preserve">
+    <value>Regeln speichern</value>
+  </data>
+  <data name="Trade.ReloadRulesAction" xml:space="preserve">
+    <value>Neu laden</value>
+  </data>
+  <data name="Trade.SupplyPacksByTagTab" xml:space="preserve">
+    <value>Versorgungspakete nach Marke</value>
+  </data>
+  <data name="Trade.SavedSelectionMissing" xml:space="preserve">
+    <value>Die gespeicherte Auswahl ist nicht mehr vorhanden.</value>
+  </data>
+  <data name="Trade.PriceDataUnavailable" xml:space="preserve">
+    <value>Preisdaten nicht verfügbar.</value>
+  </data>
+  <data name="Trade.DemandInputName" xml:space="preserve">
+    <value>Nachfrage</value>
+  </data>
+  <data name="Trade.AgeInputName" xml:space="preserve">
+    <value>Alter des Warenpakets</value>
+  </data>
+  <data name="Trade.PackAgeCannotBeNegative" xml:space="preserve">
+    <value>Das Alter des Warenpakets darf nicht negativ sein.</value>
+  </data>
+  <data name="Trade.InterestInputName" xml:space="preserve">
+    <value>Zinsen</value>
+  </data>
+  <data name="Trade.NoAcceptanceBundle" xml:space="preserve">
+    <value>Kein Annahmepaket verknüpft dieses Warenpaket mit einem Abgabe-NSC.</value>
+  </data>
+  <data name="Trade.CargoStockInputName" xml:space="preserve">
+    <value>Frachtbestand</value>
+  </data>
+  <data name="Trade.FallbackStockLabel" xml:space="preserve">
+    <value>Ersatzwert</value>
+  </data>
+  <data name="Trade.AvailableSupplyInputName" xml:space="preserve">
+    <value>Verfügbare Versorgung</value>
+  </data>
+  <data name="Trade.SelectCargoDefinitionHint" xml:space="preserve">
+    <value>Wähle zuerst eine Frachtdefinition aus.</value>
+  </data>
+  <data name="Trade.ProfitInputName" xml:space="preserve">
+    <value>Gewinn</value>
+  </data>
+  <data name="Trade.PriceRatioInputName" xml:space="preserve">
+    <value>Preisverhältnis</value>
+  </data>
+  <data name="Trade.DiscardCargoRulesPrompt" xml:space="preserve">
+    <value>Nicht gespeicherte Änderungen der Frachtregeln verwerfen?</value>
+  </data>
+  <data name="Trade.CargoRulesDialogTitle" xml:space="preserve">
+    <value>Frachtregeln</value>
+  </data>
+  <data name="Trade.CargoRulesSavedStatus" xml:space="preserve">
+    <value>Frachtregeln in der Werkzeugdatenbank gespeichert. Der Marktbestand des Servers wurde nicht geändert.</value>
+  </data>
+  <data name="Trade.SavedWorkspaceUnreadable" xml:space="preserve">
+    <value>Der gespeicherte Handelsarbeitsbereich konnte nicht gelesen werden.</value>
+  </data>
+  <data name="Trade.CargoDefinitionMissing" xml:space="preserve">
+    <value>Die Frachtdefinition ist nicht mehr vorhanden.</value>
+  </data>
+  <data name="Trade.CargoIdentityCannotChange" xml:space="preserve">
+    <value>Die Fracht-ID darf sich nicht ändern.</value>
+  </data>
+  <data name="Trade.SupplyRequirementRequired" xml:space="preserve">
+    <value>Für Fracht ist mindestens eine Versorgungsanforderung nötig.</value>
+  </data>
+  <data name="Trade.UnknownSupplyRow" xml:space="preserve">
+    <value>Unbekannte Versorgungszeile.</value>
+  </data>
+  <data name="Trade.CargoRulesChanged" xml:space="preserve">
+    <value>Die Frachtregeln wurden in einem anderen Fenster geändert. Lade sie vor dem Speichern neu.</value>
+  </data>
+  <data name="Trade.SupplyTagsOverlap" xml:space="preserve">
+    <value>Die Versorgungsmarken überschneiden sich: Ein Warenpaket würde mehrere Anforderungen erfüllen.</value>
+  </data>
+  <data name="Trade.InvalidStockOrBatchSize" xml:space="preserve">
+    <value>Ungültiger Bestand oder ungültige Chargengröße.</value>
+  </data>
+  <data name="Trade.InvalidSupplyRequirements" xml:space="preserve">
+    <value>Ungültige Versorgungsanforderungen.</value>
+  </data>
+  <data name="Trade.NegativePackPrice" xml:space="preserve">
+    <value>Warenpaketpreise dürfen nicht negativ sein.</value>
+  </data>
+  <data name="Trade.InvalidPayoutInputs" xml:space="preserve">
+    <value>Ungültiger Wert für Nachfrage, Frische, Ereignis, Zinsen oder Verkäuferanteil.</value>
+  </data>
+  <data name="Trade.CargoFallbackPriceRequired" xml:space="preserve">
+    <value>Für Fracht ist genau eine Ersatzpreiszeile mit negativem Bestand erforderlich.</value>
+  </data>
+  <data name="Trade.InvalidCargoPrice" xml:space="preserve">
+    <value>Ungültige Frachtpreiswerte.</value>
+  </data>
+  <data name="Trade.CargoPriceOutOfRange" xml:space="preserve">
+    <value>Der Frachtpreis liegt außerhalb des unterstützten Bereichs.</value>
+  </data>
+  <data name="Trade.InvalidCoinConversion" xml:space="preserve">
+    <value>Ungültige Münzumrechnung.</value>
+  </data>
+  <data name="Trade.CoinPayoutOutOfRange" xml:space="preserve">
+    <value>Die Münzauszahlung liegt außerhalb des unterstützten Bereichs.</value>
+  </data>
+  <data name="Trade.SearchResultsCountFormat" xml:space="preserve">
+    <value>{0:N0} von {1:N0} Ergebnissen</value>
+  </data>
+  <data name="Trade.LoadingMoreResultsSuffix" xml:space="preserve">
+    <value> … wird geladen …</value>
+  </data>
+  <data name="Trade.WholeNumberRequiredFormat" xml:space="preserve">
+    <value>{0}: Gib eine ganze Zahl ein.</value>
+  </data>
+  <data name="Trade.FiniteNumberRequiredFormat" xml:space="preserve">
+    <value>{0}: Gib eine endliche Zahl ein.</value>
+  </data>
+  <data name="Trade.PayoutItemsFormat" xml:space="preserve">
+    <value>{0:N0} {1} (Gegenstand #{2})</value>
+  </data>
+  <data name="Trade.PayoutBreakdownFormat" xml:space="preserve">
+    <value>Basis: {0}
+Frische: {1} % | Verkäuferanteil: {2} %
+Vor Postzinsen: {3}
+Gesamt: {4} | Verkäufer: {5} | Hersteller: {6}</value>
+  </data>
+  <data name="Trade.NpcNotSpecialtyBuyerNotice" xml:space="preserve">
+    <value>Dieser NSC ist nicht als Spezialitätenkäufer aktiviert.</value>
+  </data>
+  <data name="Trade.DestinationSpawnRequiredNotice" xml:space="preserve">
+    <value>Das Zielgebiet muss aus dem Spawnpunkt des NSC ermittelt werden.</value>
+  </data>
+  <data name="Trade.CargoStockAndPriceFormat" xml:space="preserve">
+    <value>{0}: {1} pro Fracht | Bestand {2} / {3}.</value>
+  </data>
+  <data name="Trade.NoCargoToBuyNotice" xml:space="preserve">
+    <value>Keine Fracht zum Kauf verfügbar.</value>
+  </data>
+  <data name="Trade.UnsavedCargoValuesNotice" xml:space="preserve">
+    <value>Nicht gespeicherte Regelwerte werden verwendet.</value>
+  </data>
+  <data name="Trade.CargoProductionForecastFormat" xml:space="preserve">
+    <value>Die verfügbare Versorgung erzeugt {0} Fracht ({1} vollständige Chargen). Bestand nach der Produktion: {2}. Unvollständige Chargen bleiben in der Warteschlange.</value>
+  </data>
+  <data name="Trade.SupplyTagMissingFormat" xml:space="preserve">
+    <value>Versorgungsmarke #{0} fehlt.</value>
+  </data>
+  <data name="Trade.SupplyTagOverlapsOtherCargoFormat" xml:space="preserve">
+    <value>Versorgungsmarke #{0} überschneidet sich mit einem anderen Frachtrezept dieser Kategorie.</value>
+  </data>
+  <data name="Trade.CargoRangeRequiredFormat" xml:space="preserve">
+    <value>{0} muss zwischen 1 und 4294967295 liegen.</value>
+  </data>
+  <data name="Trade.CargoSupplyBatchCount" xml:space="preserve">
+    <value>Fracht pro Charge</value>
+  </data>
+  <data name="Trade.SupplyTagLabel" xml:space="preserve">
+    <value>ID der Versorgungsmarke</value>
+  </data>
+  <data name="Trade.RequiredPackCountLabel" xml:space="preserve">
+    <value>Benötigte Warenpakete</value>
+  </data>
+  <data name="Trade.BuyerChoiceFormat" xml:space="preserve">
+    <value>{0} - {1} - {2} (NSC #{3}, Paket #{4})</value>
+  </data>
+  <data name="Trade.FreshnessBracketFormat" xml:space="preserve">
+    <value>Bis {0} s: {1} %</value>
+  </data>
+  <data name="Trade.MissingRefundRowFormat" xml:space="preserve">
+    <value>Gegenstand #{0} hat keine Erstattungszeile.</value>
+  </data>
+  <data name="Trade.DuplicateRefundRowsFormat" xml:space="preserve">
+    <value>Gegenstand #{0} hat doppelte Erstattungszeilen.</value>
+  </data>
+  <data name="Trade.TurnInBundleOverviewFormat" xml:space="preserve">
+    <value>Inhalt des Annahmepakets für {0}. Bei Gebiet 0 ermittelt der Server das Gebiet anhand des NSC-Spawnpunkts. Inaktive Einträge sind zur Prüfung sichtbar.</value>
+  </data>
+  <data name="Trade.PackOverviewFormat" xml:space="preserve">
+    <value>{0} (Gegenstand #{1}) | {2} | Erstattung {3}. {4} Rezepte, {5} Käuferverknüpfungen. Die Preise sind Szenariowerte; Bestand, Nachfrage und aktive Ereignisse verwaltet der Server.</value>
+  </data>
+  <data name="Trade.DuplicateContentConfigurationFormat" xml:space="preserve">
+    <value>Doppelte Inhaltskonfiguration: {0}</value>
+  </data>
+  <data name="Trade.MissingContentConfigurationFormat" xml:space="preserve">
+    <value>Fehlende Inhaltskonfiguration: {0}</value>
+  </data>
+  <data name="Trade.GoldCurrencyLabel" xml:space="preserve">
+    <value>Gold</value>
+  </data>
+  <data name="Trade.MoneyAmountFormat" xml:space="preserve">
+    <value>{0}g {1}s {2}k</value>
+  </data>
+  <data name="Trade.MissingNpcPrefix" xml:space="preserve">
+    <value>Fehlender NSC #</value>
+  </data>
+  <data name="Trade.AnyZoneSpawnRequired" xml:space="preserve">
+    <value>Beliebiges Gebiet / Spawnpunkt erforderlich</value>
+  </data>
+  <data name="Trade.BuyerNpcPrefix" xml:space="preserve">
+    <value>NSC #</value>
+  </data>
+  <data name="Trade.BundleIdPrefix" xml:space="preserve">
+    <value>Paket #</value>
+  </data>
+  <data name="Trade.ActiveBuyerLabel" xml:space="preserve">
+    <value>Käufer</value>
+  </data>
+  <data name="Trade.InactiveBuyerLabel" xml:space="preserve">
+    <value>Inaktiver Käufer</value>
+  </data>
+  <data name="Trade.CargoSellerLabel" xml:space="preserve">
+    <value>Frachtverkäufer</value>
+  </data>
+  <data name="Trade.MissingItemPrefix" xml:space="preserve">
+    <value>Fehlender Gegenstand #</value>
+  </data>
+  <data name="Trade.CategoryIdPrefix" xml:space="preserve">
+    <value>Kategorie #</value>
+  </data>
+  <data name="Trade.CargoBatchPrefix" xml:space="preserve">
+    <value>Charge: </value>
+  </data>
+  <data name="Trade.CargoProfitPrefix" xml:space="preserve">
+    <value>Gewinn: </value>
+  </data>
+  <data name="Trade.RatioPrefix" xml:space="preserve">
+    <value>Verhältnis: </value>
+  </data>
+  <data name="Trade.NoOriginZoneLabel" xml:space="preserve">
+    <value>Kein Herkunftsgebiet</value>
+  </data>
+  <data name="Trade.ItemIdPrefix" xml:space="preserve">
+    <value>Gegenstand #</value>
+  </data>
+  <data name="Trade.OriginIdPrefix" xml:space="preserve">
+    <value>Herkunft #</value>
+  </data>
+  <data name="Trade.BundleProfitPrefix" xml:space="preserve">
+    <value>Gewinn: </value>
+  </data>
+  <data name="Trade.CraftIdPrefix" xml:space="preserve">
+    <value>Rezept #</value>
+  </data>
+  <data name="Trade.DisabledCraftSuffix" xml:space="preserve">
+    <value> (deaktiviert)</value>
+  </data>
+  <data name="Trade.IngredientCountPrefix" xml:space="preserve">
+    <value>Zutat ×</value>
+  </data>
+  <data name="Trade.NoIngredientRowsLabel" xml:space="preserve">
+    <value>Keine Zutatenzeilen</value>
+  </data>
+  <data name="Trade.CraftProductCountPrefix" xml:space="preserve">
+    <value>Produkt ×</value>
+  </data>
+  <data name="Trade.CraftFeePrefix" xml:space="preserve">
+    <value>Gebühr: </value>
+  </data>
+  <data name="Trade.CopperCurrencySuffix" xml:space="preserve">
+    <value> Kupfer</value>
+  </data>
+  <data name="Trade.SupplyTagIdPrefix" xml:space="preserve">
+    <value>Marke #</value>
+  </data>
+  <data name="Trade.MaterialTagIdPrefix" xml:space="preserve">
+    <value>Materialmarke #</value>
+  </data>
+  <data name="Trade.RequiredSupplyPrefix" xml:space="preserve">
+    <value>Benötigt: </value>
+  </data>
+  <data name="Trade.ProductionBatchSizePrefix" xml:space="preserve">
+    <value>erzeugte Chargengröße:</value>
+  </data>
+</root>

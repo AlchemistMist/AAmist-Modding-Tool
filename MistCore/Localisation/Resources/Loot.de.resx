@@ -1,0 +1,471 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Loot.AddCurrentPackToSheetButton" xml:space="preserve">
+    <value>Aktuelles Paket zum Blatt hinzufügen</value>
+  </data>
+  <data name="Loot.AddGroupButton" xml:space="preserve">
+    <value>Gruppe hinzufügen</value>
+  </data>
+  <data name="Loot.AddProficiencyRowButton" xml:space="preserve">
+    <value>Zeile für die Beherrschung hinzufügen</value>
+  </data>
+  <data name="Loot.AddSelectedItemButton" xml:space="preserve">
+    <value>Ausgewählten Gegenstand hinzufügen</value>
+  </data>
+  <data name="Loot.AmountHeading" xml:space="preserve">
+    <value>Menge</value>
+  </data>
+  <data name="Loot.AmountRangeError" xml:space="preserve">
+    <value>Die Mengen müssen positiv sein; das Maximum muss mindestens so groß wie das Minimum sein.</value>
+  </data>
+  <data name="Loot.ApplyBeforeLeavingPrompt" xml:space="preserve">
+    <value>Diesen Entwurf vor dem Verlassen übernehmen?</value>
+  </data>
+  <data name="Loot.BooleanFieldHint" xml:space="preserve">
+    <value>{0}: Verwenden Sie t oder f.</value>
+  </data>
+  <data name="Loot.ChanceHeading" xml:space="preserve">
+    <value>Chance</value>
+  </data>
+  <data name="Loot.ChangesAppliedStatus" xml:space="preserve">
+    <value>Änderungen wurden in die Spieldatenbank des Werkzeugs übernommen.</value>
+  </data>
+  <data name="Loot.ChoiceCountPositiveError" xml:space="preserve">
+    <value>Die Anzahl der Exemplare einer Auswahloption muss positiv sein.</value>
+  </data>
+  <data name="Loot.ChooseSavedPackError" xml:space="preserve">
+    <value>Wählen Sie ein gespeichertes Beutepaket.</value>
+  </data>
+  <data name="Loot.ChooseSheetFirst" xml:space="preserve">
+    <value>Erstellen oder wählen Sie zuerst ein Blatt.</value>
+  </data>
+  <data name="Loot.ClonePackButton" xml:space="preserve">
+    <value>Duplizieren</value>
+  </data>
+  <data name="Loot.ContainsItemFilter" xml:space="preserve">
+    <value>Enthält den Gegenstand</value>
+  </data>
+  <data name="Loot.ContentsHeading" xml:space="preserve">
+    <value>Inhalt</value>
+  </data>
+  <data name="Loot.CreateSheetButton" xml:space="preserve">
+    <value>Erstellen</value>
+  </data>
+  <data name="Loot.DeleteSheetButton" xml:space="preserve">
+    <value>Blatt löschen</value>
+  </data>
+  <data name="Loot.DeleteSheetConfirm" xml:space="preserve">
+    <value>Dieses Blatt löschen? Die Beutepakete bleiben erhalten.</value>
+  </data>
+  <data name="Loot.DeleteSheetDialogTitle" xml:space="preserve">
+    <value>Beuteblatt löschen</value>
+  </data>
+  <data name="Loot.DraftDiscardedStatus" xml:space="preserve">
+    <value>Entwurf verworfen.</value>
+  </data>
+  <data name="Loot.DraftRowsValidationError" xml:space="preserve">
+    <value>Ein Entwurf braucht genau einen Paketkopf und eindeutige Zeilen.</value>
+  </data>
+  <data name="Loot.DuplicateGroupNumberError" xml:space="preserve">
+    <value>Doppelte Beutegruppennummer.</value>
+  </data>
+  <data name="Loot.DuplicateProficiencyGroupError" xml:space="preserve">
+    <value>Doppelte Beherrschungsgruppe.</value>
+  </data>
+  <data name="Loot.EmptySheetInstructions" xml:space="preserve">
+    <value>Erstellen Sie ein Blatt und fügen Sie dann gespeicherte Pakete aus dem Paketeditor hinzu. Blätter organisieren Pakete, führen aber keine Belohnungswürfe zusammen.</value>
+  </data>
+  <data name="Loot.FieldAlwaysDrop" xml:space="preserve">
+    <value>Garantierte Beute</value>
+  </data>
+  <data name="Loot.FieldCannotBeNegativeError" xml:space="preserve">
+    <value>Das Feld {0} darf nicht negativ sein.</value>
+  </data>
+  <data name="Loot.FieldCount" xml:space="preserve">
+    <value>Anzahl</value>
+  </data>
+  <data name="Loot.FieldDropRate" xml:space="preserve">
+    <value>Beuterate</value>
+  </data>
+  <data name="Loot.FieldGradeDistributionId" xml:space="preserve">
+    <value>ID der Qualitätsstufenverteilung</value>
+  </data>
+  <data name="Loot.FieldGradeId" xml:space="preserve">
+    <value>Qualitätsstufen-ID</value>
+  </data>
+  <data name="Loot.FieldGroupNumber" xml:space="preserve">
+    <value>Gruppennummer</value>
+  </data>
+  <data name="Loot.FieldItemId" xml:space="preserve">
+    <value>Gegenstands-ID</value>
+  </data>
+  <data name="Loot.FieldLootGroupId" xml:space="preserve">
+    <value>Beutegruppen-ID</value>
+  </data>
+  <data name="Loot.FieldLootPackId" xml:space="preserve">
+    <value>Beutepaket-ID</value>
+  </data>
+  <data name="Loot.FieldMaximumAmount" xml:space="preserve">
+    <value>Höchstmenge</value>
+  </data>
+  <data name="Loot.FieldMaximumProficiencyDice" xml:space="preserve">
+    <value>Maximaler Würfelwert</value>
+  </data>
+  <data name="Loot.FieldMinimumAmount" xml:space="preserve">
+    <value>Mindestmenge</value>
+  </data>
+  <data name="Loot.FieldMinimumProficiencyDice" xml:space="preserve">
+    <value>Minimaler Würfelwert</value>
+  </data>
+  <data name="Loot.FieldNullError" xml:space="preserve">
+    <value>Das Feld {0} darf nicht NULL sein.</value>
+  </data>
+  <data name="Loot.FieldPackId" xml:space="preserve">
+    <value>Paket-ID</value>
+  </data>
+  <data name="Loot.FieldSelectCount" xml:space="preserve">
+    <value>Auswahlanzahl</value>
+  </data>
+  <data name="Loot.FieldSelectionId" xml:space="preserve">
+    <value>ID des Gegenstandsauswahleffekts</value>
+  </data>
+  <data name="Loot.FieldSkillId" xml:space="preserve">
+    <value>Fertigkeits-ID</value>
+  </data>
+  <data name="Loot.GroupGateHeading" xml:space="preserve">
+    <value>Gruppe {0}: Auslöseschwelle {1:0.######} %</value>
+  </data>
+  <data name="Loot.GroupGateRateError" xml:space="preserve">
+    <value>Die Gruppennummer muss positiv sein. Die Auslöseschwelle darf höchstens 10.000.000 betragen.</value>
+  </data>
+  <data name="Loot.GroupHeading" xml:space="preserve">
+    <value>Gruppe</value>
+  </data>
+  <data name="Loot.GroupProficiencyDiceHeading" xml:space="preserve">
+    <value>Gruppe {0}: Würfel für Beherrschung</value>
+  </data>
+  <data name="Loot.IndependentRateError" xml:space="preserve">
+    <value>Der unabhängige Wert darf höchstens 10.000.000 betragen.</value>
+  </data>
+  <data name="Loot.InvalidDraftRowError" xml:space="preserve">
+    <value>Ungültige Entwurfszeile.</value>
+  </data>
+  <data name="Loot.InvalidLootTableError" xml:space="preserve">
+    <value>Ungültige Beutetabelle.</value>
+  </data>
+  <data name="Loot.InvalidRowIdentityError" xml:space="preserve">
+    <value>Ungültige Zeilenidentität.</value>
+  </data>
+  <data name="Loot.ItemChoiceHeading" xml:space="preserve">
+    <value>{0}: Option</value>
+  </data>
+  <data name="Loot.ItemContextRequired" xml:space="preserve">
+    <value>Ein Gegenstandskontext ist erforderlich.</value>
+  </data>
+  <data name="Loot.ItemGroupHeading" xml:space="preserve">
+    <value>{0}: Gruppe {1}</value>
+  </data>
+  <data name="Loot.ItemIdFallback" xml:space="preserve">
+    <value>Gegenstand Nr. {0}</value>
+  </data>
+  <data name="Loot.ItemIdHeading" xml:space="preserve">
+    <value>Gegenstands-ID</value>
+  </data>
+  <data name="Loot.ItemNameHeading" xml:space="preserve">
+    <value>Gegenstand</value>
+  </data>
+  <data name="Loot.LoadingContentsStatus" xml:space="preserve">
+    <value>Inhalt wird geladen …</value>
+  </data>
+  <data name="Loot.LoadingSheetStatus" xml:space="preserve">
+    <value>Blatt wird geladen …</value>
+  </data>
+  <data name="Loot.LootItemMissingError" xml:space="preserve">
+    <value>Der Beutegegenstand existiert nicht.</value>
+  </data>
+  <data name="Loot.MissingDatabaseTableError" xml:space="preserve">
+    <value>In der Datenbank fehlt die Tabelle {0}.</value>
+  </data>
+  <data name="Loot.NewDraftEditHint" xml:space="preserve">
+    <value>Neuer Entwurf. Übernehmen speichert ihn. Fertigkeiten des Quellgegenstands werden unter Gegenstände zugewiesen.</value>
+  </data>
+  <data name="Loot.NewDraftLabel" xml:space="preserve">
+    <value>Neuer Entwurf</value>
+  </data>
+  <data name="Loot.NewPackButton" xml:space="preserve">
+    <value>Neues Paket</value>
+  </data>
+  <data name="Loot.NewRecordTitle" xml:space="preserve">
+    <value>Neue Zeile der Tabelle {0}</value>
+  </data>
+  <data name="Loot.NewSelectionButton" xml:space="preserve">
+    <value>Neue Auswahl</value>
+  </data>
+  <data name="Loot.NoConsumersAssigned" xml:space="preserve">
+    <value>Keine Verwendung zugeordnet.</value>
+  </data>
+  <data name="Loot.NoSearchYet" xml:space="preserve">
+    <value>Noch keine Suche</value>
+  </data>
+  <data name="Loot.NotesHeading" xml:space="preserve">
+    <value>Hinweise</value>
+  </data>
+  <data name="Loot.OneSearchResult" xml:space="preserve">
+    <value>1 Ergebnis</value>
+  </data>
+  <data name="Loot.OpenEditPackButton" xml:space="preserve">
+    <value>Paket öffnen oder bearbeiten</value>
+  </data>
+  <data name="Loot.OpenPackBeforeLinking" xml:space="preserve">
+    <value>Öffnen Sie zuerst ein Paket im Paketeditor oder erstellen und übernehmen Sie dort eines.</value>
+  </data>
+  <data name="Loot.OpenedByItemFilter" xml:space="preserve">
+    <value>Durch Gegenstand geöffnet (Benutzungsfertigkeit)</value>
+  </data>
+  <data name="Loot.PackAndEntryPropertiesHeading" xml:space="preserve">
+    <value>Paket- und Eintragseigenschaften</value>
+  </data>
+  <data name="Loot.PackEditedElsewhereError" xml:space="preserve">
+    <value>Das Paket wurde in einem anderen Editor geändert. Verwerfen Sie den Entwurf und laden Sie das Paket vor dem Übernehmen neu.</value>
+  </data>
+  <data name="Loot.PackEditorTab" xml:space="preserve">
+    <value>Paketeditor</value>
+  </data>
+  <data name="Loot.PackGroupRatesEditHint" xml:space="preserve">
+    <value>Die Chancen folgen den Gruppenregeln. Bearbeiten Sie unten die Rohwerte und Mengen.</value>
+  </data>
+  <data name="Loot.PackHeaderRemovalError" xml:space="preserve">
+    <value>Der Paketkopf kann nicht entfernt werden.</value>
+  </data>
+  <data name="Loot.PackHeaderReplacementError" xml:space="preserve">
+    <value>Der Paketkopf kann nicht ersetzt werden.</value>
+  </data>
+  <data name="Loot.PackListHeading" xml:space="preserve">
+    <value>Beutepakete</value>
+  </data>
+  <data name="Loot.PackMissingError" xml:space="preserve">
+    <value>Das ausgewählte Paket existiert nicht mehr.</value>
+  </data>
+  <data name="Loot.PackPropertiesHeading" xml:space="preserve">
+    <value>Paketeigenschaften</value>
+  </data>
+  <data name="Loot.PackSummary" xml:space="preserve">
+    <value>{0}: {1} Beuteeinträge</value>
+  </data>
+  <data name="Loot.PickFilterItemFirst" xml:space="preserve">
+    <value>Wählen Sie zuerst links einen Gegenstand aus.</value>
+  </data>
+  <data name="Loot.PreviewAmount" xml:space="preserve">
+    <value>{0}×</value>
+  </data>
+  <data name="Loot.PreviewAmountRange" xml:space="preserve">
+    <value>{0}–{1}×</value>
+  </data>
+  <data name="Loot.PreviewDefaultGroupGate" xml:space="preserve">
+    <value>Keine Gruppenzeile; die Auslöseschwelle beträgt standardmäßig 100 %</value>
+  </data>
+  <data name="Loot.PreviewError" xml:space="preserve">
+    <value>Vorschau: {0}</value>
+  </data>
+  <data name="Loot.PreviewFixedGrade" xml:space="preserve">
+    <value>Feste Qualitätsstufe {0}</value>
+  </data>
+  <data name="Loot.PreviewFixedGradeOverride" xml:space="preserve">
+    <value>Die feste Qualitätsstufe {0} hat Vorrang vor der Verteilung</value>
+  </data>
+  <data name="Loot.PreviewGateAndDice" xml:space="preserve">
+    <value>Auslöseschwelle {0:0.####} %; Würfelwert {1} bis {2}</value>
+  </data>
+  <data name="Loot.PreviewGatedPick" xml:space="preserve">
+    <value>Auswahl mit Auslöseschwelle</value>
+  </data>
+  <data name="Loot.PreviewGrade" xml:space="preserve">
+    <value>Qualitätsstufe {0}</value>
+  </data>
+  <data name="Loot.PreviewGradeDistribution" xml:space="preserve">
+    <value>Verteilung der Qualitätsstufen Nr. {0}</value>
+  </data>
+  <data name="Loot.PreviewGroupMode" xml:space="preserve">
+    <value>Gruppe {0}: {1}</value>
+  </data>
+  <data name="Loot.PreviewIgnoredProficiency" xml:space="preserve">
+    <value>Der Beherrschungsmodifikator wird ohne passende Gruppenzeile ignoriert</value>
+  </data>
+  <data name="Loot.PreviewIndependentRoll" xml:space="preserve">
+    <value>Unabhängig</value>
+  </data>
+  <data name="Loot.PreviewMissingItem" xml:space="preserve">
+    <value>Gegenstand fehlt</value>
+  </data>
+  <data name="Loot.PreviewNoPositiveWeights" xml:space="preserve">
+    <value>Die Gruppe hat keine positiven Gewichte</value>
+  </data>
+  <data name="Loot.PreviewPercent" xml:space="preserve">
+    <value>{0:0.######} %</value>
+  </data>
+  <data name="Loot.PreviewPlayerChoice" xml:space="preserve">
+    <value>Spielerauswahl</value>
+  </data>
+  <data name="Loot.PreviewProficiencyBase" xml:space="preserve">
+    <value>Beherrschungsgrundwert</value>
+  </data>
+  <data name="Loot.PreviewQuestRequirement" xml:space="preserve">
+    <value>Erfordert Quest Nr. {0}; zusätzlicher unabhängiger Wurf</value>
+  </data>
+  <data name="Loot.PreviewSelection" xml:space="preserve">
+    <value>Auswahl</value>
+  </data>
+  <data name="Loot.PreviewUnresolvedChance" xml:space="preserve">
+    <value>Ungeklärt</value>
+  </data>
+  <data name="Loot.PreviewUnresolvedProficiency" xml:space="preserve">
+    <value>Beherrschungsmultiplikator unbekannt; Kombination mit der Gruppenschwelle ungeklärt</value>
+  </data>
+  <data name="Loot.PreviewUnverifiedAlwaysDrop" xml:space="preserve">
+    <value>always_drop ist gesetzt; Verhalten nicht bestätigt</value>
+  </data>
+  <data name="Loot.PreviewWeightedPick" xml:space="preserve">
+    <value>Gewichtete Auswahl</value>
+  </data>
+  <data name="Loot.ProficiencyDiceRangeError" xml:space="preserve">
+    <value>Der maximale Würfelwert für die Beherrschung muss mindestens so groß wie das Minimum sein.</value>
+  </data>
+  <data name="Loot.ProtectedFieldError" xml:space="preserve">
+    <value>Das Feld {0} kann nicht geändert werden.</value>
+  </data>
+  <data name="Loot.RecordTitle" xml:space="preserve">
+    <value>{0} Nr. {1}</value>
+  </data>
+  <data name="Loot.ReloadAfterSchemaChangeError" xml:space="preserve">
+    <value>Das Schema wurde geändert. Laden Sie das Paket neu.</value>
+  </data>
+  <data name="Loot.ReloadBeforeApplyConflict" xml:space="preserve">
+    <value>Dieses Paket wurde geändert. Verwerfen Sie den Entwurf und laden Sie es vor dem Übernehmen neu.</value>
+  </data>
+  <data name="Loot.RemovePackFromSheetButton" xml:space="preserve">
+    <value>Vom Blatt entfernen</value>
+  </data>
+  <data name="Loot.RemoveRowButton" xml:space="preserve">
+    <value>Zeile entfernen</value>
+  </data>
+  <data name="Loot.RemoveRowError" xml:space="preserve">
+    <value>Die Zeile konnte nicht entfernt werden.</value>
+  </data>
+  <data name="Loot.RenameSheetButton" xml:space="preserve">
+    <value>Umbenennen</value>
+  </data>
+  <data name="Loot.RestoreError" xml:space="preserve">
+    <value>Wiederherstellung: {0}</value>
+  </data>
+  <data name="Loot.RowAddedDraftStatus" xml:space="preserve">
+    <value>Zeile zum Entwurf hinzugefügt. Passen Sie ihre Eigenschaften an und übernehmen Sie die Änderungen.</value>
+  </data>
+  <data name="Loot.SaveRowError" xml:space="preserve">
+    <value>Die Zeile konnte nicht gespeichert werden.</value>
+  </data>
+  <data name="Loot.SavedDraftConflict" xml:space="preserve">
+    <value>Das Paket wurde seit dem Speichern dieses Entwurfs geändert. Verwerfen Sie den Entwurf und laden Sie das Paket vor dem Übernehmen neu.</value>
+  </data>
+  <data name="Loot.SearchPackAndItemHint" xml:space="preserve">
+    <value>Nach ID oder Name eines Pakets oder zugehörigen Gegenstands suchen</value>
+  </data>
+  <data name="Loot.SearchResultCount" xml:space="preserve">
+    <value>{0:N0} Ergebnisse</value>
+  </data>
+  <data name="Loot.SearchStartHint" xml:space="preserve">
+    <value>Suchen Sie zunächst nach einem Paket oder einer Auswahl.</value>
+  </data>
+  <data name="Loot.SearchingStatus" xml:space="preserve">
+    <value>Suche läuft …</value>
+  </data>
+  <data name="Loot.SelectCountPositiveError" xml:space="preserve">
+    <value>Die Anzahl der auszuwählenden Gegenstände muss positiv sein.</value>
+  </data>
+  <data name="Loot.SelectPackForContents" xml:space="preserve">
+    <value>Wählen Sie ein Paket, um seinen Inhalt anzuzeigen</value>
+  </data>
+  <data name="Loot.SelectResultForContents" xml:space="preserve">
+    <value>Wählen Sie ein Ergebnis, um seinen Inhalt anzuzeigen.</value>
+  </data>
+  <data name="Loot.SelectionAndSourceSkillHeading" xml:space="preserve">
+    <value>Auswahl und Quellfertigkeit</value>
+  </data>
+  <data name="Loot.SelectionListHeading" xml:space="preserve">
+    <value>Gegenstandsauswahl</value>
+  </data>
+  <data name="Loot.SelectionSkillAlreadyUsedError" xml:space="preserve">
+    <value>Diese Fertigkeit löst bereits eine andere Auswahl aus. Wählen Sie eine andere Fertigkeit.</value>
+  </data>
+  <data name="Loot.SelectionSkillEditHint" xml:space="preserve">
+    <value>Die Benutzungsfertigkeit des Quellgegenstands löst die Auswahl aus. Bearbeiten Sie unten die Fertigkeits-ID und die Optionen.</value>
+  </data>
+  <data name="Loot.SelectionSkillMissingError" xml:space="preserve">
+    <value>Die Auswahlfertigkeit existiert nicht.</value>
+  </data>
+  <data name="Loot.SelectionSummary" xml:space="preserve">
+    <value>{0}: {1} Optionen, davon {2} auswählen, Fertigkeit Nr. {3}</value>
+  </data>
+  <data name="Loot.SheetNameHint" xml:space="preserve">
+    <value>Name des Blatts zum Erstellen oder Umbenennen</value>
+  </data>
+  <data name="Loot.SheetNameRequiredError" xml:space="preserve">
+    <value>Geben Sie einen Blattnamen ein.</value>
+  </data>
+  <data name="Loot.SheetOverviewTab" xml:space="preserve">
+    <value>Blattübersicht</value>
+  </data>
+  <data name="Loot.SheetPackCountAndEditHint" xml:space="preserve">
+    <value>{0} Pakete. Blattverknüpfungen werden automatisch gespeichert. Übernehmen Sie Paketänderungen im Paketeditor. Sie betreffen alle Blätter und Verwendungen des Pakets.</value>
+  </data>
+  <data name="Loot.SheetPackSummary" xml:space="preserve">
+    <value>Nr. {0}: {1} ({2} Einträge)</value>
+  </data>
+  <data name="Loot.SheetsHeading" xml:space="preserve">
+    <value>Beuteblätter</value>
+  </data>
+  <data name="Loot.UnappliedSummary" xml:space="preserve">
+    <value>{0}: nicht übernommene Änderungen</value>
+  </data>
+  <data name="Loot.UnavailablePackTitle" xml:space="preserve">
+    <value>Paket nicht verfügbar</value>
+  </data>
+  <data name="Loot.UnsavedLootDialogTitle" xml:space="preserve">
+    <value>Nicht gespeicherte Beuteänderungen</value>
+  </data>
+  <data name="Loot.UsageDoodadFunction" xml:space="preserve">
+    <value>Umgebungsobjekt-Funktion Nr. {0}</value>
+  </data>
+  <data name="Loot.UsageDropRule" xml:space="preserve">
+    <value>Beuteregel Nr. {0}</value>
+  </data>
+  <data name="Loot.UsageItemViaSkill" xml:space="preserve">
+    <value>Gegenstand Nr. {0}: {1} (über die Benutzungsfertigkeit)</value>
+  </data>
+  <data name="Loot.UsageNpc" xml:space="preserve">
+    <value>NSC Nr. {0}</value>
+  </data>
+  <data name="Loot.UseSelectedItemFilter" xml:space="preserve">
+    <value>Links ausgewählten Gegenstand verwenden</value>
+  </data>
+  <data name="Loot.UsedByConsumerCount" xml:space="preserve">
+    <value>Verwendet von ({0}): Änderungen betreffen alle Verwendungen</value>
+  </data>
+  <data name="Loot.UsedByHeading" xml:space="preserve">
+    <value>Verwendet von</value>
+  </data>
+  <data name="Loot.WaitForPackEditor" xml:space="preserve">
+    <value>Warten Sie, bis der Paketeditor geladen ist.</value>
+  </data>
+  <data name="Loot.WholeNumberFieldError" xml:space="preserve">
+    <value>Das Feld {0} muss eine ganze Zahl sein.</value>
+  </data>
+  <data name="Loot.WrongParentPackError" xml:space="preserve">
+    <value>Falsches übergeordnetes Paket.</value>
+  </data>
+</root>

@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data xml:space="preserve" name="Icons.ModuleTitle">
+    <value>Icons</value>
+  </data>
+  <data xml:space="preserve" name="Icons.BrowseModeLabel">
+    <value>Browse</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchButton">
+    <value>Find</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchAccessibleName">
+    <value>Find icons</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchInputHint">
+    <value>Enter an icon ID or part of a filename</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchResultsAccessibleName">
+    <value>Icon search results</value>
+  </data>
+  <data xml:space="preserve" name="Icons.IconColumnHeading">
+    <value>Icon</value>
+  </data>
+  <data xml:space="preserve" name="Icons.FilenameColumnHeading">
+    <value>Filename</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewHeading">
+    <value>Icon preview</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewSelectionHint">
+    <value>Select an icon from the list.</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchInProgress">
+    <value>Finding icons...</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchFailed">
+    <value>Could not find icons: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Icons.LoadMoreResultsFailed">
+    <value>Could not load more icons: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchResultCountOne">
+    <value>{0:N0} icon</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchResultCountOther">
+    <value>{0:N0} icons</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewImageLoading">
+    <value>Loading image...</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewImageUnavailable">
+    <value>No readable image file found for this icon.</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewImageDimensions">
+    <value>{0} × {1} px</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewImageFailed">
+    <value>Could not load the icon preview: {0}</value>
+  </data>
+</root>

@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data xml:space="preserve" name="Spreadsheets.ModuleTitle">
+    <value>Spreadsheets</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.LibraryModeLabel">
+    <value>Library</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchTooltip">
+    <value>Search workbook names, tab names, cell text, and formulas</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookLibraryLoading">
+    <value>Loading workbooks...</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.NewWorkbookButton">
+    <value>New workbook</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.ImportWorkbookButton">
+    <value>Import XLSX / native</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.OpenWorkbookFolderButton">
+    <value>Open spreadsheet folder</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchHint">
+    <value>Search all saved spreadsheets (names, tabs, and cell text)</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SavedWorkbookListLoading">
+    <value>Loading saved spreadsheet list...</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SortColumnTooltip">
+    <value>Click to sort; click again to reverse</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.LocalFileModifiedTimeColumnTooltip">
+    <value>Local file modified time. Click to sort; click again to reverse</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SavedWorkbookFileSizeColumnTooltip">
+    <value>Size of the saved .univer.json file</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.LastModifiedColumnHeading">
+    <value>Last modified</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.FileSizeColumnHeading">
+    <value>Size</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SheetCountColumnHeading">
+    <value>Sheets</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SheetNamesColumnHeading">
+    <value>Sheet names</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SortHeaderDescending">
+    <value>{0} ↓</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SortHeaderAscending">
+    <value>{0} ↑</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.CheckingForWorkbookChanges">
+    <value>Checking for changed workbook files...</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.RefreshWorkbooksFailed">
+    <value>Could not refresh spreadsheets: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchInProgress">
+    <value>Searching...</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchResultsLoading">
+    <value>Loading results...</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookResultCountOne">
+    <value>{0:N0} workbook</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookResultCountOther">
+    <value>{0:N0} workbooks</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookResultCountOneWithLoaded">
+    <value>{0:N0} workbook ({1:N0} loaded)</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookResultCountOtherWithLoaded">
+    <value>{0:N0} workbooks ({1:N0} loaded)</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookStorageFolderSummary">
+    <value>One file per workbook, including all tabs. Saved in {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.FileIndexErrorsSummary">
+    <value>Some files could not be indexed:
+{0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.FileIndexErrorDetail">
+    <value>{0}: {1}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchFailed">
+    <value>Search failed: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookActionFailed">
+    <value>Could not complete this spreadsheet action: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.OpenWorkbookFailed">
+    <value>Could not open the workbook: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SpreadsheetImportFileFilter">
+    <value>Spreadsheets|*.xlsx;*.univer.json|Excel workbook|*.xlsx|Univer workbook|*.univer.json</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.UniverWorkbookExportFileFilter">
+    <value>Univer workbook|*.univer.json</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.XlsxImportConfirmation">
+    <value>Import basic cells, formulas, fonts, RGB colours, and merged cells? Charts, images, conditional formatting, and other Excel features are not imported. Your original file is not changed.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.XlsxImportDialogTitle">
+    <value>XLSX import</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.NewWorkbookWindowTitle">
+    <value>New spreadsheet</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.EditorStartupFailed">
+    <value>Spreadsheet could not start: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.DiscardUnsavedWorkbookConfirmation">
+    <value>Discard unsaved changes? Wait for Saved locally or use Save now in the spreadsheet to keep them.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookFileSizeBytes">
+    <value>{0:N0} B</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookFileSizeKilobytes">
+    <value>{0:N1} KB</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookFileSizeMegabytes">
+    <value>{0:N1} MB</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.CheckingSheetNames">
+    <value>Checking...</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.InvalidWorkbookId">
+    <value>Invalid workbook ID.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.InvalidWorkbookSnapshot">
+    <value>Invalid workbook.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.InvalidWorkbookSheetOrder">
+    <value>The workbook must contain valid sheets and a sheet order.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookNameRequired">
+    <value>Enter a workbook name.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookChangedOutsideEditor">
+    <value>This workbook changed in another window or on disk. Export your changes, then reopen it before saving.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookAlreadyExists">
+    <value>This workbook already exists.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSavedByAnotherWindow">
+    <value>Another window saved this workbook. Export your changes, then reopen it before saving.</value>
+  </data>
+</root>

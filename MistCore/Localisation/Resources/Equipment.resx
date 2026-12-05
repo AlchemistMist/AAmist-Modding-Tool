@@ -1,0 +1,1700 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Equipment.AffixFilters.AllSlotsButton" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Equipment.AffixFilters.CheckedAffixesHint" xml:space="preserve">
+    <value>Checked affixes narrow your search. With no search, they are the search terms.</value>
+  </data>
+  <data name="Equipment.AffixFilters.ClothAffixesAccessibleName" xml:space="preserve">
+    <value>Cloth affixes</value>
+  </data>
+  <data name="Equipment.AffixFilters.ClothGroupHeader" xml:space="preserve">
+    <value>Cloth</value>
+  </data>
+  <data name="Equipment.AffixFilters.CosplaySlotUnsupportedHint" xml:space="preserve">
+    <value>The costume slot is not supported by the wearable catalogue.</value>
+  </data>
+  <data name="Equipment.AffixFilters.GroupedAffixesAccessibleName" xml:space="preserve">
+    <value>Affixes grouped by type</value>
+  </data>
+  <data name="Equipment.AffixFilters.LeatherAffixesAccessibleName" xml:space="preserve">
+    <value>Leather affixes</value>
+  </data>
+  <data name="Equipment.AffixFilters.LeatherGroupHeader" xml:space="preserve">
+    <value>Leather</value>
+  </data>
+  <data name="Equipment.AffixFilters.MetalAffixesAccessibleName" xml:space="preserve">
+    <value>Metal affixes</value>
+  </data>
+  <data name="Equipment.AffixFilters.MetalGroupHeader" xml:space="preserve">
+    <value>Metal</value>
+  </data>
+  <data name="Equipment.AffixFilters.OtherSlotsHint" xml:space="preserve">
+    <value>Show affixes used by slots not listed here.</value>
+  </data>
+  <data name="Equipment.AffixFilters.ShowAllSlotsAccessibleName" xml:space="preserve">
+    <value>Show all supported slots</value>
+  </data>
+  <data name="Equipment.AffixFilters.ShowSlotsLabel" xml:space="preserve">
+    <value>Show slots</value>
+  </data>
+  <data name="Equipment.AffixFilters.VisibleAffixCount" xml:space="preserve">
+    <value>{0:N0} of {1:N0} indexed affixes shown</value>
+  </data>
+  <data name="Equipment.AffixFilters.WearableListChangedDuringSearchError" xml:space="preserve">
+    <value>The wearable list changed. Try the affix search again.</value>
+  </data>
+  <data name="Equipment.AffixFilters.WindowTitle" xml:space="preserve">
+    <value>Wearable affix filters</value>
+  </data>
+  <data name="Equipment.Annotation.CircleTool" xml:space="preserve">
+    <value>Circle</value>
+  </data>
+  <data name="Equipment.Annotation.EditInteractionHint" xml:space="preserve">
+    <value>Wheel: zoom. Pan: drag. Circle: drag. Text: type above, then click. Annotations save on close.</value>
+  </data>
+  <data name="Equipment.Annotation.FitViewButton" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="Equipment.Annotation.PanTool" xml:space="preserve">
+    <value>Pan</value>
+  </data>
+  <data name="Equipment.Annotation.ReadOnlyInteractionHint" xml:space="preserve">
+    <value>Wheel: zoom. Drag: pan. Enable Edit mode to annotate.</value>
+  </data>
+  <data name="Equipment.Annotation.SaveAnnotationsError" xml:space="preserve">
+    <value>Could not save annotations: {0}</value>
+  </data>
+  <data name="Equipment.Annotation.SaveSvgButton" xml:space="preserve">
+    <value>Save SVG</value>
+  </data>
+  <data name="Equipment.Annotation.SavedSvgForReviewStatus" xml:space="preserve">
+    <value>Saved SVG with embedded texture and JSON annotations for agent review.</value>
+  </data>
+  <data name="Equipment.Annotation.TextTool" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Equipment.Annotation.UndoButton" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Equipment.Apply.ApplyingReviewedPlanStatus" xml:space="preserve">
+    <value>Applying the reviewed plan. Backups and recovery journal are being kept. Wait for completion.</value>
+  </data>
+  <data name="Equipment.Apply.CancelledNoChangesStatus" xml:space="preserve">
+    <value>Apply cancelled. Game assets and databases were not changed. Reopen a preview to continue sorting.</value>
+  </data>
+  <data name="Equipment.Apply.CloseEquipmentSheetError" xml:space="preserve">
+    <value>Close the equipment sheet before Apply.</value>
+  </data>
+  <data name="Equipment.Apply.CloseSetPreviewsError" xml:space="preserve">
+    <value>Close the set previews before Apply.</value>
+  </data>
+  <data name="Equipment.Apply.CloseTextureReviewWindowsError" xml:space="preserve">
+    <value>Close texture review windows before Apply. Their pending saves must finish before preparing a read-only plan.</value>
+  </data>
+  <data name="Equipment.Apply.CompletedDialogTitle" xml:space="preserve">
+    <value>Apply completed</value>
+  </data>
+  <data name="Equipment.Apply.CompletedWithBackupMessage" xml:space="preserve">
+    <value>The reviewed changes were applied and verified.
+
+Reopen the viewer or preview to load the new paths.
+
+Backups: {0}</value>
+  </data>
+  <data name="Equipment.Apply.CompletedWithBackupStatus" xml:space="preserve">
+    <value>Apply completed and verified. Reopen the viewer or preview to load the new paths. Backups: {0}</value>
+  </data>
+  <data name="Equipment.Apply.OpenSheetToLoadPlanError" xml:space="preserve">
+    <value>Open the Equipment sheet to load the saved plan before Apply.</value>
+  </data>
+  <data name="Equipment.Apply.PreparingReadOnlyReviewStatus" xml:space="preserve">
+    <value>Preparing the full Apply review. Checking assets, all consumers and both databases. Nothing is being applied.</value>
+  </data>
+  <data name="Equipment.Apply.RecoverInterruptedOperationBeforeApplyError" xml:space="preserve">
+    <value>Recover the interrupted operation first: {0}</value>
+  </data>
+  <data name="Equipment.Apply.ReviewReadyFilesUnchangedStatus" xml:space="preserve">
+    <value>Review the planned changes. No game assets or databases have changed.</value>
+  </data>
+  <data name="Equipment.Apply.SaveAndWaitPendingBeforeApplyError" xml:space="preserve">
+    <value>Save changes and wait for pending edits before Apply.</value>
+  </data>
+  <data name="Equipment.Apply.SaveOrResetEquipmentChangesError" xml:space="preserve">
+    <value>Save or reset unsaved equipment changes before Apply.</value>
+  </data>
+  <data name="Equipment.Apply.SorterChangedGenerateNewReviewError" xml:space="preserve">
+    <value>Sorter data changed. Generate a fresh review.</value>
+  </data>
+  <data name="Equipment.Apply.WaitForBlenderStartupError" xml:space="preserve">
+    <value>Wait for the Blender preview service to finish starting.</value>
+  </data>
+  <data name="Equipment.Apply.WaitForPendingWorkStatus" xml:space="preserve">
+    <value>Wait for pending work before Apply.</value>
+  </data>
+  <data name="Equipment.ApplyEngine.EngineNotInstalledError" xml:space="preserve">
+    <value>The Equipment Apply engine is not installed.</value>
+  </data>
+  <data name="Equipment.ApplyEngine.EngineStartError" xml:space="preserve">
+    <value>Could not start the Equipment Apply engine.</value>
+  </data>
+  <data name="Equipment.ApplyEngine.MissingCompletionStatusError" xml:space="preserve">
+    <value>Apply did not report completion. Inspect its recovery journal.</value>
+  </data>
+  <data name="Equipment.ApplyEngine.MissingRollbackStatusError" xml:space="preserve">
+    <value>Recovery did not report a completed rollback.</value>
+  </data>
+  <data name="Equipment.ApplyEngine.PythonVersionNotFoundError" xml:space="preserve">
+    <value>Equipment Apply needs Python 3.11 or later. Python was not found.</value>
+  </data>
+  <data name="Equipment.ApplyReview.ActionColumnHeading" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Equipment.ApplyReview.AfterValueColumnHeading" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="Equipment.ApplyReview.ApplyBlockedStatus" xml:space="preserve">
+    <value>Apply is blocked. Resolve the issues and generate a fresh review.</value>
+  </data>
+  <data name="Equipment.ApplyReview.ApplyChangesWindowTitle" xml:space="preserve">
+    <value>Review changes - Apply to game assets</value>
+  </data>
+  <data name="Equipment.ApplyReview.ApplyConfirmationLeavesFilesUnchangedHint" xml:space="preserve">
+    <value>Nothing is applied until you confirm. Cancel leaves game assets and databases unchanged.</value>
+  </data>
+  <data name="Equipment.ApplyReview.BackupPathLine" xml:space="preserve">
+    <value>Backup location: {0}</value>
+  </data>
+  <data name="Equipment.ApplyReview.BeforeValueColumnHeading" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="Equipment.ApplyReview.ChangeCountAndCopyHint" xml:space="preserve">
+    <value>{0:N0} changes. Select rows and press Ctrl+C to copy their values.</value>
+  </data>
+  <data name="Equipment.ApplyReview.CloseReviewButton" xml:space="preserve">
+    <value>Close review</value>
+  </data>
+  <data name="Equipment.ApplyReview.CompactDatabasePathLine" xml:space="preserve">
+    <value>Compact DB: {0}</value>
+  </data>
+  <data name="Equipment.ApplyReview.ConfirmApplyButton" xml:space="preserve">
+    <value>Confirm Apply</value>
+  </data>
+  <data name="Equipment.ApplyReview.CopyDraftPathButton" xml:space="preserve">
+    <value>Copy draft path</value>
+  </data>
+  <data name="Equipment.ApplyReview.DraftPathCopiedStatus" xml:space="preserve">
+    <value>Path copied</value>
+  </data>
+  <data name="Equipment.ApplyReview.DraftReviewDoesNotModifyFilesHint" xml:space="preserve">
+    <value>Draft review only. No changes to game files or databases.</value>
+  </data>
+  <data name="Equipment.ApplyReview.ExistingIssueAction" xml:space="preserve">
+    <value>Existing issue</value>
+  </data>
+  <data name="Equipment.ApplyReview.FamilyDraftWindowTitle" xml:space="preserve">
+    <value>Review family draft</value>
+  </data>
+  <data name="Equipment.ApplyReview.GameAssetsPathLine" xml:space="preserve">
+    <value>Game assets: {0}</value>
+  </data>
+  <data name="Equipment.ApplyReview.IncompletePlanBlocker" xml:space="preserve">
+    <value>This plan is incomplete. Apply is not available.</value>
+  </data>
+  <data name="Equipment.ApplyReview.InspectBeforeAndAfterStatus" xml:space="preserve">
+    <value>Inspect the before and after values below.</value>
+  </data>
+  <data name="Equipment.ApplyReview.NoChangesToApply" xml:space="preserve">
+    <value>There are no changes to apply.</value>
+  </data>
+  <data name="Equipment.ApplyReview.NoDraftChangesToReview" xml:space="preserve">
+    <value>There are no draft changes to review.</value>
+  </data>
+  <data name="Equipment.ApplyReview.PlanValidationError" xml:space="preserve">
+    <value>Could not validate the reviewed plan: {0}</value>
+  </data>
+  <data name="Equipment.ApplyReview.PlannedChangesHeading" xml:space="preserve">
+    <value>Review all planned changes</value>
+  </data>
+  <data name="Equipment.ApplyReview.PreExistingIssueNotRepairedHint" xml:space="preserve">
+    <value>Pre-existing issue, not silently repaired by Apply.</value>
+  </data>
+  <data name="Equipment.ApplyReview.PreflightWarningSubject" xml:space="preserve">
+    <value>Preflight warning</value>
+  </data>
+  <data name="Equipment.ApplyReview.RevalidatingPlanStatus" xml:space="preserve">
+    <value>Checking that the reviewed plan is still current...</value>
+  </data>
+  <data name="Equipment.ApplyReview.ReviewFileAndDatabaseValuesHint" xml:space="preserve">
+    <value>Review the full list below. File paths and DB values are shown before and after each change.</value>
+  </data>
+  <data name="Equipment.ApplyReview.ReviewWithoutApplyConnectionBlocker" xml:space="preserve">
+    <value>Apply is not connected. This window is review-only.</value>
+  </data>
+  <data name="Equipment.ApplyReview.ReviseFlaggedDraftIssuesStatus" xml:space="preserve">
+    <value>Review the flagged issues and revise the draft.</value>
+  </data>
+  <data name="Equipment.ApplyReview.SavedDraftPathAccessibleName" xml:space="preserve">
+    <value>Saved draft review path</value>
+  </data>
+  <data name="Equipment.ApplyReview.SubjectColumnHeading" xml:space="preserve">
+    <value>File / DB record</value>
+  </data>
+  <data name="Equipment.ApplyReview.UnchangedResult" xml:space="preserve">
+    <value>Unchanged</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixFiltersButtonWithCount" xml:space="preserve">
+    <value>Affix filters ({0:N0}) ↗</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixFiltersWindowButton" xml:space="preserve">
+    <value>Affix filters ↗</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixMatchCountPrefix" xml:space="preserve">
+    <value>{0:N0} matches for </value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixMatchEvidence" xml:space="preserve">
+    <value>{0}
+Folder: {1}
+CDF: {2}
+CHR: {3}
+Original: {4}
+Affixes: {5}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixResultGenderFilterAccessibleName" xml:space="preserve">
+    <value>Affix result gender</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixResultRaceFilterAccessibleName" xml:space="preserve">
+    <value>Affix result race</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AffixSearchEmptyHint" xml:space="preserve">
+    <value>Enter affixes or select a piece to find related meshes.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AllGendersFilter" xml:space="preserve">
+    <value>All genders</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AllRacesFilter" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AssembledSetTab" xml:space="preserve">
+    <value>Assembled set</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AssetWarningsButton" xml:space="preserve">
+    <value>Asset warnings</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.AvailableRaceVariantsLine" xml:space="preserve">
+    <value>Available races: {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.BlankCdfCaption" xml:space="preserve">
+    <value>Blank CDF</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.BlankCdfWithoutThumbnailHint" xml:space="preserve">
+    <value>Blank CDF: no model or thumbnail.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CancelPreviewUpdateButton" xml:space="preserve">
+    <value>Cancel update</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CandidatesCompactIdSuffix" xml:space="preserve">
+    <value> (candidates: {0})</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CapesFolderGroup" xml:space="preserve">
+    <value>Capes</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ChrDiffuseOwnerBadge" xml:space="preserve">
+    <value>CHR + diffuse owner</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ChrOnlyOwnerBadge" xml:space="preserve">
+    <value>CHR owner only</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ClearAffixAndGenderFiltersAccessibleName" xml:space="preserve">
+    <value>Clear affix and gender filters</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ClearSetSelectionButton" xml:space="preserve">
+    <value>Clear selection</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CloseDraftReviewBeforeChanges" xml:space="preserve">
+    <value>Close the draft review before changing it.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CommentActionBadge" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CommentNoteBadge" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CompactLinkLine" xml:space="preserve">
+    <value>Compact: {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CompactLinkReviewTab" xml:space="preserve">
+    <value>Compact link review</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CosplaySlotLabel" xml:space="preserve">
+    <value>Cosplay</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CosplaySlotUnsupportedHint" xml:space="preserve">
+    <value>Costume slot (_sk_). Not yet supported by the wearable catalogue. This is separate from the Cosplay folder.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.CurrentOwnershipSuffix" xml:space="preserve">
+    <value> (owner)</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DiffuseOnlyOwnerBadge" xml:space="preserve">
+    <value>Diffuse owner only</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DraftFamilyAction" xml:space="preserve">
+    <value>Draft this family</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DraftPieceAction" xml:space="preserve">
+    <value>Draft this piece</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DraftPieceNoLongerInCatalogue" xml:space="preserve">
+    <value>One of these pieces is no longer in the catalogue.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DraftSetAction" xml:space="preserve">
+    <value>Draft this set</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DraftStagedFilesUnchangedStatus" xml:space="preserve">
+    <value>Draft staged. Game files are unchanged.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DragToDraftHint" xml:space="preserve">
+    <value>Drag a piece onto the same slot and gender of another set. This does not modify game files.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DragToDraftToggle" xml:space="preserve">
+    <value>Drag to draft</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DropOntoSameRaceHint" xml:space="preserve">
+    <value>Drop onto a row for the same race.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.DuplicateCdfThumbnailNameWarning" xml:space="preserve">
+    <value>Thumbnail name is shared by more than one CDF: {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.EnterAffixesOrSearchSelectedHint" xml:space="preserve">
+    <value>Enter affixes or use Search selected.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.EnterCompleteAffixHint" xml:space="preserve">
+    <value>Enter a complete affix, such as 2pt001 or metal012.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.FamilyColumnHeading" xml:space="preserve">
+    <value>Family</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.FamilyDraftButtonWithCount" xml:space="preserve">
+    <value>Family draft ({0:N0})</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.FamilyOrAssetSearchHint" xml:space="preserve">
+    <value>Find a family, Compact ID or CDF path</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.FindFamilyOrAssetAccessibleName" xml:space="preserve">
+    <value>Find a family or asset</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.FindingMatchingWearablesStatus" xml:space="preserve">
+    <value>Finding matching wearables...</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.GeneratePiecesForMissingThumbnailHint" xml:space="preserve">
+    <value>No cached thumbnail. Use Generate pieces.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.InspectDependenciesButton" xml:space="preserve">
+    <value>Inspect dependencies</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.LoadingWearableFilesStatus" xml:space="preserve">
+    <value>Loading wearable files...</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.LooseFilesFolderGroup" xml:space="preserve">
+    <value>Loose</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.MatchingWearableCdfsAccessibleName" xml:space="preserve">
+    <value>Matching wearable CDFs</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.MeshAffixSearchAccessibleName" xml:space="preserve">
+    <value>Search mesh affixes</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.MeshAffixSearchHint" xml:space="preserve">
+    <value>Enter affixes such as 2pt001 or metal012. Use a semicolon between separate exact sets.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.MissingRaceVariantsLine" xml:space="preserve">
+    <value>Missing races: {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.MissingSlotForRaceAndGender" xml:space="preserve">
+    <value>{0} missing for {1} ({2})</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ModeIntroduction" xml:space="preserve">
+    <value>Browse live wearable families, preview their CDFs, and stage moves for review. This view does not write game files.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.NoAffixesOnSelectedPiece" xml:space="preserve">
+    <value>No affixes were found for that piece.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.NoGeometryCheckWarningsHint" xml:space="preserve">
+    <value>No previewable geometry. Check the asset warnings.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.NoImageCaption" xml:space="preserve">
+    <value>No image</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.NoTextureMapsForPieceHint" xml:space="preserve">
+    <value>No texture maps found for this piece.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.NumberedWindowTitle" xml:space="preserve">
+    <value>Armour Asset Manager - {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.OpenArmourManagerButton" xml:space="preserve">
+    <value>Open Armour Asset Manager</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.OpenFamilyDraftButton" xml:space="preserve">
+    <value>Family draft</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.OpenSharedChrAction" xml:space="preserve">
+    <value>Open shared CHR in new window</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.OpenSharedChrAndDiffuseAction" xml:space="preserve">
+    <value>Open shared CHR + diffuse in new window</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.OtherRacesTileHint" xml:space="preserve">
+    <value>Other
+races</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.PieceSummary" xml:space="preserve">
+    <value>{0}
+{1} | {2}
+
+{3}
+
+Compact: {4}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.PreviewUpdateCancelledStatus" xml:space="preserve">
+    <value>Preview update cancelled.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.PrimaryCompactIdLine" xml:space="preserve">
+    <value>
+Primary ID: {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.RaceFilterLabel" xml:space="preserve">
+    <value>Race</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ReadingSelectedPieceAffixesStatus" xml:space="preserve">
+    <value>Reading affixes for the selected piece...</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ReadingWearableFilesStatus" xml:space="preserve">
+    <value>Reading wearable files...</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ReadySelectMatchingPiecesHint" xml:space="preserve">
+    <value>Ready. Select matching pieces to assemble a preview.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ResetSetViewButton" xml:space="preserve">
+    <value>Reset view</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SecondaryCompactIdLine" xml:space="preserve">
+    <value>
+Secondary IDs: {0}</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SecondaryCompactIdSuffix" xml:space="preserve">
+    <value> (secondary: {0})</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SelectPiecesForSetHint" xml:space="preserve">
+    <value>Select pieces to view the set.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SelectWearableForTexturesHint" xml:space="preserve">
+    <value>Select a wearable piece to see its textures.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SetsFolderGroup" xml:space="preserve">
+    <value>Sets</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SharedChrAndDiffuseWindowSuffix" xml:space="preserve">
+    <value> - Shared CHR + diffuse</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SharedChrWindowSuffix" xml:space="preserve">
+    <value> - Shared CHR</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.SlotFilterLabel" xml:space="preserve">
+    <value>Slots</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.ToggleSlotForBothGendersHint" xml:space="preserve">
+    <value>Show the {0} columns for both genders</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.UnknownRaceError" xml:space="preserve">
+    <value>Unknown race.</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.UnsortedFolderGroup" xml:space="preserve">
+    <value>Unsorted</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.UpdatingAssembledSetStatus" xml:space="preserve">
+    <value>Updating assembled set...</value>
+  </data>
+  <data name="Equipment.ArmourBrowser.WearableFolderMissingError" xml:space="preserve">
+    <value>Wearable folder not found: {0}</value>
+  </data>
+  <data name="Equipment.AssetBrowser.AffixMatchModeAccessibleName" xml:space="preserve">
+    <value>Affix match mode</value>
+  </data>
+  <data name="Equipment.AssetBrowser.AffixSearchTab" xml:space="preserve">
+    <value>Affix search</value>
+  </data>
+  <data name="Equipment.AssetBrowser.AllFoldersFilter" xml:space="preserve">
+    <value>All folders</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ApparelCapeSlot" xml:space="preserve">
+    <value>Cape</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ApparelChestSlot" xml:space="preserve">
+    <value>Chest</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ApparelFeetSlot" xml:space="preserve">
+    <value>Feet</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ApparelGlovesSlot" xml:space="preserve">
+    <value>Gloves</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ApparelHeadSlot" xml:space="preserve">
+    <value>Head</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ApparelLegsSlot" xml:space="preserve">
+    <value>Legs</value>
+  </data>
+  <data name="Equipment.AssetBrowser.AssetDetailsUnavailable" xml:space="preserve">
+    <value>Unavailable</value>
+  </data>
+  <data name="Equipment.AssetBrowser.AssetFileMissingDetails" xml:space="preserve">
+    <value>Unavailable (asset file is missing)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.AssetReadFailureDetails" xml:space="preserve">
+    <value>Unavailable (could not read asset)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.CancelThumbnailGenerationButton" xml:space="preserve">
+    <value>Cancel generation</value>
+  </data>
+  <data name="Equipment.AssetBrowser.CdfDiffuseLinkMissingDetails" xml:space="preserve">
+    <value>Unavailable (no diffuse link)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.CdfModelUnreadableDetails" xml:space="preserve">
+    <value>Unavailable (CDF has no readable model link)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ChrFileLine" xml:space="preserve">
+    <value>CHR: {0}</value>
+  </data>
+  <data name="Equipment.AssetBrowser.CleanUnusedThumbnailsButton" xml:space="preserve">
+    <value>Clean unused thumbnails</value>
+  </data>
+  <data name="Equipment.AssetBrowser.CommentActionLine" xml:space="preserve">
+    <value>Action: {0}</value>
+  </data>
+  <data name="Equipment.AssetBrowser.CommentNoteLine" xml:space="preserve">
+    <value>Note: {0}</value>
+  </data>
+  <data name="Equipment.AssetBrowser.DiffuseFileLine" xml:space="preserve">
+    <value>Diffuse: {0}</value>
+  </data>
+  <data name="Equipment.AssetBrowser.EquipmentWorkspaceNotAvailable" xml:space="preserve">
+    <value>The Equipment Manager workspace is not available.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.FemaleGenderLabel" xml:space="preserve">
+    <value>Female</value>
+  </data>
+  <data name="Equipment.AssetBrowser.FindAffixesButton" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="Equipment.AssetBrowser.FindingTextureMapsStatus" xml:space="preserve">
+    <value>Finding texture maps...</value>
+  </data>
+  <data name="Equipment.AssetBrowser.FoldersTab" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="Equipment.AssetBrowser.GameFilesReadOnlyLabel" xml:space="preserve">
+    <value>Game files (read-only)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.IndexingOriginalChrNamesStatus" xml:space="preserve">
+    <value>Indexing original CHR names...</value>
+  </data>
+  <data name="Equipment.AssetBrowser.LoadingTextureStatus" xml:space="preserve">
+    <value>Loading texture...</value>
+  </data>
+  <data name="Equipment.AssetBrowser.MaleGenderLabel" xml:space="preserve">
+    <value>Male</value>
+  </data>
+  <data name="Equipment.AssetBrowser.MatchAnySharedAffixOption" xml:space="preserve">
+    <value>Any shared affix</value>
+  </data>
+  <data name="Equipment.AssetBrowser.MatchCount" xml:space="preserve">
+    <value>{0:N0} matches</value>
+  </data>
+  <data name="Equipment.AssetBrowser.MatchExactAffixSetOption" xml:space="preserve">
+    <value>Exact affix set</value>
+  </data>
+  <data name="Equipment.AssetBrowser.MissingAssetNameSuffix" xml:space="preserve">
+    <value> (missing)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.NoAssetDetailsOutsideGameFolder" xml:space="preserve">
+    <value>Unavailable (outside game folder)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.NoBlenderExecutableSelected" xml:space="preserve">
+    <value>No Blender executable selected.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.NoCdfMaterialLinkDetails" xml:space="preserve">
+    <value>Unavailable (no CDF material link)</value>
+  </data>
+  <data name="Equipment.AssetBrowser.NoPreviewableGeometryHint" xml:space="preserve">
+    <value>No previewable geometry.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.NoReadableChrOrDiffuseToCompareError" xml:space="preserve">
+    <value>The selected asset has no readable CHR or diffuse file to compare.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.NoUvEdgesForMap" xml:space="preserve">
+    <value>No UV edges found for this map.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.OpenNewWindow" xml:space="preserve">
+    <value>New window</value>
+  </data>
+  <data name="Equipment.AssetBrowser.OrbitPanZoomHint" xml:space="preserve">
+    <value>Drag to orbit. Shift-drag or right-drag to pan. Use the wheel to zoom.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.OriginalChrNamesLine" xml:space="preserve">
+    <value>Original CHR name: {0}</value>
+  </data>
+  <data name="Equipment.AssetBrowser.PieceInfoTab" xml:space="preserve">
+    <value>Piece info</value>
+  </data>
+  <data name="Equipment.AssetBrowser.PreviewReadyStatus" xml:space="preserve">
+    <value>Preview ready.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ReadingUvsStatus" xml:space="preserve">
+    <value>Reading UVs...</value>
+  </data>
+  <data name="Equipment.AssetBrowser.RefreshAssetFilesButton" xml:space="preserve">
+    <value>Refresh files</value>
+  </data>
+  <data name="Equipment.AssetBrowser.ResultRowCount" xml:space="preserve">
+    <value>{0:N0} rows</value>
+  </data>
+  <data name="Equipment.AssetBrowser.SearchSelectedAffixesButton" xml:space="preserve">
+    <value>Search selected</value>
+  </data>
+  <data name="Equipment.AssetBrowser.SelectPieceToInspectHint" xml:space="preserve">
+    <value>Select a piece to inspect it.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.SelectTextureMapHint" xml:space="preserve">
+    <value>Select a texture map.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.TextureMapAccessibleName" xml:space="preserve">
+    <value>Texture map</value>
+  </data>
+  <data name="Equipment.AssetBrowser.TextureNotAvailableHint" xml:space="preserve">
+    <value>Texture is not available.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.TextureOutsideGameFolderError" xml:space="preserve">
+    <value>Texture is outside the game folder.</value>
+  </data>
+  <data name="Equipment.AssetBrowser.TexturePreviewTab" xml:space="preserve">
+    <value>Texture preview</value>
+  </data>
+  <data name="Equipment.AssetBrowser.UnknownValue" xml:space="preserve">
+    <value>unknown</value>
+  </data>
+  <data name="Equipment.AssetBrowser.UpdatingBlenderPreviewStatus" xml:space="preserve">
+    <value>Updating Blender preview...</value>
+  </data>
+  <data name="Equipment.AssetBrowser.UvOverlayToggle" xml:space="preserve">
+    <value>UV overlay</value>
+  </data>
+  <data name="Equipment.AssetPlanning.DuplicateFamilyNameError" xml:space="preserve">
+    <value>That family name already exists.</value>
+  </data>
+  <data name="Equipment.AssetPlanning.DuplicatePlannedAssetNameError" xml:space="preserve">
+    <value>Two different assets would have the same planned name.</value>
+  </data>
+  <data name="Equipment.AssetPlanning.InvalidFamilyNameCharactersError" xml:space="preserve">
+    <value>Family names must contain only letters, digits and underscores.</value>
+  </data>
+  <data name="Equipment.AssetPlanning.SourcePieceAssignedTwiceError" xml:space="preserve">
+    <value>A source piece is assigned to more than one family. Move or swap it instead of duplicating it.</value>
+  </data>
+  <data name="Equipment.AssetRecovery.EarlierToolJournalError" xml:space="preserve">
+    <value>This journal belongs to an earlier setup tool. Use that tool's recovery command: {0}</value>
+  </data>
+  <data name="Equipment.AssetRecovery.ErrorDialogTitle" xml:space="preserve">
+    <value>Asset recovery</value>
+  </data>
+  <data name="Equipment.AssetRecovery.NoInterruptedOperationStatus" xml:space="preserve">
+    <value>No interrupted asset operation needs recovery.</value>
+  </data>
+  <data name="Equipment.AssetRecovery.RestoreInterruptedApplyConfirmation" xml:space="preserve">
+    <value>Restore the files and saved data changed by this interrupted Apply?
+
+Later conflicting edits will block recovery rather than be overwritten.
+
+{0}</value>
+  </data>
+  <data name="Equipment.AssetRecovery.RestoredWithBackupStatus" xml:space="preserve">
+    <value>Interrupted Apply rolled back and verified. Reopen a preview to continue. Backups: {0}</value>
+  </data>
+  <data name="Equipment.AssetRecovery.VerificationInProgressStatus" xml:space="preserve">
+    <value>Recovering the interrupted Apply. Wait for the file and DB verification to finish.</value>
+  </data>
+  <data name="Equipment.AssetRecovery.WaitForPendingWorkStatus" xml:space="preserve">
+    <value>Wait for pending work before recovery.</value>
+  </data>
+  <data name="Equipment.Canvas.AgentUpdatePaneTitle" xml:space="preserve">
+    <value>Agent update</value>
+  </data>
+  <data name="Equipment.Canvas.AnnotationControlsAndHint" xml:space="preserve">
+    <value>{0} | Wheel: zoom | {1}</value>
+  </data>
+  <data name="Equipment.Canvas.BrushSizeHint" xml:space="preserve">
+    <value>Mask brush size (texture pixels)</value>
+  </data>
+  <data name="Equipment.Canvas.EnableEditingToMarkHint" xml:space="preserve">
+    <value>Enable Edit mode to mark.</value>
+  </data>
+  <data name="Equipment.Canvas.EraseTool" xml:space="preserve">
+    <value>Erase</value>
+  </data>
+  <data name="Equipment.Canvas.FitImageToggle" xml:space="preserve">
+    <value>Fit image</value>
+  </data>
+  <data name="Equipment.Canvas.FitNewImageHint" xml:space="preserve">
+    <value>Fit each newly loaded image to the viewer instead of opening at 100%.</value>
+  </data>
+  <data name="Equipment.Canvas.MarkAreaControlsHint" xml:space="preserve">
+    <value>Wheel: zoom | Drag: pan | Mask marks an area for the agent</value>
+  </data>
+  <data name="Equipment.Canvas.MarkOrPanHint" xml:space="preserve">
+    <value>Drag to mark or pan. Mask is a review overlay, not a texture edit.</value>
+  </data>
+  <data name="Equipment.Canvas.MarksSavedStatus" xml:space="preserve">
+    <value>Marks saved for the agent.</value>
+  </data>
+  <data name="Equipment.Canvas.MaskTool" xml:space="preserve">
+    <value>Mask</value>
+  </data>
+  <data name="Equipment.Canvas.OriginalPaneTitle" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="Equipment.Canvas.PreviewZoomPercentage" xml:space="preserve">
+    <value>{0:0}% (preview)</value>
+  </data>
+  <data name="Equipment.Canvas.RectangleTool" xml:space="preserve">
+    <value>Rectangle</value>
+  </data>
+  <data name="Equipment.Canvas.RedoButton" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="Equipment.Canvas.SaveMarksButton" xml:space="preserve">
+    <value>Save marks</value>
+  </data>
+  <data name="Equipment.Catalogue.AssetInWrongSlotError" xml:space="preserve">
+    <value>Wrong slot: {0}</value>
+  </data>
+  <data name="Equipment.Catalogue.AssetPathOutsideGameError" xml:space="preserve">
+    <value>Asset path must stay inside game: {0}</value>
+  </data>
+  <data name="Equipment.Catalogue.UnresolvedAssetTokenError" xml:space="preserve">
+    <value>Unresolved asset token: {0}</value>
+  </data>
+  <data name="Equipment.CompactStatus.Linked" xml:space="preserve">
+    <value>linked</value>
+  </data>
+  <data name="Equipment.CompactStatus.MissingFile" xml:space="preserve">
+    <value>missing file</value>
+  </data>
+  <data name="Equipment.CompactStatus.MissingOnDisk" xml:space="preserve">
+    <value>Missing on disk</value>
+  </data>
+  <data name="Equipment.CompactStatus.PossibleMove" xml:space="preserve">
+    <value>Possible move</value>
+  </data>
+  <data name="Equipment.CompactStatus.RequiresReview" xml:space="preserve">
+    <value>needs review</value>
+  </data>
+  <data name="Equipment.CompactStatus.ReusedPath" xml:space="preserve">
+    <value>path reused</value>
+  </data>
+  <data name="Equipment.CompactStatus.Unavailable" xml:space="preserve">
+    <value>unavailable</value>
+  </data>
+  <data name="Equipment.CompactStatus.Unlinked" xml:space="preserve">
+    <value>unlinked</value>
+  </data>
+  <data name="Equipment.DependencyFinding.AssetCoverageIssueLine" xml:space="preserve">
+    <value>Coverage issue: {0}</value>
+  </data>
+  <data name="Equipment.DependencyFinding.CompactPathsIncluded" xml:space="preserve">
+    <value>Compact item asset paths included.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.CompactPathsUnavailable" xml:space="preserve">
+    <value>Compact item asset paths unavailable.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.IncomingReferencesHeading" xml:space="preserve">
+    <value>Direct references to this file:</value>
+  </data>
+  <data name="Equipment.DependencyFinding.InvalidChunkDirectoryError" xml:space="preserve">
+    <value>Invalid model chunk directory.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.InvalidEmbeddedMaterialFieldError" xml:space="preserve">
+    <value>Unsupported or invalid embedded material field.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.InvalidMetadataChunkError" xml:space="preserve">
+    <value>Invalid model metadata chunk.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.MatchingFile" xml:space="preserve">
+    <value>Matching file</value>
+  </data>
+  <data name="Equipment.DependencyFinding.NoKnownIncomingReference" xml:space="preserve">
+    <value>No known incoming reference</value>
+  </data>
+  <data name="Equipment.DependencyFinding.NoKnownIncomingReferenceEvidence" xml:space="preserve">
+    <value>No reference found in the supported scan.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.NoOutgoingLinksEvidence" xml:space="preserve">
+    <value>No outgoing asset links found.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.OnlyReferencedByUntracedChain" xml:space="preserve">
+    <value>Only referenced by an untraced chain</value>
+  </data>
+  <data name="Equipment.DependencyFinding.ScanCoverageCount" xml:space="preserve">
+    <value>Scanned CDFs, MTLs, supported model chunks and loose text. {0:N0} unreadable or unsupported asset files; {1:N0} loose text files not scanned. {2} Packed assets and dynamic references are not covered. These are review candidates, not safe-delete results.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UnresolvedKind" xml:space="preserve">
+    <value>Unresolved {0}</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UnresolvedReferenceNameEvidence" xml:space="preserve">
+    <value>An unresolved reference has this filename: {0}</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UnresolvedReferenceSuffix" xml:space="preserve">
+    <value> [unresolved]</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UnsupportedChunkDirectoryError" xml:space="preserve">
+    <value>Unsupported model chunk directory.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UnsupportedModelSignatureError" xml:space="preserve">
+    <value>Unsupported model signature.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UnterminatedEmbeddedMaterialFieldError" xml:space="preserve">
+    <value>Unterminated embedded material field.</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UsageUnresolved" xml:space="preserve">
+    <value>Usage unresolved</value>
+  </data>
+  <data name="Equipment.DependencyFinding.UsesMatchingAsset" xml:space="preserve">
+    <value>Uses matching asset</value>
+  </data>
+  <data name="Equipment.DependencyKind.AttachmentMaterialOverride" xml:space="preserve">
+    <value>Attachment material override</value>
+  </data>
+  <data name="Equipment.DependencyKind.CdfAttachment" xml:space="preserve">
+    <value>CDF attachment</value>
+  </data>
+  <data name="Equipment.DependencyKind.CdfMaterialOverride" xml:space="preserve">
+    <value>CDF material override</value>
+  </data>
+  <data name="Equipment.DependencyKind.CdfModel" xml:space="preserve">
+    <value>CDF model</value>
+  </data>
+  <data name="Equipment.DependencyKind.CompactPath" xml:space="preserve">
+    <value>Compact path</value>
+  </data>
+  <data name="Equipment.DependencyKind.EmbeddedModelMaterial" xml:space="preserve">
+    <value>Embedded model material</value>
+  </data>
+  <data name="Equipment.DependencyKind.EngineMap" xml:space="preserve">
+    <value>Engine map</value>
+  </data>
+  <data name="Equipment.DependencyKind.LooseFileReference" xml:space="preserve">
+    <value>Loose file reference</value>
+  </data>
+  <data name="Equipment.DependencyKind.ModelLodCompanion" xml:space="preserve">
+    <value>Model LOD companion</value>
+  </data>
+  <data name="Equipment.DependencyKind.TextureMap" xml:space="preserve">
+    <value>Texture map</value>
+  </data>
+  <data name="Equipment.FamilyDraft.CannotStageAssetFilenameError" xml:space="preserve">
+    <value>Cannot stage this filename: {0}</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ChooseExactMultiVariantPathsError" xml:space="preserve">
+    <value>This slot has multiple variants for one race. Use Family draft to choose exact paths.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ChooseNamedWearableFolderError" xml:space="preserve">
+    <value>Choose a destination in a named wearable folder.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.DestinationEntryLabel" xml:space="preserve">
+    <value>Destination entry</value>
+  </data>
+  <data name="Equipment.FamilyDraft.DestinationFolderLabel" xml:space="preserve">
+    <value>Destination folder</value>
+  </data>
+  <data name="Equipment.FamilyDraft.DestinationOccupiedError" xml:space="preserve">
+    <value>One of these destinations is occupied. Review the exact paths in Family draft.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.EmptyDraftFilesUnchangedStatus" xml:space="preserve">
+    <value>No draft moves. Nothing on disk has changed.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.MoveScopeLabel" xml:space="preserve">
+    <value>Scope</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ReadingSelectedCdfStatus" xml:space="preserve">
+    <value>Reading selected CDF...</value>
+  </data>
+  <data name="Equipment.FamilyDraft.RemoveSelectedMovesButton" xml:space="preserve">
+    <value>Remove selected</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ReorderWithinOneFamilyError" xml:space="preserve">
+    <value>Change order within one named family folder.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ResetDraftButton" xml:space="preserve">
+    <value>Reset draft</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ReviewCompleteNoChangesStatus" xml:space="preserve">
+    <value>Draft reviewed. No changes were applied.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ReviewDraftButton" xml:space="preserve">
+    <value>Review draft</value>
+  </data>
+  <data name="Equipment.FamilyDraft.SamePrefixAndNumberedIndexRequired" xml:space="preserve">
+    <value>Choose another entry with the same name prefix and a numbered index.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ScopeFamilyOption" xml:space="preserve">
+    <value>Family</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ScopePieceOption" xml:space="preserve">
+    <value>Piece</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ScopeSetOption" xml:space="preserve">
+    <value>Set</value>
+  </data>
+  <data name="Equipment.FamilyDraft.SelectPieceInManagerHint" xml:space="preserve">
+    <value>Select a piece in the Armour Asset Manager first.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.SelectedCdfNoLongerInCatalogue" xml:space="preserve">
+    <value>The selected CDF is no longer in the catalogue.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.SelectedPiecesHaveExistingDraftMove" xml:space="preserve">
+    <value>These pieces already have a draft move. Remove that move in Family draft first.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.SourceColumnHeading" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Equipment.FamilyDraft.StageMoveButton" xml:space="preserve">
+    <value>Stage move</value>
+  </data>
+  <data name="Equipment.FamilyDraft.StageMultipleMovesHint" xml:space="preserve">
+    <value>Select another piece in the manager to stage more changes. To swap entries, stage both destinations before review.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.StagedMoveCountStatus" xml:space="preserve">
+    <value>{0:N0} staged CDF moves. CHRs, materials and maps stay in place in this draft.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.SwapRequiresNamedWearableFoldersError" xml:space="preserve">
+    <value>A swap needs two named wearable folders. Use Family draft to move the unsorted piece.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.TargetColumnHeading" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="Equipment.FamilyDraft.UnknownDraggedSlotError" xml:space="preserve">
+    <value>Cannot identify the dragged slot.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.UseNamedFamilyFolderError" xml:space="preserve">
+    <value>Use a wearable family folder such as sets/common_plate.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.ValidDestinationEntryCharactersError" xml:space="preserve">
+    <value>Use only letters, digits and underscores for the destination entry.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.VerifyingCdfsAndReferencesStatus" xml:space="preserve">
+    <value>Checking CDFs, references and Compact paths. Nothing is being applied.</value>
+  </data>
+  <data name="Equipment.FamilyDraft.WindowTitle" xml:space="preserve">
+    <value>Armour family draft</value>
+  </data>
+  <data name="Equipment.Manager.ApplyGameAssetsButton" xml:space="preserve">
+    <value>Apply to game assets</value>
+  </data>
+  <data name="Equipment.Manager.AssetViewerButton" xml:space="preserve">
+    <value>Asset viewer</value>
+  </data>
+  <data name="Equipment.Manager.BaselineAndGameSourceHint" xml:space="preserve">
+    <value>Equipment baseline and edits are stored in app.sqlite3. Open the viewer or sheet to begin. Game source: {0}</value>
+  </data>
+  <data name="Equipment.Manager.BlenderNotSelectedHint" xml:space="preserve">
+    <value>Blender was not selected. Open Armour Asset Manager to select it later.</value>
+  </data>
+  <data name="Equipment.Manager.BlenderReadyForArmourBrowserStatus" xml:space="preserve">
+    <value>Blender is ready for the live Armour Asset Manager.</value>
+  </data>
+  <data name="Equipment.Manager.BlenderStartupError" xml:space="preserve">
+    <value>Blender startup: {0}</value>
+  </data>
+  <data name="Equipment.Manager.BlenderWorkersLabel" xml:space="preserve">
+    <value>Blender workers</value>
+  </data>
+  <data name="Equipment.Manager.ClosePreviewsBeforeRefreshingBaseline" xml:space="preserve">
+    <value>Close set-preview windows before refreshing the baseline.</value>
+  </data>
+  <data name="Equipment.Manager.CompactBaselineRefreshedStatus" xml:space="preserve">
+    <value>Compact baseline refreshed. Existing edited rows are preserved, including renamed families.</value>
+  </data>
+  <data name="Equipment.Manager.EquipmentSheetButton" xml:space="preserve">
+    <value>Equipment sheet</value>
+  </data>
+  <data name="Equipment.Manager.FamiliesReadyStatus" xml:space="preserve">
+    <value>{0} families. Edits save to app.sqlite3, not compact. Generate thumbnails after saving part changes.</value>
+  </data>
+  <data name="Equipment.Manager.GenerateArmourThumbnailsButton" xml:space="preserve">
+    <value>Generate armour thumbnails</value>
+  </data>
+  <data name="Equipment.Manager.GenerateEquipmentThumbnailsButton" xml:space="preserve">
+    <value>Generate thumbnails now</value>
+  </data>
+  <data name="Equipment.Manager.LoadCompactBeforeOpeningError" xml:space="preserve">
+    <value>Load mist_compact before opening Equipment Manager.</value>
+  </data>
+  <data name="Equipment.Manager.RecoverBeforeOpeningEquipmentError" xml:space="preserve">
+    <value>Recover the interrupted asset operation before opening equipment views: {0}</value>
+  </data>
+  <data name="Equipment.Manager.RecoverInterruptedApplyButton" xml:space="preserve">
+    <value>Recover interrupted Apply</value>
+  </data>
+  <data name="Equipment.Manager.RefreshCompactBaselineButton" xml:space="preserve">
+    <value>Refresh compact baseline</value>
+  </data>
+  <data name="Equipment.Manager.SaveAndCloseSheetBeforeRefreshingBaseline" xml:space="preserve">
+    <value>Close the equipment sheet before refreshing the baseline. Save its changes first.</value>
+  </data>
+  <data name="Equipment.Manager.SaveOrResetBeforeRefreshingBaseline" xml:space="preserve">
+    <value>Save changes or reset the sorter session before refreshing the baseline.</value>
+  </data>
+  <data name="Equipment.Manager.StartingSharedBlenderStatus" xml:space="preserve">
+    <value>Starting the shared Blender preview service...</value>
+  </data>
+  <data name="Equipment.Manager.TextureReviewButton" xml:space="preserve">
+    <value>Texture review</value>
+  </data>
+  <data name="Equipment.Manager.WaitForPendingWork" xml:space="preserve">
+    <value>Wait for pending work to finish.</value>
+  </data>
+  <data name="Equipment.PreviewFiles.AssetDocumentTooLargeError" xml:space="preserve">
+    <value>Asset document exceeds the size limit.</value>
+  </data>
+  <data name="Equipment.PreviewFiles.CdfOrMaterialReadFailureWarning" xml:space="preserve">
+    <value>Could not read the CDF or MTL for {0}.</value>
+  </data>
+  <data name="Equipment.PreviewFiles.MissingAssetWarning" xml:space="preserve">
+    <value>Missing asset: {0}</value>
+  </data>
+  <data name="Equipment.PreviewFiles.MissingCdfModelLinkWarning" xml:space="preserve">
+    <value>CDF has no model link.</value>
+  </data>
+  <data name="Equipment.PreviewFiles.MissingExplicitMaterialLinkWarning" xml:space="preserve">
+    <value>CDF has no explicit material link.</value>
+  </data>
+  <data name="Equipment.PreviewFiles.MissingMaterialWarning" xml:space="preserve">
+    <value>Missing material: {0}</value>
+  </data>
+  <data name="Equipment.PreviewFiles.MissingModelWarning" xml:space="preserve">
+    <value>Missing model: {0}</value>
+  </data>
+  <data name="Equipment.PreviewFiles.NoMaterialLinkForModelWarning" xml:space="preserve">
+    <value>No CDF material link is available for this model.</value>
+  </data>
+  <data name="Equipment.SetPreview.OnePiecePerSlotError" xml:space="preserve">
+    <value>Select only one piece for each equipment slot.</value>
+  </data>
+  <data name="Equipment.SetPreview.PieceDoesNotMatchRaceOrGenderError" xml:space="preserve">
+    <value>That piece does not belong to this race/gender in the current catalogue.</value>
+  </data>
+  <data name="Equipment.SetPreview.SelectAtLeastOnePieceError" xml:space="preserve">
+    <value>Select at least one piece.</value>
+  </data>
+  <data name="Equipment.SetPreview.SinglePieceLimitError" xml:space="preserve">
+    <value>A single-piece preview accepts one piece.</value>
+  </data>
+  <data name="Equipment.Sorter.ChooseAboveOrBelowError" xml:space="preserve">
+    <value>Choose above or below.</value>
+  </data>
+  <data name="Equipment.Sorter.ChooseGenderGroupError" xml:space="preserve">
+    <value>Choose Male, Female or both.</value>
+  </data>
+  <data name="Equipment.Sorter.ChooseOneGenderError" xml:space="preserve">
+    <value>Choose Male or Female.</value>
+  </data>
+  <data name="Equipment.Sorter.CommentSubjectUnavailableError" xml:space="preserve">
+    <value>That asset or family is no longer available.</value>
+  </data>
+  <data name="Equipment.Sorter.ConcurrentChangesReopenViewError" xml:space="preserve">
+    <value>Equipment changed in another view. Reopen this view before saving so its edits are not overwritten.</value>
+  </data>
+  <data name="Equipment.Sorter.ConcurrentEquipmentEditsError" xml:space="preserve">
+    <value>Equipment edits changed in another window. Reopen the module before saving.</value>
+  </data>
+  <data name="Equipment.Sorter.ConcurrentOwnershipEditsError" xml:space="preserve">
+    <value>CHR ownership changed in another manager. Reopen the module before saving.</value>
+  </data>
+  <data name="Equipment.Sorter.FamilyMissingReloadGridError" xml:space="preserve">
+    <value>That family no longer exists. Reload the grid.</value>
+  </data>
+  <data name="Equipment.Sorter.MultipleTargetVariantsUseShiftHint" xml:space="preserve">
+    <value>The target contains multiple variants. Hold Shift while dropping to add a variant instead of swapping.</value>
+  </data>
+  <data name="Equipment.Sorter.NoLinkedNonNpcItemHint" xml:space="preserve">
+    <value>No linked non-NPC item found in the loaded database and available asset-index mappings.</value>
+  </data>
+  <data name="Equipment.Sorter.NumberedIndexRequiredError" xml:space="preserve">
+    <value>This family needs a numeric index before inserting or reordering rows.</value>
+  </data>
+  <data name="Equipment.Sorter.OccupiedGenderGroupUseSwapError" xml:space="preserve">
+    <value>That gender already has pieces in the target family. Choose Swap to exchange the gender groups.</value>
+  </data>
+  <data name="Equipment.Sorter.OccupiedTargetSlotUseSwapHint" xml:space="preserve">
+    <value>The target slot is occupied. Use Swap occupied names or drag-and-drop to swap the pieces.</value>
+  </data>
+  <data name="Equipment.Sorter.PieceUnavailableReloadSorterError" xml:space="preserve">
+    <value>That piece is no longer available. Reload the sorter.</value>
+  </data>
+  <data name="Equipment.Sorter.PlannedChrOwnerNoLongerInSorterError" xml:space="preserve">
+    <value>A planned CHR owner is no longer in the sorter.</value>
+  </data>
+  <data name="Equipment.Sorter.ReadableChrForOwnershipRequired" xml:space="preserve">
+    <value>This piece has no readable CHR to own.</value>
+  </data>
+  <data name="Equipment.Sorter.ReorderDuplicateSetWithSwapError" xml:space="preserve">
+    <value>That set name already exists. Choose Swap occupied names to reorder both sets.</value>
+  </data>
+  <data name="Equipment.Sorter.ReorderWithinSameFamilyError" xml:space="preserve">
+    <value>Reorder within the same named family. Move pieces individually to regroup different families.</value>
+  </data>
+  <data name="Equipment.Sorter.SaveOrResetSessionBeforeSheetError" xml:space="preserve">
+    <value>Save or reset the sorter session before saving sheet edits.</value>
+  </data>
+  <data name="Equipment.Sorter.SelectCommentSubjectError" xml:space="preserve">
+    <value>Choose an asset or family comment.</value>
+  </data>
+  <data name="Equipment.Sorter.SourcePieceMovedError" xml:space="preserve">
+    <value>That source piece is no longer in this family.</value>
+  </data>
+  <data name="Equipment.Sorter.UnknownOrganizationOperationError" xml:space="preserve">
+    <value>Unknown organization operation.</value>
+  </data>
+  <data name="Equipment.TextureReview.AddIssueButton" xml:space="preserve">
+    <value>Add issue</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentAngleEvidenceTitle" xml:space="preserve">
+    <value>Agent evidence - 45 degree views</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentFilesChangedError" xml:space="preserve">
+    <value>The agent files changed. Refresh and inspect the new update before deciding.</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentGalleryError" xml:space="preserve">
+    <value>Agent gallery: {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentOrthogonalEvidenceTitle" xml:space="preserve">
+    <value>Agent evidence - front, side and back</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentUpdateApprovedStatus" xml:space="preserve">
+    <value>Approved - agent archive requested</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentUpdateChangesRequestedStatus" xml:space="preserve">
+    <value>Changes requested</value>
+  </data>
+  <data name="Equipment.TextureReview.AgentUpdateReadyStatus" xml:space="preserve">
+    <value>Agent update ready for review</value>
+  </data>
+  <data name="Equipment.TextureReview.AllFamiliesFilter" xml:space="preserve">
+    <value>All families</value>
+  </data>
+  <data name="Equipment.TextureReview.AllMapsFilter" xml:space="preserve">
+    <value>All maps</value>
+  </data>
+  <data name="Equipment.TextureReview.AllSlotsFilter" xml:space="preserve">
+    <value>All slots</value>
+  </data>
+  <data name="Equipment.TextureReview.AngleEvidenceButton" xml:space="preserve">
+    <value>45 degree views</value>
+  </data>
+  <data name="Equipment.TextureReview.ApproveUpdateButton" xml:space="preserve">
+    <value>Approve update</value>
+  </data>
+  <data name="Equipment.TextureReview.CheckingReviewGalleryStatus" xml:space="preserve">
+    <value>Checking agent review gallery...</value>
+  </data>
+  <data name="Equipment.TextureReview.ChrUvOverlayToggle" xml:space="preserve">
+    <value>UV overlay (CHR)</value>
+  </data>
+  <data name="Equipment.TextureReview.CommentOnMapButton" xml:space="preserve">
+    <value>Comment on this map</value>
+  </data>
+  <data name="Equipment.TextureReview.CommentSavedStatus" xml:space="preserve">
+    <value>Comment saved for agent review.</value>
+  </data>
+  <data name="Equipment.TextureReview.CreateNumberedIssueButton" xml:space="preserve">
+    <value>Create numbered issue</value>
+  </data>
+  <data name="Equipment.TextureReview.DefaultAnnotationText" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Equipment.TextureReview.DisplayTextureError" xml:space="preserve">
+    <value>Could not display texture: {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.EditModeToggle" xml:space="preserve">
+    <value>Edit mode</value>
+  </data>
+  <data name="Equipment.TextureReview.ExcludeCutShaderToggle" xml:space="preserve">
+    <value>Exclude cut shader</value>
+  </data>
+  <data name="Equipment.TextureReview.ExcludeSkinShaderToggle" xml:space="preserve">
+    <value>Exclude skin shader</value>
+  </data>
+  <data name="Equipment.TextureReview.FilteredMapsAndExportStatus" xml:space="preserve">
+    <value>{0:N0} maps. Agent CSV: {1}</value>
+  </data>
+  <data name="Equipment.TextureReview.HideDuplicateTexturesHint" xml:space="preserve">
+    <value>Show each texture path once in the filtered results.</value>
+  </data>
+  <data name="Equipment.TextureReview.HideDuplicateTexturesToggle" xml:space="preserve">
+    <value>Hide duplicate textures</value>
+  </data>
+  <data name="Equipment.TextureReview.MapDiffuseLabel" xml:space="preserve">
+    <value>Diffuse</value>
+  </data>
+  <data name="Equipment.TextureReview.MapNormalLabel" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Equipment.TextureReview.MapSpecularLabel" xml:space="preserve">
+    <value>Specular</value>
+  </data>
+  <data name="Equipment.TextureReview.ModelEvidenceButton" xml:space="preserve">
+    <value>Model views</value>
+  </data>
+  <data name="Equipment.TextureReview.ModelEvidenceError" xml:space="preserve">
+    <value>Model evidence: {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.NewIssueReuseDescriptionHint" xml:space="preserve">
+    <value>One description, reusable across many texture maps.</value>
+  </data>
+  <data name="Equipment.TextureReview.NewTextureIssueWindowTitle" xml:space="preserve">
+    <value>New texture issue</value>
+  </data>
+  <data name="Equipment.TextureReview.NoAgentUpdateWaitingStatus" xml:space="preserve">
+    <value>No agent update waiting</value>
+  </data>
+  <data name="Equipment.TextureReview.NoLocalSourceForMap" xml:space="preserve">
+    <value>No local CHR/CGF source is available for this map.</value>
+  </data>
+  <data name="Equipment.TextureReview.NoLocalSourceForTexture" xml:space="preserve">
+    <value>No local CHR/CGF sources found for this texture.</value>
+  </data>
+  <data name="Equipment.TextureReview.NoMapsInSetStatus" xml:space="preserve">
+    <value>No matching maps in this family.</value>
+  </data>
+  <data name="Equipment.TextureReview.NumberedIssueTooltip" xml:space="preserve">
+    <value>Issue {0}: {1}</value>
+  </data>
+  <data name="Equipment.TextureReview.PendingUpdatePrefix" xml:space="preserve">
+    <value>[Update] </value>
+  </data>
+  <data name="Equipment.TextureReview.ReadingAssetLinksStatus" xml:space="preserve">
+    <value>Reading CDF, CHR and material links...</value>
+  </data>
+  <data name="Equipment.TextureReview.ReadingImageStatus" xml:space="preserve">
+    <value>Reading image: {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.ReadingModelEvidenceStatus" xml:space="preserve">
+    <value>Reading model evidence...</value>
+  </data>
+  <data name="Equipment.TextureReview.ReadingNativeModelUvsStatus" xml:space="preserve">
+    <value>Reading native model UVs...</value>
+  </data>
+  <data name="Equipment.TextureReview.ReadingTextureSetStatus" xml:space="preserve">
+    <value>Reading texture set images...</value>
+  </data>
+  <data name="Equipment.TextureReview.ReadingUvsForAssetStatus" xml:space="preserve">
+    <value>Reading UVs: {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.RefreshGalleryButton" xml:space="preserve">
+    <value>Update review</value>
+  </data>
+  <data name="Equipment.TextureReview.RequestChangesButton" xml:space="preserve">
+    <value>Request changes</value>
+  </data>
+  <data name="Equipment.TextureReview.ReviewHistoryHeading" xml:space="preserve">
+    <value>Review history</value>
+  </data>
+  <data name="Equipment.TextureReview.SearchTextureLabel" xml:space="preserve">
+    <value>Find texture</value>
+  </data>
+  <data name="Equipment.TextureReview.SelectCurrentCdfMapError" xml:space="preserve">
+    <value>Select a map used by the current CDF.</value>
+  </data>
+  <data name="Equipment.TextureReview.SelectTextureOrFamilyHint" xml:space="preserve">
+    <value>Select a texture or family to compare its set.</value>
+  </data>
+  <data name="Equipment.TextureReview.SendCommentButton" xml:space="preserve">
+    <value>Send comment</value>
+  </data>
+  <data name="Equipment.TextureReview.ShowSetButton" xml:space="preserve">
+    <value>Show set</value>
+  </data>
+  <data name="Equipment.TextureReview.ShowSingleTextureButton" xml:space="preserve">
+    <value>Show single</value>
+  </data>
+  <data name="Equipment.TextureReview.TextureListIssueShortcutHint" xml:space="preserve">
+    <value>
+Shortcut: {0} (texture list)</value>
+  </data>
+  <data name="Equipment.TextureReview.TextureOutsideGameRootError" xml:space="preserve">
+    <value>Texture is outside game root.</value>
+  </data>
+  <data name="Equipment.TextureReview.TextureSourceDescription" xml:space="preserve">
+    <value>{0}
+Source: {1}</value>
+  </data>
+  <data name="Equipment.TextureReview.TileUnavailableError" xml:space="preserve">
+    <value>
+Unavailable: {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.UvOverlayError" xml:space="preserve">
+    <value>UV overlay: {0}</value>
+  </data>
+  <data name="Equipment.TextureReview.UvOverlaySourceEdgesStatus" xml:space="preserve">
+    <value>UV overlay: {0:N0} edges from {1}</value>
+  </data>
+  <data name="Equipment.TextureReview.UvSourceCountHeading" xml:space="preserve">
+    <value>UV sources - {0:N0} CHR/CGF models</value>
+  </data>
+  <data name="Equipment.TextureReview.ViewUpdateBeforeApprovingError" xml:space="preserve">
+    <value>View the current update before approving it.</value>
+  </data>
+  <data name="Equipment.TextureReview.WindowTitle" xml:space="preserve">
+    <value>Equipment Manager - Texture review</value>
+  </data>
+  <data name="Equipment.Thumbnails.ArmourJobLabel" xml:space="preserve">
+    <value>Armour thumbnails</value>
+  </data>
+  <data name="Equipment.Thumbnails.CancelOrWaitBeforeClosing" xml:space="preserve">
+    <value>Cancel generation or wait before closing this module.</value>
+  </data>
+  <data name="Equipment.Thumbnails.CheckAssetPathsAndHashesStatus" xml:space="preserve">
+    <value>Blender is checking asset paths and dependency hashes.</value>
+  </data>
+  <data name="Equipment.Thumbnails.CheckUnusedImagesStatus" xml:space="preserve">
+    <value>Checking live armour and item models for unused thumbnails...</value>
+  </data>
+  <data name="Equipment.Thumbnails.CheckWearableFilesAndDatesStatus" xml:space="preserve">
+    <value>Blender is checking wearable thumbnail dates and files.</value>
+  </data>
+  <data name="Equipment.Thumbnails.CleanupStoppedError" xml:space="preserve">
+    <value>Thumbnail cleanup stopped: {0}</value>
+  </data>
+  <data name="Equipment.Thumbnails.EquipmentJobLabel" xml:space="preserve">
+    <value>Equipment thumbnails</value>
+  </data>
+  <data name="Equipment.Thumbnails.GenerateForSavedPartsHint" xml:space="preserve">
+    <value>Generate thumbnails now to preview these saved parts.</value>
+  </data>
+  <data name="Equipment.Thumbnails.JobCompletedStatus" xml:space="preserve">
+    <value>{0} complete</value>
+  </data>
+  <data name="Equipment.Thumbnails.JobStoppedStatus" xml:space="preserve">
+    <value>{0} stopped</value>
+  </data>
+  <data name="Equipment.Thumbnails.NoItemModelsToRender" xml:space="preserve">
+    <value>No item models found to render.</value>
+  </data>
+  <data name="Equipment.Thumbnails.ProgressCounts" xml:space="preserve">
+    <value>{0:N0} / {1:N0} processed | {2:N0} rendered | {3:N0} reused | {4:N0} failed | {5:N0} warnings</value>
+  </data>
+  <data name="Equipment.Thumbnails.RecoverBeforeCleaningImagesError" xml:space="preserve">
+    <value>Recover the interrupted asset operation before cleaning thumbnails: {0}</value>
+  </data>
+  <data name="Equipment.Thumbnails.RecoverBeforeReadingModelsError" xml:space="preserve">
+    <value>Recover the interrupted asset operation before reading item models: {0}</value>
+  </data>
+  <data name="Equipment.Thumbnails.RemovedUnusedImagesStatus" xml:space="preserve">
+    <value>Removed {0:N0} unused equipment thumbnails. Game files unchanged.</value>
+  </data>
+  <data name="Equipment.Thumbnails.RenderingWithWorkersStatus" xml:space="preserve">
+    <value>Rendering with {0} Blender workers. Cached images are reused.</value>
+  </data>
+  <data name="Equipment.Thumbnails.SaveSheetChangesBeforeGeneration" xml:space="preserve">
+    <value>Save sheet edits before generating thumbnails.</value>
+  </data>
+  <data name="Equipment.Thumbnails.SaveSorterChangesBeforeGeneration" xml:space="preserve">
+    <value>Save changes before generating thumbnails from the sorter.</value>
+  </data>
+  <data name="Equipment.Thumbnails.ScanItemModelsStatus" xml:space="preserve">
+    <value>Reading item models for thumbnail generation...</value>
+  </data>
+  <data name="Equipment.Thumbnails.WaitForCurrentEquipmentOperation" xml:space="preserve">
+    <value>Wait for the current equipment operation to finish.</value>
+  </data>
+  <data name="Equipment.Thumbnails.WeaponJobLabel" xml:space="preserve">
+    <value>Weapon thumbnails</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.AffixMatchCountAcrossFolders" xml:space="preserve">
+    <value>{0:N0} matches across all folders.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ApplyOrientationNextGenerationHint" xml:space="preserve">
+    <value>Applies to the {0} type on the next generation.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.CompactAssetIdLine" xml:space="preserve">
+    <value>Compact asset #{0}
+</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.CompactLinksUnavailableStatus" xml:space="preserve">
+    <value> Compact links unavailable: {0}</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.DegreeUnitsSuffix" xml:space="preserve">
+    <value> (degrees)</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.EnterFilenameTokensHint" xml:space="preserve">
+    <value>Enter one or more filename tokens.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.FileMissingAtCompactPathStatus" xml:space="preserve">
+    <value>Missing at Compact path</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.FileOnDiskStatus" xml:space="preserve">
+    <value>On disk</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.FilenameAffixSearchHint" xml:space="preserve">
+    <value>Search model filename tokens. Use a semicolon between separate exact sets.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.FindWeaponAssetAccessibleName" xml:space="preserve">
+    <value>Find a weapon asset</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.GenerateThumbnailsButton" xml:space="preserve">
+    <value>Generate weapon thumbnails</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.InvalidThumbnailAnglesError" xml:space="preserve">
+    <value>Invalid thumbnail orientation for {0}. Enter three angles from -360 to 360.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.LoadingItemModelsStatus" xml:space="preserve">
+    <value>Loading item models...</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.MissingCompactPathsFolder" xml:space="preserve">
+    <value>Missing Compact paths</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ModeIntroduction" xml:space="preserve">
+    <value>Browse live item models, inspect Compact links and set weapon thumbnail orientations. This view does not write game files.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ModelDiskAndMissingCounts" xml:space="preserve">
+    <value>{0:N0} models on disk. {1:N0} Compact paths missing.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoExactCompactLinkHint" xml:space="preserve">
+    <value>No exact Compact link.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoExactCompactLinkLabel" xml:space="preserve">
+    <value>No exact Compact link</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoExactFileAtCompactPath" xml:space="preserve">
+    <value>This Compact path has no exact file match.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoLinkedWeaponItemLabel" xml:space="preserve">
+    <value>No linked weapon item</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoLiveModelsToPruneError" xml:space="preserve">
+    <value>No live models found. The thumbnail cache was not pruned: {0}</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoModelSelectedOnDiskHint" xml:space="preserve">
+    <value>No model selected on disk.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoTextureMapsForModelHint" xml:space="preserve">
+    <value>No texture maps found for this model.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.NoThumbnailPreviewHint" xml:space="preserve">
+    <value>No thumbnail. Generate weapon thumbnails or open the 3D preview.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.OpenWeaponManagerButton" xml:space="preserve">
+    <value>Open Weapon Asset Manager</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.PitchAngleLabel" xml:space="preserve">
+    <value>Pitch</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ReadingItemModelsStatus" xml:space="preserve">
+    <value>Reading item models...</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ReadingModelAffixesStatus" xml:space="preserve">
+    <value>Reading model affixes...</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ResetThreeDimensionalViewButton" xml:space="preserve">
+    <value>Preview / reset 3D view</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.RollAngleLabel" xml:space="preserve">
+    <value>Roll</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.SaveThumbOrientationButton" xml:space="preserve">
+    <value>Save orientation</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.SavedOrientationGenerateHint" xml:space="preserve">
+    <value>Saved {0} orientation. Generate weapon thumbnails to apply it.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.SearchAffixesAccessibleName" xml:space="preserve">
+    <value>Search weapon model affixes</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.SelectModelForTexturesHint" xml:space="preserve">
+    <value>Select a model to see its textures.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.SelectWeaponModelHint" xml:space="preserve">
+    <value>Select a weapon model to preview it.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ThumbnailAngleRangeHint" xml:space="preserve">
+    <value>Enter angles from -360 to 360.</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ThumbnailCacheIsLinkError" xml:space="preserve">
+    <value>Thumbnail cache is a link: {0}</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ThumbnailManifestIsLinkError" xml:space="preserve">
+    <value>Thumbnail manifest is a link: {0}</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ThumbnailOrientationButton" xml:space="preserve">
+    <value>Thumbnail orientation</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ThumbnailOrientationWindowTitle" xml:space="preserve">
+    <value>Thumbnail orientation - {0}</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.ThumbnailWarningsHeading" xml:space="preserve">
+    <value>Thumbnail warnings</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.WeaponAssetSearchHint" xml:space="preserve">
+    <value>Find an asset path, Compact asset ID, item ID, item name or holdable type</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.WeaponPieceSummary" xml:space="preserve">
+    <value>{0}
+
+Type: {1}
+File: {2}
+</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.WeaponPreviewTab" xml:space="preserve">
+    <value>Weapon preview</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.WindowTitle" xml:space="preserve">
+    <value>Weapon Asset Manager</value>
+  </data>
+  <data name="Equipment.WeaponBrowser.YawAngleLabel" xml:space="preserve">
+    <value>Yaw</value>
+  </data>
+  <data name="Equipment.WearableReview.AppDatabaseUnavailableError" xml:space="preserve">
+    <value>The app database is unavailable.</value>
+  </data>
+  <data name="Equipment.WearableReview.AppLinkStoreUnavailableHint" xml:space="preserve">
+    <value> App DB link store unavailable: {0}</value>
+  </data>
+  <data name="Equipment.WearableReview.ArmourAssetWarningsWindowTitle" xml:space="preserve">
+    <value>Armour asset warnings</value>
+  </data>
+  <data name="Equipment.WearableReview.ArmourDependenciesWindowTitle" xml:space="preserve">
+    <value>Armour dependencies</value>
+  </data>
+  <data name="Equipment.WearableReview.BlankCdfReservedWarning" xml:space="preserve">
+    <value>Blank CDF: reserved on disk; no model or thumbnail.</value>
+  </data>
+  <data name="Equipment.WearableReview.CandidateIdAndModelLabel" xml:space="preserve">
+    <value>{0} (model {1})</value>
+  </data>
+  <data name="Equipment.WearableReview.CandidateModelAndRoleLine" xml:space="preserve">
+    <value>{0}  |  Model {1}  |  {2}</value>
+  </data>
+  <data name="Equipment.WearableReview.CdfNoLongerOnDiskError" xml:space="preserve">
+    <value>This CDF is no longer on disk. Refresh the file list.</value>
+  </data>
+  <data name="Equipment.WearableReview.CheckingCurrentLinksStatus" xml:space="preserve">
+    <value>Checking current links...</value>
+  </data>
+  <data name="Equipment.WearableReview.ClearManualChoicesButton" xml:space="preserve">
+    <value>Clear manual choices</value>
+  </data>
+  <data name="Equipment.WearableReview.CompactAssetCandidateAccessibleName" xml:space="preserve">
+    <value>Compact asset ID candidate</value>
+  </data>
+  <data name="Equipment.WearableReview.CompactCandidatesHeading" xml:space="preserve">
+    <value>Compact candidates:</value>
+  </data>
+  <data name="Equipment.WearableReview.CompactIdDoesNotPointToCdfError" xml:space="preserve">
+    <value>That Compact ID does not point to this CDF. Refresh and check the current Compact rows.</value>
+  </data>
+  <data name="Equipment.WearableReview.CompactStillReferencesMissingFileEvidence" xml:space="preserve">
+    <value>Compact still points here. No file or Compact row was changed.</value>
+  </data>
+  <data name="Equipment.WearableReview.ConflictingThumbnailNameWarning" xml:space="preserve">
+    <value>Another CDF has the same thumbnail name.</value>
+  </data>
+  <data name="Equipment.WearableReview.DependencySearchLabel" xml:space="preserve">
+    <value>CDF or dependency</value>
+  </data>
+  <data name="Equipment.WearableReview.FilterLabel" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Equipment.WearableReview.IncludeLinkedCdfsToggle" xml:space="preserve">
+    <value>Include linked CDFs</value>
+  </data>
+  <data name="Equipment.WearableReview.LiveFilesAndReadOnlyCompactHint" xml:space="preserve">
+    <value>Live CDFs define inventory. Compact rows are read-only here; role choices update the app DB only.</value>
+  </data>
+  <data name="Equipment.WearableReview.LoadResultsError" xml:space="preserve">
+    <value>Could not load results: {0}</value>
+  </data>
+  <data name="Equipment.WearableReview.NoCompactCandidatesValue" xml:space="preserve">
+    <value> none</value>
+  </data>
+  <data name="Equipment.WearableReview.NoExactCompactPathMatchEvidence" xml:space="preserve">
+    <value>Live CDF has no exact Compact path match.</value>
+  </data>
+  <data name="Equipment.WearableReview.PathReuseRequiresCurrentIdConfirmation" xml:space="preserve">
+    <value>This path was missing on an earlier scan. Confirm a current Compact ID before reusing its old link.</value>
+  </data>
+  <data name="Equipment.WearableReview.PossibleMoveFilenameEvidence" xml:space="preserve">
+    <value>Same filename as a missing CDF. This is a hint, not a verified move:</value>
+  </data>
+  <data name="Equipment.WearableReview.PreviouslySeenFileHistoryEvidence" xml:space="preserve">
+    <value>Previously seen by this app. Kept as history, not as a live CDF.</value>
+  </data>
+  <data name="Equipment.WearableReview.PrimaryCandidateRole" xml:space="preserve">
+    <value>primary</value>
+  </data>
+  <data name="Equipment.WearableReview.ReadingDependencyIndexStatus" xml:space="preserve">
+    <value>Reading the live dependency index...</value>
+  </data>
+  <data name="Equipment.WearableReview.ResultDetailsAccessibleName" xml:space="preserve">
+    <value>Result details</value>
+  </data>
+  <data name="Equipment.WearableReview.ResultsAccessibleName" xml:space="preserve">
+    <value>Results</value>
+  </data>
+  <data name="Equipment.WearableReview.ReviewExactCurrentCompactCandidatesHint" xml:space="preserve">
+    <value>Review the Compact candidates. Only exact current paths can be assigned here.</value>
+  </data>
+  <data name="Equipment.WearableReview.SaveLinkError" xml:space="preserve">
+    <value>Link not saved: {0}</value>
+  </data>
+  <data name="Equipment.WearableReview.SecondaryCandidateRole" xml:space="preserve">
+    <value>secondary</value>
+  </data>
+  <data name="Equipment.WearableReview.SelectResultEvidenceHint" xml:space="preserve">
+    <value>Select a result to see its evidence.</value>
+  </data>
+  <data name="Equipment.WearableReview.SetPrimaryLinkButton" xml:space="preserve">
+    <value>Set primary (app DB)</value>
+  </data>
+  <data name="Equipment.WearableReview.SetSecondaryLinkButton" xml:space="preserve">
+    <value>Set secondary (app DB)</value>
+  </data>
+  <data name="Equipment.WearableReview.ShownResultCount" xml:space="preserve">
+    <value>{0:N0} of {1:N0} results</value>
+  </data>
+  <data name="Equipment.WearableReview.ThumbnailNameEvidence" xml:space="preserve">
+    <value>Thumbnail name: {0}</value>
+  </data>
+  <data name="Equipment.WearableReview.UnassignedCandidateRole" xml:space="preserve">
+    <value>not assigned</value>
+  </data>
+  <data name="Equipment.WearableReview.UnavailableCompactNoMissingLinksHint" xml:space="preserve">
+    <value>Mist Compact is unavailable. No missing Compact links can be confirmed.</value>
+  </data>
+  <data name="Equipment.WearableReview.UnrecognizedCdfContextWarning" xml:space="preserve">
+    <value>CDF name does not identify a recognised race, gender and slot.</value>
+  </data>
+  <data name="Equipment.WearableReview.WearableListChangedDuringDraftEdit" xml:space="preserve">
+    <value>The wearable list changed. Try the draft edit again.</value>
+  </data>
+  <data name="Equipment.Sorter.RetiredError" xml:space="preserve">
+    <value>The old equipment sorter is no longer available. Use Armour Asset Manager to view current armour files.</value>
+  </data>
+  <data name="Equipment.Manager.CurrentGameSourceHint" xml:space="preserve">
+    <value>Game asset folder: {0}</value>
+  </data>
+</root>

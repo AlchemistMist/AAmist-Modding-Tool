@@ -1,0 +1,318 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Vendors.AddSelectedItemButton" xml:space="preserve">
+    <value>Ausgewählten Gegenstand hinzufügen</value>
+  </data>
+  <data name="Vendors.AddSelectedNpcButton" xml:space="preserve">
+    <value>Ausgewählten NSC hinzufügen</value>
+  </data>
+  <data name="Vendors.AddVendorPackButton" xml:space="preserve">
+    <value>Händlerpaket hinzufügen</value>
+  </data>
+  <data name="Vendors.AssignedNpcNames" xml:space="preserve">
+    <value>NSC: {0}</value>
+  </data>
+  <data name="Vendors.CanOnlyRemoveInventoryAndNpcLinks" xml:space="preserve">
+    <value>Nur Bestandseinträge und NSC-Verknüpfungen können entfernt werden.</value>
+  </data>
+  <data name="Vendors.CannotChangeExistingNpcAssignments" xml:space="preserve">
+    <value>Bestehende NSC-Zuweisungen können nicht über Entwurfsfelder geändert werden.</value>
+  </data>
+  <data name="Vendors.CloneVendorPackButton" xml:space="preserve">
+    <value>Händlerpaket duplizieren</value>
+  </data>
+  <data name="Vendors.ClonedVendorDisplayTitle" xml:space="preserve">
+    <value>{0} (Kopie)</value>
+  </data>
+  <data name="Vendors.ClonedVendorDraftHint" xml:space="preserve">
+    <value>Duplizierter Bestand ist bereit. Weisen Sie NSC zu und übernehmen Sie die Änderungen, um ein neues Händlerpaket zu speichern.</value>
+  </data>
+  <data name="Vendors.ContributionCurrency" xml:space="preserve">
+    <value>Beitragspunkte</value>
+  </data>
+  <data name="Vendors.CostHeading" xml:space="preserve">
+    <value>Kosten</value>
+  </data>
+  <data name="Vendors.CostOverrideField" xml:space="preserve">
+    <value>Abweichender Preis</value>
+  </data>
+  <data name="Vendors.CostOverrideHint" xml:space="preserve">
+    <value>Abweichende Goldpreise werden in Kupfer gespeichert. Null verwendet den Gegenstandspreis, außer in Läden mit Gegenstandswährung.</value>
+  </data>
+  <data name="Vendors.CurrencyAmount" xml:space="preserve">
+    <value>{0:N0}</value>
+  </data>
+  <data name="Vendors.CurrencyHeading" xml:space="preserve">
+    <value>Währung</value>
+  </data>
+  <data name="Vendors.DiscardUnappliedPrompt" xml:space="preserve">
+    <value>Nicht übernommene Änderungen verwerfen?</value>
+  </data>
+  <data name="Vendors.DraftSchemaMismatchError" xml:space="preserve">
+    <value>Der Entwurf entspricht nicht dem Datenbankschema.</value>
+  </data>
+  <data name="Vendors.DraftWithoutNpcLinksError" xml:space="preserve">
+    <value>Erstellen Sie den Entwurf ohne NSC-Verknüpfungen. Fügen Sie die Verknüpfungen in der Basissprache von Compact hinzu.</value>
+  </data>
+  <data name="Vendors.DuplicateDraftRowsError" xml:space="preserve">
+    <value>Doppelte Entwurfszeilen.</value>
+  </data>
+  <data name="Vendors.EnabledHeading" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Vendors.EnglishNameField" xml:space="preserve">
+    <value>Englischer Name</value>
+  </data>
+  <data name="Vendors.FieldCannotBeNegativeError" xml:space="preserve">
+    <value>Das Feld {0} darf nicht negativ sein.</value>
+  </data>
+  <data name="Vendors.FieldCurrencyItemId" xml:space="preserve">
+    <value>ID der Gegenstandswährung</value>
+  </data>
+  <data name="Vendors.FieldDisplayOrder" xml:space="preserve">
+    <value>Anzeigereihenfolge</value>
+  </data>
+  <data name="Vendors.FieldGradeId" xml:space="preserve">
+    <value>Qualitätsstufen-ID</value>
+  </data>
+  <data name="Vendors.FieldNpcId" xml:space="preserve">
+    <value>NSC-ID</value>
+  </data>
+  <data name="Vendors.FieldOwnerNpcId" xml:space="preserve">
+    <value>ID des Besitzer-NSC</value>
+  </data>
+  <data name="Vendors.FieldPackId" xml:space="preserve">
+    <value>Händlerpaket-ID</value>
+  </data>
+  <data name="Vendors.FieldPurchaseLimit" xml:space="preserve">
+    <value>Kauflimit</value>
+  </data>
+  <data name="Vendors.FieldPurchaseTypeId" xml:space="preserve">
+    <value>Kaufart-ID</value>
+  </data>
+  <data name="Vendors.FieldShopKindId" xml:space="preserve">
+    <value>Ladentyp-ID</value>
+  </data>
+  <data name="Vendors.GoldAmount" xml:space="preserve">
+    <value>{0:0.####}</value>
+  </data>
+  <data name="Vendors.GoldCurrency" xml:space="preserve">
+    <value>Gold</value>
+  </data>
+  <data name="Vendors.HonorCurrency" xml:space="preserve">
+    <value>Ehre</value>
+  </data>
+  <data name="Vendors.InvalidNewVendorDraftError" xml:space="preserve">
+    <value>Ungültiger Entwurf für einen neuen Händler.</value>
+  </data>
+  <data name="Vendors.InvalidPrice" xml:space="preserve">
+    <value>Ungültiger Preis</value>
+  </data>
+  <data name="Vendors.InventoryChangesAffectLinkedNpcs" xml:space="preserve">
+    <value>Bestandsänderungen betreffen alle NSC, die diesem Paket zugeordnet sind.</value>
+  </data>
+  <data name="Vendors.InventoryHeading" xml:space="preserve">
+    <value>Bestand</value>
+  </data>
+  <data name="Vendors.InventoryItemMissingError" xml:space="preserve">
+    <value>Der Bestandsgegenstand existiert nicht.</value>
+  </data>
+  <data name="Vendors.InventoryOwnershipError" xml:space="preserve">
+    <value>Der Bestand muss zu diesem Händler gehören.</value>
+  </data>
+  <data name="Vendors.InventoryPriceDescription" xml:space="preserve">
+    <value>{0} {1}: {2}. Geben Sie abweichende Goldpreise in Kupfer ein.</value>
+  </data>
+  <data name="Vendors.InventoryRowHeading" xml:space="preserve">
+    <value>{0}: Zeile Nr. {1}</value>
+  </data>
+  <data name="Vendors.ItemContextRequired" xml:space="preserve">
+    <value>Ein Gegenstandskontext ist erforderlich.</value>
+  </data>
+  <data name="Vendors.ItemCountHeading" xml:space="preserve">
+    <value>Gegenstände</value>
+  </data>
+  <data name="Vendors.ItemIdFallback" xml:space="preserve">
+    <value>Gegenstand Nr. {0}</value>
+  </data>
+  <data name="Vendors.ItemIdHeading" xml:space="preserve">
+    <value>Gegenstands-ID</value>
+  </data>
+  <data name="Vendors.ItemNameHeading" xml:space="preserve">
+    <value>Gegenstand</value>
+  </data>
+  <data name="Vendors.ItemPriceCurrencySource" xml:space="preserve">
+    <value>Gegenstandspreis (Währung {0})</value>
+  </data>
+  <data name="Vendors.ItemSearchTab" xml:space="preserve">
+    <value>Gegenstand suchen</value>
+  </data>
+  <data name="Vendors.LinkedNpcCountHeading" xml:space="preserve">
+    <value>Verknüpfte NSC ({0:N0})</value>
+  </data>
+  <data name="Vendors.LinkedNpcsEmptyHeading" xml:space="preserve">
+    <value>Verknüpfte NSC (0)</value>
+  </data>
+  <data name="Vendors.MatchingVendorPackCount" xml:space="preserve">
+    <value>{0:N0} passende Händlerpakete.</value>
+  </data>
+  <data name="Vendors.MissingCurrencyPriceHint" xml:space="preserve">
+    <value>Für die Währung dieses Ladens fehlt ein Eintrag in item_prices.</value>
+  </data>
+  <data name="Vendors.MissingItemLabel" xml:space="preserve">
+    <value>Gegenstand fehlt</value>
+  </data>
+  <data name="Vendors.MissingNewPackError" xml:space="preserve">
+    <value>Das neue Paket fehlt.</value>
+  </data>
+  <data name="Vendors.MissingReferenceError" xml:space="preserve">
+    <value>Das Feld {0} verweist auf einen fehlenden Datensatz in {1}.</value>
+  </data>
+  <data name="Vendors.MissingTableError" xml:space="preserve">
+    <value>Die Tabelle {0} fehlt.</value>
+  </data>
+  <data name="Vendors.NewPackHeading" xml:space="preserve">
+    <value>Neues Paket</value>
+  </data>
+  <data name="Vendors.NewVendorDefaultTitle" xml:space="preserve">
+    <value>Neues Händlerpaket</value>
+  </data>
+  <data name="Vendors.NewVendorDraftHint" xml:space="preserve">
+    <value>Der Entwurf des Händlerpakets ist bereit. Fügen Sie Gegenstände und NSC hinzu und übernehmen Sie die Änderungen zum Speichern.</value>
+  </data>
+  <data name="Vendors.NoNpcAssigned" xml:space="preserve">
+    <value>Diesem Paket ist kein NSC zugeordnet.</value>
+  </data>
+  <data name="Vendors.NoPrice" xml:space="preserve">
+    <value>Kein Preis</value>
+  </data>
+  <data name="Vendors.NoSearchYet" xml:space="preserve">
+    <value>Noch keine Suche</value>
+  </data>
+  <data name="Vendors.NpcAddedDraftStatus" xml:space="preserve">
+    <value>NSC zum Entwurf hinzugefügt. Übernehmen Sie die Änderungen, um das Paket zuzuweisen und den NSC als Händler zu aktivieren.</value>
+  </data>
+  <data name="Vendors.NpcAlreadyAssignedError" xml:space="preserve">
+    <value>Dieser NSC ist bereits diesem Paket zugeordnet.</value>
+  </data>
+  <data name="Vendors.NpcHeading" xml:space="preserve">
+    <value>NSC</value>
+  </data>
+  <data name="Vendors.NpcIdFallback" xml:space="preserve">
+    <value>NSC Nr. {0}</value>
+  </data>
+  <data name="Vendors.NpcLinkOwnershipError" xml:space="preserve">
+    <value>Die NSC-Verknüpfung muss zu diesem Händler gehören.</value>
+  </data>
+  <data name="Vendors.NpcNameWithId" xml:space="preserve">
+    <value>Nr. {0}: {1}</value>
+  </data>
+  <data name="Vendors.NpcSearchHeading" xml:space="preserve">
+    <value>NSC suchen</value>
+  </data>
+  <data name="Vendors.NpcSearchHint" xml:space="preserve">
+    <value>NSC nach ID oder Name suchen</value>
+  </data>
+  <data name="Vendors.NpcSearchResultCount" xml:space="preserve">
+    <value>{0:N0} von {1:N0} NSC</value>
+  </data>
+  <data name="Vendors.OrderHeading" xml:space="preserve">
+    <value>Reihenfolge</value>
+  </data>
+  <data name="Vendors.PackTitle" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Vendors.PackTitleWithCurrency" xml:space="preserve">
+    <value>{0}: {1} [{2}]</value>
+  </data>
+  <data name="Vendors.PriceUnavailable" xml:space="preserve">
+    <value>Nicht verfügbar</value>
+  </data>
+  <data name="Vendors.RemoveSelectedRowButton" xml:space="preserve">
+    <value>Ausgewählte Zeile entfernen</value>
+  </data>
+  <data name="Vendors.SearchAndAddItemHint" xml:space="preserve">
+    <value>Suchen Sie nach Händlerpaketen oder Gegenständen im Bestand. Wählen Sie links einen Gegenstand aus, um ihn zum Bestand hinzuzufügen.</value>
+  </data>
+  <data name="Vendors.SearchResultCount" xml:space="preserve">
+    <value>{0:N0} von {1:N0} Ergebnissen</value>
+  </data>
+  <data name="Vendors.SearchResultLoadingCount" xml:space="preserve">
+    <value>{0:N0} von {1:N0} Ergebnissen werden geladen …</value>
+  </data>
+  <data name="Vendors.SearchingVendorsStatus" xml:space="preserve">
+    <value>Händler werden gesucht …</value>
+  </data>
+  <data name="Vendors.SelectInventoryRow" xml:space="preserve">
+    <value>Wählen Sie eine Bestandszeile aus</value>
+  </data>
+  <data name="Vendors.SelectVendorForInventory" xml:space="preserve">
+    <value>Wählen Sie einen Händler, um seinen Bestand anzuzeigen</value>
+  </data>
+  <data name="Vendors.SelectedNpcMissingError" xml:space="preserve">
+    <value>Der ausgewählte NSC existiert nicht.</value>
+  </data>
+  <data name="Vendors.ShopTypeFallback" xml:space="preserve">
+    <value>Ladentyp {0}</value>
+  </data>
+  <data name="Vendors.StockCostOverridePriceSource" xml:space="preserve">
+    <value>Preis der Bestandszeile</value>
+  </data>
+  <data name="Vendors.UnrecognizedDraftRecordError" xml:space="preserve">
+    <value>Unbekannter Entwurfsdatensatz.</value>
+  </data>
+  <data name="Vendors.UnrecognizedDraftRowError" xml:space="preserve">
+    <value>Unbekannte Entwurfszeile.</value>
+  </data>
+  <data name="Vendors.UnrecognizedNewRecordError" xml:space="preserve">
+    <value>Unbekannter neuer Datensatz.</value>
+  </data>
+  <data name="Vendors.UnsupportedShopTypeHint" xml:space="preserve">
+    <value>Dieser Ladentyp wird vom Server nicht unterstützt.</value>
+  </data>
+  <data name="Vendors.VendorChangesSavedStatus" xml:space="preserve">
+    <value>Händleränderungen wurden in der Spieldatenbank gespeichert.</value>
+  </data>
+  <data name="Vendors.VendorDialogTitle" xml:space="preserve">
+    <value>Händler</value>
+  </data>
+  <data name="Vendors.VendorLoadedEditHint" xml:space="preserve">
+    <value>Händler geladen. Wählen Sie Bearbeiten, um Eigenschaften, Preise und Bestand zu ändern.</value>
+  </data>
+  <data name="Vendors.VendorPackHeading" xml:space="preserve">
+    <value>Händlerpaket</value>
+  </data>
+  <data name="Vendors.VendorPackNameRequired" xml:space="preserve">
+    <value>Der Name des Händlerpakets ist erforderlich.</value>
+  </data>
+  <data name="Vendors.VendorPropertiesHeading" xml:space="preserve">
+    <value>Händlereigenschaften</value>
+  </data>
+  <data name="Vendors.VendorSearchDescription" xml:space="preserve">
+    <value>ID oder Name des Pakets, NSC oder Lagergegenstands</value>
+  </data>
+  <data name="Vendors.VendorSearchHeading" xml:space="preserve">
+    <value>Händler suchen</value>
+  </data>
+  <data name="Vendors.VendorSearchHint" xml:space="preserve">
+    <value>Nach Händlerpaket, NSC oder Lagergegenstand suchen, jeweils per ID oder Name</value>
+  </data>
+  <data name="Vendors.VocationCurrency" xml:space="preserve">
+    <value>Berufsabzeichen</value>
+  </data>
+  <data name="Vendors.WorkspaceConflict" xml:space="preserve">
+    <value>Der gespeicherte Händler wurde geändert. Der wiederhergestellte Entwurf wird zur Prüfung angezeigt. Verwerfen und neu laden, bevor Sie ihn bearbeiten.</value>
+  </data>
+  <data name="Vendors.WorkspaceRefreshedStatus" xml:space="preserve">
+    <value>Händlerarbeitsbereich wurde aktualisiert.</value>
+  </data>
+  <data name="Vendors.WorkspaceRestoredStatus" xml:space="preserve">
+    <value>Händlerarbeitsbereich wurde wiederhergestellt.</value>
+  </data>
+</root>

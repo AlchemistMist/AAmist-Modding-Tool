@@ -1,0 +1,318 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Vendors.AddSelectedItemButton" xml:space="preserve">
+    <value>Add selected item</value>
+  </data>
+  <data name="Vendors.AddSelectedNpcButton" xml:space="preserve">
+    <value>Add selected NPC</value>
+  </data>
+  <data name="Vendors.AddVendorPackButton" xml:space="preserve">
+    <value>Add vendor pack</value>
+  </data>
+  <data name="Vendors.AssignedNpcNames" xml:space="preserve">
+    <value>NPCs: {0}</value>
+  </data>
+  <data name="Vendors.CanOnlyRemoveInventoryAndNpcLinks" xml:space="preserve">
+    <value>Only inventory and NPC links can be removed.</value>
+  </data>
+  <data name="Vendors.CannotChangeExistingNpcAssignments" xml:space="preserve">
+    <value>Existing NPC assignments cannot be changed through draft fields.</value>
+  </data>
+  <data name="Vendors.CloneVendorPackButton" xml:space="preserve">
+    <value>Clone vendor pack</value>
+  </data>
+  <data name="Vendors.ClonedVendorDisplayTitle" xml:space="preserve">
+    <value>{0} (copy)</value>
+  </data>
+  <data name="Vendors.ClonedVendorDraftHint" xml:space="preserve">
+    <value>Cloned inventory ready. Assign NPCs and Apply to save as a new vendor pack.</value>
+  </data>
+  <data name="Vendors.ContributionCurrency" xml:space="preserve">
+    <value>Contribution points</value>
+  </data>
+  <data name="Vendors.CostHeading" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="Vendors.CostOverrideField" xml:space="preserve">
+    <value>Cost override</value>
+  </data>
+  <data name="Vendors.CostOverrideHint" xml:space="preserve">
+    <value>Gold cost overrides are stored in copper. Zero uses the item price, except in custom item-currency shops.</value>
+  </data>
+  <data name="Vendors.CurrencyAmount" xml:space="preserve">
+    <value>{0:N0}</value>
+  </data>
+  <data name="Vendors.CurrencyHeading" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="Vendors.DiscardUnappliedPrompt" xml:space="preserve">
+    <value>Discard unapplied changes?</value>
+  </data>
+  <data name="Vendors.DraftSchemaMismatchError" xml:space="preserve">
+    <value>The draft does not match the database schema.</value>
+  </data>
+  <data name="Vendors.DraftWithoutNpcLinksError" xml:space="preserve">
+    <value>Create the draft without NPC links. Add the links in the Compact base language.</value>
+  </data>
+  <data name="Vendors.DuplicateDraftRowsError" xml:space="preserve">
+    <value>Duplicate draft rows.</value>
+  </data>
+  <data name="Vendors.EnabledHeading" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Vendors.EnglishNameField" xml:space="preserve">
+    <value>English name</value>
+  </data>
+  <data name="Vendors.FieldCannotBeNegativeError" xml:space="preserve">
+    <value>{0} cannot be negative.</value>
+  </data>
+  <data name="Vendors.FieldCurrencyItemId" xml:space="preserve">
+    <value>item point id</value>
+  </data>
+  <data name="Vendors.FieldDisplayOrder" xml:space="preserve">
+    <value>view order</value>
+  </data>
+  <data name="Vendors.FieldGradeId" xml:space="preserve">
+    <value>grade id</value>
+  </data>
+  <data name="Vendors.FieldNpcId" xml:space="preserve">
+    <value>npc id</value>
+  </data>
+  <data name="Vendors.FieldOwnerNpcId" xml:space="preserve">
+    <value>owner npc id</value>
+  </data>
+  <data name="Vendors.FieldPackId" xml:space="preserve">
+    <value>merchant pack id</value>
+  </data>
+  <data name="Vendors.FieldPurchaseLimit" xml:space="preserve">
+    <value>purchase limit</value>
+  </data>
+  <data name="Vendors.FieldPurchaseTypeId" xml:space="preserve">
+    <value>purchase type id</value>
+  </data>
+  <data name="Vendors.FieldShopKindId" xml:space="preserve">
+    <value>kind id</value>
+  </data>
+  <data name="Vendors.GoldAmount" xml:space="preserve">
+    <value>{0:0.####}</value>
+  </data>
+  <data name="Vendors.GoldCurrency" xml:space="preserve">
+    <value>Gold</value>
+  </data>
+  <data name="Vendors.HonorCurrency" xml:space="preserve">
+    <value>Honor</value>
+  </data>
+  <data name="Vendors.InvalidNewVendorDraftError" xml:space="preserve">
+    <value>Invalid new vendor draft.</value>
+  </data>
+  <data name="Vendors.InvalidPrice" xml:space="preserve">
+    <value>Invalid price</value>
+  </data>
+  <data name="Vendors.InventoryChangesAffectLinkedNpcs" xml:space="preserve">
+    <value>Inventory changes affect every NPC assigned to this pack.</value>
+  </data>
+  <data name="Vendors.InventoryHeading" xml:space="preserve">
+    <value>Inventory</value>
+  </data>
+  <data name="Vendors.InventoryItemMissingError" xml:space="preserve">
+    <value>The inventory item does not exist.</value>
+  </data>
+  <data name="Vendors.InventoryOwnershipError" xml:space="preserve">
+    <value>Inventory must belong to this vendor.</value>
+  </data>
+  <data name="Vendors.InventoryPriceDescription" xml:space="preserve">
+    <value>{0} {1} - {2}. Gold overrides are entered in copper.</value>
+  </data>
+  <data name="Vendors.InventoryRowHeading" xml:space="preserve">
+    <value>{0} - row #{1}</value>
+  </data>
+  <data name="Vendors.ItemContextRequired" xml:space="preserve">
+    <value>An item context is required.</value>
+  </data>
+  <data name="Vendors.ItemCountHeading" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="Vendors.ItemIdFallback" xml:space="preserve">
+    <value>Item #{0}</value>
+  </data>
+  <data name="Vendors.ItemIdHeading" xml:space="preserve">
+    <value>Item ID</value>
+  </data>
+  <data name="Vendors.ItemNameHeading" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="Vendors.ItemPriceCurrencySource" xml:space="preserve">
+    <value>Item price (currency {0})</value>
+  </data>
+  <data name="Vendors.ItemSearchTab" xml:space="preserve">
+    <value>Find an item</value>
+  </data>
+  <data name="Vendors.LinkedNpcCountHeading" xml:space="preserve">
+    <value>Linked NPCs ({0:N0})</value>
+  </data>
+  <data name="Vendors.LinkedNpcsEmptyHeading" xml:space="preserve">
+    <value>Linked NPCs (0)</value>
+  </data>
+  <data name="Vendors.MatchingVendorPackCount" xml:space="preserve">
+    <value>{0:N0} matching vendor packs.</value>
+  </data>
+  <data name="Vendors.MissingCurrencyPriceHint" xml:space="preserve">
+    <value>No item_prices row exists for this shop's currency.</value>
+  </data>
+  <data name="Vendors.MissingItemLabel" xml:space="preserve">
+    <value>Missing item</value>
+  </data>
+  <data name="Vendors.MissingNewPackError" xml:space="preserve">
+    <value>Missing new pack.</value>
+  </data>
+  <data name="Vendors.MissingReferenceError" xml:space="preserve">
+    <value>{0} references a missing {1} record.</value>
+  </data>
+  <data name="Vendors.MissingTableError" xml:space="preserve">
+    <value>Missing {0} table.</value>
+  </data>
+  <data name="Vendors.NewPackHeading" xml:space="preserve">
+    <value>New pack</value>
+  </data>
+  <data name="Vendors.NewVendorDefaultTitle" xml:space="preserve">
+    <value>New vendor pack</value>
+  </data>
+  <data name="Vendors.NewVendorDraftHint" xml:space="preserve">
+    <value>New vendor pack draft ready. Add items and NPCs, then Apply to save.</value>
+  </data>
+  <data name="Vendors.NoNpcAssigned" xml:space="preserve">
+    <value>No NPC assigned to this pack.</value>
+  </data>
+  <data name="Vendors.NoPrice" xml:space="preserve">
+    <value>No price</value>
+  </data>
+  <data name="Vendors.NoSearchYet" xml:space="preserve">
+    <value>No search yet</value>
+  </data>
+  <data name="Vendors.NpcAddedDraftStatus" xml:space="preserve">
+    <value>NPC added to the draft. Apply to assign this pack and enable the NPC's merchant flag.</value>
+  </data>
+  <data name="Vendors.NpcAlreadyAssignedError" xml:space="preserve">
+    <value>That NPC is already assigned to this pack.</value>
+  </data>
+  <data name="Vendors.NpcHeading" xml:space="preserve">
+    <value>NPC</value>
+  </data>
+  <data name="Vendors.NpcIdFallback" xml:space="preserve">
+    <value>NPC #{0}</value>
+  </data>
+  <data name="Vendors.NpcLinkOwnershipError" xml:space="preserve">
+    <value>NPC link must belong to this vendor.</value>
+  </data>
+  <data name="Vendors.NpcNameWithId" xml:space="preserve">
+    <value>#{0} - {1}</value>
+  </data>
+  <data name="Vendors.NpcSearchHeading" xml:space="preserve">
+    <value>Find an NPC</value>
+  </data>
+  <data name="Vendors.NpcSearchHint" xml:space="preserve">
+    <value>Search NPCs by ID or name</value>
+  </data>
+  <data name="Vendors.NpcSearchResultCount" xml:space="preserve">
+    <value>{0:N0} of {1:N0} NPCs</value>
+  </data>
+  <data name="Vendors.OrderHeading" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="Vendors.PackTitle" xml:space="preserve">
+    <value>{0} - {1}</value>
+  </data>
+  <data name="Vendors.PackTitleWithCurrency" xml:space="preserve">
+    <value>{0} - {1} [{2}]</value>
+  </data>
+  <data name="Vendors.PriceUnavailable" xml:space="preserve">
+    <value>Unavailable</value>
+  </data>
+  <data name="Vendors.RemoveSelectedRowButton" xml:space="preserve">
+    <value>Remove selected row</value>
+  </data>
+  <data name="Vendors.SearchAndAddItemHint" xml:space="preserve">
+    <value>Search vendor packs or stocked items. Select an item on the left to add it to the inventory.</value>
+  </data>
+  <data name="Vendors.SearchResultCount" xml:space="preserve">
+    <value>{0:N0} of {1:N0} results</value>
+  </data>
+  <data name="Vendors.SearchResultLoadingCount" xml:space="preserve">
+    <value>{0:N0} of {1:N0} results - loading...</value>
+  </data>
+  <data name="Vendors.SearchingVendorsStatus" xml:space="preserve">
+    <value>Searching vendors...</value>
+  </data>
+  <data name="Vendors.SelectInventoryRow" xml:space="preserve">
+    <value>Select an inventory row</value>
+  </data>
+  <data name="Vendors.SelectVendorForInventory" xml:space="preserve">
+    <value>Select a vendor to see its inventory</value>
+  </data>
+  <data name="Vendors.SelectedNpcMissingError" xml:space="preserve">
+    <value>The selected NPC does not exist.</value>
+  </data>
+  <data name="Vendors.ShopTypeFallback" xml:space="preserve">
+    <value>Shop type {0}</value>
+  </data>
+  <data name="Vendors.StockCostOverridePriceSource" xml:space="preserve">
+    <value>Stock cost override</value>
+  </data>
+  <data name="Vendors.UnrecognizedDraftRecordError" xml:space="preserve">
+    <value>Unrecognized draft record.</value>
+  </data>
+  <data name="Vendors.UnrecognizedDraftRowError" xml:space="preserve">
+    <value>Unrecognized draft row.</value>
+  </data>
+  <data name="Vendors.UnrecognizedNewRecordError" xml:space="preserve">
+    <value>Unrecognized new record.</value>
+  </data>
+  <data name="Vendors.UnsupportedShopTypeHint" xml:space="preserve">
+    <value>This shop type is not supported by the server.</value>
+  </data>
+  <data name="Vendors.VendorChangesSavedStatus" xml:space="preserve">
+    <value>Vendor changes saved to the game database.</value>
+  </data>
+  <data name="Vendors.VendorDialogTitle" xml:space="preserve">
+    <value>Vendors</value>
+  </data>
+  <data name="Vendors.VendorLoadedEditHint" xml:space="preserve">
+    <value>Vendor loaded. Choose Edit to change properties, prices, and inventory.</value>
+  </data>
+  <data name="Vendors.VendorPackHeading" xml:space="preserve">
+    <value>Vendor pack</value>
+  </data>
+  <data name="Vendors.VendorPackNameRequired" xml:space="preserve">
+    <value>Vendor pack name is required.</value>
+  </data>
+  <data name="Vendors.VendorPropertiesHeading" xml:space="preserve">
+    <value>Vendor properties</value>
+  </data>
+  <data name="Vendors.VendorSearchDescription" xml:space="preserve">
+    <value>Pack, NPC, or stocked item ID or name</value>
+  </data>
+  <data name="Vendors.VendorSearchHeading" xml:space="preserve">
+    <value>Find a vendor</value>
+  </data>
+  <data name="Vendors.VendorSearchHint" xml:space="preserve">
+    <value>Search by merchant pack, NPC, or stocked item ID or name</value>
+  </data>
+  <data name="Vendors.VocationCurrency" xml:space="preserve">
+    <value>Vocation badges</value>
+  </data>
+  <data name="Vendors.WorkspaceConflict" xml:space="preserve">
+    <value>The saved vendor changed. Restored draft is shown for review; discard and reload before editing.</value>
+  </data>
+  <data name="Vendors.WorkspaceRefreshedStatus" xml:space="preserve">
+    <value>Vendor workspace refreshed.</value>
+  </data>
+  <data name="Vendors.WorkspaceRestoredStatus" xml:space="preserve">
+    <value>Vendor workspace restored.</value>
+  </data>
+</root>

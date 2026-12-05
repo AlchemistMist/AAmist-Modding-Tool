@@ -1,0 +1,435 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Trade.ModuleTitle" xml:space="preserve">
+    <value>Trade</value>
+  </data>
+  <data name="Trade.PackBrowserModeLabel" xml:space="preserve">
+    <value>Pack browser</value>
+  </data>
+  <data name="Trade.TurnInBrowserModeLabel" xml:space="preserve">
+    <value>Turn-in browser</value>
+  </data>
+  <data name="Trade.CargoModeLabel" xml:space="preserve">
+    <value>Cargo</value>
+  </data>
+  <data name="Trade.PackPricesModeLabel" xml:space="preserve">
+    <value>Pack prices</value>
+  </data>
+  <data name="Trade.SearchHint" xml:space="preserve">
+    <value>Search names, item IDs, recipe IDs or zones</value>
+  </data>
+  <data name="Trade.OpenItemAction" xml:space="preserve">
+    <value>Open item</value>
+  </data>
+  <data name="Trade.SelectResultHint" xml:space="preserve">
+    <value>Select a result</value>
+  </data>
+  <data name="Trade.CraftsAndIngredientsTab" xml:space="preserve">
+    <value>Crafts and ingredients</value>
+  </data>
+  <data name="Trade.OpenRecipeAction" xml:space="preserve">
+    <value>Open recipe</value>
+  </data>
+  <data name="Trade.OpenIngredientAction" xml:space="preserve">
+    <value>Open ingredient</value>
+  </data>
+  <data name="Trade.TurnInNpcsTab" xml:space="preserve">
+    <value>Turn-in NPCs</value>
+  </data>
+  <data name="Trade.OpenSelectedNpcAction" xml:space="preserve">
+    <value>Open selected NPC</value>
+  </data>
+  <data name="Trade.NpcColumn" xml:space="preserve">
+    <value>NPC</value>
+  </data>
+  <data name="Trade.NpcIdColumn" xml:space="preserve">
+    <value>NPC ID</value>
+  </data>
+  <data name="Trade.ZoneColumn" xml:space="preserve">
+    <value>Zone</value>
+  </data>
+  <data name="Trade.BundleColumn" xml:space="preserve">
+    <value>Bundle</value>
+  </data>
+  <data name="Trade.RewardColumn" xml:space="preserve">
+    <value>Reward</value>
+  </data>
+  <data name="Trade.BuyerEnabledColumn" xml:space="preserve">
+    <value>Buyer enabled</value>
+  </data>
+  <data name="Trade.SellsCargoColumn" xml:space="preserve">
+    <value>Sells cargo</value>
+  </data>
+  <data name="Trade.AcceptedPacksTab" xml:space="preserve">
+    <value>Accepted packs</value>
+  </data>
+  <data name="Trade.OpenSelectedPackAction" xml:space="preserve">
+    <value>Open selected pack</value>
+  </data>
+  <data name="Trade.PriceScenarioTab" xml:space="preserve">
+    <value>Price scenario</value>
+  </data>
+  <data name="Trade.ScenarioInputsHeading" xml:space="preserve">
+    <value>Scenario inputs</value>
+  </data>
+  <data name="Trade.TurnInNpcLabel" xml:space="preserve">
+    <value>Turn-in NPC</value>
+  </data>
+  <data name="Trade.DemandPercentLabel" xml:space="preserve">
+    <value>Demand (%)</value>
+  </data>
+  <data name="Trade.PackAgeSecondsLabel" xml:space="preserve">
+    <value>Pack age (seconds)</value>
+  </data>
+  <data name="Trade.EventMultiplierLabel" xml:space="preserve">
+    <value>Event multiplier</value>
+  </data>
+  <data name="Trade.MailInterestPercentLabel" xml:space="preserve">
+    <value>Mail interest (%)</value>
+  </data>
+  <data name="Trade.ProfitSplitOption" xml:space="preserve">
+    <value>Different crafter and seller, with server profit sharing enabled</value>
+  </data>
+  <data name="Trade.CargoPurchaseHeading" xml:space="preserve">
+    <value>Cargo purchase</value>
+  </data>
+  <data name="Trade.CurrentCargoStockLabel" xml:space="preserve">
+    <value>Current cargo stock</value>
+  </data>
+  <data name="Trade.StockThresholdColumn" xml:space="preserve">
+    <value>Stock threshold</value>
+  </data>
+  <data name="Trade.SupplyLevelColumn" xml:space="preserve">
+    <value>Supply level</value>
+  </data>
+  <data name="Trade.PriceIndexColumn" xml:space="preserve">
+    <value>Price index / 1000</value>
+  </data>
+  <data name="Trade.ChargeColumn" xml:space="preserve">
+    <value>Charge / 1000</value>
+  </data>
+  <data name="Trade.GoldPriceColumn" xml:space="preserve">
+    <value>Gold price</value>
+  </data>
+  <data name="Trade.PriceScenarioLimitationsHint" xml:space="preserve">
+    <value>Demand, stock and event inputs are hypothetical. Exact NPC coordinates and active server market state are not available here. Zone 0 requires a spawn location. Map distance is not part of the server price formula.</value>
+  </data>
+  <data name="Trade.CargoProductionRulesTab" xml:space="preserve">
+    <value>Cargo production rules</value>
+  </data>
+  <data name="Trade.CargoProductionRulesHint" xml:space="preserve">
+    <value>Each supply tag needs its required pack count. A complete set produces one cargo batch. Supply IDs are tag IDs; see Supply packs by tag for member items. Edit the rules below, then Save rules. Available supply is a scenario only.</value>
+  </data>
+  <data name="Trade.CargoPerBatchLabel" xml:space="preserve">
+    <value>Cargo per batch</value>
+  </data>
+  <data name="Trade.PriceRatioLabel" xml:space="preserve">
+    <value>Price ratio / 1000</value>
+  </data>
+  <data name="Trade.CopperProfitLabel" xml:space="preserve">
+    <value>Profit (copper)</value>
+  </data>
+  <data name="Trade.RowIdColumn" xml:space="preserve">
+    <value>Row ID</value>
+  </data>
+  <data name="Trade.SupplyTagIdColumn" xml:space="preserve">
+    <value>Supply tag ID</value>
+  </data>
+  <data name="Trade.RequiredPacksColumn" xml:space="preserve">
+    <value>Required packs</value>
+  </data>
+  <data name="Trade.AvailableSupplyColumn" xml:space="preserve">
+    <value>Available supply (scenario)</value>
+  </data>
+  <data name="Trade.AddSupplyAction" xml:space="preserve">
+    <value>Add supply</value>
+  </data>
+  <data name="Trade.RemoveSupplyAction" xml:space="preserve">
+    <value>Remove supply</value>
+  </data>
+  <data name="Trade.SaveRulesAction" xml:space="preserve">
+    <value>Save rules</value>
+  </data>
+  <data name="Trade.ReloadRulesAction" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="Trade.SupplyPacksByTagTab" xml:space="preserve">
+    <value>Supply packs by tag</value>
+  </data>
+  <data name="Trade.SavedSelectionMissing" xml:space="preserve">
+    <value>Saved selection no longer exists.</value>
+  </data>
+  <data name="Trade.PriceDataUnavailable" xml:space="preserve">
+    <value>Price data unavailable.</value>
+  </data>
+  <data name="Trade.DemandInputName" xml:space="preserve">
+    <value>Demand</value>
+  </data>
+  <data name="Trade.AgeInputName" xml:space="preserve">
+    <value>Pack age</value>
+  </data>
+  <data name="Trade.PackAgeCannotBeNegative" xml:space="preserve">
+    <value>Pack age cannot be negative.</value>
+  </data>
+  <data name="Trade.InterestInputName" xml:space="preserve">
+    <value>Interest</value>
+  </data>
+  <data name="Trade.NoAcceptanceBundle" xml:space="preserve">
+    <value>No acceptance bundle links this pack to a turn-in NPC.</value>
+  </data>
+  <data name="Trade.CargoStockInputName" xml:space="preserve">
+    <value>Cargo stock</value>
+  </data>
+  <data name="Trade.FallbackStockLabel" xml:space="preserve">
+    <value>Fallback</value>
+  </data>
+  <data name="Trade.AvailableSupplyInputName" xml:space="preserve">
+    <value>Available supply</value>
+  </data>
+  <data name="Trade.SelectCargoDefinitionHint" xml:space="preserve">
+    <value>Select a cargo definition first.</value>
+  </data>
+  <data name="Trade.ProfitInputName" xml:space="preserve">
+    <value>Profit</value>
+  </data>
+  <data name="Trade.PriceRatioInputName" xml:space="preserve">
+    <value>Price ratio</value>
+  </data>
+  <data name="Trade.DiscardCargoRulesPrompt" xml:space="preserve">
+    <value>Discard unsaved cargo rule changes?</value>
+  </data>
+  <data name="Trade.CargoRulesDialogTitle" xml:space="preserve">
+    <value>Cargo rules</value>
+  </data>
+  <data name="Trade.CargoRulesSavedStatus" xml:space="preserve">
+    <value>Cargo rules saved to the tool database. Server market stock has not changed.</value>
+  </data>
+  <data name="Trade.SavedWorkspaceUnreadable" xml:space="preserve">
+    <value>Saved trade workspace could not be read.</value>
+  </data>
+  <data name="Trade.CargoDefinitionMissing" xml:space="preserve">
+    <value>Cargo definition no longer exists.</value>
+  </data>
+  <data name="Trade.CargoIdentityCannotChange" xml:space="preserve">
+    <value>Cargo identity cannot change.</value>
+  </data>
+  <data name="Trade.SupplyRequirementRequired" xml:space="preserve">
+    <value>Cargo needs at least one supply requirement.</value>
+  </data>
+  <data name="Trade.UnknownSupplyRow" xml:space="preserve">
+    <value>Unrecognized supply row.</value>
+  </data>
+  <data name="Trade.CargoRulesChanged" xml:space="preserve">
+    <value>Cargo rules changed in another window. Reload before saving.</value>
+  </data>
+  <data name="Trade.SupplyTagsOverlap" xml:space="preserve">
+    <value>Supply tags overlap: one pack would satisfy multiple requirements.</value>
+  </data>
+  <data name="Trade.InvalidStockOrBatchSize" xml:space="preserve">
+    <value>Invalid stock or batch size.</value>
+  </data>
+  <data name="Trade.InvalidSupplyRequirements" xml:space="preserve">
+    <value>Invalid supply requirements.</value>
+  </data>
+  <data name="Trade.NegativePackPrice" xml:space="preserve">
+    <value>Pack price values cannot be negative.</value>
+  </data>
+  <data name="Trade.InvalidPayoutInputs" xml:space="preserve">
+    <value>Invalid demand, freshness, event, interest or seller share.</value>
+  </data>
+  <data name="Trade.CargoFallbackPriceRequired" xml:space="preserve">
+    <value>Cargo needs exactly one negative-stock fallback price row.</value>
+  </data>
+  <data name="Trade.InvalidCargoPrice" xml:space="preserve">
+    <value>Invalid cargo price values.</value>
+  </data>
+  <data name="Trade.CargoPriceOutOfRange" xml:space="preserve">
+    <value>Cargo price is outside the supported range.</value>
+  </data>
+  <data name="Trade.InvalidCoinConversion" xml:space="preserve">
+    <value>Invalid coin conversion.</value>
+  </data>
+  <data name="Trade.CoinPayoutOutOfRange" xml:space="preserve">
+    <value>Coin payout is outside the supported range.</value>
+  </data>
+  <data name="Trade.SearchResultsCountFormat" xml:space="preserve">
+    <value>{0:N0} of {1:N0} results</value>
+  </data>
+  <data name="Trade.LoadingMoreResultsSuffix" xml:space="preserve">
+    <value> - loading...</value>
+  </data>
+  <data name="Trade.WholeNumberRequiredFormat" xml:space="preserve">
+    <value>{0} requires a whole number.</value>
+  </data>
+  <data name="Trade.FiniteNumberRequiredFormat" xml:space="preserve">
+    <value>{0} requires a finite number.</value>
+  </data>
+  <data name="Trade.PayoutItemsFormat" xml:space="preserve">
+    <value>{0:N0} {1} (item #{2})</value>
+  </data>
+  <data name="Trade.PayoutBreakdownFormat" xml:space="preserve">
+    <value>Base: {0}
+Freshness: {1}% | seller share: {2}%
+Before mail interest: {3}
+Total: {4} | Seller: {5} | Crafter: {6}</value>
+  </data>
+  <data name="Trade.NpcNotSpecialtyBuyerNotice" xml:space="preserve">
+    <value>This NPC is not enabled as a specialty buyer.</value>
+  </data>
+  <data name="Trade.DestinationSpawnRequiredNotice" xml:space="preserve">
+    <value>Destination zone must be resolved from the NPC spawn.</value>
+  </data>
+  <data name="Trade.CargoStockAndPriceFormat" xml:space="preserve">
+    <value>{0}: {1} per cargo | stock {2} / {3}.</value>
+  </data>
+  <data name="Trade.NoCargoToBuyNotice" xml:space="preserve">
+    <value>No cargo available to buy.</value>
+  </data>
+  <data name="Trade.UnsavedCargoValuesNotice" xml:space="preserve">
+    <value>Using unsaved rule values.</value>
+  </data>
+  <data name="Trade.CargoProductionForecastFormat" xml:space="preserve">
+    <value>Available supply produces {0} cargo ({1} complete batches). Stock after production: {2}. Partial batches stay queued.</value>
+  </data>
+  <data name="Trade.SupplyTagMissingFormat" xml:space="preserve">
+    <value>Missing supply tag #{0}.</value>
+  </data>
+  <data name="Trade.SupplyTagOverlapsOtherCargoFormat" xml:space="preserve">
+    <value>Supply tag #{0} overlaps another cargo recipe in this category.</value>
+  </data>
+  <data name="Trade.CargoRangeRequiredFormat" xml:space="preserve">
+    <value>{0} must be between 1 and 4294967295.</value>
+  </data>
+  <data name="Trade.CargoSupplyBatchCount" xml:space="preserve">
+    <value>Cargo per batch</value>
+  </data>
+  <data name="Trade.SupplyTagLabel" xml:space="preserve">
+    <value>Supply tag ID</value>
+  </data>
+  <data name="Trade.RequiredPackCountLabel" xml:space="preserve">
+    <value>Required packs</value>
+  </data>
+  <data name="Trade.BuyerChoiceFormat" xml:space="preserve">
+    <value>{0} - {1} - {2} (NPC #{3}, bundle #{4})</value>
+  </data>
+  <data name="Trade.FreshnessBracketFormat" xml:space="preserve">
+    <value>Up to {0}s: {1}%</value>
+  </data>
+  <data name="Trade.MissingRefundRowFormat" xml:space="preserve">
+    <value>Item #{0} has no money refund row.</value>
+  </data>
+  <data name="Trade.DuplicateRefundRowsFormat" xml:space="preserve">
+    <value>Item #{0} has duplicate money refund rows.</value>
+  </data>
+  <data name="Trade.TurnInBundleOverviewFormat" xml:space="preserve">
+    <value>Acceptance bundle contents for {0}. Zone 0 means the server resolves the zone from the NPC spawn. Inactive entries are shown for inspection.</value>
+  </data>
+  <data name="Trade.PackOverviewFormat" xml:space="preserve">
+    <value>{0} (item #{1}) | {2} | refund {3}. {4} recipes, {5} buyer links. Prices are scenarios; market stock, demand and active events are held by the server.</value>
+  </data>
+  <data name="Trade.DuplicateContentConfigurationFormat" xml:space="preserve">
+    <value>Duplicate content config: {0}</value>
+  </data>
+  <data name="Trade.MissingContentConfigurationFormat" xml:space="preserve">
+    <value>Missing content config: {0}</value>
+  </data>
+  <data name="Trade.GoldCurrencyLabel" xml:space="preserve">
+    <value>Gold</value>
+  </data>
+  <data name="Trade.MoneyAmountFormat" xml:space="preserve">
+    <value>{0}g {1}s {2}c</value>
+  </data>
+  <data name="Trade.MissingNpcPrefix" xml:space="preserve">
+    <value>Missing NPC #</value>
+  </data>
+  <data name="Trade.AnyZoneSpawnRequired" xml:space="preserve">
+    <value>Any zone / spawn required</value>
+  </data>
+  <data name="Trade.BuyerNpcPrefix" xml:space="preserve">
+    <value>NPC #</value>
+  </data>
+  <data name="Trade.BundleIdPrefix" xml:space="preserve">
+    <value>bundle #</value>
+  </data>
+  <data name="Trade.ActiveBuyerLabel" xml:space="preserve">
+    <value>Buyer</value>
+  </data>
+  <data name="Trade.InactiveBuyerLabel" xml:space="preserve">
+    <value>Inactive buyer</value>
+  </data>
+  <data name="Trade.CargoSellerLabel" xml:space="preserve">
+    <value>cargo seller</value>
+  </data>
+  <data name="Trade.MissingItemPrefix" xml:space="preserve">
+    <value>Missing item #</value>
+  </data>
+  <data name="Trade.CategoryIdPrefix" xml:space="preserve">
+    <value>Category #</value>
+  </data>
+  <data name="Trade.CargoBatchPrefix" xml:space="preserve">
+    <value>Batch: </value>
+  </data>
+  <data name="Trade.CargoProfitPrefix" xml:space="preserve">
+    <value>profit: </value>
+  </data>
+  <data name="Trade.RatioPrefix" xml:space="preserve">
+    <value>ratio: </value>
+  </data>
+  <data name="Trade.NoOriginZoneLabel" xml:space="preserve">
+    <value>No origin zone</value>
+  </data>
+  <data name="Trade.ItemIdPrefix" xml:space="preserve">
+    <value>Item #</value>
+  </data>
+  <data name="Trade.OriginIdPrefix" xml:space="preserve">
+    <value>origin #</value>
+  </data>
+  <data name="Trade.BundleProfitPrefix" xml:space="preserve">
+    <value>Profit: </value>
+  </data>
+  <data name="Trade.CraftIdPrefix" xml:space="preserve">
+    <value>Craft #</value>
+  </data>
+  <data name="Trade.DisabledCraftSuffix" xml:space="preserve">
+    <value> (disabled)</value>
+  </data>
+  <data name="Trade.IngredientCountPrefix" xml:space="preserve">
+    <value>Ingredient x</value>
+  </data>
+  <data name="Trade.NoIngredientRowsLabel" xml:space="preserve">
+    <value>No ingredient rows</value>
+  </data>
+  <data name="Trade.CraftProductCountPrefix" xml:space="preserve">
+    <value>product x</value>
+  </data>
+  <data name="Trade.CraftFeePrefix" xml:space="preserve">
+    <value>fee: </value>
+  </data>
+  <data name="Trade.CopperCurrencySuffix" xml:space="preserve">
+    <value> copper</value>
+  </data>
+  <data name="Trade.SupplyTagIdPrefix" xml:space="preserve">
+    <value>Tag #</value>
+  </data>
+  <data name="Trade.MaterialTagIdPrefix" xml:space="preserve">
+    <value>Material tag #</value>
+  </data>
+  <data name="Trade.RequiredSupplyPrefix" xml:space="preserve">
+    <value>Required: </value>
+  </data>
+  <data name="Trade.ProductionBatchSizePrefix" xml:space="preserve">
+    <value>produces batch: </value>
+  </data>
+</root>

@@ -1,0 +1,1410 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Crafts.AddArmourBoardItem" xml:space="preserve">
+    <value>+ Objet</value>
+  </data>
+  <data name="Crafts.AddArmourBoardMaterial" xml:space="preserve">
+    <value>+ Matériau</value>
+  </data>
+  <data name="Crafts.AddArmourBoardRecipe" xml:space="preserve">
+    <value>Ajouter une recette</value>
+  </data>
+  <data name="Crafts.AddItemToArmourSetPickerTitle" xml:space="preserve">
+    <value>Ajouter un objet à cet ensemble</value>
+  </data>
+  <data name="Crafts.AddMaterialToArmourBoardItem" xml:space="preserve">
+    <value>Ajouter un matériau à {0}</value>
+  </data>
+  <data name="Crafts.AddMaterialToEquipmentRecipeAction" xml:space="preserve">
+    <value>+ Ajouter un matériau</value>
+  </data>
+  <data name="Crafts.AddMaterialToRecipeHeading" xml:space="preserve">
+    <value>Ajouter un matériau à la recette</value>
+  </data>
+  <data name="Crafts.AddNewRecipe" xml:space="preserve">
+    <value>Ajouter une recette</value>
+  </data>
+  <data name="Crafts.AddRecipeCategoryUnderParent" xml:space="preserve">
+    <value>Ajouter sous {0}</value>
+  </data>
+  <data name="Crafts.AddRecipeMaterial" xml:space="preserve">
+    <value>Ajouter un matériau</value>
+  </data>
+  <data name="Crafts.AddRecipeProduct" xml:space="preserve">
+    <value>Ajouter un produit</value>
+  </data>
+  <data name="Crafts.AddRootRecipeCategory" xml:space="preserve">
+    <value>Ajouter une catégorie racine</value>
+  </data>
+  <data name="Crafts.AddSelectedEquipmentItem" xml:space="preserve">
+    <value>Ajouter l’objet sélectionné</value>
+  </data>
+  <data name="Crafts.AddSelectedItemAsRecipeMaterialHint" xml:space="preserve">
+    <value>Ajouter l’objet sélectionné comme matériau</value>
+  </data>
+  <data name="Crafts.AddSelectedItemAsRecipeProductHint" xml:space="preserve">
+    <value>Ajouter l’objet sélectionné comme produit</value>
+  </data>
+  <data name="Crafts.AddSelectedMaterialToEquipmentTargetHint" xml:space="preserve">
+    <value>Ajouter l’objet sélectionné comme matériau à {0}. Vous pouvez aussi double-cliquer sur l’objet.</value>
+  </data>
+  <data name="Crafts.AddSelectedRecipeToWorkbenchPack" xml:space="preserve">
+    <value>Ajouter la recette au lot sélectionné</value>
+  </data>
+  <data name="Crafts.AddedRecipePinsCount" xml:space="preserve">
+    <value>{0:N0} recettes épinglées.</value>
+  </data>
+  <data name="Crafts.AllArmourSetPiecesMustShareType" xml:space="preserve">
+    <value>Toutes les pièces de l’ensemble doivent être du même type d’armure.</value>
+  </data>
+  <data name="Crafts.AllCraftingActabilitiesFilter" xml:space="preserve">
+    <value>Toutes les maîtrises</value>
+  </data>
+  <data name="Crafts.AllCraftingWorkbenches" xml:space="preserve">
+    <value>Tous les établis</value>
+  </data>
+  <data name="Crafts.AllEquipmentSlots" xml:space="preserve">
+    <value>Tous les emplacements d’équipement</value>
+  </data>
+  <data name="Crafts.AllRecipeCategoriesAtLevel" xml:space="preserve">
+    <value>Toutes les catégories {0}</value>
+  </data>
+  <data name="Crafts.AppliedArmourBoardRecipeForItem" xml:space="preserve">
+    <value>Recette nº {0} appliquée pour {1}.</value>
+  </data>
+  <data name="Crafts.ApplyEquipmentRecipe" xml:space="preserve">
+    <value>Appliquer la recette</value>
+  </data>
+  <data name="Crafts.ApplyNewRecipeBeforeEditingWorkbenches" xml:space="preserve">
+    <value>Appliquez la nouvelle recette avant de modifier ses établis.</value>
+  </data>
+  <data name="Crafts.ApplyOpenEquipmentRecipeHint" xml:space="preserve">
+    <value>Enregistrer la recette ouverte dans la base de jeu. Les autres pièces restent des brouillons.</value>
+  </data>
+  <data name="Crafts.ApplyRecipeChangesBeforeLeavingPrompt" xml:space="preserve">
+    <value>Appliquer les changements à cette recette avant de la quitter ?</value>
+  </data>
+  <data name="Crafts.ArmourBoardRecipeAndSetMembershipHelp" xml:space="preserve">
+    <value>   Appliquer et Rétablir agissent sur la recette d’un seul objet. L’ensemble est une liste d’ID d’objets.</value>
+  </data>
+  <data name="Crafts.ArmourBoardRecipeDraftReverted" xml:space="preserve">
+    <value>Brouillon de recette rétabli. Aucune donnée de jeu n’a changé.</value>
+  </data>
+  <data name="Crafts.ArmourPieceNeedsRecipeBeforeRoughIn" xml:space="preserve">
+    <value> (attribuez une recette pour préremplir les matériaux)</value>
+  </data>
+  <data name="Crafts.ArmourRecipeMaterialLimit" xml:space="preserve">
+    <value>Une recette peut contenir jusqu’à 10 matériaux.</value>
+  </data>
+  <data name="Crafts.ArmourSetChestTemplateReady" xml:space="preserve">
+    <value>Plastron prêt · {0} autres pièces · quantités ajustées au budget</value>
+  </data>
+  <data name="Crafts.ArmourSetItemColumn" xml:space="preserve">
+    <value>Objet</value>
+  </data>
+  <data name="Crafts.ArmourSetItemLevelColumn" xml:space="preserve">
+    <value>Niv. obj.</value>
+  </data>
+  <data name="Crafts.ArmourSetItemNumberHeading" xml:space="preserve">
+    <value>Objet nº {0}</value>
+  </data>
+  <data name="Crafts.ArmourSetLibraryTab" xml:space="preserve">
+    <value>Ensembles d’armure</value>
+  </data>
+  <data name="Crafts.ArmourSetPreviewHeading" xml:space="preserve">
+    <value>Aperçu de l’ensemble</value>
+  </data>
+  <data name="Crafts.ArmourSetRoughInEffectExplanation" xml:space="preserve">
+    <value>
+
+Les quantités suivent le budget et sont arrondies au supérieur. Les ajustements existants seront remplacés. Rien n’est enregistré avant d’appliquer chaque recette.</value>
+  </data>
+  <data name="Crafts.ArmourSetRoughInRecipeRequirements" xml:space="preserve">
+    <value>Attribuez une recette de plastron et au moins une autre pièce. Chaque emplacement occupé doit avoir une recette.</value>
+  </data>
+  <data name="Crafts.ArmourSetSlotAssignmentsCount" xml:space="preserve">
+    <value>{0} / 7 emplacements attribués. Les attributions sont enregistrées immédiatement.</value>
+  </data>
+  <data name="Crafts.ArmourSetSlotEmpty" xml:space="preserve">
+    <value>Emplacement vide</value>
+  </data>
+  <data name="Crafts.AssignChestRecipeToSelectedSetFirst" xml:space="preserve">
+    <value>Attribuez d’abord cette recette de plastron à l’ensemble sélectionné.</value>
+  </data>
+  <data name="Crafts.AssignOtherArmourRecipesFirst" xml:space="preserve">
+    <value>Ajoutez d’abord les autres recettes d’armure à l’ensemble.</value>
+  </data>
+  <data name="Crafts.AssignRecipeCategoryHelp" xml:space="preserve">
+    <value>Choisissez C ou D et utilisez la catégorie pour l’attribuer à cette recette. Appliquer enregistre uniquement les changements de catégories.</value>
+  </data>
+  <data name="Crafts.AssignRecipesToAllFilledSlotsBeforeRoughIn" xml:space="preserve">
+    <value>Attribuez une recette à chaque emplacement occupé avant de préremplir les matériaux.</value>
+  </data>
+  <data name="Crafts.AssignSelectedRecipeCategory" xml:space="preserve">
+    <value>Utiliser la catégorie</value>
+  </data>
+  <data name="Crafts.AuctionBotPriceSource" xml:space="preserve">
+    <value>Bot HDV</value>
+  </data>
+  <data name="Crafts.BudgetNeedsValidEquipmentAttributes" xml:space="preserve">
+    <value>Le budget exige un niveau, une qualité et un coût d’emplacement valides.</value>
+  </data>
+  <data name="Crafts.CannotDeleteRecipeWithReferences" xml:space="preserve">
+    <value>Impossible de supprimer la recette nº {0} : {1} contient {2} références. Supprimez ou modifiez ces références dans leur éditeur. Aucune donnée n’a été supprimée.</value>
+  </data>
+  <data name="Crafts.CannotRemoveCategoryUsedByRecipes" xml:space="preserve">
+    <value>Impossible de supprimer une catégorie utilisée par des recettes.</value>
+  </data>
+  <data name="Crafts.CannotRemoveRecipeOrLocalisationRows" xml:space="preserve">
+    <value>Impossible de retirer la recette ou ses entrées de traduction.</value>
+  </data>
+  <data name="Crafts.CharacterEquipmentRecipeCategoryHint" xml:space="preserve">
+    <value>Catégorie de recettes {0} dans Équipement du personnage</value>
+  </data>
+  <data name="Crafts.CheckEquipmentItemData" xml:space="preserve">
+    <value>Vérifier les données de l’objet</value>
+  </data>
+  <data name="Crafts.CheckMaterialPrice" xml:space="preserve">
+    <value>Vérifier le prix</value>
+  </data>
+  <data name="Crafts.ChooseArmourSetItem" xml:space="preserve">
+    <value>Choisissez un objet de cet ensemble.</value>
+  </data>
+  <data name="Crafts.ChooseArmourSlotItem" xml:space="preserve">
+    <value>Choisissez l’objet pour l’emplacement {0}</value>
+  </data>
+  <data name="Crafts.ChooseEquipmentItem" xml:space="preserve">
+    <value>Choisissez un objet</value>
+  </data>
+  <data name="Crafts.ChooseEquipmentRecipe" xml:space="preserve">
+    <value>Sélectionnez une recette d’équipement</value>
+  </data>
+  <data name="Crafts.ChooseMaterialPriceBasis" xml:space="preserve">
+    <value>Choisir une base de prix</value>
+  </data>
+  <data name="Crafts.ChooseOrCreateArmourSet" xml:space="preserve">
+    <value>Choisissez un ensemble enregistré ou créez-en un.</value>
+  </data>
+  <data name="Crafts.ChooseParentRecipeCategory" xml:space="preserve">
+    <value>Choisissez une catégorie parente.</value>
+  </data>
+  <data name="Crafts.ChooseRecipeCategoryParentRequired" xml:space="preserve">
+    <value>Sélectionnez d’abord une catégorie parente de niveau {0}.</value>
+  </data>
+  <data name="Crafts.ChooseRecipeSkillDialogTitle" xml:space="preserve">
+    <value>Choisir une compétence de fabrication</value>
+  </data>
+  <data name="Crafts.ChooseSetSlotAndItemHint" xml:space="preserve">
+    <value>Sélectionnez un ensemble, un emplacement et un objet à gauche.</value>
+  </data>
+  <data name="Crafts.ChooseSetToRoughInFromChest" xml:space="preserve">
+    <value>Choisissez un ensemble pour préremplir ses pièces à partir du plastron.</value>
+  </data>
+  <data name="Crafts.ChooseValidArmourSetItem" xml:space="preserve">
+    <value>Choisissez un objet valide.</value>
+  </data>
+  <data name="Crafts.ChooseWorkbenchRecipePack" xml:space="preserve">
+    <value>Sélectionnez un lot de recettes</value>
+  </data>
+  <data name="Crafts.ClearCategorySearch" xml:space="preserve">
+    <value>Effacer la recherche</value>
+  </data>
+  <data name="Crafts.ClearRecipeCategoryAssignment" xml:space="preserve">
+    <value>Effacer la catégorie de recette</value>
+  </data>
+  <data name="Crafts.ClearRecipePinsHint" xml:space="preserve">
+    <value>Détacher toutes les recettes</value>
+  </data>
+  <data name="Crafts.ClearWorkbenchSearch" xml:space="preserve">
+    <value>Effacer la recherche</value>
+  </data>
+  <data name="Crafts.ClipboardHasNoNewRecipePins" xml:space="preserve">
+    <value>Le presse-papiers ne contient aucune nouvelle recette à épingler.</value>
+  </data>
+  <data name="Crafts.CloneRecipe" xml:space="preserve">
+    <value>Dupliquer la recette</value>
+  </data>
+  <data name="Crafts.ClonedRecipeDraftReady" xml:space="preserve">
+    <value>Brouillon de recette dupliqué. Cliquez sur Appliquer pour l’enregistrer comme nouvelle recette.</value>
+  </data>
+  <data name="Crafts.CloseArmourSetTab" xml:space="preserve">
+    <value>Fermer l’onglet de l’ensemble</value>
+  </data>
+  <data name="Crafts.CloseEquipmentWorkspaceWithDraftsPrompt" xml:space="preserve">
+    <value>Fermer avec des brouillons de recettes d’équipement ? Ils sont enregistrés avec l’espace de travail, mais ne sont pas appliqués à la base de données.</value>
+  </data>
+  <data name="Crafts.ConcurrentRecipeCategoryAssignmentChanges" xml:space="preserve">
+    <value>Les catégories de la recette ont changé dans un autre éditeur. Rétablissez-les pour les recharger.</value>
+  </data>
+  <data name="Crafts.ConcurrentRecipeCategoryChanges" xml:space="preserve">
+    <value>Les catégories ont changé dans un autre éditeur. Rétablissez-les et réessayez.</value>
+  </data>
+  <data name="Crafts.ConcurrentRecipeChangesRequireReload" xml:space="preserve">
+    <value>Cette recette a changé dans un autre éditeur. Abandonnez les changements et rechargez-la avant d’appliquer.</value>
+  </data>
+  <data name="Crafts.ConcurrentRecipeDeletionRequiresReload" xml:space="preserve">
+    <value>Cette recette a changé dans un autre éditeur. Rétablissez-la pour la recharger avant de la supprimer.</value>
+  </data>
+  <data name="Crafts.ConcurrentWorkbenchMembershipChanges" xml:space="preserve">
+    <value>L’appartenance aux lots a changé dans un autre éditeur. Rétablissez-la pour la recharger avant d’appliquer.</value>
+  </data>
+  <data name="Crafts.ConfirmRecipeDeletionForItemPrompt" xml:space="preserve">
+    <value>Supprimer {0} pour {1} ?
+
+</value>
+  </data>
+  <data name="Crafts.ConflictingAuctionBotPrices" xml:space="preserve">
+    <value>Plusieurs prix CSV : résolvez le conflit dans Objets</value>
+  </data>
+  <data name="Crafts.CopiedRecipePinIdsCount" xml:space="preserve">
+    <value>{0:N0} ID de recettes épinglées copiés.</value>
+  </data>
+  <data name="Crafts.CopyRecipePinsFailed" xml:space="preserve">
+    <value>Impossible de copier les recettes épinglées : {0}</value>
+  </data>
+  <data name="Crafts.CorrectInvalidEquipmentQuantity" xml:space="preserve">
+    <value>Corrigez la quantité non valide avant de continuer.</value>
+  </data>
+  <data name="Crafts.CorrectMaterialQuantityBeforeContinuing" xml:space="preserve">
+    <value>Corrigez la quantité du matériau avant de continuer.</value>
+  </data>
+  <data name="Crafts.CorrectRecipeUnitsOrCraftFee" xml:space="preserve">
+    <value>Corrigez les unités ou les frais de fabrication</value>
+  </data>
+  <data name="Crafts.CraftCategories" xml:space="preserve">
+    <value>Catégories</value>
+  </data>
+  <data name="Crafts.CraftMaterialsForRecipeNumber" xml:space="preserve">
+    <value>Matériaux de la recette nº {0}</value>
+  </data>
+  <data name="Crafts.CraftNumberNoLongerExists" xml:space="preserve">
+    <value>La recette {0} n’existe plus.</value>
+  </data>
+  <data name="Crafts.CraftSearchRequiresItemContext" xml:space="preserve">
+    <value>Un objet est requis.</value>
+  </data>
+  <data name="Crafts.CraftSearchResultCount" xml:space="preserve">
+    <value>{0:N0} recettes</value>
+  </data>
+  <data name="Crafts.CraftSearchSingleResult" xml:space="preserve">
+    <value>1 recette</value>
+  </data>
+  <data name="Crafts.CraftingActabilityNumberLabel" xml:space="preserve">
+    <value>Maîtrise nº {0}</value>
+  </data>
+  <data name="Crafts.CraftingSkillActabilityFilter" xml:space="preserve">
+    <value>Compétence de fabrication</value>
+  </data>
+  <data name="Crafts.CraftingSkillDetailRecipeHeading" xml:space="preserve">
+    <value>Recette nº {0} - {1}</value>
+  </data>
+  <data name="Crafts.CraftsNotSearchedYet" xml:space="preserve">
+    <value>Aucune recherche pour l’instant</value>
+  </data>
+  <data name="Crafts.CreateArmourSetButton" xml:space="preserve">
+    <value>Créer l’ensemble</value>
+  </data>
+  <data name="Crafts.CurrentEquipmentMaterialTarget" xml:space="preserve">
+    <value>Pièce cible du matériau : {0}</value>
+  </data>
+  <data name="Crafts.DeleteRecipeButton" xml:space="preserve">
+    <value>Supprimer la recette</value>
+  </data>
+  <data name="Crafts.DeleteRecipeDiscardsOnlyUnsavedDraft" xml:space="preserve">
+    <value>Seul le brouillon de recette non enregistré est abandonné.</value>
+  </data>
+  <data name="Crafts.DeleteRecipeKeepsSharedDefinitionsHint" xml:space="preserve">
+    <value>Supprimer cette recette, sans supprimer l’objet ni les définitions partagées</value>
+  </data>
+  <data name="Crafts.DeleteSavedRecipeConsequences" xml:space="preserve">
+    <value>Supprime la recette, ses produits, ses matériaux, ses textes et ses liens d’appartenance aux lots.
+Conserve les objets, les compétences, les catégories et les lots de recettes.
+
+Cette action est irréversible.</value>
+  </data>
+  <data name="Crafts.DeselectAllProfessions" xml:space="preserve">
+    <value>Tout désélectionner</value>
+  </data>
+  <data name="Crafts.DiscardFolioChangesPrompt" xml:space="preserve">
+    <value>Abandonner les changements du Folio non appliqués ?</value>
+  </data>
+  <data name="Crafts.DiscardRecipeCategoryChangesPrompt" xml:space="preserve">
+    <value>Abandonner les changements de catégories non appliqués ?</value>
+  </data>
+  <data name="Crafts.DiscardRecipePackMembershipEditsPrompt" xml:space="preserve">
+    <value>Abandonner les changements d’appartenance aux lots non appliqués ?</value>
+  </data>
+  <data name="Crafts.DuplicateRecipeRowsValidation" xml:space="preserve">
+    <value>Lignes de recette en double.</value>
+  </data>
+  <data name="Crafts.EditArmourBoardRecipeCategory" xml:space="preserve">
+    <value>Modifier la catégorie</value>
+  </data>
+  <data name="Crafts.EditRecipeCategoriesTitle" xml:space="preserve">
+    <value>Modifier les catégories de recettes</value>
+  </data>
+  <data name="Crafts.EditRecipeSkill" xml:space="preserve">
+    <value>Modifier la compétence</value>
+  </data>
+  <data name="Crafts.EditRecipeWorkbenches" xml:space="preserve">
+    <value>Modifier les établis</value>
+  </data>
+  <data name="Crafts.EmptyArmourSetAddItemHint" xml:space="preserve">
+    <value>Cet ensemble est vide. Utilisez + Objet pour en ajouter un.</value>
+  </data>
+  <data name="Crafts.EmptyArmourSlotSuffix" xml:space="preserve">
+    <value> - vide</value>
+  </data>
+  <data name="Crafts.EnterArmourSetName" xml:space="preserve">
+    <value>Saisissez un nom d’ensemble.</value>
+  </data>
+  <data name="Crafts.EnterRecipeCategoryName" xml:space="preserve">
+    <value>Saisissez le nom de la nouvelle catégorie.</value>
+  </data>
+  <data name="Crafts.EnterReplacementRecipeCategoryName" xml:space="preserve">
+    <value>Saisissez le nouveau nom sous la colonne sélectionnée.</value>
+  </data>
+  <data name="Crafts.EquipmentBudgetDifferenceHeading" xml:space="preserve">
+    <value>ÉCART AU BUDGET</value>
+  </data>
+  <data name="Crafts.EquipmentBudgetFormulaExplanation" xml:space="preserve">
+    <value>Le budget est calculé par objet produit. La formule donne un résultat en cuivre : coût de 5 en qualité de base, puis multiplication par 2,11 à chaque qualité supérieure.
+Les frais de fabrication sont inclus. Le labeur n’est pas facturé. Les prix du bot HDV viennent des CSV enregistrés dans Objets.</value>
+  </data>
+  <data name="Crafts.EquipmentBudgetIncomplete" xml:space="preserve">
+    <value>Incomplet</value>
+  </data>
+  <data name="Crafts.EquipmentBudgetMultipleOutputs" xml:space="preserve">
+    <value>Plusieurs produits</value>
+  </data>
+  <data name="Crafts.EquipmentBudgetNotApplicable" xml:space="preserve">
+    <value>Sans objet</value>
+  </data>
+  <data name="Crafts.EquipmentBudgetNotAvailable" xml:space="preserve">
+    <value>Aucun budget d’équipement</value>
+  </data>
+  <data name="Crafts.EquipmentBudgetPerItemHeading" xml:space="preserve">
+    <value>BUDGET PAR OBJET</value>
+  </data>
+  <data name="Crafts.EquipmentBudgetRequiresLevelSlotAndGrade" xml:space="preserve">
+    <value>Un niveau d’équipement, un coût d’emplacement et une qualité valides sont requis.</value>
+  </data>
+  <data name="Crafts.EquipmentCostDetailsHeading" xml:space="preserve">
+    <value>Détail des coûts</value>
+  </data>
+  <data name="Crafts.EquipmentCostPercentageExplanation" xml:space="preserve">
+    <value>Les pourcentages des matériaux et des frais représentent leur part du coût de fabrication. Les pourcentages du coût et de l’écart utilisent le coût cible, qui inclut toutes les unités produites.</value>
+  </data>
+  <data name="Crafts.EquipmentCraftingDialogTitle" xml:space="preserve">
+    <value>Fabrication d’équipement</value>
+  </data>
+  <data name="Crafts.EquipmentCurrentCostPerItemHeading" xml:space="preserve">
+    <value>COÛT ACTUEL PAR OBJET</value>
+  </data>
+  <data name="Crafts.EquipmentKnownCostSubtotal" xml:space="preserve">
+    <value>Sous-total connu : {0:N4}g par fabrication. Les prix manquants ou contradictoires empêchent une comparaison complète.</value>
+  </data>
+  <data name="Crafts.EquipmentMaterialPriceColumn" xml:space="preserve">
+    <value>Prix</value>
+  </data>
+  <data name="Crafts.EquipmentMaterialPricesHeading" xml:space="preserve">
+    <value>Prix des matériaux</value>
+  </data>
+  <data name="Crafts.EquipmentMaterialTotalGoldColumn" xml:space="preserve">
+    <value>Total (or)</value>
+  </data>
+  <data name="Crafts.EquipmentMaterialUnitGoldColumn" xml:space="preserve">
+    <value>Unité (or)</value>
+  </data>
+  <data name="Crafts.EquipmentMaterialUnpriced" xml:space="preserve">
+    <value>Sans prix</value>
+  </data>
+  <data name="Crafts.EquipmentQuantityMustBePositive" xml:space="preserve">
+    <value>La quantité doit être d’au moins 1.</value>
+  </data>
+  <data name="Crafts.EquipmentQuantityWholeNumberRequired" xml:space="preserve">
+    <value>Saisissez une quantité entière d’au moins 1 avant de continuer.</value>
+  </data>
+  <data name="Crafts.EquipmentRecipeAppliedWithOtherDrafts" xml:space="preserve">
+    <value>Recette appliquée. Les autres pièces restent des brouillons tant que vous n’appliquez pas leur recette.</value>
+  </data>
+  <data name="Crafts.EquipmentRecipeCostSummary" xml:space="preserve">
+    <value>{0:N4}g par fabrication / {1} produits / Frais de fabrication : {2:N4}g</value>
+  </data>
+  <data name="Crafts.EquipmentRecipeDraftRetentionHint" xml:space="preserve">
+    <value>Prêt. Les brouillons restent disponibles quand vous changez de pièce. Appliquer enregistre uniquement la recette ouverte.</value>
+  </data>
+  <data name="Crafts.EquipmentRecipeEditorTab" xml:space="preserve">
+    <value>Recette</value>
+  </data>
+  <data name="Crafts.EquipmentRecipeItemIdColumn" xml:space="preserve">
+    <value>ID d’objet</value>
+  </data>
+  <data name="Crafts.EquipmentRecipeMaterialsHeading" xml:space="preserve">
+    <value>Matériaux de la recette</value>
+  </data>
+  <data name="Crafts.EquipmentRecipeMetadata" xml:space="preserve">
+    <value>{0} / Niveau {1} / Qualité {2} / Recette nº {3}</value>
+  </data>
+  <data name="Crafts.EquipmentRecipeNumberHeading" xml:space="preserve">
+    <value>Recette nº {0}</value>
+  </data>
+  <data name="Crafts.EquipmentRecipeSavedStatus" xml:space="preserve">
+    <value>Recette enregistrée</value>
+  </data>
+  <data name="Crafts.EquipmentRecipeSearchOrSetHint" xml:space="preserve">
+    <value>Recherchez des recettes à gauche ou ouvrez un ensemble d’armure pour équilibrer ses matériaux.</value>
+  </data>
+  <data name="Crafts.EquipmentRecipeSearchTab" xml:space="preserve">
+    <value>Recettes</value>
+  </data>
+  <data name="Crafts.EquipmentRecipeSummary" xml:space="preserve">
+    <value>{0} / Niv. {1} / Qualité {2}
+Objet nº {3} / Recette nº {4}</value>
+  </data>
+  <data name="Crafts.EquipmentSlotArms" xml:space="preserve">
+    <value>Bras</value>
+  </data>
+  <data name="Crafts.EquipmentSlotAssignmentCleared" xml:space="preserve">
+    <value>Attribution de {0} effacée. Les données de recette n’ont pas changé.</value>
+  </data>
+  <data name="Crafts.EquipmentSlotChest" xml:space="preserve">
+    <value>Torse</value>
+  </data>
+  <data name="Crafts.EquipmentSlotFeet" xml:space="preserve">
+    <value>Pieds</value>
+  </data>
+  <data name="Crafts.EquipmentSlotHands" xml:space="preserve">
+    <value>Mains</value>
+  </data>
+  <data name="Crafts.EquipmentSlotHead" xml:space="preserve">
+    <value>Tête</value>
+  </data>
+  <data name="Crafts.EquipmentSlotLegs" xml:space="preserve">
+    <value>Jambes</value>
+  </data>
+  <data name="Crafts.EquipmentSlotOther" xml:space="preserve">
+    <value>Autre</value>
+  </data>
+  <data name="Crafts.EquipmentSlotRecipeNotLinked" xml:space="preserve">
+    <value>Recette non associée</value>
+  </data>
+  <data name="Crafts.EquipmentSlotSearchFilterHint" xml:space="preserve">
+    <value>Emplacement d’équipement. Les filtres s’appliquent lorsque vous cliquez sur Rechercher.</value>
+  </data>
+  <data name="Crafts.EquipmentSlotWaist" xml:space="preserve">
+    <value>Taille</value>
+  </data>
+  <data name="Crafts.FindArmourSetHeading" xml:space="preserve">
+    <value>Trouver un ensemble d’armure</value>
+  </data>
+  <data name="Crafts.FindCraftHeading" xml:space="preserve">
+    <value>Trouver une recette</value>
+  </data>
+  <data name="Crafts.FindEquipmentRecipeHeading" xml:space="preserve">
+    <value>Trouver une recette d’équipement</value>
+  </data>
+  <data name="Crafts.FindRecipeForSelectedArmourSlot" xml:space="preserve">
+    <value>Trouver une recette à associer à cet emplacement</value>
+  </data>
+  <data name="Crafts.FindRecipePackHeading" xml:space="preserve">
+    <value>Trouver un lot de recettes</value>
+  </data>
+  <data name="Crafts.FindRecipeSkillByNameOrIdHint" xml:space="preserve">
+    <value>Rechercher une compétence de fabrication par nom ou ID</value>
+  </data>
+  <data name="Crafts.FindSkillsReferencedByRecipesHint" xml:space="preserve">
+    <value>Recherchez les compétences utilisées par les recettes. Sélectionnez une compétence pour afficher toutes ses recettes.</value>
+  </data>
+  <data name="Crafts.FindWorkbenchesByPackOrRecipeHint" xml:space="preserve">
+    <value>Recherchez par ID ou nom de lot, ou par recette contenue dans un lot. Sélectionnez un lot pour afficher ses recettes et trouver ses établis.</value>
+  </data>
+  <data name="Crafts.FindWorkbenchesForSelectedPack" xml:space="preserve">
+    <value>Trouver les établis du lot sélectionné</value>
+  </data>
+  <data name="Crafts.FolioCategoryEditHelp" xml:space="preserve">
+    <value>Ajoutez, renommez ou supprimez les catégories vides, ou modifiez leur ordre. Appliquer enregistre tous les changements de catégories.</value>
+  </data>
+  <data name="Crafts.FolioCategoryEditHint" xml:space="preserve">
+    <value>Folio : sélectionnez une catégorie à modifier. Pour la renommer, utilisez le champ sous sa colonne.</value>
+  </data>
+  <data name="Crafts.FolioDraftMissing" xml:space="preserve">
+    <value>Brouillon du Folio manquant.</value>
+  </data>
+  <data name="Crafts.FolioWindowHeading" xml:space="preserve">
+    <value>Folio</value>
+  </data>
+  <data name="Crafts.HideRecipeSearchPanel" xml:space="preserve">
+    <value>Masquer la recherche</value>
+  </data>
+  <data name="Crafts.ItemAlreadyInArmourSet" xml:space="preserve">
+    <value>Cet objet est déjà dans l’ensemble.</value>
+  </data>
+  <data name="Crafts.LinkEquipmentRecipeCandidate" xml:space="preserve">
+    <value>Associer la recette nº {0} : {1}</value>
+  </data>
+  <data name="Crafts.LoadEquipmentRecipeCategoriesFailed" xml:space="preserve">
+    <value>Impossible de charger les catégories de recettes : {0}</value>
+  </data>
+  <data name="Crafts.LoadedEquipmentRecipeCount" xml:space="preserve">
+    <value>{0} recettes d’équipement chargées. Faites défiler pour voir la suite.</value>
+  </data>
+  <data name="Crafts.LoadingRecipesForSkillStatus" xml:space="preserve">
+    <value>Chargement des recettes de la compétence nº {0}…</value>
+  </data>
+  <data name="Crafts.MatchingCraftsCount" xml:space="preserve">
+    <value>{0:N0} recettes correspondantes.</value>
+  </data>
+  <data name="Crafts.MaterialPriceBasisHint" xml:space="preserve">
+    <value>Base de calcul du prix des matériaux</value>
+  </data>
+  <data name="Crafts.MaterialPriceCeilingBasis" xml:space="preserve">
+    <value>Prix maximal</value>
+  </data>
+  <data name="Crafts.MaterialPriceFloorBasis" xml:space="preserve">
+    <value>Prix minimal</value>
+  </data>
+  <data name="Crafts.MaterialPriceMidpointBasis" xml:space="preserve">
+    <value>Prix médian</value>
+  </data>
+  <data name="Crafts.MaterialPriceMissingOrConflicting" xml:space="preserve">
+    <value>Prix manquant ou contradictoire</value>
+  </data>
+  <data name="Crafts.MaterialsWithoutPriceCount" xml:space="preserve">
+    <value>{0} sans prix</value>
+  </data>
+  <data name="Crafts.MissingAuctionBotPrice" xml:space="preserve">
+    <value>Prix du bot HDV manquant</value>
+  </data>
+  <data name="Crafts.MissingPastedRecipeIdsCount" xml:space="preserve">
+    <value> {0:N0} ID de recettes introuvables.</value>
+  </data>
+  <data name="Crafts.MoveRecipeCategoryDown" xml:space="preserve">
+    <value>Descendre</value>
+  </data>
+  <data name="Crafts.MoveRecipeCategoryUp" xml:space="preserve">
+    <value>Monter</value>
+  </data>
+  <data name="Crafts.MoveRecipeMaterialDown" xml:space="preserve">
+    <value>Descendre le matériau</value>
+  </data>
+  <data name="Crafts.MoveRecipeMaterialUp" xml:space="preserve">
+    <value>Monter le matériau</value>
+  </data>
+  <data name="Crafts.MultipleOutputCostAllocationProvisional" xml:space="preserve">
+    <value> La répartition des coûts entre les produits n’est pas définie ; cette comparaison est provisoire.</value>
+  </data>
+  <data name="Crafts.NamedRecipeCategoryCount" xml:space="preserve">
+    <value>{0} ({1:N0})</value>
+  </data>
+  <data name="Crafts.NewArmourSetButton" xml:space="preserve">
+    <value>Nouvel ensemble</value>
+  </data>
+  <data name="Crafts.NewArmourSetNameHint" xml:space="preserve">
+    <value>Nom du nouvel ensemble d’armure</value>
+  </data>
+  <data name="Crafts.NewArmourSetNameLabel" xml:space="preserve">
+    <value>Nom de l’ensemble</value>
+  </data>
+  <data name="Crafts.NewRecipeCategoryDraftHelp" xml:space="preserve">
+    <value>Nouvelle recette : la catégorie est conservée dans le brouillon de la recette.</value>
+  </data>
+  <data name="Crafts.NewRecipeCategoryDraftName" xml:space="preserve">
+    <value>{0} (nouvelle)</value>
+  </data>
+  <data name="Crafts.NewRecipeCategoryNameHint" xml:space="preserve">
+    <value>Nom de la nouvelle catégorie {0}</value>
+  </data>
+  <data name="Crafts.NewRecipeComponentRequiresTemporaryId" xml:space="preserve">
+    <value>Les nouvelles lignes exigent un ID temporaire négatif.</value>
+  </data>
+  <data name="Crafts.NewRecipeDraftReady" xml:space="preserve">
+    <value>Nouveau brouillon de recette prêt. Cliquez sur Appliquer pour l’enregistrer.</value>
+  </data>
+  <data name="Crafts.NewRecipeMustBeAppliedBeforeLinkingWorkbench" xml:space="preserve">
+    <value>Nouvelle recette - appliquez-la d’abord</value>
+  </data>
+  <data name="Crafts.NoCraftingActabilityFilter" xml:space="preserve">
+    <value>Non répertorié / NULL</value>
+  </data>
+  <data name="Crafts.NoPinnedCraftsCount" xml:space="preserve">
+    <value>Épinglées (0)</value>
+  </data>
+  <data name="Crafts.NoRecipeCategory" xml:space="preserve">
+    <value>Aucune catégorie</value>
+  </data>
+  <data name="Crafts.NoRecipeProfession" xml:space="preserve">
+    <value>Aucun métier</value>
+  </data>
+  <data name="Crafts.NonEquipmentBudgetExplanation" xml:space="preserve">
+    <value>Le produit de cette recette ne peut pas être équipé : la formule de budget d’équipement ne s’applique pas. Les coûts de matériaux et de fabrication utilisent toujours les prix enregistrés du bot HDV. Le labeur n’est pas facturé.</value>
+  </data>
+  <data name="Crafts.NonEquipmentSlot" xml:space="preserve">
+    <value>Non équipable</value>
+  </data>
+  <data name="Crafts.NonEquippableRecipeOutputsFilter" xml:space="preserve">
+    <value>Produits non équipables</value>
+  </data>
+  <data name="Crafts.NonNegativeCraftFeeRequired" xml:space="preserve">
+    <value>Saisissez des frais de fabrication valides et non négatifs en or.</value>
+  </data>
+  <data name="Crafts.OnlyEmptyLeafRecipeCategoriesCanBeRemoved" xml:space="preserve">
+    <value>Vous pouvez supprimer uniquement les catégories vides sans sous-catégorie.</value>
+  </data>
+  <data name="Crafts.OnlySelectedWorkbenchPacksFilter" xml:space="preserve">
+    <value>Uniquement les lots de l’établi sélectionné</value>
+  </data>
+  <data name="Crafts.OpenArmourSetButton" xml:space="preserve">
+    <value>Ouvrir l’ensemble</value>
+  </data>
+  <data name="Crafts.OpenChestRecipeForSetTemplate" xml:space="preserve">
+    <value>Ouvrez la recette du plastron pour l’utiliser comme modèle d’ensemble.</value>
+  </data>
+  <data name="Crafts.OpenRecipeMatchingSelectedArmourSlot" xml:space="preserve">
+    <value>Ouvrez une recette d’armure qui correspond à l’emplacement en surbrillance.</value>
+  </data>
+  <data name="Crafts.PackWorkbenchCountColumnHeading" xml:space="preserve">
+    <value>Établis</value>
+  </data>
+  <data name="Crafts.PacksUsedBySelectedWorkbenchHeading" xml:space="preserve">
+    <value>Lots de recettes utilisés par l’établi sélectionné</value>
+  </data>
+  <data name="Crafts.PasteRecipePinsFailed" xml:space="preserve">
+    <value>Impossible de coller les recettes épinglées : {0}</value>
+  </data>
+  <data name="Crafts.PendingWorkbenchPackAdditions" xml:space="preserve">
+    <value>{0} ajouts à des lots à vérifier dans Modifier les établis</value>
+  </data>
+  <data name="Crafts.PinRecipe" xml:space="preserve">
+    <value>Épingler</value>
+  </data>
+  <data name="Crafts.PinRecipeInTabHint" xml:space="preserve">
+    <value>Épingler cette recette dans cet onglet</value>
+  </data>
+  <data name="Crafts.RecipeActabilityIdField" xml:space="preserve">
+    <value>ID de maîtrise</value>
+  </data>
+  <data name="Crafts.RecipeCategoriesHeading" xml:space="preserve">
+    <value>Catégories de recettes</value>
+  </data>
+  <data name="Crafts.RecipeCategoriesRequireUniqueTemporaryIds" xml:space="preserve">
+    <value>Les nouvelles catégories exigent des ID temporaires uniques.</value>
+  </data>
+  <data name="Crafts.RecipeCategoryChangesSavedStatus" xml:space="preserve">
+    <value>Enregistré. </value>
+  </data>
+  <data name="Crafts.RecipeCategoryDParentMustMatchC" xml:space="preserve">
+    <value>La catégorie D doit appartenir à la catégorie C attribuée.</value>
+  </data>
+  <data name="Crafts.RecipeCategoryHeading" xml:space="preserve">
+    <value>Catégorie</value>
+  </data>
+  <data name="Crafts.RecipeCategoryLabelPrefix" xml:space="preserve">
+    <value>Catégorie de recette : </value>
+  </data>
+  <data name="Crafts.RecipeCategoryLevelCount" xml:space="preserve">
+    <value>Toutes les catégories {0} ({1:N0})</value>
+  </data>
+  <data name="Crafts.RecipeCategoryLevelHeading" xml:space="preserve">
+    <value>Catégorie {0}</value>
+  </data>
+  <data name="Crafts.RecipeCategoryNameLengthValidation" xml:space="preserve">
+    <value>Le nom de catégorie doit contenir de 1 à 255 caractères.</value>
+  </data>
+  <data name="Crafts.RecipeCategoryNoLongerExists" xml:space="preserve">
+    <value>La catégorie {0} nº {1} n’existe plus.</value>
+  </data>
+  <data name="Crafts.RecipeCategoryResultCount" xml:space="preserve">
+    <value>{0:N0} sur {1:N0}</value>
+  </data>
+  <data name="Crafts.RecipeChangedSinceDraftSaved" xml:space="preserve">
+    <value>Cette recette a changé depuis l’enregistrement du brouillon. Abandonnez le brouillon et rechargez-la avant d’appliquer.</value>
+  </data>
+  <data name="Crafts.RecipeChangesAppliedStatus" xml:space="preserve">
+    <value>Changements appliqués à la base de jeu.</value>
+  </data>
+  <data name="Crafts.RecipeColumnHeading" xml:space="preserve">
+    <value>Recette</value>
+  </data>
+  <data name="Crafts.RecipeColumnsChangedRequireReload" xml:space="preserve">
+    <value>Les colonnes de recette ont changé. Rechargez la recette.</value>
+  </data>
+  <data name="Crafts.RecipeComponentAmountMustBePositive" xml:space="preserve">
+    <value>La quantité doit être supérieure à zéro.</value>
+  </data>
+  <data name="Crafts.RecipeComponentNameAndAmountSuffix" xml:space="preserve">
+    <value> - {0} {1}x</value>
+  </data>
+  <data name="Crafts.RecipeComponentSourceItemSuffix" xml:space="preserve">
+    <value> - objet nº {0}</value>
+  </data>
+  <data name="Crafts.RecipeComponentTableRequired" xml:space="preserve">
+    <value>Choisissez la table des matériaux ou des produits.</value>
+  </data>
+  <data name="Crafts.RecipeComponentTitleWithItemAndAmount" xml:space="preserve">
+    <value>{0} - {1} {2}x</value>
+  </data>
+  <data name="Crafts.RecipeCostsOverview" xml:space="preserve">
+    <value>Coût : {0} / Labeur : {1} / ID de compétence : {2}</value>
+  </data>
+  <data name="Crafts.RecipeCouldNotBeDeleted" xml:space="preserve">
+    <value>Impossible de supprimer la recette.</value>
+  </data>
+  <data name="Crafts.RecipeCraftCostLabel" xml:space="preserve">
+    <value>Coût de fabrication</value>
+  </data>
+  <data name="Crafts.RecipeCraftFeeCurrencyHint" xml:space="preserve">
+    <value>Frais de fabrication en or. La base de données les enregistre en cuivre.</value>
+  </data>
+  <data name="Crafts.RecipeCraftFeeLabel" xml:space="preserve">
+    <value>Frais de fabrication</value>
+  </data>
+  <data name="Crafts.RecipeDraftDiscardedStatus" xml:space="preserve">
+    <value>Brouillon de recette abandonné.</value>
+  </data>
+  <data name="Crafts.RecipeEnabledCheckbox" xml:space="preserve">
+    <value>Activée</value>
+  </data>
+  <data name="Crafts.RecipeEnabledHeading" xml:space="preserve">
+    <value>Activée</value>
+  </data>
+  <data name="Crafts.RecipeEnglishDescriptionLabel" xml:space="preserve">
+    <value>Description anglaise</value>
+  </data>
+  <data name="Crafts.RecipeEnglishTitleLabel" xml:space="preserve">
+    <value>Titre anglais</value>
+  </data>
+  <data name="Crafts.RecipeFieldAllowHigherGrade" xml:space="preserve">
+    <value>Qualité supérieure</value>
+  </data>
+  <data name="Crafts.RecipeFieldAmount" xml:space="preserve">
+    <value>Quantité</value>
+  </data>
+  <data name="Crafts.RecipeFieldBooleanInputValidation" xml:space="preserve">
+    <value>{0} : utilisez t/f ou true/false.</value>
+  </data>
+  <data name="Crafts.RecipeFieldCannotBeNull" xml:space="preserve">
+    <value>{0} ne peut pas être NULL.</value>
+  </data>
+  <data name="Crafts.RecipeFieldCannotChange" xml:space="preserve">
+    <value>Impossible de modifier {0}.</value>
+  </data>
+  <data name="Crafts.RecipeFieldCastDelay" xml:space="preserve">
+    <value>Délai d’incantation</value>
+  </data>
+  <data name="Crafts.RecipeFieldCategoryCId" xml:space="preserve">
+    <value>ID de catégorie C</value>
+  </data>
+  <data name="Crafts.RecipeFieldCategoryDId" xml:space="preserve">
+    <value>ID de catégorie D</value>
+  </data>
+  <data name="Crafts.RecipeFieldCost" xml:space="preserve">
+    <value>Coût</value>
+  </data>
+  <data name="Crafts.RecipeFieldCraftId" xml:space="preserve">
+    <value>ID de recette</value>
+  </data>
+  <data name="Crafts.RecipeFieldDesc" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Crafts.RecipeFieldDisplayOrder" xml:space="preserve">
+    <value>Ordre d’affichage</value>
+  </data>
+  <data name="Crafts.RecipeFieldEnabled" xml:space="preserve">
+    <value>Activée</value>
+  </data>
+  <data name="Crafts.RecipeFieldId" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Crafts.RecipeFieldItemGradeId" xml:space="preserve">
+    <value>ID de qualité de l’objet</value>
+  </data>
+  <data name="Crafts.RecipeFieldItemId" xml:space="preserve">
+    <value>ID d’objet</value>
+  </data>
+  <data name="Crafts.RecipeFieldLocaleChineseSimplified" xml:space="preserve">
+    <value>Chinois (simplifié)</value>
+  </data>
+  <data name="Crafts.RecipeFieldLocaleChineseTraditional" xml:space="preserve">
+    <value>Chinois (traditionnel)</value>
+  </data>
+  <data name="Crafts.RecipeFieldLocaleEnglish" xml:space="preserve">
+    <value>Anglais (États-Unis)</value>
+  </data>
+  <data name="Crafts.RecipeFieldLocaleFrench" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="Crafts.RecipeFieldLocaleGerman" xml:space="preserve">
+    <value>Allemand</value>
+  </data>
+  <data name="Crafts.RecipeFieldLocaleIndonesian" xml:space="preserve">
+    <value>Indonésien</value>
+  </data>
+  <data name="Crafts.RecipeFieldLocaleJapanese" xml:space="preserve">
+    <value>Japonais</value>
+  </data>
+  <data name="Crafts.RecipeFieldLocaleKorean" xml:space="preserve">
+    <value>Coréen</value>
+  </data>
+  <data name="Crafts.RecipeFieldLocalePortuguese" xml:space="preserve">
+    <value>Portugais</value>
+  </data>
+  <data name="Crafts.RecipeFieldLocaleRussian" xml:space="preserve">
+    <value>Russe</value>
+  </data>
+  <data name="Crafts.RecipeFieldLocaleSingaporeEnglish" xml:space="preserve">
+    <value>Anglais (Singapour)</value>
+  </data>
+  <data name="Crafts.RecipeFieldLocaleSpanish" xml:space="preserve">
+    <value>Espagnol</value>
+  </data>
+  <data name="Crafts.RecipeFieldLocaleThai" xml:space="preserve">
+    <value>Thaï</value>
+  </data>
+  <data name="Crafts.RecipeFieldMilestoneId" xml:space="preserve">
+    <value>ID de jalon</value>
+  </data>
+  <data name="Crafts.RecipeFieldOrderable" xml:space="preserve">
+    <value>Peut être commandée</value>
+  </data>
+  <data name="Crafts.RecipeFieldPrimaryGrade" xml:space="preserve">
+    <value>Qualité principale</value>
+  </data>
+  <data name="Crafts.RecipeFieldProductsPackId" xml:space="preserve">
+    <value>ID du lot de produits</value>
+  </data>
+  <data name="Crafts.RecipeFieldProficiencyRequired" xml:space="preserve">
+    <value>Maîtrise requise</value>
+  </data>
+  <data name="Crafts.RecipeFieldRate" xml:space="preserve">
+    <value>Taux</value>
+  </data>
+  <data name="Crafts.RecipeFieldRecommendedLevel" xml:space="preserve">
+    <value>Niveau recommandé</value>
+  </data>
+  <data name="Crafts.RecipeFieldRequiredGrade" xml:space="preserve">
+    <value>Qualité requise</value>
+  </data>
+  <data name="Crafts.RecipeFieldRequiredWorkbenchId" xml:space="preserve">
+    <value>ID d’établi requis</value>
+  </data>
+  <data name="Crafts.RecipeFieldRequiresNumber" xml:space="preserve">
+    <value>{0} doit être un nombre.</value>
+  </data>
+  <data name="Crafts.RecipeFieldRequiresWholeNumber" xml:space="preserve">
+    <value>{0} doit être un entier.</value>
+  </data>
+  <data name="Crafts.RecipeFieldSkillId" xml:space="preserve">
+    <value>ID de compétence</value>
+  </data>
+  <data name="Crafts.RecipeFieldTranslate" xml:space="preserve">
+    <value>Traduire</value>
+  </data>
+  <data name="Crafts.RecipeFieldUseGrade" xml:space="preserve">
+    <value>Utiliser la qualité</value>
+  </data>
+  <data name="Crafts.RecipeFieldUseOnlyProficiency" xml:space="preserve">
+    <value>Utiliser uniquement la maîtrise</value>
+  </data>
+  <data name="Crafts.RecipeFieldWorldInteractionId" xml:space="preserve">
+    <value>ID d’interaction</value>
+  </data>
+  <data name="Crafts.RecipeGoldPerUnitColumn" xml:space="preserve">
+    <value>Or par unité</value>
+  </data>
+  <data name="Crafts.RecipeHasDuplicateLocalisedRecords" xml:space="preserve">
+    <value>La recette {0} contient plusieurs entrées de traduction pour {1}.</value>
+  </data>
+  <data name="Crafts.RecipeHasNoAssignedSkill" xml:space="preserve">
+    <value>Aucune compétence attribuée</value>
+  </data>
+  <data name="Crafts.RecipeHasNoCraftPackWorkbenches" xml:space="preserve">
+    <value>Aucun établi via un lot de recettes</value>
+  </data>
+  <data name="Crafts.RecipeHasNoLinkedWorkbenches" xml:space="preserve">
+    <value>Établis : aucun associé</value>
+  </data>
+  <data name="Crafts.RecipeHasNoMaterials" xml:space="preserve">
+    <value>Aucun matériau</value>
+  </data>
+  <data name="Crafts.RecipeIconColumnHeading" xml:space="preserve">
+    <value>Icône</value>
+  </data>
+  <data name="Crafts.RecipeIdColumnHeading" xml:space="preserve">
+    <value>ID de recette</value>
+  </data>
+  <data name="Crafts.RecipeIdMismatch" xml:space="preserve">
+    <value>ID de recette incorrect.</value>
+  </data>
+  <data name="Crafts.RecipeItemIdDoesNotExist" xml:space="preserve">
+    <value>L’objet {0} n’existe pas.</value>
+  </data>
+  <data name="Crafts.RecipeItemIdLabel" xml:space="preserve">
+    <value>ID d’objet : {0}</value>
+  </data>
+  <data name="Crafts.RecipeItemMissing" xml:space="preserve">
+    <value>Objet manquant</value>
+  </data>
+  <data name="Crafts.RecipeItemPickerTab" xml:space="preserve">
+    <value>Objets</value>
+  </data>
+  <data name="Crafts.RecipeLaborPointsField" xml:space="preserve">
+    <value>Points de labeur</value>
+  </data>
+  <data name="Crafts.RecipeLinkedWorkbenchesPrefix" xml:space="preserve">
+    <value>Établis :
+</value>
+  </data>
+  <data name="Crafts.RecipeListHeading" xml:space="preserve">
+    <value>Recettes</value>
+  </data>
+  <data name="Crafts.RecipeLoadedEditHint" xml:space="preserve">
+    <value>Recette chargée. Passez en mode Modifier pour changer ses propriétés, ses matériaux et ses produits.</value>
+  </data>
+  <data name="Crafts.RecipeLocalisedDescriptionLabel" xml:space="preserve">
+    <value>Description traduite</value>
+  </data>
+  <data name="Crafts.RecipeLocalisedTitleLabel" xml:space="preserve">
+    <value>Titre traduit</value>
+  </data>
+  <data name="Crafts.RecipeMaterialColumn" xml:space="preserve">
+    <value>Matériau</value>
+  </data>
+  <data name="Crafts.RecipeMaterialQuantityColumn" xml:space="preserve">
+    <value>Quantité</value>
+  </data>
+  <data name="Crafts.RecipeMaterialUnitsColumn" xml:space="preserve">
+    <value>Unités</value>
+  </data>
+  <data name="Crafts.RecipeMaterialsHeading" xml:space="preserve">
+    <value>Matériaux</value>
+  </data>
+  <data name="Crafts.RecipeNoLongerExists" xml:space="preserve">
+    <value>La recette n’existe plus.</value>
+  </data>
+  <data name="Crafts.RecipeNoProficiency" xml:space="preserve">
+    <value>Aucune</value>
+  </data>
+  <data name="Crafts.RecipeNumberForDeletePrompt" xml:space="preserve">
+    <value>la recette nº {0}</value>
+  </data>
+  <data name="Crafts.RecipeNumberLabel" xml:space="preserve">
+    <value>Recette nº {0}</value>
+  </data>
+  <data name="Crafts.RecipeOnlyAllowsNewMaterialAndProductRows" xml:space="preserve">
+    <value>Seules de nouvelles lignes de matériaux et de produits peuvent être ajoutées.</value>
+  </data>
+  <data name="Crafts.RecipeOutputQuantityMustBePositive" xml:space="preserve">
+    <value>La quantité produite doit être positive.</value>
+  </data>
+  <data name="Crafts.RecipeOverviewHeading" xml:space="preserve">
+    <value>Informations sur la recette</value>
+  </data>
+  <data name="Crafts.RecipePackColumnHeading" xml:space="preserve">
+    <value>Lot de recettes</value>
+  </data>
+  <data name="Crafts.RecipePackMembershipRowId" xml:space="preserve">
+    <value>ID de ligne</value>
+  </data>
+  <data name="Crafts.RecipePackMissing" xml:space="preserve">
+    <value>Lot manquant</value>
+  </data>
+  <data name="Crafts.RecipePackNoLongerExists" xml:space="preserve">
+    <value>Le lot de recettes nº {0} n’existe plus. Rechargez le sélecteur.</value>
+  </data>
+  <data name="Crafts.RecipePacksExposedByWorkbench" xml:space="preserve">
+    <value>Lots de recettes disponibles sur l’établi nº {0}.</value>
+  </data>
+  <data name="Crafts.RecipePinnedInTabStatus" xml:space="preserve">
+    <value>Recette {0} épinglée dans cet onglet.</value>
+  </data>
+  <data name="Crafts.RecipePinsClearedStatus" xml:space="preserve">
+    <value>Toutes les recettes ont été détachées.</value>
+  </data>
+  <data name="Crafts.RecipePinsCount" xml:space="preserve">
+    <value>Épinglées ({0:N0})</value>
+  </data>
+  <data name="Crafts.RecipePinsRequireCraftEntries" xml:space="preserve">
+    <value>Seules les entrées (crafts, id) sont acceptées. Aucune recette n’a été épinglée.</value>
+  </data>
+  <data name="Crafts.RecipeProductLabel" xml:space="preserve">
+    <value>Produit</value>
+  </data>
+  <data name="Crafts.RecipeProductsHeading" xml:space="preserve">
+    <value>Produits</value>
+  </data>
+  <data name="Crafts.RecipeProfessionFilterLabel" xml:space="preserve">
+    <value>Métier</value>
+  </data>
+  <data name="Crafts.RecipeProfessionNumberLabel" xml:space="preserve">
+    <value>Métier nº {0}</value>
+  </data>
+  <data name="Crafts.RecipeProficiencyOverview" xml:space="preserve">
+    <value>Maîtrise : {0} / Requise : {1}</value>
+  </data>
+  <data name="Crafts.RecipeProficiencyOverviewWithId" xml:space="preserve">
+    <value>Maîtrise : {0} (ID : {1}) / Requise : {2}</value>
+  </data>
+  <data name="Crafts.RecipePropertiesHeading" xml:space="preserve">
+    <value>Propriétés de la recette</value>
+  </data>
+  <data name="Crafts.RecipeRecordCouldNotBeSaved" xml:space="preserve">
+    <value>Impossible d’enregistrer la recette.</value>
+  </data>
+  <data name="Crafts.RecipeRecordTableCannotChange" xml:space="preserve">
+    <value>Impossible de modifier la table d’un enregistrement.</value>
+  </data>
+  <data name="Crafts.RecipeRowAddedToDraft" xml:space="preserve">
+    <value>Ligne ajoutée au brouillon. Ajustez la quantité et les champs de qualité, puis cliquez sur Appliquer.</value>
+  </data>
+  <data name="Crafts.RecipeRowCouldNotBeRemoved" xml:space="preserve">
+    <value>Impossible de retirer la ligne de recette.</value>
+  </data>
+  <data name="Crafts.RecipeRowRemovedFromDraft" xml:space="preserve">
+    <value>Ligne retirée du brouillon. Cliquez sur Appliquer pour enregistrer.</value>
+  </data>
+  <data name="Crafts.RecipeSearchAndSelectionHint" xml:space="preserve">
+    <value>Recherchez une recette par titre ou ID. Sélectionnez un objet pour filtrer les recettes ou ajouter des matériaux et des produits.</value>
+  </data>
+  <data name="Crafts.RecipeSearchProducesItemFilter" xml:space="preserve">
+    <value>Produit</value>
+  </data>
+  <data name="Crafts.RecipeSearchProducesItemHint" xml:space="preserve">
+    <value>Trouver les recettes qui produisent l’objet recherché</value>
+  </data>
+  <data name="Crafts.RecipeSearchUsesItemFilter" xml:space="preserve">
+    <value>Utilise</value>
+  </data>
+  <data name="Crafts.RecipeSearchUsesItemHint" xml:space="preserve">
+    <value>Trouver les recettes qui utilisent l’objet recherché</value>
+  </data>
+  <data name="Crafts.RecipeSearchUsesOrProducesFilter" xml:space="preserve">
+    <value>Les deux</value>
+  </data>
+  <data name="Crafts.RecipeSearchUsesOrProducesHint" xml:space="preserve">
+    <value>Trouver les recettes qui produisent ou utilisent l’objet recherché</value>
+  </data>
+  <data name="Crafts.RecipeSkillCastTimeLabel" xml:space="preserve">
+    <value>Temps d’incantation : {0:0.0}s</value>
+  </data>
+  <data name="Crafts.RecipeSkillCastTimeReadOnlyHint" xml:space="preserve">
+    <value>Durée de base de la compétence. Les modificateurs du joueur peuvent changer la durée réelle. Lecture seule.</value>
+  </data>
+  <data name="Crafts.RecipeSkillDescriptionLabel" xml:space="preserve">
+    <value>Description de la compétence</value>
+  </data>
+  <data name="Crafts.RecipeSkillIdDoesNotExist" xml:space="preserve">
+    <value>La compétence {0} n’existe pas.</value>
+  </data>
+  <data name="Crafts.RecipeSkillInformationHeading" xml:space="preserve">
+    <value>Informations sur la compétence</value>
+  </data>
+  <data name="Crafts.RecipeSkillLaborPrefix" xml:space="preserve">
+    <value>Labeur : </value>
+  </data>
+  <data name="Crafts.RecipeSkillNameLabel" xml:space="preserve">
+    <value>Nom de la compétence</value>
+  </data>
+  <data name="Crafts.RecipeSkillNumberLabel" xml:space="preserve">
+    <value>Compétence nº {0}</value>
+  </data>
+  <data name="Crafts.RecipeSkillOptionWithLaborAndId" xml:space="preserve">
+    <value>{0} / {1:N0} labeur (nº {2})</value>
+  </data>
+  <data name="Crafts.RecipeTargetCostDifferenceLabel" xml:space="preserve">
+    <value>Écart</value>
+  </data>
+  <data name="Crafts.RecipeTargetCostLabel" xml:space="preserve">
+    <value>Coût cible</value>
+  </data>
+  <data name="Crafts.RecipeTitleHeading" xml:space="preserve">
+    <value>Titre</value>
+  </data>
+  <data name="Crafts.RecipeTotalGoldColumn" xml:space="preserve">
+    <value>Total en or</value>
+  </data>
+  <data name="Crafts.RecipeValueUnavailable" xml:space="preserve">
+    <value>Indisponible</value>
+  </data>
+  <data name="Crafts.RecipeWorkbenchMissing" xml:space="preserve">
+    <value>Établi manquant</value>
+  </data>
+  <data name="Crafts.RecipeWorkbenchNameWithSourceId" xml:space="preserve">
+    <value>{0} (ID de doodad_almighty : {1})</value>
+  </data>
+  <data name="Crafts.RecipeWorkbenchRequirementNotAffectedByPackChanges" xml:space="preserve">
+    <value>Cette condition de recette est distincte et ne change pas lors de l’ajout à des lots.</value>
+  </data>
+  <data name="Crafts.RecipeWorkbenchesHeading" xml:space="preserve">
+    <value>Établis</value>
+  </data>
+  <data name="Crafts.RecipeWorkbenchesViaPacksHint" xml:space="preserve">
+    <value>Établis associés par les lots de recettes. Les conditions de recette sont distinctes.</value>
+  </data>
+  <data name="Crafts.RecipesInSelectedCategoryHeading" xml:space="preserve">
+    <value>Recettes de la catégorie sélectionnée</value>
+  </data>
+  <data name="Crafts.RecipesInSelectedPackHeading" xml:space="preserve">
+    <value>Recettes du lot sélectionné</value>
+  </data>
+  <data name="Crafts.RecipesLinkedToSkillCount" xml:space="preserve">
+    <value>Compétence nº {0} - {1:N0} recettes sur {2:N0}</value>
+  </data>
+  <data name="Crafts.RemoveChildRecipeCategoriesBeforeParent" xml:space="preserve">
+    <value>Supprimez d’abord les sous-catégories.</value>
+  </data>
+  <data name="Crafts.RemoveEquipmentMaterialHint" xml:space="preserve">
+    <value>Supprimer ce matériau</value>
+  </data>
+  <data name="Crafts.RemoveItemFromArmourSet" xml:space="preserve">
+    <value>Retirer de l’ensemble</value>
+  </data>
+  <data name="Crafts.RemoveRecipeFromPackHint" xml:space="preserve">
+    <value>Retirer la recette de ce lot</value>
+  </data>
+  <data name="Crafts.RemoveRecipeRow" xml:space="preserve">
+    <value>Supprimer la ligne</value>
+  </data>
+  <data name="Crafts.RenameRecipeCategory" xml:space="preserve">
+    <value>Renommer</value>
+  </data>
+  <data name="Crafts.ReplaceArmourMaterialDraftsPrompt" xml:space="preserve">
+    <value>Remplacer les brouillons de matériaux pour ces pièces ?
+
+</value>
+  </data>
+  <data name="Crafts.RequiredWorkbenchIdLabel" xml:space="preserve">
+    <value>Établi requis : nº {0}</value>
+  </data>
+  <data name="Crafts.ResolveArmourSetDraftsBeforeClosing" xml:space="preserve">
+    <value>Appliquez ou rétablissez les brouillons de recettes de cet ensemble avant de fermer son onglet.</value>
+  </data>
+  <data name="Crafts.ResolveItemRecipeDraftsBeforeRemoving" xml:space="preserve">
+    <value>Appliquez ou rétablissez les brouillons de cet objet avant de le retirer.</value>
+  </data>
+  <data name="Crafts.RevertOnlyOpenEquipmentRecipeHint" xml:space="preserve">
+    <value>Recharger uniquement la recette ouverte. Les autres brouillons restent inchangés.</value>
+  </data>
+  <data name="Crafts.RevertRecipeEdits" xml:space="preserve">
+    <value>Rétablir</value>
+  </data>
+  <data name="Crafts.RoughInArmourSetCompletedStatus" xml:space="preserve">
+    <value>{0} pièces d’armure préremplies. Sélectionnez chaque pièce, ajustez les matériaux, puis appliquez la recette.</value>
+  </data>
+  <data name="Crafts.RoughInArmourSetDialogTitle" xml:space="preserve">
+    <value>Préremplir l’ensemble d’armure</value>
+  </data>
+  <data name="Crafts.SaveNewRecipeBeforeEditingPackMembership" xml:space="preserve">
+    <value>Appliquez d’abord la nouvelle recette. Cette fenêtre enregistre uniquement l’appartenance aux lots.</value>
+  </data>
+  <data name="Crafts.SavedArmourBoardRecipeState" xml:space="preserve">
+    <value>Enregistré</value>
+  </data>
+  <data name="Crafts.SavedRecipeDeletedStatus" xml:space="preserve">
+    <value>Recette nº {0} supprimée. Les objets et définitions partagées ont été conservés. Les onglets de recettes vides ne sont pas enregistrés.</value>
+  </data>
+  <data name="Crafts.SavedWorkbenchMembershipStatusSuffix" xml:space="preserve">
+    <value> / Enregistré</value>
+  </data>
+  <data name="Crafts.SearchAllCraftingWorkbenches" xml:space="preserve">
+    <value>Rechercher dans tous les établis</value>
+  </data>
+  <data name="Crafts.SearchCraftOrItemNameHint" xml:space="preserve">
+    <value>Rechercher par nom ou ID de recette ou d’objet</value>
+  </data>
+  <data name="Crafts.SearchEquipmentRecipeByItemOrIdHint" xml:space="preserve">
+    <value>Nom ou ID d’objet ou ID de recette</value>
+  </data>
+  <data name="Crafts.SearchRecipePackHint" xml:space="preserve">
+    <value>Rechercher par ID ou nom de lot, ou par ID ou titre d’une recette qu’il contient</value>
+  </data>
+  <data name="Crafts.SearchSavedArmourSetsHint" xml:space="preserve">
+    <value>Rechercher les ensembles enregistrés par nom</value>
+  </data>
+  <data name="Crafts.SearchingCraftsStatus" xml:space="preserve">
+    <value>Recherche des recettes…</value>
+  </data>
+  <data name="Crafts.SelectAllProfessions" xml:space="preserve">
+    <value>Tout sélectionner</value>
+  </data>
+  <data name="Crafts.SelectArmourPieceCardBeforeAddingMaterial" xml:space="preserve">
+    <value>Sélectionnez d’abord la carte d’une pièce.</value>
+  </data>
+  <data name="Crafts.SelectArmourPieceCardFirst" xml:space="preserve">
+    <value>Sélectionnez d’abord la carte d’une pièce</value>
+  </data>
+  <data name="Crafts.SelectEquipmentPieceForMaterialTarget" xml:space="preserve">
+    <value>Sélectionnez la carte d’une pièce pour choisir où ajouter le matériau.</value>
+  </data>
+  <data name="Crafts.SelectItemInArmourSet" xml:space="preserve">
+    <value>Choisissez un objet de l’ensemble.</value>
+  </data>
+  <data name="Crafts.SelectPackForRecipeList" xml:space="preserve">
+    <value>Sélectionnez un lot pour voir ses recettes</value>
+  </data>
+  <data name="Crafts.SelectRecipe" xml:space="preserve">
+    <value>Sélectionnez une recette</value>
+  </data>
+  <data name="Crafts.SelectRecipeCategoryFirst" xml:space="preserve">
+    <value>Sélectionnez d’abord une catégorie.</value>
+  </data>
+  <data name="Crafts.SelectRecipeCategoryParentHint" xml:space="preserve">
+    <value>Sélectionnez d’abord une catégorie parente de niveau {0}</value>
+  </data>
+  <data name="Crafts.SelectRecipeForDetails" xml:space="preserve">
+    <value>Sélectionnez une recette pour voir ses détails</value>
+  </data>
+  <data name="Crafts.SelectRecipeToSeeMaterials" xml:space="preserve">
+    <value>Matériaux - sélectionnez une recette</value>
+  </data>
+  <data name="Crafts.SelectSkillForRecipeList" xml:space="preserve">
+    <value>Sélectionnez une compétence pour voir ses recettes</value>
+  </data>
+  <data name="Crafts.SelectedItemDoesNotMatchArmourSlot" xml:space="preserve">
+    <value>L’objet sélectionné ne correspond pas à cet emplacement d’armure.</value>
+  </data>
+  <data name="Crafts.SelectedWorkbenchRecipePackHeading" xml:space="preserve">
+    <value>Lot nº {0} - {1}</value>
+  </data>
+  <data name="Crafts.SharedRecipeSkillExplanation" xml:space="preserve">
+    <value>Les valeurs de cette compétence sont partagées par toutes les recettes qui l’utilisent. Changez la compétence dans Propriétés de la recette, puis cliquez sur Appliquer pour recharger ses informations.</value>
+  </data>
+  <data name="Crafts.SharedSkillChangedBeforeCloningRecipe" xml:space="preserve">
+    <value>La compétence partagée a changé depuis la création du duplicata. Abandonnez-le et recommencez avant d’appliquer les changements.</value>
+  </data>
+  <data name="Crafts.ShowRecipeDetailsBesideSkillResultsHint" xml:space="preserve">
+    <value>Afficher les détails de la recette à côté de la liste</value>
+  </data>
+  <data name="Crafts.ShowRecipeSearchPanel" xml:space="preserve">
+    <value>Afficher la recherche</value>
+  </data>
+  <data name="Crafts.ShowRecipesInSelectedPackHint" xml:space="preserve">
+    <value>Afficher les recettes du lot sélectionné</value>
+  </data>
+  <data name="Crafts.UnappliedNewArmourBoardRecipeState" xml:space="preserve">
+    <value>Nouvelle recette - non appliquée</value>
+  </data>
+  <data name="Crafts.UnappliedRecipeCategoryChangesStatus" xml:space="preserve">
+    <value>Changements de catégories non appliqués. </value>
+  </data>
+  <data name="Crafts.UnknownWorkbenchPickerColumn" xml:space="preserve">
+    <value>Colonne du sélecteur inconnue.</value>
+  </data>
+  <data name="Crafts.UnlistedRecipeCategoryCount" xml:space="preserve">
+    <value>Sans catégorie ({0:N0})</value>
+  </data>
+  <data name="Crafts.UnpinSelectedRecipeHint" xml:space="preserve">
+    <value>Détacher la recette sélectionnée</value>
+  </data>
+  <data name="Crafts.UnsavedArmourBoardRecipeState" xml:space="preserve">
+    <value>Non enregistré</value>
+  </data>
+  <data name="Crafts.UnsavedArmourBoardRecipeTab" xml:space="preserve">
+    <value>Nouvelle recette {0}</value>
+  </data>
+  <data name="Crafts.UnsavedEquipmentRecipeChanges" xml:space="preserve">
+    <value>Changements de recette non enregistrés</value>
+  </data>
+  <data name="Crafts.UnsavedEquipmentRecipeDraft" xml:space="preserve">
+    <value>Brouillon de recette non enregistré</value>
+  </data>
+  <data name="Crafts.UnsavedNewCraftHeading" xml:space="preserve">
+    <value>Nouvelle recette (non appliquée)</value>
+  </data>
+  <data name="Crafts.UnsavedRecipeChangesDialogTitle" xml:space="preserve">
+    <value>Changements de recette non enregistrés</value>
+  </data>
+  <data name="Crafts.UnsavedRecipeDeletedStatus" xml:space="preserve">
+    <value>Brouillon de recette abandonné. Aucune donnée de jeu n’a été supprimée.</value>
+  </data>
+  <data name="Crafts.UnsavedRecipeDraftRestored" xml:space="preserve">
+    <value>Brouillon de recette non enregistré restauré.</value>
+  </data>
+  <data name="Crafts.UnsavedRecipeForDeletePrompt" xml:space="preserve">
+    <value>ce brouillon de recette</value>
+  </data>
+  <data name="Crafts.UnsavedRecipeHasNoRowsToDelete" xml:space="preserve">
+    <value>Une recette non enregistrée n’a aucune ligne à supprimer dans la base de données.</value>
+  </data>
+  <data name="Crafts.UnsavedWorkbenchMembershipStatusSuffix" xml:space="preserve">
+    <value> / Changements non enregistrés</value>
+  </data>
+  <data name="Crafts.UseSelectedEquipmentItem" xml:space="preserve">
+    <value>Utiliser l’objet sélectionné</value>
+  </data>
+  <data name="Crafts.UseSelectedRecipeSkill" xml:space="preserve">
+    <value>Utiliser la compétence</value>
+  </data>
+  <data name="Crafts.WaitForRecipeOperation" xml:space="preserve">
+    <value>Attendez la fin de l’opération sur la recette.</value>
+  </data>
+  <data name="Crafts.WorkbenchPackAssignmentsCount" xml:space="preserve">
+    <value> / {0} attribués</value>
+  </data>
+  <data name="Crafts.WorkbenchPackCountColumnHeading" xml:space="preserve">
+    <value>Lots</value>
+  </data>
+  <data name="Crafts.WorkbenchPackMembershipResultCount" xml:space="preserve">
+    <value>{0:N0} lignes d’appartenance sur {1:N0}</value>
+  </data>
+  <data name="Crafts.WorkbenchPackMissingRecipe" xml:space="preserve">
+    <value>Recette manquante nº {0}</value>
+  </data>
+  <data name="Crafts.WorkbenchPacksNotSearchedYet" xml:space="preserve">
+    <value>Aucune recherche de lot pour l’instant</value>
+  </data>
+  <data name="Crafts.WorkbenchPacksResultCount" xml:space="preserve">
+    <value>{0:N0} lots de recettes sur {1:N0}</value>
+  </data>
+  <data name="Crafts.WorkbenchProfessionHasNoRecipes" xml:space="preserve">
+    <value>Aucune recette</value>
+  </data>
+  <data name="Crafts.WorkbenchRecipeComponentAmountAndId" xml:space="preserve">
+    <value>{0} x {1} (nº {2})</value>
+  </data>
+  <data name="Crafts.WorkbenchRecipeItemSubtitle" xml:space="preserve">
+    <value>{0} / Objet nº {1} / </value>
+  </data>
+  <data name="Crafts.WorkbenchRecipeNumberPrefix" xml:space="preserve">
+    <value>Recette nº {0} : </value>
+  </data>
+  <data name="Crafts.WorkbenchRecipePacksHeading" xml:space="preserve">
+    <value>Lots de recettes</value>
+  </data>
+  <data name="Crafts.WorkbenchRecipeProductAndRecipeId" xml:space="preserve">
+    <value>{0} (recette nº {1})</value>
+  </data>
+  <data name="Crafts.WorkbenchesForRecipeHeading" xml:space="preserve">
+    <value>Établis de la recette nº {0}</value>
+  </data>
+  <data name="Crafts.WorkbenchesForRecipePackHeading" xml:space="preserve">
+    <value>Établis du lot de recettes nº {0}</value>
+  </data>
+  <data name="Crafts.WorkbenchesThatUseSelectedPackHeading" xml:space="preserve">
+    <value>Établis qui utilisent le lot sélectionné</value>
+  </data>
+  <data name="Crafts.WorkbenchAssignedRecipePacksHeading" xml:space="preserve">
+    <value>Lots d’artisanat associés à cette recette</value>
+  </data>
+  <data name="Crafts.RecipeLootPackHeading" xml:space="preserve">
+    <value>Butin possible (lot {0})</value>
+  </data>
+  <data name="Crafts.RecipeLootPackMissing" xml:space="preserve">
+    <value>Lot de butin introuvable.</value>
+  </data>
+  <data name="Crafts.RecipeLootPackEmpty" xml:space="preserve">
+    <value>Ce lot de butin est vide.</value>
+  </data>
+</root>

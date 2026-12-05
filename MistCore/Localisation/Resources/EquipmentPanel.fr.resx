@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="EquipmentPanel.SheetWindowTitle" xml:space="preserve">
+    <value>Gestionnaire d'équipement - Feuille</value>
+  </data>
+  <data name="EquipmentPanel.AssetsWindowTitle" xml:space="preserve">
+    <value>Gestionnaire d'équipement - Ressources</value>
+  </data>
+  <data name="EquipmentPanel.ManagerErrorTitle" xml:space="preserve">
+    <value>Gestionnaire d'équipement</value>
+  </data>
+  <data name="EquipmentPanel.WindowStartFailed" xml:space="preserve">
+    <value>Impossible d'ouvrir la vue des équipements : {0}</value>
+  </data>
+  <data name="EquipmentPanel.DiscardSheetChangesConfirmation" xml:space="preserve">
+    <value>Abandonner les modifications non enregistrées ? Utilisez « Enregistrer dans la base de l'application » dans la feuille pour les conserver.</value>
+  </data>
+  <data name="EquipmentPanel.ArmourManagerWindowTitle" xml:space="preserve">
+    <value>Gestionnaire des ressources d'armure - {0}</value>
+  </data>
+  <data name="EquipmentPanel.SharedChrAndDiffuseTitleSuffix" xml:space="preserve">
+    <value>{0} - CHR et texture diffuse partagés</value>
+  </data>
+  <data name="EquipmentPanel.SharedChrTitleSuffix" xml:space="preserve">
+    <value>{0} - CHR partagé</value>
+  </data>
+  <data name="EquipmentPanel.LiveInventoryReadOnly" xml:space="preserve">
+    <value>L'inventaire des équipements du jeu est en lecture seule.</value>
+  </data>
+  <data name="EquipmentPanel.SelectPiecesToAssembleSet" xml:space="preserve">
+    <value>Sélectionnez des pièces dans la grille pour assembler un ensemble.</value>
+  </data>
+  <data name="EquipmentPanel.SetPreviewErrorTitle" xml:space="preserve">
+    <value>Aperçu de l'ensemble</value>
+  </data>
+  <data name="EquipmentPanel.WaitForDraftOperation" xml:space="preserve">
+    <value>Attendez la fin de l'opération en cours sur le brouillon.</value>
+  </data>
+  <data name="EquipmentPanel.CloseDraftReviewBeforeChanges" xml:space="preserve">
+    <value>Fermez la révision du brouillon avant de le modifier.</value>
+  </data>
+  <data name="EquipmentPanel.PieceNoLongerInCatalogue" xml:space="preserve">
+    <value>Une de ces pièces ne figure plus dans le catalogue.</value>
+  </data>
+  <data name="EquipmentPanel.DraftStagedStatus" xml:space="preserve">
+    <value>Modification ajoutée au brouillon. Les fichiers du jeu restent inchangés.</value>
+  </data>
+  <data name="EquipmentPanel.BlenderStartupFailed" xml:space="preserve">
+    <value>Démarrage de Blender : {0}</value>
+  </data>
+  <data name="EquipmentPanel.MissingBlenderExecutable" xml:space="preserve">
+    <value>Aucun exécutable Blender sélectionné.</value>
+  </data>
+  <data name="EquipmentPanel.PreviewCancelled" xml:space="preserve">
+    <value>Mise à jour de l'aperçu annulée.</value>
+  </data>
+  <data name="EquipmentPanel.PreviewCompleteProgress" xml:space="preserve">
+    <value>{0} : terminé</value>
+  </data>
+  <data name="EquipmentPanel.PreviewStoppedProgress" xml:space="preserve">
+    <value>{0} : arrêté</value>
+  </data>
+</root>

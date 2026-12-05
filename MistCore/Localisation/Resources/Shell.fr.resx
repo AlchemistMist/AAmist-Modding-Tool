@@ -1,0 +1,271 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Shell.ItemsModuleTitle" xml:space="preserve">
+    <value>Objets</value>
+  </data>
+  <data name="Shell.CraftsModuleTitle" xml:space="preserve">
+    <value>Artisanat</value>
+  </data>
+  <data name="Shell.LootModuleTitle" xml:space="preserve">
+    <value>Butin</value>
+  </data>
+  <data name="Shell.SkillsModuleTitle" xml:space="preserve">
+    <value>Compétences</value>
+  </data>
+  <data name="Shell.BuffsModuleTitle" xml:space="preserve">
+    <value>Effets actifs</value>
+  </data>
+  <data name="Shell.DoodadsModuleTitle" xml:space="preserve">
+    <value>Objets du monde</value>
+  </data>
+  <data name="Shell.NpcsModuleTitle" xml:space="preserve">
+    <value>PNJ</value>
+  </data>
+  <data name="Shell.VendorsModuleTitle" xml:space="preserve">
+    <value>Marchands</value>
+  </data>
+  <data name="Shell.QuestsModuleTitle" xml:space="preserve">
+    <value>Quêtes</value>
+  </data>
+  <data name="Shell.TradeModuleTitle" xml:space="preserve">
+    <value>Commerce</value>
+  </data>
+  <data name="Shell.IconsModuleTitle" xml:space="preserve">
+    <value>Icônes</value>
+  </data>
+  <data name="Shell.EquipmentModuleTitle" xml:space="preserve">
+    <value>Gestion de l’équipement</value>
+  </data>
+  <data name="Shell.SpreadsheetsModuleTitle" xml:space="preserve">
+    <value>Feuilles de calcul</value>
+  </data>
+  <data name="Shell.LocalisationModuleTitle" xml:space="preserve">
+    <value>Langues</value>
+  </data>
+  <data name="Shell.SimulatorModuleTitle" xml:space="preserve">
+    <value>Simulateur</value>
+  </data>
+  <data name="Shell.MapsModuleTitle" xml:space="preserve">
+    <value>Cartes</value>
+  </data>
+  <data name="Shell.SampleModuleTitle" xml:space="preserve">
+    <value>Exemple</value>
+  </data>
+  <data name="Shell.AssetLookupModeLabel" xml:space="preserve">
+    <value>Recherche de ressources</value>
+  </data>
+  <data name="Shell.AuctionBotModeLabel" xml:space="preserve">
+    <value>Bot d’enchères</value>
+  </data>
+  <data name="Shell.CraftingSkillsModeLabel" xml:space="preserve">
+    <value>Compétences d’artisanat</value>
+  </data>
+  <data name="Shell.FolioModeLabel" xml:space="preserve">
+    <value>Guide d’artisanat</value>
+  </data>
+  <data name="Shell.WorkbenchesModeLabel" xml:space="preserve">
+    <value>Établis</value>
+  </data>
+  <data name="Shell.EquipmentCraftingModeLabel" xml:space="preserve">
+    <value>Fabrication d’équipement</value>
+  </data>
+  <data name="Shell.LootPacksModeLabel" xml:space="preserve">
+    <value>Packs de butin</value>
+  </data>
+  <data name="Shell.SelectItemsModeLabel" xml:space="preserve">
+    <value>Sélection d’objets</value>
+  </data>
+  <data name="Shell.LootSheetsModeLabel" xml:space="preserve">
+    <value>Feuilles de butin</value>
+  </data>
+  <data name="Shell.SummonsModeLabel" xml:space="preserve">
+    <value>Invocations</value>
+  </data>
+  <data name="Shell.NpcOutfitModeLabel" xml:space="preserve">
+    <value>Tenues de PNJ</value>
+  </data>
+  <data name="Shell.WeaponPacksModeLabel" xml:space="preserve">
+    <value>Packs d’armes</value>
+  </data>
+  <data name="Shell.NpcSpawnersModeLabel" xml:space="preserve">
+    <value>Points d’apparition des PNJ</value>
+  </data>
+  <data name="Shell.NpcCardsModeLabel" xml:space="preserve">
+    <value>Fiches PNJ</value>
+  </data>
+  <data name="Shell.QuestInfoModeLabel" xml:space="preserve">
+    <value>Infos de quête</value>
+  </data>
+  <data name="Shell.EditorModeLabel" xml:space="preserve">
+    <value>Éditeur</value>
+  </data>
+  <data name="Shell.TradePackBrowserModeLabel" xml:space="preserve">
+    <value>Packs commerciaux</value>
+  </data>
+  <data name="Shell.TradeTurnInBrowserModeLabel" xml:space="preserve">
+    <value>Points de remise</value>
+  </data>
+  <data name="Shell.CargoModeLabel" xml:space="preserve">
+    <value>Cargaison</value>
+  </data>
+  <data name="Shell.PackPricesModeLabel" xml:space="preserve">
+    <value>Prix des packs</value>
+  </data>
+  <data name="Shell.ManageEquipmentModeLabel" xml:space="preserve">
+    <value>Gérer</value>
+  </data>
+  <data name="Shell.ArmourAssetManagerModeLabel" xml:space="preserve">
+    <value>Ressources d’armures</value>
+  </data>
+  <data name="Shell.WeaponAssetManagerModeLabel" xml:space="preserve">
+    <value>Ressources d’armes</value>
+  </data>
+  <data name="Shell.SpreadsheetLibraryModeLabel" xml:space="preserve">
+    <value>Bibliothèque</value>
+  </data>
+  <data name="Shell.AttributeWeightsModeLabel" xml:space="preserve">
+    <value>Poids des attributs</value>
+  </data>
+  <data name="Shell.MainWorldModeLabel" xml:space="preserve">
+    <value>Monde principal</value>
+  </data>
+  <data name="Shell.SampleToolsMenuLabel" xml:space="preserve">
+    <value>Exemples</value>
+  </data>
+  <data name="Shell.GameDatabaseToolsMenuLabel" xml:space="preserve">
+    <value>Base de jeu</value>
+  </data>
+  <data name="Shell.HelloToolMenuLabel" xml:space="preserve">
+    <value>Bonjour</value>
+  </data>
+  <data name="Shell.BuildCompactToolMenuLabel" xml:space="preserve">
+    <value>Construire mist_compact</value>
+  </data>
+  <data name="Shell.DumpSqlBaseToolMenuLabel" xml:space="preserve">
+    <value>Exporter sql_base</value>
+  </data>
+  <data name="Shell.ModuleHasNoDataWindowStatus" xml:space="preserve">
+    <value>Aucune fenêtre de données n’est définie pour le module « {0} ».</value>
+  </data>
+  <data name="Shell.WorkspaceOpenedStatus" xml:space="preserve">
+    <value>{0} : ouvert</value>
+  </data>
+  <data name="Shell.DefinitionNavigationNotSupportedStatus" xml:space="preserve">
+    <value>Ce module ne permet pas d’ouvrir une définition par son identifiant.</value>
+  </data>
+  <data name="Shell.OpenDefinitionFailedStatus" xml:space="preserve">
+    <value>Impossible d’ouvrir la définition : {0}</value>
+  </data>
+  <data name="Shell.CreateWorkspaceFailedStatus" xml:space="preserve">
+    <value>Impossible de créer {0} : {1}</value>
+  </data>
+  <data name="Shell.MissingContentRegistrationPlaceholder" xml:space="preserve">
+    <value>Aucun contenu n’est enregistré.</value>
+  </data>
+  <data name="Shell.ModuleHasNoModesPlaceholder" xml:space="preserve">
+    <value>Aucun mode n’est défini pour ce module.</value>
+  </data>
+  <data name="Shell.MissingModeFactoryPlaceholder" xml:space="preserve">
+    <value>Aucun contenu n’est enregistré pour le mode « {0} ».</value>
+  </data>
+  <data name="Shell.ModeFactoryErrorPlaceholder" xml:space="preserve">
+    <value>Erreur à la création du contenu : {0}</value>
+  </data>
+  <data name="Shell.MapWindowTitle" xml:space="preserve">
+    <value>Fenêtre de carte Mist</value>
+  </data>
+  <data name="Shell.MapWorkspaceWelcomeStatus" xml:space="preserve">
+    <value>Choisissez un module pour ouvrir un espace cartographique.</value>
+  </data>
+  <data name="Shell.ModuleHasNoMapWorkspaceStatus" xml:space="preserve">
+    <value>Le module « {0} » n’a pas d’espace cartographique.</value>
+  </data>
+  <data name="Shell.MapWorkspaceRegistrationMissingStatus" xml:space="preserve">
+    <value>Aucun contenu cartographique n’est enregistré pour « {0} ».</value>
+  </data>
+  <data name="Shell.OpenMapWorkspaceFailedStatus" xml:space="preserve">
+    <value>Impossible d’ouvrir {0} : {1}</value>
+  </data>
+  <data name="Shell.ModuleHasNoMapModesPlaceholder" xml:space="preserve">
+    <value>Aucun mode cartographique n’est défini pour ce module.</value>
+  </data>
+  <data name="Shell.MissingMapModeRegistration" xml:space="preserve">
+    <value>Aucun contenu cartographique n’est enregistré pour « {0} ».</value>
+  </data>
+  <data name="Shell.MapFactoryReturnedNoContent" xml:space="preserve">
+    <value>Le mode cartographique n’a renvoyé aucun contenu.</value>
+  </data>
+  <data name="Shell.OpenMapModeFailedStatus" xml:space="preserve">
+    <value>Impossible d’ouvrir le mode cartographique : {0}</value>
+  </data>
+  <data name="Shell.ChooseExtractedAssetsFolderTitle" xml:space="preserve">
+    <value>Choisir les fichiers du jeu extraits ou le dossier characters</value>
+  </data>
+  <data name="Shell.AssetRelationsScanStartingStatus" xml:space="preserve">
+    <value>Analyse des liens entre ressources…</value>
+  </data>
+  <data name="Shell.AssetRelationsScanProgressStatus" xml:space="preserve">
+    <value>Analyse des liens entre ressources : {0:N0} fichiers CDF…</value>
+  </data>
+  <data name="Shell.AssetRelationsScanCompleteStatus" xml:space="preserve">
+    <value>Liens entre ressources mis à jour : {0:N0} liens dans {1:N0} fichiers CDF ; {2:N0} fichiers illisibles ignorés.</value>
+  </data>
+  <data name="Shell.AssetRelationsScanFailedStatus" xml:space="preserve">
+    <value>Impossible de mettre à jour les liens entre ressources : {0}</value>
+  </data>
+  <data name="Shell.WaitForWorkspacesBeforeReloadStatus" xml:space="preserve">
+    <value>Attendez la fin des opérations en cours avant de recharger la base.</value>
+  </data>
+  <data name="Shell.DatabaseMissingDuringReloadStatus" xml:space="preserve">
+    <value>Le fichier de la base de jeu est introuvable. Les espaces de travail ont été conservés.</value>
+  </data>
+  <data name="Shell.DatabaseReloadedWithDraftsStatus" xml:space="preserve">
+    <value>Base de jeu rechargée. Espaces de travail actualisés ; brouillons non appliqués conservés.</value>
+  </data>
+  <data name="Shell.DatabaseReloadFailedStatus" xml:space="preserve">
+    <value>Impossible de recharger la base de jeu : {0}</value>
+  </data>
+  <data name="Shell.SessionSaveFailedMessage" xml:space="preserve">
+    <value>Impossible d’enregistrer la session :
+{0}</value>
+  </data>
+  <data name="Shell.SessionRestoreSucceededStatus" xml:space="preserve">
+    <value>Dernière session restaurée.</value>
+  </data>
+  <data name="Shell.SessionRestoreFailedStatus" xml:space="preserve">
+    <value>Impossible de restaurer la session enregistrée.</value>
+  </data>
+  <data name="Shell.RenderingMultipleJobsLabel" xml:space="preserve">
+    <value>Rendu de {0:N0} tâches</value>
+  </data>
+  <data name="Shell.RenderingProgressSummary" xml:space="preserve">
+    <value>{0} : {1:N0} / {2:N0} traités | {3:N0} rendus | {4:N0} réutilisés | {5:N0} échecs | {6:N0} avertissements</value>
+  </data>
+  <data name="Shell.UnexpectedErrorLoggedMessage" xml:space="preserve">
+    <value>Erreur inattendue :
+{0}
+
+Les détails figurent dans logs\crash.log.</value>
+  </data>
+  <data name="Shell.AppDatabaseOpenFailedMessage" xml:space="preserve">
+    <value>Impossible d’ouvrir la base de l’application :
+{0}
+
+Chemin : {1}</value>
+  </data>
+  <data name="Shell.StartupFailureDialogTitle" xml:space="preserve">
+    <value>Mist Modding Tool - Erreur fatale</value>
+  </data>
+  <data name="Shell.MissingModeStatus" xml:space="preserve">
+    <value>Le mode {0} est introuvable.</value>
+  </data>
+  <data name="Shell.ModeDefinitionNavigationNotSupportedStatus" xml:space="preserve">
+    <value>Ce mode ne permet pas d’ouvrir une définition par son ID.</value>
+  </data>
+</root>

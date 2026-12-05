@@ -1,0 +1,1434 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Items.AddedPinnedAndMissingCountsStatus" xml:space="preserve">
+    <value>{0:N0} Gegenstände angeheftet. {1:N0} Gegenstands-IDs wurden nicht gefunden.</value>
+  </data>
+  <data name="Items.AddedPinnedItemCountStatus" xml:space="preserve">
+    <value>{0:N0} Gegenstände angeheftet.</value>
+  </data>
+  <data name="Items.AhBotAddCsvRowAction" xml:space="preserve">
+    <value>Zeile hinzufügen</value>
+  </data>
+  <data name="Items.AhBotAddItemToSelectedCellAction" xml:space="preserve">
+    <value>Gegenstand in ausgewählte Zelle einfügen</value>
+  </data>
+  <data name="Items.AhBotCloseEditorError" xml:space="preserve">
+    <value>Der CSV-Editor konnte nicht geschlossen werden: {0}</value>
+  </data>
+  <data name="Items.AhBotColumnBuyEnabled" xml:space="preserve">
+    <value>Kauf aktiviert</value>
+  </data>
+  <data name="Items.AhBotColumnDurationSelector" xml:space="preserve">
+    <value>Dauerauswahl</value>
+  </data>
+  <data name="Items.AhBotColumnEnabled" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="Items.AhBotColumnGradeId" xml:space="preserve">
+    <value>Qualitäts-ID</value>
+  </data>
+  <data name="Items.AhBotColumnInitialGeneratedUnits" xml:space="preserve">
+    <value>Anfangs erzeugte Einheiten</value>
+  </data>
+  <data name="Items.AhBotColumnInitialPriceStep" xml:space="preserve">
+    <value>Anfängliche Preisstufe</value>
+  </data>
+  <data name="Items.AhBotColumnItemTemplateId" xml:space="preserve">
+    <value>Gegenstandsvorlagen-ID</value>
+  </data>
+  <data name="Items.AhBotColumnMaxDailyBuyUnits" xml:space="preserve">
+    <value>Maximale tägliche Kaufmenge</value>
+  </data>
+  <data name="Items.AhBotColumnMaxGeneratedUnits" xml:space="preserve">
+    <value>Maximal erzeugte Einheiten</value>
+  </data>
+  <data name="Items.AhBotColumnName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Items.AhBotColumnNextBucketListingThresholdPercent" xml:space="preserve">
+    <value>Schwelle für Angebote der nächsten Preisstufe (%)</value>
+  </data>
+  <data name="Items.AhBotColumnNumberOfStacks" xml:space="preserve">
+    <value>Anzahl der Stapel</value>
+  </data>
+  <data name="Items.AhBotColumnPriceCeilingGold" xml:space="preserve">
+    <value>Höchstpreis in Gold</value>
+  </data>
+  <data name="Items.AhBotColumnPriceFloorGold" xml:space="preserve">
+    <value>Mindestpreis in Gold</value>
+  </data>
+  <data name="Items.AhBotColumnPriceLevelCount" xml:space="preserve">
+    <value>Anzahl der Preisstufen</value>
+  </data>
+  <data name="Items.AhBotColumnSellEnabled" xml:space="preserve">
+    <value>Verkauf aktiviert</value>
+  </data>
+  <data name="Items.AhBotColumnSourceComment" xml:space="preserve">
+    <value>Quellkommentar</value>
+  </data>
+  <data name="Items.AhBotColumnUnitsPerBucket" xml:space="preserve">
+    <value>Einheiten pro Preisstufe</value>
+  </data>
+  <data name="Items.AhBotColumnUnitsPerStack" xml:space="preserve">
+    <value>Einheiten pro Stapel</value>
+  </data>
+  <data name="Items.AhBotConfirmApplyCsvChanges" xml:space="preserve">
+    <value>CSV-Änderungen übernehmen? Wählen Sie Nein, um sie zu verwerfen.</value>
+  </data>
+  <data name="Items.AhBotCreateCsvAction" xml:space="preserve">
+    <value>Neue CSV-Datei</value>
+  </data>
+  <data name="Items.AhBotCsvChangedOnDiskError" xml:space="preserve">
+    <value>Die CSV-Datei wurde auf dem Datenträger geändert. Verwerfen Sie Ihre Änderungen und laden Sie die Datei neu, bevor Sie sie übernehmen.</value>
+  </data>
+  <data name="Items.AhBotCsvColumnCountError" xml:space="preserve">
+    <value>Falsche Spaltenzahl bei Zeile {0}.</value>
+  </data>
+  <data name="Items.AhBotCsvDuplicateItemGradeError" xml:space="preserve">
+    <value>Doppelter Gegenstand {0}, Qualität {1}.</value>
+  </data>
+  <data name="Items.AhBotCsvFilenameError" xml:space="preserve">
+    <value>Geben Sie einen CSV-Dateinamen ohne Ordner an.</value>
+  </data>
+  <data name="Items.AhBotCsvFilenameTooltip" xml:space="preserve">
+    <value>Dateiname für die neue CSV-Datei</value>
+  </data>
+  <data name="Items.AhBotCsvHeaderMissingError" xml:space="preserve">
+    <value>Die CSV-Kopfzeile fehlt.</value>
+  </data>
+  <data name="Items.AhBotCsvHeadersMismatchError" xml:space="preserve">
+    <value>Die CSV-Spalten entsprechen nicht dem Serverformat des Auktionshaus-Bots.</value>
+  </data>
+  <data name="Items.AhBotCsvInvalidBooleanError" xml:space="preserve">
+    <value>Gegenstand {0}: {1} muss true oder false sein.</value>
+  </data>
+  <data name="Items.AhBotCsvInvalidIntegerError" xml:space="preserve">
+    <value>Zeile {0}: Ungültiger Wert für {1}.</value>
+  </data>
+  <data name="Items.AhBotCsvInvalidPriceError" xml:space="preserve">
+    <value>Gegenstand {0}: Ungültiger Wert für {1}.</value>
+  </data>
+  <data name="Items.AhBotCsvInvertedPriceRangeError" xml:space="preserve">
+    <value>Gegenstand {0}: Der Mindestpreis liegt über dem Höchstpreis.</value>
+  </data>
+  <data name="Items.AhBotCsvOperationError" xml:space="preserve">
+    <value>Der CSV-Vorgang ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Items.AhBotDeleteSelectedCsvRowAction" xml:space="preserve">
+    <value>Ausgewählte Zeile löschen</value>
+  </data>
+  <data name="Items.AhBotIconColumnHeading" xml:space="preserve">
+    <value>Symbol</value>
+  </data>
+  <data name="Items.AhBotInsertItemError" xml:space="preserve">
+    <value>Der ausgewählte Gegenstand konnte nicht eingefügt werden: {0}</value>
+  </data>
+  <data name="Items.AhBotOpenedCsvStatus" xml:space="preserve">
+    <value>{0} - {1:N0} Zeilen. Preise sind in Gold. {2}</value>
+  </data>
+  <data name="Items.AhBotSaveChangesDialogTitle" xml:space="preserve">
+    <value>Auktionshaus-Bot</value>
+  </data>
+  <data name="Items.AhBotSavedCsvStatus" xml:space="preserve">
+    <value>CSV-Datei gespeichert. Das Handwerksmodul kann die aktualisierten Preise lesen.</value>
+  </data>
+  <data name="Items.AhBotSelectItemCellHint" xml:space="preserve">
+    <value>Wählen Sie im Bearbeitungsmodus eine Zelle in der Spalte Gegenstandsvorlagen-ID und links einen Gegenstand aus.</value>
+  </data>
+  <data name="Items.AllItemCategoriesFilter" xml:space="preserve">
+    <value>Alle Kategorien</value>
+  </data>
+  <data name="Items.AllItemTypesFilter" xml:space="preserve">
+    <value>Alle Gegenstandstypen</value>
+  </data>
+  <data name="Items.AppliedItemChangesStatus" xml:space="preserve">
+    <value>Änderungen in der Spieldatenbank übernommen.</value>
+  </data>
+  <data name="Items.ApplyItemChangesError" xml:space="preserve">
+    <value>Die Gegenstandsänderungen konnten nicht übernommen werden: {0}</value>
+  </data>
+  <data name="Items.ArmorAssetIdsLabel" xml:space="preserve">
+    <value>IDs der Rüstungsressourcen: {0}</value>
+  </data>
+  <data name="Items.AssetFilenameSearchTooltip" xml:space="preserve">
+    <value>Nach Dateiname oder Pfad suchen, zum Beispiel hm_cloth252</value>
+  </data>
+  <data name="Items.AssetIdColumnHeading" xml:space="preserve">
+    <value>Ressourcen-ID</value>
+  </data>
+  <data name="Items.AssetModelFilenameColumnHeading" xml:space="preserve">
+    <value>Dateiname des Modells</value>
+  </data>
+  <data name="Items.AssetRelationsCsvMissingError" xml:space="preserve">
+    <value>Die CSV-Datei für Ressourcenbeziehungen fehlt. Wählen Sie Ressourcen &gt; Ressourcenbeziehungen aktualisieren.</value>
+  </data>
+  <data name="Items.ChooseEquipmentItemDialogTitle" xml:space="preserve">
+    <value>Ausrüstungsgegenstand auswählen</value>
+  </data>
+  <data name="Items.ClearPinnedItemsTooltip" xml:space="preserve">
+    <value>Alle angehefteten Gegenstände lösen</value>
+  </data>
+  <data name="Items.ClearedPinnedItemsStatus" xml:space="preserve">
+    <value>Alle angehefteten Gegenstände wurden gelöst.</value>
+  </data>
+  <data name="Items.ConcurrentItemEditError" xml:space="preserve">
+    <value>Dieser Gegenstand wurde in einem anderen Editor geändert. Verwerfen Sie Ihre Änderungen und laden Sie den Gegenstand neu, bevor Sie sie übernehmen.</value>
+  </data>
+  <data name="Items.ConfirmApplyItemChanges" xml:space="preserve">
+    <value>Änderungen an diesem Gegenstand vor dem Verlassen übernehmen?</value>
+  </data>
+  <data name="Items.ConfirmSelectedEquipmentItemAction" xml:space="preserve">
+    <value>Ausgewählten Gegenstand verwenden</value>
+  </data>
+  <data name="Items.CopiedItemCommandStatus" xml:space="preserve">
+    <value>Gegenstandsbefehl in die Zwischenablage kopiert.</value>
+  </data>
+  <data name="Items.CopiedPinnedItemIdsStatus" xml:space="preserve">
+    <value>{0:N0} IDs angehefteter Gegenstände kopiert.</value>
+  </data>
+  <data name="Items.CopyItemCommandError" xml:space="preserve">
+    <value>Gegenstandsbefehl konnte nicht kopiert werden: {0}</value>
+  </data>
+  <data name="Items.CopyItemCommandTooltip" xml:space="preserve">
+    <value>Klicken, um den Gegenstandsbefehl zu kopieren</value>
+  </data>
+  <data name="Items.CopyPinnedItemsTooltip" xml:space="preserve">
+    <value>Angeheftete Einträge (Tabelle, ID) kopieren</value>
+  </data>
+  <data name="Items.CouldNotCopyPinnedItemIdsError" xml:space="preserve">
+    <value>Angeheftete Elemente konnten nicht kopiert werden: {0}</value>
+  </data>
+  <data name="Items.CouldNotPastePinnedItemIdsError" xml:space="preserve">
+    <value>Einträge zum Anheften konnten nicht eingefügt werden: {0}</value>
+  </data>
+  <data name="Items.CreateItemAction" xml:space="preserve">
+    <value>Erstellen</value>
+  </data>
+  <data name="Items.CreateItemCategoryRequiredError" xml:space="preserve">
+    <value>Wählen Sie eine vorhandene Gegenstandskategorie aus.</value>
+  </data>
+  <data name="Items.CreateItemError" xml:space="preserve">
+    <value>Der Gegenstand konnte nicht erstellt werden: {0}</value>
+  </data>
+  <data name="Items.CreateItemInBaseLanguageHint" xml:space="preserve">
+    <value>Einen sonstigen Gegenstand mit seinem Text in der Basissprache erstellen.</value>
+  </data>
+  <data name="Items.CreateItemInDraftLanguageHint" xml:space="preserve">
+    <value>Einen sonstigen Gegenstand auf {0} erstellen. Der Quelltext bleibt als Entwurf markiert, bis der Text in der Basissprache gespeichert wird.</value>
+  </data>
+  <data name="Items.CreateItemNameRequiredError" xml:space="preserve">
+    <value>Geben Sie einen Gegenstandsnamen ein.</value>
+  </data>
+  <data name="Items.CreateItemRequiresNameAndCategoryError" xml:space="preserve">
+    <value>Geben Sie einen Namen ein und wählen Sie eine Kategorie aus.</value>
+  </data>
+  <data name="Items.DdsFormatRequiresConversionError" xml:space="preserve">
+    <value>Das DDS-Pixelformat {0} muss konvertiert werden.</value>
+  </data>
+  <data name="Items.DiscardItemChangesError" xml:space="preserve">
+    <value>Die Gegenstandsänderungen konnten nicht verworfen werden: {0}</value>
+  </data>
+  <data name="Items.DiscardedItemChangesStatus" xml:space="preserve">
+    <value>Änderungen verworfen. Gegenstand neu geladen.</value>
+  </data>
+  <data name="Items.DuplicateItemLinkedTableRecordsError" xml:space="preserve">
+    <value>Für Gegenstand {1} wurden mehrere Datensätze in {0} gefunden.</value>
+  </data>
+  <data name="Items.DuplicateItemLocalizedFieldError" xml:space="preserve">
+    <value>Gegenstand {0} hat doppelte Übersetzungseinträge für {1}.</value>
+  </data>
+  <data name="Items.EditCompactItemDescriptionTooltip" xml:space="preserve">
+    <value>Gegenstandsbeschreibung in der Compact-Anzeigesprache</value>
+  </data>
+  <data name="Items.EditCompactItemNameTooltip" xml:space="preserve">
+    <value>Gegenstandsname in der Compact-Anzeigesprache</value>
+  </data>
+  <data name="Items.EquipmentPreviewHeading" xml:space="preserve">
+    <value>Ausrüstungsvorschau</value>
+  </data>
+  <data name="Items.FieldAbilityId" xml:space="preserve">
+    <value>Fähigkeits-ID</value>
+  </data>
+  <data name="Items.FieldActabilityGroupId" xml:space="preserve">
+    <value>Fertigkeitsgruppen-ID</value>
+  </data>
+  <data name="Items.FieldActabilityRequirement" xml:space="preserve">
+    <value>Erforderliche Fertigkeit</value>
+  </data>
+  <data name="Items.FieldAddBreakMul" xml:space="preserve">
+    <value>Bonus auf den Bruchchancenmultiplikator</value>
+  </data>
+  <data name="Items.FieldAddBreakRatio" xml:space="preserve">
+    <value>Bonus auf die Bruchchance</value>
+  </data>
+  <data name="Items.FieldAddDisableMul" xml:space="preserve">
+    <value>Bonus auf den Deaktivierungsmultiplikator</value>
+  </data>
+  <data name="Items.FieldAddDisableRatio" xml:space="preserve">
+    <value>Bonus auf die Deaktivierungschance</value>
+  </data>
+  <data name="Items.FieldAddDowngradeMul" xml:space="preserve">
+    <value>Bonus auf den Abstufungsmultiplikator</value>
+  </data>
+  <data name="Items.FieldAddDowngradeRatio" xml:space="preserve">
+    <value>Bonus auf die Abstufungschance</value>
+  </data>
+  <data name="Items.FieldAddGreatSuccessGrade" xml:space="preserve">
+    <value>Qualitätsbonus bei großem Erfolg</value>
+  </data>
+  <data name="Items.FieldAddGreatSuccessMul" xml:space="preserve">
+    <value>Bonus auf den Multiplikator für großen Erfolg</value>
+  </data>
+  <data name="Items.FieldAddGreatSuccessRatio" xml:space="preserve">
+    <value>Bonus auf die Chance auf großen Erfolg</value>
+  </data>
+  <data name="Items.FieldAddSuccessMul" xml:space="preserve">
+    <value>Bonus auf den Erfolgsmultiplikator</value>
+  </data>
+  <data name="Items.FieldAddSuccessRatio" xml:space="preserve">
+    <value>Bonus auf die Erfolgschance</value>
+  </data>
+  <data name="Items.FieldAsset1Id" xml:space="preserve">
+    <value>ID von Ressource 1</value>
+  </data>
+  <data name="Items.FieldAsset2Id" xml:space="preserve">
+    <value>ID von Ressource 2</value>
+  </data>
+  <data name="Items.FieldAsset3Id" xml:space="preserve">
+    <value>ID von Ressource 3</value>
+  </data>
+  <data name="Items.FieldAsset4Id" xml:space="preserve">
+    <value>ID von Ressource 4</value>
+  </data>
+  <data name="Items.FieldAssetId" xml:space="preserve">
+    <value>Ressourcen-ID</value>
+  </data>
+  <data name="Items.FieldAuctionACategoryId" xml:space="preserve">
+    <value>Auktionskategorie-A-ID</value>
+  </data>
+  <data name="Items.FieldAuctionBCategoryId" xml:space="preserve">
+    <value>Auktionskategorie-B-ID</value>
+  </data>
+  <data name="Items.FieldAuctionCCategoryId" xml:space="preserve">
+    <value>Auktionskategorie-C-ID</value>
+  </data>
+  <data name="Items.FieldAuctionCharge" xml:space="preserve">
+    <value>Auktionsgebühr</value>
+  </data>
+  <data name="Items.FieldAuctionChargeDefault" xml:space="preserve">
+    <value>Standardauktionsgebühr verwenden</value>
+  </data>
+  <data name="Items.FieldAuctionOnly" xml:space="preserve">
+    <value>Nur Auktion</value>
+  </data>
+  <data name="Items.FieldAutoComplete" xml:space="preserve">
+    <value>Automatisch abschließen</value>
+  </data>
+  <data name="Items.FieldAutoLoot" xml:space="preserve">
+    <value>Automatisch plündern</value>
+  </data>
+  <data name="Items.FieldAutoRegisterToActionbar" xml:space="preserve">
+    <value>Automatisch in die Aktionsleiste aufnehmen</value>
+  </data>
+  <data name="Items.FieldBackpackTypeId" xml:space="preserve">
+    <value>Rucksacktyp-ID</value>
+  </data>
+  <data name="Items.FieldBaseEnchantable" xml:space="preserve">
+    <value>Grundausrüstung verzauberbar</value>
+  </data>
+  <data name="Items.FieldBaseEquipment" xml:space="preserve">
+    <value>Grundausrüstung</value>
+  </data>
+  <data name="Items.FieldBindId" xml:space="preserve">
+    <value>Bindungs-ID</value>
+  </data>
+  <data name="Items.FieldBookId" xml:space="preserve">
+    <value>Buch-ID</value>
+  </data>
+  <data name="Items.FieldBookPageId" xml:space="preserve">
+    <value>Buchseiten-ID</value>
+  </data>
+  <data name="Items.FieldBuffId" xml:space="preserve">
+    <value>Buff-ID</value>
+  </data>
+  <data name="Items.FieldBuffModifierTooltip" xml:space="preserve">
+    <value>Tooltip des Buff-Modifikators</value>
+  </data>
+  <data name="Items.FieldCapacity" xml:space="preserve">
+    <value>Kapazität</value>
+  </data>
+  <data name="Items.FieldCashItem" xml:space="preserve">
+    <value>Shop-Gegenstand</value>
+  </data>
+  <data name="Items.FieldCastDelay" xml:space="preserve">
+    <value>Zauberverzögerung</value>
+  </data>
+  <data name="Items.FieldCastingTime" xml:space="preserve">
+    <value>Zauberzeit</value>
+  </data>
+  <data name="Items.FieldCategoryId" xml:space="preserve">
+    <value>Kategorie-ID</value>
+  </data>
+  <data name="Items.FieldChapterIdx" xml:space="preserve">
+    <value>Kapitelindex</value>
+  </data>
+  <data name="Items.FieldCharGenderId" xml:space="preserve">
+    <value>Charaktergeschlechts-ID</value>
+  </data>
+  <data name="Items.FieldChargeCount" xml:space="preserve">
+    <value>Aufladungen</value>
+  </data>
+  <data name="Items.FieldChargeLifetime" xml:space="preserve">
+    <value>Aufladungsdauer</value>
+  </data>
+  <data name="Items.FieldComment" xml:space="preserve">
+    <value>Kommentar</value>
+  </data>
+  <data name="Items.FieldCompletion" xml:space="preserve">
+    <value>Abschluss</value>
+  </data>
+  <data name="Items.FieldCooldownTime" xml:space="preserve">
+    <value>Abklingzeit</value>
+  </data>
+  <data name="Items.FieldCost" xml:space="preserve">
+    <value>Kosten</value>
+  </data>
+  <data name="Items.FieldCraftId" xml:space="preserve">
+    <value>Rezept-ID</value>
+  </data>
+  <data name="Items.FieldCustomTexture1Id" xml:space="preserve">
+    <value>ID der benutzerdefinierten Textur 1</value>
+  </data>
+  <data name="Items.FieldCustomTexture2Id" xml:space="preserve">
+    <value>ID der benutzerdefinierten Textur 2</value>
+  </data>
+  <data name="Items.FieldCustomTexture3Id" xml:space="preserve">
+    <value>ID der benutzerdefinierten Textur 3</value>
+  </data>
+  <data name="Items.FieldCustomTexture4Id" xml:space="preserve">
+    <value>ID der benutzerdefinierten Textur 4</value>
+  </data>
+  <data name="Items.FieldCustomTextureId" xml:space="preserve">
+    <value>Benutzerdefinierte Textur-ID</value>
+  </data>
+  <data name="Items.FieldDeclareSiegeZoneGroupId" xml:space="preserve">
+    <value>Zonengruppen-ID für Belagerungserklärung</value>
+  </data>
+  <data name="Items.FieldDegree" xml:space="preserve">
+    <value>Grad</value>
+  </data>
+  <data name="Items.FieldDescTr" xml:space="preserve">
+    <value>Übersetzte Beschreibung</value>
+  </data>
+  <data name="Items.FieldDesignId" xml:space="preserve">
+    <value>Bauplan-ID</value>
+  </data>
+  <data name="Items.FieldDisenchantable" xml:space="preserve">
+    <value>Entzauberbar</value>
+  </data>
+  <data name="Items.FieldDisplayText" xml:space="preserve">
+    <value>Anzeigetext</value>
+  </data>
+  <data name="Items.FieldDoodadId" xml:space="preserve">
+    <value>Weltobjekt-ID</value>
+  </data>
+  <data name="Items.FieldDoodadScale" xml:space="preserve">
+    <value>Weltobjektskalierung</value>
+  </data>
+  <data name="Items.FieldDrawnScale" xml:space="preserve">
+    <value>Skalierung beim Ziehen</value>
+  </data>
+  <data name="Items.FieldDropCount" xml:space="preserve">
+    <value>Anzahl der Absenkungen</value>
+  </data>
+  <data name="Items.FieldDropWeightDex" xml:space="preserve">
+    <value>Absenkungsgewicht für Geschicklichkeit</value>
+  </data>
+  <data name="Items.FieldDropWeightInt" xml:space="preserve">
+    <value>Absenkungsgewicht für Intelligenz</value>
+  </data>
+  <data name="Items.FieldDropWeightSpi" xml:space="preserve">
+    <value>Absenkungsgewicht für Willenskraft</value>
+  </data>
+  <data name="Items.FieldDropWeightSta" xml:space="preserve">
+    <value>Absenkungsgewicht für Ausdauer</value>
+  </data>
+  <data name="Items.FieldDropWeightStr" xml:space="preserve">
+    <value>Absenkungsgewicht für Stärke</value>
+  </data>
+  <data name="Items.FieldDurabilityMultiplier" xml:space="preserve">
+    <value>Haltbarkeitsmultiplikator</value>
+  </data>
+  <data name="Items.FieldDuration" xml:space="preserve">
+    <value>Dauer</value>
+  </data>
+  <data name="Items.FieldEisetId" xml:space="preserve">
+    <value>Ausrüstungsset-ID</value>
+  </data>
+  <data name="Items.FieldEnable" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="Items.FieldEnabled" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="Items.FieldEnhancedItemMaterialId" xml:space="preserve">
+    <value>Material-ID des verbesserten Gegenstands</value>
+  </data>
+  <data name="Items.FieldEquipItemId" xml:space="preserve">
+    <value>ID des ausgerüsteten Gegenstands</value>
+  </data>
+  <data name="Items.FieldEquipItemTagId" xml:space="preserve">
+    <value>Ausrüstungs-Tag-ID</value>
+  </data>
+  <data name="Items.FieldEquipLevel" xml:space="preserve">
+    <value>Ausrüstungsstufe</value>
+  </data>
+  <data name="Items.FieldEquipOnlyHasArmorVisual" xml:space="preserve">
+    <value>Nur Rüstungsoptik</value>
+  </data>
+  <data name="Items.FieldEquipSlotGroupId" xml:space="preserve">
+    <value>Ausrüstungsplatzgruppen-ID</value>
+  </data>
+  <data name="Items.FieldExclusiveItemTagId" xml:space="preserve">
+    <value>Exklusive Gegenstands-Tag-ID</value>
+  </data>
+  <data name="Items.FieldExpAbsLifetime" xml:space="preserve">
+    <value>Gesamte Lebensdauer</value>
+  </data>
+  <data name="Items.FieldExpDate" xml:space="preserve">
+    <value>Ablaufdatum</value>
+  </data>
+  <data name="Items.FieldExpDayOfWeekId" xml:space="preserve">
+    <value>Ablaufwochentag-ID</value>
+  </data>
+  <data name="Items.FieldExpDayOfWeekMin" xml:space="preserve">
+    <value>Ablaufzeit in Minuten</value>
+  </data>
+  <data name="Items.FieldExpOnlineLifetime" xml:space="preserve">
+    <value>Online-Lebensdauer</value>
+  </data>
+  <data name="Items.FieldExpeditionLevel" xml:space="preserve">
+    <value>Gildenstufe</value>
+  </data>
+  <data name="Items.FieldExtractable" xml:space="preserve">
+    <value>Extrahierbar</value>
+  </data>
+  <data name="Items.FieldFaceMask" xml:space="preserve">
+    <value>Gesichtsmaske</value>
+  </data>
+  <data name="Items.FieldFamily" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="Items.FieldFilename" xml:space="preserve">
+    <value>Dateiname</value>
+  </data>
+  <data name="Items.FieldFixedAttackedSoundId" xml:space="preserve">
+    <value>Feste Trefferton-ID</value>
+  </data>
+  <data name="Items.FieldFixedGrade" xml:space="preserve">
+    <value>Feste Qualität</value>
+  </data>
+  <data name="Items.FieldFixedVisualEffectId" xml:space="preserve">
+    <value>Feste visuelle Effekt-ID</value>
+  </data>
+  <data name="Items.FieldFreshnessGroupId" xml:space="preserve">
+    <value>Frischegruppen-ID</value>
+  </data>
+  <data name="Items.FieldFunctionId" xml:space="preserve">
+    <value>Funktions-ID</value>
+  </data>
+  <data name="Items.FieldGemVisualEffectId" xml:space="preserve">
+    <value>Visuelle Edelsteineffekt-ID</value>
+  </data>
+  <data name="Items.FieldGliderAnimActionId" xml:space="preserve">
+    <value>Gleiter-Animationsaktions-ID</value>
+  </data>
+  <data name="Items.FieldGliderFastAnimActionId" xml:space="preserve">
+    <value>Animationsaktions-ID des schnellen Gleiters</value>
+  </data>
+  <data name="Items.FieldGliderSlidingAnimActionId" xml:space="preserve">
+    <value>Rutsch-Animationsaktions-ID des Gleiters</value>
+  </data>
+  <data name="Items.FieldGliderSlowAnimActionId" xml:space="preserve">
+    <value>Animationsaktions-ID des langsamen Gleiters</value>
+  </data>
+  <data name="Items.FieldGradable" xml:space="preserve">
+    <value>Qualität verbesserbar</value>
+  </data>
+  <data name="Items.FieldGradeId" xml:space="preserve">
+    <value>Qualitäts-ID</value>
+  </data>
+  <data name="Items.FieldGradeTooltip" xml:space="preserve">
+    <value>Qualitäts-Tooltip</value>
+  </data>
+  <data name="Items.FieldGroupId" xml:space="preserve">
+    <value>Gruppen-ID</value>
+  </data>
+  <data name="Items.FieldHairBase" xml:space="preserve">
+    <value>Haarbasis</value>
+  </data>
+  <data name="Items.FieldHeavy" xml:space="preserve">
+    <value>Schwer</value>
+  </data>
+  <data name="Items.FieldHoldableId" xml:space="preserve">
+    <value>ID des tragbaren Objekts</value>
+  </data>
+  <data name="Items.FieldIconId" xml:space="preserve">
+    <value>Symbol-ID</value>
+  </data>
+  <data name="Items.FieldIcons" xml:space="preserve">
+    <value>Symbole</value>
+  </data>
+  <data name="Items.FieldIgnoreEquipItemTag" xml:space="preserve">
+    <value>Ausrüstungs-Tag ignorieren</value>
+  </data>
+  <data name="Items.FieldImplFlags" xml:space="preserve">
+    <value>Implementierungsflags</value>
+  </data>
+  <data name="Items.FieldImplId" xml:space="preserve">
+    <value>Implementierungs-ID</value>
+  </data>
+  <data name="Items.FieldIngameshopMainCategory" xml:space="preserve">
+    <value>Shop-Hauptkategorie</value>
+  </data>
+  <data name="Items.FieldIngameshopSubCategory" xml:space="preserve">
+    <value>Shop-Unterkategorie</value>
+  </data>
+  <data name="Items.FieldInvisibleAsset" xml:space="preserve">
+    <value>Unsichtbare Ressource</value>
+  </data>
+  <data name="Items.FieldItemGradeId" xml:space="preserve">
+    <value>Gegenstandsqualitäts-ID</value>
+  </data>
+  <data name="Items.FieldItemId" xml:space="preserve">
+    <value>Gegenstands-ID</value>
+  </data>
+  <data name="Items.FieldItemRndAttrCategoryId" xml:space="preserve">
+    <value>Kategorie-ID zufälliger Gegenstandsattribute</value>
+  </data>
+  <data name="Items.FieldItemSocketChanceId" xml:space="preserve">
+    <value>Sockelchancen-ID</value>
+  </data>
+  <data name="Items.FieldLeftEyeHeight" xml:space="preserve">
+    <value>Höhe des linken Auges</value>
+  </data>
+  <data name="Items.FieldLeftEyeWidth" xml:space="preserve">
+    <value>Breite des linken Auges</value>
+  </data>
+  <data name="Items.FieldLeftEyeX" xml:space="preserve">
+    <value>X-Position des linken Auges</value>
+  </data>
+  <data name="Items.FieldLeftEyeY" xml:space="preserve">
+    <value>Y-Position des linken Auges</value>
+  </data>
+  <data name="Items.FieldLevelLimit" xml:space="preserve">
+    <value>Stufenlimit</value>
+  </data>
+  <data name="Items.FieldLevelRequirement" xml:space="preserve">
+    <value>Erforderliche Stufe</value>
+  </data>
+  <data name="Items.FieldLimitedSaleCount" xml:space="preserve">
+    <value>Begrenzte Verkaufsmenge</value>
+  </data>
+  <data name="Items.FieldLootMulti" xml:space="preserve">
+    <value>Mehrfache Beute</value>
+  </data>
+  <data name="Items.FieldLootQuestId" xml:space="preserve">
+    <value>Beutequest-ID</value>
+  </data>
+  <data name="Items.FieldMaleIconId" xml:space="preserve">
+    <value>ID des männlichen Symbols</value>
+  </data>
+  <data name="Items.FieldManaCost" xml:space="preserve">
+    <value>Manakosten</value>
+  </data>
+  <data name="Items.FieldMaxEnchantScaleId" xml:space="preserve">
+    <value>ID der maximalen Verzauberungsskala</value>
+  </data>
+  <data name="Items.FieldMaxEnchantableGrade" xml:space="preserve">
+    <value>Maximale verzauberbare Qualität</value>
+  </data>
+  <data name="Items.FieldMaxStack" xml:space="preserve">
+    <value>Maximaler Stapel</value>
+  </data>
+  <data name="Items.FieldMaxStackSize" xml:space="preserve">
+    <value>Maximale Stapelgröße</value>
+  </data>
+  <data name="Items.FieldMilestoneId" xml:space="preserve">
+    <value>Meilenstein-ID</value>
+  </data>
+  <data name="Items.FieldModSetId" xml:space="preserve">
+    <value>Modifikatorset-ID</value>
+  </data>
+  <data name="Items.FieldModel" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="Items.FieldModelId" xml:space="preserve">
+    <value>Modell-ID</value>
+  </data>
+  <data name="Items.FieldNameTr" xml:space="preserve">
+    <value>Übersetzter Name</value>
+  </data>
+  <data name="Items.FieldNextComponent" xml:space="preserve">
+    <value>Nächster Questbestandteil</value>
+  </data>
+  <data name="Items.FieldNoVisualErrorMessage" xml:space="preserve">
+    <value>Fehlermeldung bei fehlender Optik</value>
+  </data>
+  <data name="Items.FieldNotifyUi" xml:space="preserve">
+    <value>UI-Benachrichtigung anzeigen</value>
+  </data>
+  <data name="Items.FieldNpcId" xml:space="preserve">
+    <value>NSC-ID</value>
+  </data>
+  <data name="Items.FieldNpcOnly" xml:space="preserve">
+    <value>Nur NSC</value>
+  </data>
+  <data name="Items.FieldOddEye" xml:space="preserve">
+    <value>Unterschiedliche Augenfarben</value>
+  </data>
+  <data name="Items.FieldOneTimeSale" xml:space="preserve">
+    <value>Einmaliger Verkauf</value>
+  </data>
+  <data name="Items.FieldOrUnitReqs" xml:space="preserve">
+    <value>Eine beliebige Einheitenanforderung erfüllen</value>
+  </data>
+  <data name="Items.FieldOverIconId" xml:space="preserve">
+    <value>Overlay-Symbol-ID</value>
+  </data>
+  <data name="Items.FieldPeriodBaseDate" xml:space="preserve">
+    <value>Periodenstartdatum</value>
+  </data>
+  <data name="Items.FieldPickupLimit" xml:space="preserve">
+    <value>Aufnahmelimit</value>
+  </data>
+  <data name="Items.FieldPickupSoundId" xml:space="preserve">
+    <value>Aufnahmeton-ID</value>
+  </data>
+  <data name="Items.FieldPriority" xml:space="preserve">
+    <value>Priorität</value>
+  </data>
+  <data name="Items.FieldProcLifetime" xml:space="preserve">
+    <value>Dauer des ausgelösten Effekts</value>
+  </data>
+  <data name="Items.FieldProcRechargeRestrictItemId" xml:space="preserve">
+    <value>Gegenstands-ID für die Aufladebeschränkung des ausgelösten Effekts</value>
+  </data>
+  <data name="Items.FieldQuestContextId" xml:space="preserve">
+    <value>Questkontext-ID</value>
+  </data>
+  <data name="Items.FieldQuestId" xml:space="preserve">
+    <value>Quest-ID</value>
+  </data>
+  <data name="Items.FieldRechargeBuffId" xml:space="preserve">
+    <value>Aufladebuff-ID</value>
+  </data>
+  <data name="Items.FieldRechargeRestrictItemId" xml:space="preserve">
+    <value>Gegenstands-ID für die Aufladebeschränkung</value>
+  </data>
+  <data name="Items.FieldRechargeRndAttrUnitModifierRestrictItemId" xml:space="preserve">
+    <value>Gegenstands-ID für die Aufladebeschränkung des Zufallsmodifikators</value>
+  </data>
+  <data name="Items.FieldRepairable" xml:space="preserve">
+    <value>Reparierbar</value>
+  </data>
+  <data name="Items.FieldReqScaleMaxId" xml:space="preserve">
+    <value>ID der maximal erforderlichen Skala</value>
+  </data>
+  <data name="Items.FieldReqScaleMinId" xml:space="preserve">
+    <value>ID der minimal erforderlichen Skala</value>
+  </data>
+  <data name="Items.FieldRequireGradeMax" xml:space="preserve">
+    <value>Maximal zulässige Qualität</value>
+  </data>
+  <data name="Items.FieldRequireGradeMin" xml:space="preserve">
+    <value>Mindestens erforderliche Qualität</value>
+  </data>
+  <data name="Items.FieldRequireItemId" xml:space="preserve">
+    <value>ID des erforderlichen Gegenstands</value>
+  </data>
+  <data name="Items.FieldRestore" xml:space="preserve">
+    <value>Wiederherstellen</value>
+  </data>
+  <data name="Items.FieldRestrictItemTagId" xml:space="preserve">
+    <value>Gegenstands-Tag-ID für die Beschränkung</value>
+  </data>
+  <data name="Items.FieldRightEyeHeight" xml:space="preserve">
+    <value>Höhe des rechten Auges</value>
+  </data>
+  <data name="Items.FieldRightEyeWidth" xml:space="preserve">
+    <value>Breite des rechten Auges</value>
+  </data>
+  <data name="Items.FieldRightEyeX" xml:space="preserve">
+    <value>X-Position des rechten Auges</value>
+  </data>
+  <data name="Items.FieldRightEyeY" xml:space="preserve">
+    <value>Y-Position des rechten Auges</value>
+  </data>
+  <data name="Items.FieldRiseCount" xml:space="preserve">
+    <value>Anzahl der Erhöhungen</value>
+  </data>
+  <data name="Items.FieldRiseWeightDex" xml:space="preserve">
+    <value>Erhöhungsgewicht für Geschicklichkeit</value>
+  </data>
+  <data name="Items.FieldRiseWeightInt" xml:space="preserve">
+    <value>Erhöhungsgewicht für Intelligenz</value>
+  </data>
+  <data name="Items.FieldRiseWeightSpi" xml:space="preserve">
+    <value>Erhöhungsgewicht für Willenskraft</value>
+  </data>
+  <data name="Items.FieldRiseWeightSta" xml:space="preserve">
+    <value>Erhöhungsgewicht für Ausdauer</value>
+  </data>
+  <data name="Items.FieldRiseWeightStr" xml:space="preserve">
+    <value>Erhöhungsgewicht für Stärke</value>
+  </data>
+  <data name="Items.FieldRndAttrUnitModifierLifetime" xml:space="preserve">
+    <value>Dauer des Zufallsattributmodifikators</value>
+  </data>
+  <data name="Items.FieldScale" xml:space="preserve">
+    <value>Skalierung</value>
+  </data>
+  <data name="Items.FieldSellable" xml:space="preserve">
+    <value>Verkäuflich</value>
+  </data>
+  <data name="Items.FieldSetNullAction" xml:space="preserve">
+    <value>Auf NULL setzen</value>
+  </data>
+  <data name="Items.FieldShipyardId" xml:space="preserve">
+    <value>Werft-ID</value>
+  </data>
+  <data name="Items.FieldShowExp" xml:space="preserve">
+    <value>Erfahrung anzeigen</value>
+  </data>
+  <data name="Items.FieldShowName" xml:space="preserve">
+    <value>Namen anzeigen</value>
+  </data>
+  <data name="Items.FieldSideEffect" xml:space="preserve">
+    <value>Nebeneffekt</value>
+  </data>
+  <data name="Items.FieldSkillModifierTooltip" xml:space="preserve">
+    <value>Tooltip des Fähigkeitsmodifikators</value>
+  </data>
+  <data name="Items.FieldSkinKindId" xml:space="preserve">
+    <value>Aussehenstyp-ID</value>
+  </data>
+  <data name="Items.FieldSlaveEquipKindId" xml:space="preserve">
+    <value>Typ-ID der Fahrzeug- oder Schiffsausrüstung</value>
+  </data>
+  <data name="Items.FieldSlaveEquipPackId" xml:space="preserve">
+    <value>Ausrüstungspaket-ID für Fahrzeuge oder Schiffe</value>
+  </data>
+  <data name="Items.FieldSlaveId" xml:space="preserve">
+    <value>Fahrzeug- oder Schiffs-ID</value>
+  </data>
+  <data name="Items.FieldSlotPackId" xml:space="preserve">
+    <value>Platzpaket-ID</value>
+  </data>
+  <data name="Items.FieldSlotTypeId" xml:space="preserve">
+    <value>Platztyp-ID</value>
+  </data>
+  <data name="Items.FieldSpecialtyZoneId" xml:space="preserve">
+    <value>Spezialitätenzonen-ID</value>
+  </data>
+  <data name="Items.FieldStorageVisual" xml:space="preserve">
+    <value>Lageroptik</value>
+  </data>
+  <data name="Items.FieldTitle" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="Items.FieldTranslate" xml:space="preserve">
+    <value>Lokalisierung verwenden</value>
+  </data>
+  <data name="Items.FieldType" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Items.FieldTypeId" xml:space="preserve">
+    <value>Typ-ID</value>
+  </data>
+  <data name="Items.FieldUid" xml:space="preserve">
+    <value>Eindeutige ID</value>
+  </data>
+  <data name="Items.FieldUseAsStat" xml:space="preserve">
+    <value>Als Attribut verwenden</value>
+  </data>
+  <data name="Items.FieldUseEmptyValueAction" xml:space="preserve">
+    <value>Leeren Wert verwenden</value>
+  </data>
+  <data name="Items.FieldUseOrEquipmentSoundId" xml:space="preserve">
+    <value>Ton-ID beim Verwenden oder Ausrüsten</value>
+  </data>
+  <data name="Items.FieldUseSkillAsReagent" xml:space="preserve">
+    <value>Als Fähigkeitsreagenz verwenden</value>
+  </data>
+  <data name="Items.FieldUseSkillId" xml:space="preserve">
+    <value>Verwendungsfähigkeits-ID</value>
+  </data>
+  <data name="Items.FieldUseSkillLifetime" xml:space="preserve">
+    <value>Dauer der Verwendungsfähigkeit</value>
+  </data>
+  <data name="Items.FieldUseSkillRechargeRestrictItemId" xml:space="preserve">
+    <value>Gegenstands-ID für die Aufladebeschränkung der Verwendungsfähigkeit</value>
+  </data>
+  <data name="Items.FieldVisible" xml:space="preserve">
+    <value>Sichtbar</value>
+  </data>
+  <data name="Items.FieldWornScale" xml:space="preserve">
+    <value>Skalierung beim Tragen</value>
+  </data>
+  <data name="Items.FieldZoneId" xml:space="preserve">
+    <value>Zonen-ID</value>
+  </data>
+  <data name="Items.FindByAssetHeading" xml:space="preserve">
+    <value>Gegenstände nach Ressource suchen</value>
+  </data>
+  <data name="Items.FindItemHeading" xml:space="preserve">
+    <value>Gegenstand suchen</value>
+  </data>
+  <data name="Items.FindItemInstructions" xml:space="preserve">
+    <value>Suchen Sie nach Name oder ID, oder wählen Sie einen Typ und klicken Sie auf Suchen.</value>
+  </data>
+  <data name="Items.FindSharedChrAction" xml:space="preserve">
+    <value>Gemeinsame CHR-Dateien suchen</value>
+  </data>
+  <data name="Items.FindSharedChrMeshesHeading" xml:space="preserve">
+    <value>Ressourcen mit gemeinsamem CHR-Mesh suchen</value>
+  </data>
+  <data name="Items.FindingSharedMeshesStatus" xml:space="preserve">
+    <value>Gemeinsame Meshes werden gesucht…</value>
+  </data>
+  <data name="Items.InvalidItemListColumnSelectionError" xml:space="preserve">
+    <value>Wählen Sie mindestens eine Spalte aus. Vermeiden Sie doppelte Spalten.</value>
+  </data>
+  <data name="Items.InvalidPinnedTableError" xml:space="preserve">
+    <value>Das Modul Gegenstände akzeptiert nur Einträge (items, id). Es wurden keine Gegenstände angeheftet.</value>
+  </data>
+  <data name="Items.ItemAssetsSectionHeading" xml:space="preserve">
+    <value>Ressourcen</value>
+  </data>
+  <data name="Items.ItemCategoryFieldLabel" xml:space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="Items.ItemCategoryFilterTooltip" xml:space="preserve">
+    <value>Gegenstandskategorie</value>
+  </data>
+  <data name="Items.ItemCreateDialogTitle" xml:space="preserve">
+    <value>Neuer Gegenstand</value>
+  </data>
+  <data name="Items.ItemCreatedStatus" xml:space="preserve">
+    <value>Gegenstand Nr. {0} erstellt.</value>
+  </data>
+  <data name="Items.ItemDetailsHeading" xml:space="preserve">
+    <value>Gegenstandsdetails</value>
+  </data>
+  <data name="Items.ItemFieldInvalidBooleanError" xml:space="preserve">
+    <value>{0}: Verwenden Sie t/f oder true/false.</value>
+  </data>
+  <data name="Items.ItemFieldInvalidIntegerError" xml:space="preserve">
+    <value>{0} muss eine ganze Zahl sein.</value>
+  </data>
+  <data name="Items.ItemFieldInvalidNumberError" xml:space="preserve">
+    <value>{0} muss eine Zahl sein.</value>
+  </data>
+  <data name="Items.ItemFieldReadOnlyError" xml:space="preserve">
+    <value>{0} kann nicht geändert werden.</value>
+  </data>
+  <data name="Items.ItemFieldRequiredError" xml:space="preserve">
+    <value>{0} darf nicht NULL sein.</value>
+  </data>
+  <data name="Items.ItemFilterWithResultCount" xml:space="preserve">
+    <value>{0} ({1:N0})</value>
+  </data>
+  <data name="Items.ItemIdDetailLabel" xml:space="preserve">
+    <value>Gegenstand Nr. {0}</value>
+  </data>
+  <data name="Items.ItemLoadedStatus" xml:space="preserve">
+    <value>Gegenstand geladen. Wechseln Sie zu Bearbeiten, um Änderungen vorzunehmen.</value>
+  </data>
+  <data name="Items.ItemNoLongerExistsError" xml:space="preserve">
+    <value>Gegenstand {0} ist nicht mehr vorhanden.</value>
+  </data>
+  <data name="Items.ItemPropertiesGroupFallback" xml:space="preserve">
+    <value>Eigenschaften von {0}</value>
+  </data>
+  <data name="Items.ItemRecordMissingError" xml:space="preserve">
+    <value>Der Datensatz fehlt.</value>
+  </data>
+  <data name="Items.ItemRecordSaveError" xml:space="preserve">
+    <value>Der Gegenstandsdatensatz konnte nicht gespeichert werden.</value>
+  </data>
+  <data name="Items.ItemReferenceHeading" xml:space="preserve">
+    <value>{0} - {1}</value>
+  </data>
+  <data name="Items.ItemSelectedForMaterialStatus" xml:space="preserve">
+    <value>Gegenstand {0} ausgewählt. Klicken Sie doppelt, um ihn zu den Materialien hinzuzufügen.</value>
+  </data>
+  <data name="Items.ItemTablePrimaryKeyMissingError" xml:space="preserve">
+    <value>Diese Tabelle hat keinen Primärschlüssel.</value>
+  </data>
+  <data name="Items.ItemTranslationsAndDraftsModeNote" xml:space="preserve">
+    <value>Übersetzungen und Entwürfe</value>
+  </data>
+  <data name="Items.ItemTypeFilterTooltip" xml:space="preserve">
+    <value>Gegenstandstyp</value>
+  </data>
+  <data name="Items.ItemsAlreadyPinnedStatus" xml:space="preserve">
+    <value>Diese Gegenstände sind in diesem Tab bereits angeheftet.</value>
+  </data>
+  <data name="Items.LoadItemDetailsError" xml:space="preserve">
+    <value>Die Gegenstandsdetails konnten nicht geladen werden: {0}</value>
+  </data>
+  <data name="Items.LoadItemFiltersError" xml:space="preserve">
+    <value>Die Gegenstandsfilter konnten nicht geladen werden: {0}</value>
+  </data>
+  <data name="Items.LoadItemSearchPageError" xml:space="preserve">
+    <value>Weitere Suchergebnisse konnten nicht geladen werden: {0}</value>
+  </data>
+  <data name="Items.LoadItemsWorkspaceError" xml:space="preserve">
+    <value>Der Arbeitsbereich Gegenstände konnte nicht geladen werden: {0}</value>
+  </data>
+  <data name="Items.LocalizedItemDescriptionPropertyGroup" xml:space="preserve">
+    <value>Lokalisierte Beschreibung</value>
+  </data>
+  <data name="Items.LocalizedItemNamePropertyGroup" xml:space="preserve">
+    <value>Lokalisierter Name</value>
+  </data>
+  <data name="Items.MatchingItemsStatus" xml:space="preserve">
+    <value>{0:N0} passende Gegenstände.</value>
+  </data>
+  <data name="Items.MissingAssetFallback" xml:space="preserve">
+    <value>(fehlende Ressource)</value>
+  </data>
+  <data name="Items.MultipleItemResultCount" xml:space="preserve">
+    <value>{0:N0} Gegenstände</value>
+  </data>
+  <data name="Items.NewItemButton" xml:space="preserve">
+    <value>Neuer Gegenstand…</value>
+  </data>
+  <data name="Items.NoMatchingFemaleCdfStatus" xml:space="preserve">
+    <value>Keine passende weibliche CDF-Datei</value>
+  </data>
+  <data name="Items.NoMatchingMaleCdfStatus" xml:space="preserve">
+    <value>Keine passende männliche CDF-Datei</value>
+  </data>
+  <data name="Items.NoPinnedItemsInClipboardStatus" xml:space="preserve">
+    <value>Die Zwischenablage enthält keine Einträge zum Anheften.</value>
+  </data>
+  <data name="Items.NoPreviewAssetForGenderStatus" xml:space="preserve">
+    <value>Keine Ressource für dieses Geschlecht</value>
+  </data>
+  <data name="Items.NoSearchYetStatus" xml:space="preserve">
+    <value>Noch keine Suche</value>
+  </data>
+  <data name="Items.NoSharedChrMatchesStatus" xml:space="preserve">
+    <value>Keine gemeinsamen CHR-Dateien gefunden. Suchen Sie nach einem Ressourcennamen oder wählen Sie einen anderen Gegenstand.</value>
+  </data>
+  <data name="Items.PastePinnedItemsTooltip" xml:space="preserve">
+    <value>Einträge (items, ID) einfügen und anheften</value>
+  </data>
+  <data name="Items.PinItemButton" xml:space="preserve">
+    <value>Anheften</value>
+  </data>
+  <data name="Items.PinSelectedItemTooltip" xml:space="preserve">
+    <value>Ausgewählten Gegenstand in diesem Tab anheften</value>
+  </data>
+  <data name="Items.PinnedItemCount" xml:space="preserve">
+    <value>Angeheftet ({0:N0})</value>
+  </data>
+  <data name="Items.PinnedItemStatus" xml:space="preserve">
+    <value>Gegenstand {0} in diesem Tab angeheftet.</value>
+  </data>
+  <data name="Items.PreviewAssetWithPageCount" xml:space="preserve">
+    <value>{0}  ({1}/{2})</value>
+  </data>
+  <data name="Items.PreviewBackTooltip" xml:space="preserve">
+    <value>Rückseite</value>
+  </data>
+  <data name="Items.PreviewFemaleOption" xml:space="preserve">
+    <value>Weiblich</value>
+  </data>
+  <data name="Items.PreviewFrontTooltip" xml:space="preserve">
+    <value>Vorderseite</value>
+  </data>
+  <data name="Items.PreviewImagesUnavailableStatus" xml:space="preserve">
+    <value>Keine gerenderten Bilder verfügbar</value>
+  </data>
+  <data name="Items.PreviewMaleOption" xml:space="preserve">
+    <value>Männlich</value>
+  </data>
+  <data name="Items.PreviewNextAssetButton" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="Items.PreviewPreviousAssetButton" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Items.PreviewShowFemaleEquipmentTooltip" xml:space="preserve">
+    <value>Weibliche Ausrüstung anzeigen</value>
+  </data>
+  <data name="Items.PreviewShowMaleEquipmentTooltip" xml:space="preserve">
+    <value>Männliche Ausrüstung anzeigen</value>
+  </data>
+  <data name="Items.PropertyGroupItemAcceptQuests" xml:space="preserve">
+    <value>Eigenschaften zur Questannahme</value>
+  </data>
+  <data name="Items.PropertyGroupItemAccessories" xml:space="preserve">
+    <value>Accessoireigenschaften</value>
+  </data>
+  <data name="Items.PropertyGroupItemArmors" xml:space="preserve">
+    <value>Rüstungseigenschaften</value>
+  </data>
+  <data name="Items.PropertyGroupItemBackpacks" xml:space="preserve">
+    <value>Rucksackeigenschaften</value>
+  </data>
+  <data name="Items.PropertyGroupItemBags" xml:space="preserve">
+    <value>Tascheneigenschaften</value>
+  </data>
+  <data name="Items.PropertyGroupItemBlessUthstins" xml:space="preserve">
+    <value>Eigenschaften von Uthstins Segen</value>
+  </data>
+  <data name="Items.PropertyGroupItemBodyParts" xml:space="preserve">
+    <value>Körperteileigenschaften</value>
+  </data>
+  <data name="Items.PropertyGroupItemEnchantingGems" xml:space="preserve">
+    <value>Eigenschaften des Verzauberungsedelsteins</value>
+  </data>
+  <data name="Items.PropertyGroupItemEvolvingMaterials" xml:space="preserve">
+    <value>Eigenschaften des Entwicklungsmaterials</value>
+  </data>
+  <data name="Items.PropertyGroupItemGradeEnchantingSupports" xml:space="preserve">
+    <value>Eigenschaften des Hilfsmittels zur Qualitätsverzauberung</value>
+  </data>
+  <data name="Items.PropertyGroupItemHousingDecorations" xml:space="preserve">
+    <value>Eigenschaften der Gebäudedekoration</value>
+  </data>
+  <data name="Items.PropertyGroupItemHousings" xml:space="preserve">
+    <value>Gebäudeeigenschaften</value>
+  </data>
+  <data name="Items.PropertyGroupItemOpenPapers" xml:space="preserve">
+    <value>Dokumenteigenschaften</value>
+  </data>
+  <data name="Items.PropertyGroupItemRecipes" xml:space="preserve">
+    <value>Rezepteigenschaften</value>
+  </data>
+  <data name="Items.PropertyGroupItemShipyards" xml:space="preserve">
+    <value>Werfteigenschaften</value>
+  </data>
+  <data name="Items.PropertyGroupItemSlaveEquipments" xml:space="preserve">
+    <value>Eigenschaften der Fahrzeug- oder Schiffsausrüstung</value>
+  </data>
+  <data name="Items.PropertyGroupItemSockets" xml:space="preserve">
+    <value>Sockeleigenschaften</value>
+  </data>
+  <data name="Items.PropertyGroupItemSpawnDoodads" xml:space="preserve">
+    <value>Eigenschaften für die Platzierung von Weltobjekten</value>
+  </data>
+  <data name="Items.PropertyGroupItemSummonMates" xml:space="preserve">
+    <value>Eigenschaften der Gefährtenbeschwörung</value>
+  </data>
+  <data name="Items.PropertyGroupItemSummonSlaves" xml:space="preserve">
+    <value>Eigenschaften der Fahrzeug- oder Schiffsbeschwörung</value>
+  </data>
+  <data name="Items.PropertyGroupItemTools" xml:space="preserve">
+    <value>Werkzeugeigenschaften</value>
+  </data>
+  <data name="Items.PropertyGroupItemWeapons" xml:space="preserve">
+    <value>Waffeneigenschaften</value>
+  </data>
+  <data name="Items.PropertyGroupItems" xml:space="preserve">
+    <value>Gegenstandseigenschaften</value>
+  </data>
+  <data name="Items.RelatedAssetContextHeading" xml:space="preserve">
+    <value>Verwandt mit: {0}</value>
+  </data>
+  <data name="Items.RelatedAssetFemaleBackLabel" xml:space="preserve">
+    <value>Weiblich, Rückseite</value>
+  </data>
+  <data name="Items.RelatedAssetFemaleFrontLabel" xml:space="preserve">
+    <value>Weiblich, Vorderseite</value>
+  </data>
+  <data name="Items.RelatedAssetGenderMeshLabel" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Items.RelatedAssetMaleBackLabel" xml:space="preserve">
+    <value>Männlich, Rückseite</value>
+  </data>
+  <data name="Items.RelatedAssetMaleFrontLabel" xml:space="preserve">
+    <value>Männlich, Vorderseite</value>
+  </data>
+  <data name="Items.RelatedAssetRacesLabel" xml:space="preserve">
+    <value>Völker: {0}</value>
+  </data>
+  <data name="Items.RelatedAssetSearchError" xml:space="preserve">
+    <value>Verwandte Ressourcen konnten nicht gesucht werden: {0}</value>
+  </data>
+  <data name="Items.RelatedAssetSearchTooltip" xml:space="preserve">
+    <value>Nach CDF-Pfad oder Ressourcenname suchen, zum Beispiel pt_cloth035</value>
+  </data>
+  <data name="Items.RelatedAssetsDialogTitle" xml:space="preserve">
+    <value>Verwandte Ressourcen</value>
+  </data>
+  <data name="Items.RelatedRecordReadOnlyTooltip" xml:space="preserve">
+    <value>Verknüpfter Datensatz - nur Anzeige</value>
+  </data>
+  <data name="Items.RelationshipActabilityGroupId" xml:space="preserve">
+    <value>Fertigkeitsgruppe</value>
+  </data>
+  <data name="Items.RelationshipAuctionACategoryId" xml:space="preserve">
+    <value>Auktionskategorie A</value>
+  </data>
+  <data name="Items.RelationshipAuctionBCategoryId" xml:space="preserve">
+    <value>Auktionskategorie B</value>
+  </data>
+  <data name="Items.RelationshipAuctionCCategoryId" xml:space="preserve">
+    <value>Auktionskategorie C</value>
+  </data>
+  <data name="Items.RelationshipBookId" xml:space="preserve">
+    <value>Buch</value>
+  </data>
+  <data name="Items.RelationshipBookPageId" xml:space="preserve">
+    <value>Buchseite</value>
+  </data>
+  <data name="Items.RelationshipBuffId" xml:space="preserve">
+    <value>Buff</value>
+  </data>
+  <data name="Items.RelationshipCategoryId" xml:space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="Items.RelationshipCraftId" xml:space="preserve">
+    <value>Rezept</value>
+  </data>
+  <data name="Items.RelationshipDeclareSiegeZoneGroupId" xml:space="preserve">
+    <value>Zonengruppe für Belagerungserklärung</value>
+  </data>
+  <data name="Items.RelationshipDesignId" xml:space="preserve">
+    <value>Bauplan</value>
+  </data>
+  <data name="Items.RelationshipDoodadId" xml:space="preserve">
+    <value>Weltobjekt</value>
+  </data>
+  <data name="Items.RelationshipEisetId" xml:space="preserve">
+    <value>Ausrüstungsset</value>
+  </data>
+  <data name="Items.RelationshipEquipSlotGroupId" xml:space="preserve">
+    <value>Ausrüstungsplatzgruppe</value>
+  </data>
+  <data name="Items.RelationshipGemVisualEffectId" xml:space="preserve">
+    <value>Visueller Edelsteineffekt</value>
+  </data>
+  <data name="Items.RelationshipHoldableId" xml:space="preserve">
+    <value>Tragbares Objekt</value>
+  </data>
+  <data name="Items.RelationshipItemGradeId" xml:space="preserve">
+    <value>Gegenstandsqualität</value>
+  </data>
+  <data name="Items.RelationshipLootQuestId" xml:space="preserve">
+    <value>Beutequest</value>
+  </data>
+  <data name="Items.RelationshipModSetId" xml:space="preserve">
+    <value>Modifikatorset</value>
+  </data>
+  <data name="Items.RelationshipModelId" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="Items.RelationshipNpcId" xml:space="preserve">
+    <value>NSC</value>
+  </data>
+  <data name="Items.RelationshipQuestId" xml:space="preserve">
+    <value>Quest</value>
+  </data>
+  <data name="Items.RelationshipRechargeBuffId" xml:space="preserve">
+    <value>Aufladebuff</value>
+  </data>
+  <data name="Items.RelationshipShipyardId" xml:space="preserve">
+    <value>Werft</value>
+  </data>
+  <data name="Items.RelationshipSlaveEquipPackId" xml:space="preserve">
+    <value>Ausrüstungspaket für Fahrzeuge oder Schiffe</value>
+  </data>
+  <data name="Items.RelationshipSlaveId" xml:space="preserve">
+    <value>Fahrzeug oder Schiff</value>
+  </data>
+  <data name="Items.RelationshipSpecialtyZoneId" xml:space="preserve">
+    <value>Spezialitätenzone</value>
+  </data>
+  <data name="Items.RelationshipUseSkillId" xml:space="preserve">
+    <value>Verwendungsfähigkeit</value>
+  </data>
+  <data name="Items.RemoveEquipmentItemAction" xml:space="preserve">
+    <value>Gegenstand entfernen</value>
+  </data>
+  <data name="Items.RemoveEquipmentItemTooltip" xml:space="preserve">
+    <value>Diesen Paketplatz auf Gegenstands-ID 0 setzen</value>
+  </data>
+  <data name="Items.RestoredDraftApplyConflictStatus" xml:space="preserve">
+    <value>Der Gegenstand wurde seit dem Speichern dieses Entwurfs geändert. Verwerfen Sie die Änderungen und laden Sie den Gegenstand neu, bevor Sie sie übernehmen.</value>
+  </data>
+  <data name="Items.RestoredDraftEditConflictStatus" xml:space="preserve">
+    <value>Der Gegenstand wurde seit dem Speichern dieses Entwurfs geändert. Verwerfen Sie die Änderungen und laden Sie den Gegenstand neu, bevor Sie ihn erneut bearbeiten.</value>
+  </data>
+  <data name="Items.ReturnToItemViewModeError" xml:space="preserve">
+    <value>Der Anzeigemodus konnte nicht wiederhergestellt werden: {0}</value>
+  </data>
+  <data name="Items.SearchItemByIdOrNameTooltip" xml:space="preserve">
+    <value>Nach Gegenstands-ID oder Name suchen</value>
+  </data>
+  <data name="Items.SearchItemsError" xml:space="preserve">
+    <value>Die Gegenstandssuche ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Items.SearchingItemsStatus" xml:space="preserve">
+    <value>Gegenstände werden gesucht…</value>
+  </data>
+  <data name="Items.SelectItemForDetailsHint" xml:space="preserve">
+    <value>Wählen Sie einen Gegenstand aus, um seine Details zu sehen</value>
+  </data>
+  <data name="Items.SharedMeshMatchesSummary" xml:space="preserve">
+    <value>{0:N0} passende Ressourcen. Leere Bilder zeigen an, dass kein Rendering verfügbar ist. Geschlechtsvarianten mit eigenem Namen erscheinen unter ihrem jeweiligen Ressourcennamen.</value>
+  </data>
+  <data name="Items.ShowSharedChrAssetsButton" xml:space="preserve">
+    <value>Verwandte Ressourcen anzeigen (gemeinsame CHR-Datei)</value>
+  </data>
+  <data name="Items.SingleItemResultCount" xml:space="preserve">
+    <value>1 Gegenstand</value>
+  </data>
+  <data name="Items.ToggleItemDetailsTooltip" xml:space="preserve">
+    <value>Bereich zum Anzeigen und Bearbeiten von Gegenständen ein- oder ausblenden</value>
+  </data>
+  <data name="Items.ToggleViewEditTooltip" xml:space="preserve">
+    <value>Zwischen Anzeigen und Bearbeiten wechseln</value>
+  </data>
+  <data name="Items.TypeAcceptQuest" xml:space="preserve">
+    <value>Quest annehmen</value>
+  </data>
+  <data name="Items.TypeAccessory" xml:space="preserve">
+    <value>Accessoire</value>
+  </data>
+  <data name="Items.TypeArmor" xml:space="preserve">
+    <value>Rüstung</value>
+  </data>
+  <data name="Items.TypeBackpack" xml:space="preserve">
+    <value>Rucksack</value>
+  </data>
+  <data name="Items.TypeBag" xml:space="preserve">
+    <value>Tasche</value>
+  </data>
+  <data name="Items.TypeBlessUthstin" xml:space="preserve">
+    <value>Uthstins Segen</value>
+  </data>
+  <data name="Items.TypeBody" xml:space="preserve">
+    <value>Körperteil</value>
+  </data>
+  <data name="Items.TypeButlerArmor" xml:space="preserve">
+    <value>Butlerrüstung</value>
+  </data>
+  <data name="Items.TypeCrafting" xml:space="preserve">
+    <value>Handwerksmaterial</value>
+  </data>
+  <data name="Items.TypeDyeing" xml:space="preserve">
+    <value>Färbemittel</value>
+  </data>
+  <data name="Items.TypeEnchantingGem" xml:space="preserve">
+    <value>Verzauberungsedelstein</value>
+  </data>
+  <data name="Items.TypeEvolvingMaterial" xml:space="preserve">
+    <value>Entwicklungsmaterial</value>
+  </data>
+  <data name="Items.TypeGradeEnchantingSupport" xml:space="preserve">
+    <value>Hilfsmittel zur Qualitätsverzauberung</value>
+  </data>
+  <data name="Items.TypeHasUcc" xml:space="preserve">
+    <value>Benutzerbild</value>
+  </data>
+  <data name="Items.TypeHousing" xml:space="preserve">
+    <value>Gebäude</value>
+  </data>
+  <data name="Items.TypeHousingDecoration" xml:space="preserve">
+    <value>Gebäudedekoration</value>
+  </data>
+  <data name="Items.TypeLocation" xml:space="preserve">
+    <value>Ort</value>
+  </data>
+  <data name="Items.TypeLogicDoodad" xml:space="preserve">
+    <value>Logisches Weltobjekt</value>
+  </data>
+  <data name="Items.TypeMateArmor" xml:space="preserve">
+    <value>Gefährtenrüstung</value>
+  </data>
+  <data name="Items.TypeMisc" xml:space="preserve">
+    <value>Sonstiges</value>
+  </data>
+  <data name="Items.TypeMusicSheet" xml:space="preserve">
+    <value>Notenblatt</value>
+  </data>
+  <data name="Items.TypeOpenEmblemUi" xml:space="preserve">
+    <value>Emblemeditor öffnen</value>
+  </data>
+  <data name="Items.TypeOpenPaper" xml:space="preserve">
+    <value>Dokument öffnen</value>
+  </data>
+  <data name="Items.TypePortal" xml:space="preserve">
+    <value>Portal</value>
+  </data>
+  <data name="Items.TypeRecipe" xml:space="preserve">
+    <value>Rezept</value>
+  </data>
+  <data name="Items.TypeRenameCharacter" xml:space="preserve">
+    <value>Charakter umbenennen</value>
+  </data>
+  <data name="Items.TypeReportCrime" xml:space="preserve">
+    <value>Verbrechen melden</value>
+  </data>
+  <data name="Items.TypeShipyard" xml:space="preserve">
+    <value>Werft</value>
+  </data>
+  <data name="Items.TypeSlaveEquipment" xml:space="preserve">
+    <value>Fahrzeug- oder Schiffsausrüstung</value>
+  </data>
+  <data name="Items.TypeSocket" xml:space="preserve">
+    <value>Sockel</value>
+  </data>
+  <data name="Items.TypeSpawnDoodad" xml:space="preserve">
+    <value>Weltobjekt platzieren</value>
+  </data>
+  <data name="Items.TypeSummonMate" xml:space="preserve">
+    <value>Gefährten beschwören</value>
+  </data>
+  <data name="Items.TypeSummonSlave" xml:space="preserve">
+    <value>Fahrzeug oder Schiff beschwören</value>
+  </data>
+  <data name="Items.TypeTool" xml:space="preserve">
+    <value>Werkzeug</value>
+  </data>
+  <data name="Items.TypeTreasure" xml:space="preserve">
+    <value>Schatz</value>
+  </data>
+  <data name="Items.TypeWeapon" xml:space="preserve">
+    <value>Waffe</value>
+  </data>
+  <data name="Items.UnknownCategoryFallback" xml:space="preserve">
+    <value>Kategorie Nr. {0}</value>
+  </data>
+  <data name="Items.UnknownImplementationFallback" xml:space="preserve">
+    <value>Implementierung Nr. {0}</value>
+  </data>
+  <data name="Items.UnknownItemListColumnError" xml:space="preserve">
+    <value>Unbekannte Spalte der Gegenstandsliste: {0}</value>
+  </data>
+  <data name="Items.UnnamedItemFallback" xml:space="preserve">
+    <value>Unbenannter Gegenstand</value>
+  </data>
+  <data name="Items.UnpinSelectedItemAutomationName" xml:space="preserve">
+    <value>Ausgewählten Gegenstand lösen</value>
+  </data>
+  <data name="Items.UnsavedItemChangesDialogTitle" xml:space="preserve">
+    <value>Nicht gespeicherte Gegenstandsänderungen</value>
+  </data>
+  <data name="Items.UnsavedItemChangesStatus" xml:space="preserve">
+    <value>Nicht gespeicherte Änderungen</value>
+  </data>
+</root>

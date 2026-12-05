@@ -1,0 +1,464 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Maps.ModuleTitle" xml:space="preserve">
+    <value>Karten</value>
+  </data>
+  <data name="Maps.BrowseModeLabel" xml:space="preserve">
+    <value>Durchsuchen</value>
+  </data>
+  <data name="Maps.MainWorldModeLabel" xml:space="preserve">
+    <value>Hauptwelt</value>
+  </data>
+  <data name="Maps.GenerateLayersDialogTitle" xml:space="preserve">
+    <value>Kartenebenen erstellen</value>
+  </data>
+  <data name="Maps.SelectLayersIntro" xml:space="preserve">
+    <value>Wähle die Ebenen aus, die aus den aktuellen Spieldateien neu erstellt werden sollen.</value>
+  </data>
+  <data name="Maps.GenerateSelectedLayersAction" xml:space="preserve">
+    <value>Ausgewählte Ebenen erstellen</value>
+  </data>
+  <data name="Maps.SourceGameFolderLabel" xml:space="preserve">
+    <value>Spiel-Quellordner</value>
+  </data>
+  <data name="Maps.BrowseForGameFolderAction" xml:space="preserve">
+    <value>Durchsuchen</value>
+  </data>
+  <data name="Maps.SourceGameFolderHint" xml:space="preserve">
+    <value>Liest worlds/main_world aus diesem Ordner. Die erstellten Zellen übernehmen die dort definierten Positionen und Gebietszuordnungen.</value>
+  </data>
+  <data name="Maps.LayersHeading" xml:space="preserve">
+    <value>Ebenen</value>
+  </data>
+  <data name="Maps.TerrainColourOption" xml:space="preserve">
+    <value>Geländefarbe (CTC)</value>
+  </data>
+  <data name="Maps.HeightmapLayer" xml:space="preserve">
+    <value>Höhenkarte</value>
+  </data>
+  <data name="Maps.MaterialsLayer" xml:space="preserve">
+    <value>Materialien</value>
+  </data>
+  <data name="Maps.ContoursLayer" xml:space="preserve">
+    <value>Höhenlinien</value>
+  </data>
+  <data name="Maps.TiledTerrainOption" xml:space="preserve">
+    <value>Geländekacheln (kombiniert)</value>
+  </data>
+  <data name="Maps.TerrainBrightnessContrastHeading" xml:space="preserve">
+    <value>Helligkeit und Kontrast des Geländes</value>
+  </data>
+  <data name="Maps.TerrainAdjustmentsHint" xml:space="preserve">
+    <value>Gilt für CTC und Geländekacheln. Bei CTC bleiben Schatten und Höhenlinien in separaten Ebenen.</value>
+  </data>
+  <data name="Maps.BrightnessLabel" xml:space="preserve">
+    <value>Helligkeit</value>
+  </data>
+  <data name="Maps.ContrastLabel" xml:space="preserve">
+    <value>Kontrast</value>
+  </data>
+  <data name="Maps.TiledTerrainOverlaysLabel" xml:space="preserve">
+    <value>Überlagerungen der Geländekacheln</value>
+  </data>
+  <data name="Maps.NoOverlayOption" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="Maps.HeightShadowLayer" xml:space="preserve">
+    <value>Reliefschatten</value>
+  </data>
+  <data name="Maps.HeightShadowAndContoursOption" xml:space="preserve">
+    <value>Reliefschatten und Höhenlinien</value>
+  </data>
+  <data name="Maps.GenerationReplacementHint" xml:space="preserve">
+    <value>Die ausgewählten Ebenen werden erst nach erfolgreicher Erstellung ersetzt. Ihre alten Zellen werden entfernt. Andere Ebenen bleiben erhalten.</value>
+  </data>
+  <data name="Maps.FitWorldAction" xml:space="preserve">
+    <value>Welt einpassen</value>
+  </data>
+  <data name="Maps.ReloadMapsAction" xml:space="preserve">
+    <value>Karten neu laden</value>
+  </data>
+  <data name="Maps.GameFolderAction" xml:space="preserve">
+    <value>Spielordner</value>
+  </data>
+  <data name="Maps.MapDatabaseAction" xml:space="preserve">
+    <value>Kartendatenbank</value>
+  </data>
+  <data name="Maps.MapDatabasePickerHint" xml:space="preserve">
+    <value>Wähle eine Datenbank, deren Kartenrechtecke zu den extrahierten main_world-Dateien passen</value>
+  </data>
+  <data name="Maps.LoadingMainWorldStatus" xml:space="preserve">
+    <value>Hauptwelt wird geladen …</value>
+  </data>
+  <data name="Maps.WheelZoomDragPanHint" xml:space="preserve">
+    <value>Mit dem Mausrad zoomen, durch Ziehen verschieben.</value>
+  </data>
+  <data name="Maps.MainWorldLayerOrderHint" xml:space="preserve">
+    <value>Obere Ebenen werden über den unteren gezeichnet. Schalte Ebenen ein oder aus, um Gelände, Höhen, Materialien und Höhenlinien zu prüfen.</value>
+  </data>
+  <data name="Maps.LayerOpacityHint" xml:space="preserve">
+    <value>Deckkraft der Ebene</value>
+  </data>
+  <data name="Maps.ShowCellGridOption" xml:space="preserve">
+    <value>Zellraster</value>
+  </data>
+  <data name="Maps.WorldUnitsPerCellHint" xml:space="preserve">
+    <value>Eine Zelle ist 1.024 Welteinheiten groß.</value>
+  </data>
+  <data name="Maps.TextureBrowserHeading" xml:space="preserve">
+    <value>Karte</value>
+  </data>
+  <data name="Maps.OpenDdsAction" xml:space="preserve">
+    <value>DDS öffnen</value>
+  </data>
+  <data name="Maps.ExtractedFolderHint" xml:space="preserve">
+    <value>Wähle einen extrahierten Spielordner mit ui/map</value>
+  </data>
+  <data name="Maps.FitImageAction" xml:space="preserve">
+    <value>Einpassen</value>
+  </data>
+  <data name="Maps.PickMapTextureHint" xml:space="preserve">
+    <value>Wähle eine Karte oder öffne eine DDS-Textur.</value>
+  </data>
+  <data name="Maps.ChooseGeneratorGameFolderDialogTitle" xml:space="preserve">
+    <value>Wähle den Mist-Spielordner mit worlds/main_world</value>
+  </data>
+  <data name="Maps.SelectAtLeastOneLayer" xml:space="preserve">
+    <value>Wähle mindestens eine Ebene aus.</value>
+  </data>
+  <data name="Maps.GenerationStartingStatus" xml:space="preserve">
+    <value>Kartenerstellung wird gestartet …</value>
+  </data>
+  <data name="Maps.GenerationCancelledStatus" xml:space="preserve">
+    <value>Erstellung abgebrochen. Vorhandene DDS-Ebenen wurden beibehalten.</value>
+  </data>
+  <data name="Maps.CancellingGenerationAction" xml:space="preserve">
+    <value>Wird abgebrochen …</value>
+  </data>
+  <data name="Maps.GenerationCancellingStatus" xml:space="preserve">
+    <value>Kartenerstellung wird abgebrochen …</value>
+  </data>
+  <data name="Maps.LoadingMainWorldPlacementsStatus" xml:space="preserve">
+    <value>Kartenzuordnungen und Besitzgebiete der Hauptwelt werden geladen …</value>
+  </data>
+  <data name="Maps.PreviousMapRemainsStatus" xml:space="preserve">
+    <value>Die vorherige Karte bleibt sichtbar.</value>
+  </data>
+  <data name="Maps.UnassignedZoneLabel" xml:space="preserve">
+    <value>Nicht zugeordnet</value>
+  </data>
+  <data name="Maps.ChooseMainWorldGameFolderDialogTitle" xml:space="preserve">
+    <value>Wähle den extrahierten Spielordner mit worlds/main_world/world.xml</value>
+  </data>
+  <data name="Maps.ChooseMainWorldDatabaseDialogTitle" xml:space="preserve">
+    <value>Wähle die Kartendatenbank für das extrahierte main_world</value>
+  </data>
+  <data name="Maps.SqliteFileFilter" xml:space="preserve">
+    <value>SQLite-Datenbanken|*.sqlite3;*.sqlite;*.db|Alle Dateien|*.*</value>
+  </data>
+  <data name="Maps.NoMapDdsFoundStatus" xml:space="preserve">
+    <value>Keine Karten-DDS-Dateien gefunden. Wähle einen extrahierten Spielordner oder öffne direkt eine DDS-Datei.</value>
+  </data>
+  <data name="Maps.PickMapTextureWithZoomHint" xml:space="preserve">
+    <value>Wähle eine Karte. Jede Instanz behält ihre eigene Textur und Zoomstufe.</value>
+  </data>
+  <data name="Maps.OpenMapDdsDialogTitle" xml:space="preserve">
+    <value>Karten-DDS öffnen</value>
+  </data>
+  <data name="Maps.DdsFileFilter" xml:space="preserve">
+    <value>DDS-Texturen (*.dds)|*.dds</value>
+  </data>
+  <data name="Maps.ChooseExtractedGameFolderDialogTitle" xml:space="preserve">
+    <value>Wähle den extrahierten Spielordner</value>
+  </data>
+  <data name="Maps.TiledTerrainLayer" xml:space="preserve">
+    <value>Geländekacheln</value>
+  </data>
+  <data name="Maps.TerrainColourLayer" xml:space="preserve">
+    <value>Geländefarbe</value>
+  </data>
+  <data name="Maps.WorldMapLayer" xml:space="preserve">
+    <value>Weltkarte</value>
+  </data>
+  <data name="Maps.ContinentMapsLayer" xml:space="preserve">
+    <value>Kontinentkarten</value>
+  </data>
+  <data name="Maps.ZoneMapsLayer" xml:space="preserve">
+    <value>Gebietskarten</value>
+  </data>
+  <data name="Maps.SectorMaskedLayerHint" xml:space="preserve">
+    <value>Sektormaske aktiv</value>
+  </data>
+  <data name="Maps.ImagesCountSingularFormat" xml:space="preserve">
+    <value>{0} Bild</value>
+  </data>
+  <data name="Maps.ImagesCountPluralFormat" xml:space="preserve">
+    <value>{0} Bilder</value>
+  </data>
+  <data name="Maps.DdsOutputFolderFormat" xml:space="preserve">
+    <value>DDS-Ausgabe: {0}</value>
+  </data>
+  <data name="Maps.GridSizeFormat" xml:space="preserve">
+    <value>{0:0} × {1:0} Zellen
+1.024 Welteinheiten pro Zelle.</value>
+  </data>
+  <data name="Maps.MainWorldLoadedStatusFormat" xml:space="preserve">
+    <value>main_world | {0:0} × {1:0} Zellen | {2} Kartenbilder</value>
+  </data>
+  <data name="Maps.WorldFileSourcesHintFormat" xml:space="preserve">
+    <value>Welt-XML: {0}
+Kartendatenbank: {1}</value>
+  </data>
+  <data name="Maps.LoadMainWorldFailedFormat" xml:space="preserve">
+    <value>Die Hauptwelt konnte nicht geladen werden: {0}</value>
+  </data>
+  <data name="Maps.MainWorldZoomAndTexturesFormat" xml:space="preserve">
+    <value>Zoom {0:0.0000} | {1} DDS geladen</value>
+  </data>
+  <data name="Maps.PendingTexturesFormat" xml:space="preserve">
+    <value>{0} werden geladen</value>
+  </data>
+  <data name="Maps.MainWorldCoordinatesFormat" xml:space="preserve">
+    <value>X {0:0}, Y {1:0} | Zelle {2:0}, {3:0} | Gebiet {4}</value>
+  </data>
+  <data name="Maps.MapWarningSingularFormat" xml:space="preserve">
+    <value>{0} Kartenwarnung. Details beim Überfahren.</value>
+  </data>
+  <data name="Maps.MapWarningsPluralFormat" xml:space="preserve">
+    <value>{0} Kartenwarnungen. Details beim Überfahren.</value>
+  </data>
+  <data name="Maps.GeneratedDdsCountFormat" xml:space="preserve">
+    <value>{0} DDS-Zellen erstellt</value>
+  </data>
+  <data name="Maps.SourceWarningCountFormat" xml:space="preserve">
+    <value>{0} Warnung(en) zu den Quelldateien</value>
+  </data>
+  <data name="Maps.ScanMapFolderFailedFormat" xml:space="preserve">
+    <value>Der Spielordner konnte nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Maps.LoadingMapDdsFormat" xml:space="preserve">
+    <value>{0} wird geladen …</value>
+  </data>
+  <data name="Maps.LoadedMapDdsInfoFormat" xml:space="preserve">
+    <value>{0} | {1} × {2} | {3} gespeicherte Mip-Stufen</value>
+  </data>
+  <data name="Maps.LoadMapDdsFailedFormat" xml:space="preserve">
+    <value>Die DDS-Datei konnte nicht geladen werden: {0}</value>
+  </data>
+  <data name="Maps.StillShowingMapDdsFormat" xml:space="preserve">
+    <value>{0} bleibt sichtbar</value>
+  </data>
+  <data name="Maps.TextureZoomMipStatusFormat" xml:space="preserve">
+    <value>Zoom {0:P0} | Mip {1} | {2}</value>
+  </data>
+  <data name="Maps.WorldXmlRootMissing" xml:space="preserve">
+    <value>world.xml hat kein Wurzelelement.</value>
+  </data>
+  <data name="Maps.MainWorldXmlRequired" xml:space="preserve">
+    <value>Dieser Modus benötigt main_world/world.xml.</value>
+  </data>
+  <data name="Maps.InvalidCellDimensions" xml:space="preserve">
+    <value>Ungültige Zellmaße der Hauptwelt.</value>
+  </data>
+  <data name="Maps.CellOutsideWorldGridFormat" xml:space="preserve">
+    <value>Zelle ({0}, {1}) liegt außerhalb des Weltrasters.</value>
+  </data>
+  <data name="Maps.CellSectorOwnershipMissing" xml:space="preserve">
+    <value>Für eine Weltzelle fehlt die Liste der Sektorzuordnungen.</value>
+  </data>
+  <data name="Maps.SectorCoordinatesInvalid" xml:space="preserve">
+    <value>Ungültige Sektorkoordinaten in world.xml.</value>
+  </data>
+  <data name="Maps.WorldXmlHasNoZones" xml:space="preserve">
+    <value>world.xml enthält keine Gebiete.</value>
+  </data>
+  <data name="Maps.MissingOrInvalidXmlFieldFormat" xml:space="preserve">
+    <value>{0} fehlt oder ist ungültig in world.xml.</value>
+  </data>
+  <data name="Maps.UnknownCellDdsFormat" xml:space="preserve">
+    <value>Unbekannte Zell-DDS-Datei: {0}</value>
+  </data>
+  <data name="Maps.CellDdsOutsideGridFormat" xml:space="preserve">
+    <value>Zell-DDS-Datei außerhalb des Hauptweltrasters: {0}</value>
+  </data>
+  <data name="Maps.MainWorldXmlNotFound" xml:space="preserve">
+    <value>main_world/world.xml wurde nicht gefunden. Wähle den extrahierten Spielordner.</value>
+  </data>
+  <data name="Maps.MapDatabaseRequired" xml:space="preserve">
+    <value>Für die Positionen der Kartenbilder ist eine Spieldatenbank erforderlich.</value>
+  </data>
+  <data name="Maps.XmlZoneGroupMissingFormat" xml:space="preserve">
+    <value>XML-Gebiet {0} ist keiner Gruppe in der Datenbank zugeordnet.</value>
+  </data>
+  <data name="Maps.ContinentMaskMissingFormat" xml:space="preserve">
+    <value>Kontinent {0} hat keine Gebietsmaske in der XML-Datei.</value>
+  </data>
+  <data name="Maps.MapBoundsOverlapWarningFormat" xml:space="preserve">
+    <value>Karte {0}: Die Bildgrenzen aus der Datenbank decken nur {1:P0} des XML-Gebiets ab. Prüfe die ausgewählte Kartendatenbank.</value>
+  </data>
+  <data name="Maps.MapDdsMissingFormat" xml:space="preserve">
+    <value>Karten-DDS-Datei fehlt: {0}</value>
+  </data>
+  <data name="Maps.InvalidMapRectangleCoordinates" xml:space="preserve">
+    <value>Ein Kartenrechteck hat ungültige Koordinaten.</value>
+  </data>
+  <data name="Maps.GenerationAlreadyRunning" xml:space="preserve">
+    <value>Die Kartenebenenerstellung läuft bereits in einem anderen Fenster.</value>
+  </data>
+  <data name="Maps.GameFolderWithWorldXmlRequired" xml:space="preserve">
+    <value>Wähle den Spielordner mit worlds/main_world/world.xml.</value>
+  </data>
+  <data name="Maps.SupportedLayerRequired" xml:space="preserve">
+    <value>Wähle mindestens eine unterstützte Kartenebene aus.</value>
+  </data>
+  <data name="Maps.InvalidTerrainOptions" xml:space="preserve">
+    <value>Ungültige Einstellungen für Helligkeit, Kontrast oder Überlagerungen.</value>
+  </data>
+  <data name="Maps.KeepGenerationOutputSeparate" xml:space="preserve">
+    <value>Erstellte Ebenen müssen getrennt vom Spiel-Quellordner gespeichert werden.</value>
+  </data>
+  <data name="Maps.MapGeneratorFilesMissing" xml:space="preserve">
+    <value>Dateien des Kartengenerators fehlen. Erstelle die App neu, um MapGenerator zu installieren.</value>
+  </data>
+  <data name="Maps.PythonNotFound" xml:space="preserve">
+    <value>Python wurde nicht gefunden. Installiere Python mit NumPy und Pillow (python -m pip install numpy pillow).</value>
+  </data>
+  <data name="Maps.PythonDependenciesMissing" xml:space="preserve">
+    <value>Python benötigt NumPy und Pillow. Führe aus: python -m pip install numpy pillow</value>
+  </data>
+  <data name="Maps.MapGenerationFailedKeptLayers" xml:space="preserve">
+    <value>Die Kartenerstellung ist fehlgeschlagen. Vorhandene Ebenen wurden beibehalten.</value>
+  </data>
+  <data name="Maps.ReplacingSelectedDdsLayersStatus" xml:space="preserve">
+    <value>Ausgewählte DDS-Ebenen werden ersetzt …</value>
+  </data>
+  <data name="Maps.StagingCleanupOutsideOutput" xml:space="preserve">
+    <value>Die Bereinigung der Zwischendateien hat den Ausgabeordner verlassen.</value>
+  </data>
+  <data name="Maps.RemainingTemporaryFilesFormat" xml:space="preserve">
+    <value>Temporäre Dateien verbleiben in {0}</value>
+  </data>
+  <data name="Maps.IncompleteWorldGeneration" xml:space="preserve">
+    <value>Der Generator hat die vollständige Welterstellung nicht abgeschlossen.</value>
+  </data>
+  <data name="Maps.GeneratedDdsCountMismatch" xml:space="preserve">
+    <value>Die Anzahl erstellter DDS-Dateien passt nicht zu den ausgewählten Ebenen.</value>
+  </data>
+  <data name="Maps.InvalidGenerationStagingPath" xml:space="preserve">
+    <value>Ungültiger Zwischenpfad oder ungültige Ebene für die Erstellung.</value>
+  </data>
+  <data name="Maps.RestoreLayersFailedFormat" xml:space="preserve">
+    <value>Nicht alle Ebenen konnten wiederhergestellt werden. Vorherige Dateien befinden sich in {0}.</value>
+  </data>
+  <data name="Maps.GeneratorReadingMaterialCoverage" xml:space="preserve">
+    <value>Materialabdeckung der Welt wird gelesen …</value>
+  </data>
+  <data name="Maps.GeneratorMaterialCoverageFormat" xml:space="preserve">
+    <value>Materialabdeckung {0}/{1}</value>
+  </data>
+  <data name="Maps.GeneratorCellsFromSourceFormat" xml:space="preserve">
+    <value>{0} Zellen werden aus {1} erstellt</value>
+  </data>
+  <data name="Maps.GeneratorCellsProgressFormat" xml:space="preserve">
+    <value>Zellen {0}/{1}</value>
+  </data>
+  <data name="Maps.GeneratorValidationComplete" xml:space="preserve">
+    <value>DDS-Erstellung und -Validierung abgeschlossen</value>
+  </data>
+  <data name="Maps.GeneratorInvalidCtcTile" xml:space="preserve">
+    <value>Ungültige CTC-BC1-Kachelgröße</value>
+  </data>
+  <data name="Maps.GeneratorInvalidDdsFormat" xml:space="preserve">
+    <value>Ungültige DDS-Datei: {0}</value>
+  </data>
+  <data name="Maps.GeneratorInvalidDdsDimensionsFormat" xml:space="preserve">
+    <value>Ungültige DDS-Abmessungen oder Mip-Stufen: {0}</value>
+  </data>
+  <data name="Maps.GeneratorInvalidBc7Format" xml:space="preserve">
+    <value>Ungültige BC7-DDS-Datei: {0}</value>
+  </data>
+  <data name="Maps.GeneratorInvalidHeightDdsFormat" xml:space="preserve">
+    <value>Ungültige Höhen-DDS-Datei: {0}</value>
+  </data>
+  <data name="Maps.GeneratorInvalidColourDdsFormat" xml:space="preserve">
+    <value>Ungültige Farb-DDS-Datei: {0}</value>
+  </data>
+  <data name="Maps.GeneratorTruncatedDdsFormat" xml:space="preserve">
+    <value>Unvollständige DDS-Datei: {0}</value>
+  </data>
+  <data name="Maps.GeneratorWorldXmlRequired" xml:space="preserve">
+    <value>Der ausgewählte Ordner muss main_world/world.xml enthalten</value>
+  </data>
+  <data name="Maps.GeneratorWorldDimensionsInvalid" xml:space="preserve">
+    <value>Ungültige Weltabmessungen</value>
+  </data>
+  <data name="Maps.GeneratorLayerRequired" xml:space="preserve">
+    <value>Wähle mindestens eine unterstützte Ebene</value>
+  </data>
+  <data name="Maps.GeneratorStagingSeparate" xml:space="preserve">
+    <value>Zwischendateien müssen getrennt von den Quelldateien liegen</value>
+  </data>
+  <data name="Maps.GeneratorStagingEmptyRequired" xml:space="preserve">
+    <value>Der Zwischenordner muss vorhanden und leer sein</value>
+  </data>
+  <data name="Maps.GeneratorDuplicateCellFormat" xml:space="preserve">
+    <value>Doppelte Zellkoordinaten: {0}</value>
+  </data>
+  <data name="Maps.GeneratorNoCells" xml:space="preserve">
+    <value>Keine Zelldaten für main_world gefunden</value>
+  </data>
+  <data name="Maps.GeneratorNoTestCells" xml:space="preserve">
+    <value>Keine der angeforderten Testzellen gefunden</value>
+  </data>
+  <data name="Maps.GeneratorMissingHeightSectorsFormat" xml:space="preserve">
+    <value>Keine Blatt-Höhensektoren in {0}</value>
+  </data>
+  <data name="Maps.GeneratorMaterialSurfaceXmlRequired" xml:space="preserve">
+    <value>Materialien benötigen main_world/surface.xml</value>
+  </data>
+  <data name="Maps.GeneratorMissingMaterialSectorsFormat" xml:space="preserve">
+    <value>Keine Materialsektoren in {0}</value>
+  </data>
+  <data name="Maps.GeneratorNoMaterialData" xml:space="preserve">
+    <value>Keine Materialdaten gefunden</value>
+  </data>
+  <data name="Maps.GeneratorDdsConversionFailedFormat" xml:space="preserve">
+    <value>DDS-Konvertierung fehlgeschlagen: {0} {1}</value>
+  </data>
+  <data name="Maps.GeneratorDecodeFailedFormat" xml:space="preserve">
+    <value>{0} konnte nicht decodiert werden</value>
+  </data>
+  <data name="Maps.GeneratorOverlayNeedsHeightmapFormat" xml:space="preserve">
+    <value>Kachelüberlagerungen benötigen heightmap.dat für {0}</value>
+  </data>
+  <data name="Maps.GeneratorColourSkippedFormat" xml:space="preserve">
+    <value>{0}: cover.ctc fehlt, Geländefarbe übersprungen</value>
+  </data>
+  <data name="Maps.GeneratorHeightLayersSkippedFormat" xml:space="preserve">
+    <value>{0}: heightmap.dat fehlt, höhenbasierte Ebenen übersprungen</value>
+  </data>
+  <data name="Maps.GeneratorNoDdsForLayerFormat" xml:space="preserve">
+    <value>Keine DDS-Zellen für {0} erstellt</value>
+  </data>
+  <data name="Maps.GeneratorWorldXmlChanged" xml:space="preserve">
+    <value>world.xml wurde während der Erstellung geändert. Starte die Erstellung erneut</value>
+  </data>
+  <data name="Maps.GeneratorSourceFileChangedFormat" xml:space="preserve">
+    <value>Quelldatei während der Erstellung geändert. Erneut starten: {0}</value>
+  </data>
+  <data name="Maps.GeneratorFailedFormat" xml:space="preserve">
+    <value>Erstellung fehlgeschlagen: {0}</value>
+  </data>
+</root>

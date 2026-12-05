@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data xml:space="preserve" name="Icons.ModuleTitle">
+    <value>Icônes</value>
+  </data>
+  <data xml:space="preserve" name="Icons.BrowseModeLabel">
+    <value>Parcourir</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchButton">
+    <value>Rechercher</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchAccessibleName">
+    <value>Rechercher des icônes</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchInputHint">
+    <value>Saisissez un identifiant d’icône ou une partie du nom de fichier</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchResultsAccessibleName">
+    <value>Résultats de la recherche d’icônes</value>
+  </data>
+  <data xml:space="preserve" name="Icons.IconColumnHeading">
+    <value>Icône</value>
+  </data>
+  <data xml:space="preserve" name="Icons.FilenameColumnHeading">
+    <value>Nom de fichier</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewHeading">
+    <value>Aperçu de l’icône</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewSelectionHint">
+    <value>Sélectionnez une icône dans la liste.</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchInProgress">
+    <value>Recherche d’icônes…</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchFailed">
+    <value>Impossible de rechercher les icônes : {0}</value>
+  </data>
+  <data xml:space="preserve" name="Icons.LoadMoreResultsFailed">
+    <value>Impossible de charger d’autres icônes : {0}</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchResultCountOne">
+    <value>{0:N0} icône</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchResultCountOther">
+    <value>{0:N0} icônes</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewImageLoading">
+    <value>Chargement de l’image…</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewImageUnavailable">
+    <value>Aucun fichier image lisible n’a été trouvé pour cette icône.</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewImageDimensions">
+    <value>{0} × {1} px</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewImageFailed">
+    <value>Impossible de charger l’aperçu de l’icône : {0}</value>
+  </data>
+</root>

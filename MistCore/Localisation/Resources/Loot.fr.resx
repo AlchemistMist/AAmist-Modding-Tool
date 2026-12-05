@@ -1,0 +1,471 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Loot.AddCurrentPackToSheetButton" xml:space="preserve">
+    <value>Ajouter le lot actuel à la feuille</value>
+  </data>
+  <data name="Loot.AddGroupButton" xml:space="preserve">
+    <value>Ajouter un groupe</value>
+  </data>
+  <data name="Loot.AddProficiencyRowButton" xml:space="preserve">
+    <value>Ajouter une ligne de maîtrise</value>
+  </data>
+  <data name="Loot.AddSelectedItemButton" xml:space="preserve">
+    <value>Ajouter l’objet sélectionné</value>
+  </data>
+  <data name="Loot.AmountHeading" xml:space="preserve">
+    <value>Quantité</value>
+  </data>
+  <data name="Loot.AmountRangeError" xml:space="preserve">
+    <value>Les quantités doivent être positives et le maximum doit être au moins égal au minimum.</value>
+  </data>
+  <data name="Loot.ApplyBeforeLeavingPrompt" xml:space="preserve">
+    <value>Appliquer ce brouillon avant de le quitter ?</value>
+  </data>
+  <data name="Loot.BooleanFieldHint" xml:space="preserve">
+    <value>{0} : utilisez t ou f.</value>
+  </data>
+  <data name="Loot.ChanceHeading" xml:space="preserve">
+    <value>Probabilité</value>
+  </data>
+  <data name="Loot.ChangesAppliedStatus" xml:space="preserve">
+    <value>Les modifications ont été appliquées à la base de données de jeu de l’outil.</value>
+  </data>
+  <data name="Loot.ChoiceCountPositiveError" xml:space="preserve">
+    <value>Le nombre d’exemplaires du choix doit être positif.</value>
+  </data>
+  <data name="Loot.ChooseSavedPackError" xml:space="preserve">
+    <value>Choisissez un lot de butin enregistré.</value>
+  </data>
+  <data name="Loot.ChooseSheetFirst" xml:space="preserve">
+    <value>Créez ou sélectionnez d’abord une feuille.</value>
+  </data>
+  <data name="Loot.ClonePackButton" xml:space="preserve">
+    <value>Dupliquer</value>
+  </data>
+  <data name="Loot.ContainsItemFilter" xml:space="preserve">
+    <value>Contient l’objet</value>
+  </data>
+  <data name="Loot.ContentsHeading" xml:space="preserve">
+    <value>Contenu</value>
+  </data>
+  <data name="Loot.CreateSheetButton" xml:space="preserve">
+    <value>Créer</value>
+  </data>
+  <data name="Loot.DeleteSheetButton" xml:space="preserve">
+    <value>Supprimer la feuille</value>
+  </data>
+  <data name="Loot.DeleteSheetConfirm" xml:space="preserve">
+    <value>Supprimer cette feuille ? Ses lots de butin ne seront pas supprimés.</value>
+  </data>
+  <data name="Loot.DeleteSheetDialogTitle" xml:space="preserve">
+    <value>Supprimer la feuille de butin</value>
+  </data>
+  <data name="Loot.DraftDiscardedStatus" xml:space="preserve">
+    <value>Brouillon abandonné.</value>
+  </data>
+  <data name="Loot.DraftRowsValidationError" xml:space="preserve">
+    <value>Un brouillon doit avoir un seul en-tête de lot et des lignes uniques.</value>
+  </data>
+  <data name="Loot.DuplicateGroupNumberError" xml:space="preserve">
+    <value>Numéro de groupe de butin déjà utilisé.</value>
+  </data>
+  <data name="Loot.DuplicateProficiencyGroupError" xml:space="preserve">
+    <value>Groupe de maîtrise en double.</value>
+  </data>
+  <data name="Loot.EmptySheetInstructions" xml:space="preserve">
+    <value>Créez une feuille, puis ajoutez des lots enregistrés depuis l’onglet Éditeur de lots. Les feuilles organisent les lots sans combiner les tirages de récompense.</value>
+  </data>
+  <data name="Loot.FieldAlwaysDrop" xml:space="preserve">
+    <value>Butin garanti</value>
+  </data>
+  <data name="Loot.FieldCannotBeNegativeError" xml:space="preserve">
+    <value>Le champ {0} ne peut pas être négatif.</value>
+  </data>
+  <data name="Loot.FieldCount" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Loot.FieldDropRate" xml:space="preserve">
+    <value>Taux de butin</value>
+  </data>
+  <data name="Loot.FieldGradeDistributionId" xml:space="preserve">
+    <value>Identifiant de la répartition des qualités</value>
+  </data>
+  <data name="Loot.FieldGradeId" xml:space="preserve">
+    <value>Identifiant de la qualité</value>
+  </data>
+  <data name="Loot.FieldGroupNumber" xml:space="preserve">
+    <value>Numéro de groupe</value>
+  </data>
+  <data name="Loot.FieldItemId" xml:space="preserve">
+    <value>Identifiant de l’objet</value>
+  </data>
+  <data name="Loot.FieldLootGroupId" xml:space="preserve">
+    <value>Identifiant du groupe de butin</value>
+  </data>
+  <data name="Loot.FieldLootPackId" xml:space="preserve">
+    <value>Identifiant du lot de butin</value>
+  </data>
+  <data name="Loot.FieldMaximumAmount" xml:space="preserve">
+    <value>Quantité maximale</value>
+  </data>
+  <data name="Loot.FieldMaximumProficiencyDice" xml:space="preserve">
+    <value>Résultat maximal du dé</value>
+  </data>
+  <data name="Loot.FieldMinimumAmount" xml:space="preserve">
+    <value>Quantité minimale</value>
+  </data>
+  <data name="Loot.FieldMinimumProficiencyDice" xml:space="preserve">
+    <value>Résultat minimal du dé</value>
+  </data>
+  <data name="Loot.FieldNullError" xml:space="preserve">
+    <value>Le champ {0} ne peut pas être NULL.</value>
+  </data>
+  <data name="Loot.FieldPackId" xml:space="preserve">
+    <value>Identifiant du lot</value>
+  </data>
+  <data name="Loot.FieldSelectCount" xml:space="preserve">
+    <value>Nombre à sélectionner</value>
+  </data>
+  <data name="Loot.FieldSelectionId" xml:space="preserve">
+    <value>Identifiant de l’effet de sélection d’objet</value>
+  </data>
+  <data name="Loot.FieldSkillId" xml:space="preserve">
+    <value>Identifiant de la compétence</value>
+  </data>
+  <data name="Loot.GroupGateHeading" xml:space="preserve">
+    <value>Groupe {0} : seuil {1:0.######} %</value>
+  </data>
+  <data name="Loot.GroupGateRateError" xml:space="preserve">
+    <value>Le numéro de groupe doit être positif et la valeur du seuil ne doit pas dépasser 10 000 000.</value>
+  </data>
+  <data name="Loot.GroupHeading" xml:space="preserve">
+    <value>Groupe</value>
+  </data>
+  <data name="Loot.GroupProficiencyDiceHeading" xml:space="preserve">
+    <value>Groupe {0} : dés de maîtrise</value>
+  </data>
+  <data name="Loot.IndependentRateError" xml:space="preserve">
+    <value>Le taux indépendant ne doit pas dépasser 10 000 000.</value>
+  </data>
+  <data name="Loot.InvalidDraftRowError" xml:space="preserve">
+    <value>Ligne du brouillon non valide.</value>
+  </data>
+  <data name="Loot.InvalidLootTableError" xml:space="preserve">
+    <value>Table de butin non valide.</value>
+  </data>
+  <data name="Loot.InvalidRowIdentityError" xml:space="preserve">
+    <value>Identifiant de ligne non valide.</value>
+  </data>
+  <data name="Loot.ItemChoiceHeading" xml:space="preserve">
+    <value>{0} : choix</value>
+  </data>
+  <data name="Loot.ItemContextRequired" xml:space="preserve">
+    <value>Le contexte d’objet est requis.</value>
+  </data>
+  <data name="Loot.ItemGroupHeading" xml:space="preserve">
+    <value>{0} : groupe {1}</value>
+  </data>
+  <data name="Loot.ItemIdFallback" xml:space="preserve">
+    <value>Objet n° {0}</value>
+  </data>
+  <data name="Loot.ItemIdHeading" xml:space="preserve">
+    <value>Identifiant de l’objet</value>
+  </data>
+  <data name="Loot.ItemNameHeading" xml:space="preserve">
+    <value>Objet</value>
+  </data>
+  <data name="Loot.LoadingContentsStatus" xml:space="preserve">
+    <value>Chargement du contenu…</value>
+  </data>
+  <data name="Loot.LoadingSheetStatus" xml:space="preserve">
+    <value>Chargement de la feuille…</value>
+  </data>
+  <data name="Loot.LootItemMissingError" xml:space="preserve">
+    <value>L’objet de butin n’existe pas.</value>
+  </data>
+  <data name="Loot.MissingDatabaseTableError" xml:space="preserve">
+    <value>La table {0} manque dans la base de données.</value>
+  </data>
+  <data name="Loot.NewDraftEditHint" xml:space="preserve">
+    <value>Nouveau brouillon. Appliquez-le pour l’enregistrer. Les compétences de l’objet source s’attribuent dans Objets.</value>
+  </data>
+  <data name="Loot.NewDraftLabel" xml:space="preserve">
+    <value>Nouveau brouillon</value>
+  </data>
+  <data name="Loot.NewPackButton" xml:space="preserve">
+    <value>Nouveau lot</value>
+  </data>
+  <data name="Loot.NewRecordTitle" xml:space="preserve">
+    <value>Nouvelle ligne de la table {0}</value>
+  </data>
+  <data name="Loot.NewSelectionButton" xml:space="preserve">
+    <value>Nouvelle sélection</value>
+  </data>
+  <data name="Loot.NoConsumersAssigned" xml:space="preserve">
+    <value>Aucune utilisation attribuée.</value>
+  </data>
+  <data name="Loot.NoSearchYet" xml:space="preserve">
+    <value>Aucune recherche pour le moment</value>
+  </data>
+  <data name="Loot.NotesHeading" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Loot.OneSearchResult" xml:space="preserve">
+    <value>1 résultat</value>
+  </data>
+  <data name="Loot.OpenEditPackButton" xml:space="preserve">
+    <value>Ouvrir ou modifier le lot</value>
+  </data>
+  <data name="Loot.OpenPackBeforeLinking" xml:space="preserve">
+    <value>Dans l’onglet Éditeur de lots, ouvrez un lot ou créez-le et appliquez-le d’abord.</value>
+  </data>
+  <data name="Loot.OpenedByItemFilter" xml:space="preserve">
+    <value>Ouvert par l’objet (compétence d’utilisation)</value>
+  </data>
+  <data name="Loot.PackAndEntryPropertiesHeading" xml:space="preserve">
+    <value>Propriétés du lot et des entrées</value>
+  </data>
+  <data name="Loot.PackEditedElsewhereError" xml:space="preserve">
+    <value>Ce lot a changé dans un autre éditeur. Abandonnez le brouillon et rechargez le lot avant d’appliquer.</value>
+  </data>
+  <data name="Loot.PackEditorTab" xml:space="preserve">
+    <value>Éditeur de lots</value>
+  </data>
+  <data name="Loot.PackGroupRatesEditHint" xml:space="preserve">
+    <value>Les chances suivent les règles du groupe. Modifiez les taux bruts et les quantités ci-dessous.</value>
+  </data>
+  <data name="Loot.PackHeaderRemovalError" xml:space="preserve">
+    <value>L’en-tête du lot ne peut pas être supprimé.</value>
+  </data>
+  <data name="Loot.PackHeaderReplacementError" xml:space="preserve">
+    <value>L’en-tête du lot ne peut pas être remplacé.</value>
+  </data>
+  <data name="Loot.PackListHeading" xml:space="preserve">
+    <value>Lots de butin</value>
+  </data>
+  <data name="Loot.PackMissingError" xml:space="preserve">
+    <value>Le lot sélectionné n’existe plus.</value>
+  </data>
+  <data name="Loot.PackPropertiesHeading" xml:space="preserve">
+    <value>Propriétés du lot</value>
+  </data>
+  <data name="Loot.PackSummary" xml:space="preserve">
+    <value>{0} : {1} entrées de butin</value>
+  </data>
+  <data name="Loot.PickFilterItemFirst" xml:space="preserve">
+    <value>Sélectionnez d’abord un objet à gauche.</value>
+  </data>
+  <data name="Loot.PreviewAmount" xml:space="preserve">
+    <value>{0}×</value>
+  </data>
+  <data name="Loot.PreviewAmountRange" xml:space="preserve">
+    <value>{0} à {1}×</value>
+  </data>
+  <data name="Loot.PreviewDefaultGroupGate" xml:space="preserve">
+    <value>Aucune ligne de groupe ; le seuil est de 100 % par défaut</value>
+  </data>
+  <data name="Loot.PreviewError" xml:space="preserve">
+    <value>Aperçu : {0}</value>
+  </data>
+  <data name="Loot.PreviewFixedGrade" xml:space="preserve">
+    <value>Qualité fixe {0}</value>
+  </data>
+  <data name="Loot.PreviewFixedGradeOverride" xml:space="preserve">
+    <value>La qualité fixe {0} remplace la répartition</value>
+  </data>
+  <data name="Loot.PreviewGateAndDice" xml:space="preserve">
+    <value>Seuil {0:0.####} % ; dés de {1} à {2}</value>
+  </data>
+  <data name="Loot.PreviewGatedPick" xml:space="preserve">
+    <value>Tirage soumis à un seuil</value>
+  </data>
+  <data name="Loot.PreviewGrade" xml:space="preserve">
+    <value>Qualité {0}</value>
+  </data>
+  <data name="Loot.PreviewGradeDistribution" xml:space="preserve">
+    <value>Répartition des qualités n° {0}</value>
+  </data>
+  <data name="Loot.PreviewGroupMode" xml:space="preserve">
+    <value>Groupe {0} : {1}</value>
+  </data>
+  <data name="Loot.PreviewIgnoredProficiency" xml:space="preserve">
+    <value>Le modificateur de maîtrise est ignoré sans ligne de groupe correspondante</value>
+  </data>
+  <data name="Loot.PreviewIndependentRoll" xml:space="preserve">
+    <value>Indépendant</value>
+  </data>
+  <data name="Loot.PreviewMissingItem" xml:space="preserve">
+    <value>Objet introuvable</value>
+  </data>
+  <data name="Loot.PreviewNoPositiveWeights" xml:space="preserve">
+    <value>Le groupe ne contient aucun poids positif</value>
+  </data>
+  <data name="Loot.PreviewPercent" xml:space="preserve">
+    <value>{0:0.######} %</value>
+  </data>
+  <data name="Loot.PreviewPlayerChoice" xml:space="preserve">
+    <value>Choix du joueur</value>
+  </data>
+  <data name="Loot.PreviewProficiencyBase" xml:space="preserve">
+    <value>Base de maîtrise</value>
+  </data>
+  <data name="Loot.PreviewQuestRequirement" xml:space="preserve">
+    <value>Requiert la quête n° {0} ; tirage indépendant supplémentaire</value>
+  </data>
+  <data name="Loot.PreviewSelection" xml:space="preserve">
+    <value>Sélection</value>
+  </data>
+  <data name="Loot.PreviewUnresolvedChance" xml:space="preserve">
+    <value>Indéterminé</value>
+  </data>
+  <data name="Loot.PreviewUnresolvedProficiency" xml:space="preserve">
+    <value>Multiplicateur de maîtrise inconnu ; le calcul avec le seuil du groupe n’est pas résolu</value>
+  </data>
+  <data name="Loot.PreviewUnverifiedAlwaysDrop" xml:space="preserve">
+    <value>always_drop est défini ; comportement non vérifié</value>
+  </data>
+  <data name="Loot.PreviewWeightedPick" xml:space="preserve">
+    <value>Tirage pondéré</value>
+  </data>
+  <data name="Loot.ProficiencyDiceRangeError" xml:space="preserve">
+    <value>Le résultat maximal du dé de maîtrise doit être au moins égal au minimum.</value>
+  </data>
+  <data name="Loot.ProtectedFieldError" xml:space="preserve">
+    <value>Le champ {0} ne peut pas être modifié.</value>
+  </data>
+  <data name="Loot.RecordTitle" xml:space="preserve">
+    <value>{0} n° {1}</value>
+  </data>
+  <data name="Loot.ReloadAfterSchemaChangeError" xml:space="preserve">
+    <value>Le schéma a changé. Rechargez ce lot.</value>
+  </data>
+  <data name="Loot.ReloadBeforeApplyConflict" xml:space="preserve">
+    <value>Ce lot a changé. Abandonnez le brouillon et rechargez-le avant d’appliquer vos modifications.</value>
+  </data>
+  <data name="Loot.RemovePackFromSheetButton" xml:space="preserve">
+    <value>Retirer de la feuille</value>
+  </data>
+  <data name="Loot.RemoveRowButton" xml:space="preserve">
+    <value>Supprimer la ligne</value>
+  </data>
+  <data name="Loot.RemoveRowError" xml:space="preserve">
+    <value>Impossible de supprimer la ligne.</value>
+  </data>
+  <data name="Loot.RenameSheetButton" xml:space="preserve">
+    <value>Renommer</value>
+  </data>
+  <data name="Loot.RestoreError" xml:space="preserve">
+    <value>Restauration : {0}</value>
+  </data>
+  <data name="Loot.RowAddedDraftStatus" xml:space="preserve">
+    <value>Ligne ajoutée au brouillon. Ajustez ses propriétés, puis appliquez.</value>
+  </data>
+  <data name="Loot.SaveRowError" xml:space="preserve">
+    <value>Impossible d’enregistrer la ligne.</value>
+  </data>
+  <data name="Loot.SavedDraftConflict" xml:space="preserve">
+    <value>Le lot a changé depuis l’enregistrement de ce brouillon. Abandonnez le brouillon et rechargez le lot avant d’appliquer.</value>
+  </data>
+  <data name="Loot.SearchPackAndItemHint" xml:space="preserve">
+    <value>Rechercher un lot ou un objet associé par identifiant ou par nom</value>
+  </data>
+  <data name="Loot.SearchResultCount" xml:space="preserve">
+    <value>{0:N0} résultats</value>
+  </data>
+  <data name="Loot.SearchStartHint" xml:space="preserve">
+    <value>Recherchez un lot ou une sélection pour commencer.</value>
+  </data>
+  <data name="Loot.SearchingStatus" xml:space="preserve">
+    <value>Recherche…</value>
+  </data>
+  <data name="Loot.SelectCountPositiveError" xml:space="preserve">
+    <value>Le nombre d’objets à sélectionner doit être positif.</value>
+  </data>
+  <data name="Loot.SelectPackForContents" xml:space="preserve">
+    <value>Sélectionnez un lot pour voir son contenu</value>
+  </data>
+  <data name="Loot.SelectResultForContents" xml:space="preserve">
+    <value>Sélectionnez un résultat pour voir son contenu.</value>
+  </data>
+  <data name="Loot.SelectionAndSourceSkillHeading" xml:space="preserve">
+    <value>Sélection et compétence source</value>
+  </data>
+  <data name="Loot.SelectionListHeading" xml:space="preserve">
+    <value>Choix d’objets</value>
+  </data>
+  <data name="Loot.SelectionSkillAlreadyUsedError" xml:space="preserve">
+    <value>Cette compétence déclenche déjà une autre sélection. Choisissez une autre compétence.</value>
+  </data>
+  <data name="Loot.SelectionSkillEditHint" xml:space="preserve">
+    <value>Les choix sont déclenchés par la compétence d’utilisation de l’objet source. Modifiez son identifiant et les choix ci-dessous.</value>
+  </data>
+  <data name="Loot.SelectionSkillMissingError" xml:space="preserve">
+    <value>La compétence de sélection n’existe pas.</value>
+  </data>
+  <data name="Loot.SelectionSummary" xml:space="preserve">
+    <value>{0} : {1} choix, {2} à sélectionner, compétence n° {3}</value>
+  </data>
+  <data name="Loot.SheetNameHint" xml:space="preserve">
+    <value>Nom de la feuille à créer ou à renommer</value>
+  </data>
+  <data name="Loot.SheetNameRequiredError" xml:space="preserve">
+    <value>Saisissez un nom de feuille.</value>
+  </data>
+  <data name="Loot.SheetOverviewTab" xml:space="preserve">
+    <value>Vue d’ensemble de la feuille</value>
+  </data>
+  <data name="Loot.SheetPackCountAndEditHint" xml:space="preserve">
+    <value>{0} lots. Les liens de la feuille sont enregistrés automatiquement. Appliquez les modifications dans l’éditeur de lots : elles affectent toutes les feuilles et utilisations du lot.</value>
+  </data>
+  <data name="Loot.SheetPackSummary" xml:space="preserve">
+    <value>N° {0} : {1} ({2} entrées)</value>
+  </data>
+  <data name="Loot.SheetsHeading" xml:space="preserve">
+    <value>Feuilles de butin</value>
+  </data>
+  <data name="Loot.UnappliedSummary" xml:space="preserve">
+    <value>{0} : modifications non appliquées</value>
+  </data>
+  <data name="Loot.UnavailablePackTitle" xml:space="preserve">
+    <value>Lot indisponible</value>
+  </data>
+  <data name="Loot.UnsavedLootDialogTitle" xml:space="preserve">
+    <value>Modifications de butin non enregistrées</value>
+  </data>
+  <data name="Loot.UsageDoodadFunction" xml:space="preserve">
+    <value>Fonction d’objet décoratif n° {0}</value>
+  </data>
+  <data name="Loot.UsageDropRule" xml:space="preserve">
+    <value>Règle de butin n° {0}</value>
+  </data>
+  <data name="Loot.UsageItemViaSkill" xml:space="preserve">
+    <value>Objet n° {0} : {1} (via la compétence d’utilisation)</value>
+  </data>
+  <data name="Loot.UsageNpc" xml:space="preserve">
+    <value>PNJ n° {0}</value>
+  </data>
+  <data name="Loot.UseSelectedItemFilter" xml:space="preserve">
+    <value>Utiliser l’objet sélectionné à gauche</value>
+  </data>
+  <data name="Loot.UsedByConsumerCount" xml:space="preserve">
+    <value>Utilisé par ({0}) : les modifications affectent toutes les utilisations</value>
+  </data>
+  <data name="Loot.UsedByHeading" xml:space="preserve">
+    <value>Utilisé par</value>
+  </data>
+  <data name="Loot.WaitForPackEditor" xml:space="preserve">
+    <value>Attendez la fin du chargement de l’éditeur de lot.</value>
+  </data>
+  <data name="Loot.WholeNumberFieldError" xml:space="preserve">
+    <value>Le champ {0} doit être un nombre entier.</value>
+  </data>
+  <data name="Loot.WrongParentPackError" xml:space="preserve">
+    <value>Le lot parent est incorrect.</value>
+  </data>
+</root>

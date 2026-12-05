@@ -1,0 +1,509 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Simulator.ModuleTitle" xml:space="preserve">
+    <value>Simulator</value>
+  </data>
+  <data name="Simulator.SkillsModeLabel" xml:space="preserve">
+    <value>Fertigkeiten</value>
+  </data>
+  <data name="Simulator.AttributeWeightsModeLabel" xml:space="preserve">
+    <value>Attributgewichtungen</value>
+  </data>
+  <data name="Simulator.EquipmentSlotHeading" xml:space="preserve">
+    <value>Ausrüstungsplatz</value>
+  </data>
+  <data name="Simulator.ResizeEquipmentSlotsHint" xml:space="preserve">
+    <value>Ziehen, um die Liste der Ausrüstungsplätze zu verbreitern</value>
+  </data>
+  <data name="Simulator.ResizeWeightsHint" xml:space="preserve">
+    <value>Ziehen, um die Liste der Gewichtungen zu verbreitern</value>
+  </data>
+  <data name="Simulator.AttributePreviewHeading" xml:space="preserve">
+    <value>Attributvorschau</value>
+  </data>
+  <data name="Simulator.ItemLevelRangeLabel" xml:space="preserve">
+    <value>Gegenstandsstufe (1–100)</value>
+  </data>
+  <data name="Simulator.ItemGradeLabel" xml:space="preserve">
+    <value>Qualität</value>
+  </data>
+  <data name="Simulator.PreviewFormulaSettingsHeading" xml:space="preserve">
+    <value>Formeleinstellungen (nur Vorschau)</value>
+  </data>
+  <data name="Simulator.TemporaryFormulaValuesHint" xml:space="preserve">
+    <value>Temporäre Werte. Die Datenbank bleibt unverändert.</value>
+  </data>
+  <data name="Simulator.OverallStatBudgetHint" xml:space="preserve">
+    <value>Gesamtbudget für Attribute in Prozent. 350 entspricht dem 3,5-Fachen des Grundbudgets. Höhere Werte erhöhen alle Ausrüstungsattribute proportional.</value>
+  </data>
+  <data name="Simulator.WearablesStatBudgetHint" xml:space="preserve">
+    <value>Anteil des Budgets für Rüstung und Zubehör in Prozent. Höhere Werte steigern deren Attribute. Waffen sind nicht betroffen.</value>
+  </data>
+  <data name="Simulator.WeaponsStatBudgetHint" xml:space="preserve">
+    <value>Anteil des Budgets für Waffen in Prozent. Höhere Werte steigern Waffenattribute. Rüstung und Zubehör sind nicht betroffen.</value>
+  </data>
+  <data name="Simulator.StatValueConstantHint" xml:space="preserve">
+    <value>Steuert das Zusatzbudget für Verhältnisse mit einem oder zwei Attributen. Niedrigere positive Werte erhöhen es, höhere Werte senken es. Verhältnisse mit drei oder mehr Attributen sind nicht betroffen. Der Wert muss größer als null sein.</value>
+  </data>
+  <data name="Simulator.ResetFormulaFromDatabaseAction" xml:space="preserve">
+    <value>Datenbankwerte wiederherstellen</value>
+  </data>
+  <data name="Simulator.ResetFormulaFromDatabaseHint" xml:space="preserve">
+    <value>Liest die aktuellen Gegenstandseinstellungen aus der Datenbank und verwirft temporäre Änderungen.</value>
+  </data>
+  <data name="Simulator.ReadOnlyPreviewHint" xml:space="preserve">
+    <value>Schreibgeschützte Vorschau. Die Datenbank bleibt unverändert.</value>
+  </data>
+  <data name="Simulator.AttributeWeightsHeading" xml:space="preserve">
+    <value>Attributgewichtungen</value>
+  </data>
+  <data name="Simulator.IncludeAllSelectedAttributesHint" xml:space="preserve">
+    <value>Alle ausgewählten Attribute einbeziehen</value>
+  </data>
+  <data name="Simulator.ClearRatioFiltersAction" xml:space="preserve">
+    <value>Verhältnisse zurücksetzen</value>
+  </data>
+  <data name="Simulator.RatioFiltersHeading" xml:space="preserve">
+    <value>Verhältnisfilter</value>
+  </data>
+  <data name="Simulator.RatioSelectionHint" xml:space="preserve">
+    <value>Wähle ein oder mehrere Verhältnisse. Ohne Auswahl werden alle angezeigt.</value>
+  </data>
+  <data name="Simulator.StrengthAbbreviation" xml:space="preserve">
+    <value>STR</value>
+  </data>
+  <data name="Simulator.DexterityAbbreviation" xml:space="preserve">
+    <value>GES</value>
+  </data>
+  <data name="Simulator.StaminaAbbreviation" xml:space="preserve">
+    <value>AUS</value>
+  </data>
+  <data name="Simulator.IntelligenceAbbreviation" xml:space="preserve">
+    <value>INT</value>
+  </data>
+  <data name="Simulator.SpiritAbbreviation" xml:space="preserve">
+    <value>WIL</value>
+  </data>
+  <data name="Simulator.SelectSkillHeading" xml:space="preserve">
+    <value>Fertigkeit auswählen</value>
+  </data>
+  <data name="Simulator.AbilityClassIdLabel" xml:space="preserve">
+    <value>Fähigkeits- oder Klassen-ID</value>
+  </data>
+  <data name="Simulator.NpcSkillsOnlyOption" xml:space="preserve">
+    <value>Nur NSC-Fertigkeiten (np_skills)</value>
+  </data>
+  <data name="Simulator.SkillIdOrNameSearchLabel" xml:space="preserve">
+    <value>Fertigkeits-ID oder -name</value>
+  </data>
+  <data name="Simulator.SkillColumn" xml:space="preserve">
+    <value>Fertigkeit</value>
+  </data>
+  <data name="Simulator.SkillDamageHealingHeading" xml:space="preserve">
+    <value>Fertigkeitsschaden und Heilung</value>
+  </data>
+  <data name="Simulator.ChooseSkillPreviewHint" xml:space="preserve">
+    <value>Wähle links eine Fertigkeit, um ihre Treffer anzuzeigen.</value>
+  </data>
+  <data name="Simulator.EquipmentPassiveBonusRanksLabel" xml:space="preserve">
+    <value>Bonusränge aus Ausrüstung und passiven Effekten</value>
+  </data>
+  <data name="Simulator.MeleePowerLabel" xml:space="preserve">
+    <value>Nahkampfkraft</value>
+  </data>
+  <data name="Simulator.MagicPowerLabel" xml:space="preserve">
+    <value>Magiekraft</value>
+  </data>
+  <data name="Simulator.CharacterLevelLabel" xml:space="preserve">
+    <value>Charakterstufe</value>
+  </data>
+  <data name="Simulator.ChooseSkillForBaseRankHint" xml:space="preserve">
+    <value>Wähle eine Fertigkeit, um ihren Grundrang anzuzeigen.</value>
+  </data>
+  <data name="Simulator.RangedPowerLabel" xml:space="preserve">
+    <value>Fernkampfkraft</value>
+  </data>
+  <data name="Simulator.HealingPowerLabel" xml:space="preserve">
+    <value>Heilkraft</value>
+  </data>
+  <data name="Simulator.ExtraPowerWeaponSpreadHeading" xml:space="preserve">
+    <value>Zusätzliche Kraft und Waffenstreuung</value>
+  </data>
+  <data name="Simulator.SkillPowerInputsHint" xml:space="preserve">
+    <value>Gib die berechneten Waffenwerte ein: Hauptwaffen-, Fernkampf-, Magie- und Heil-DPS. Zusätzliche Attributkraft gehört in die Zusatzfelder. Die Geschwindigkeit entspricht der gewählten Waffe; 1000 ms ist neutral. NSC-Zuweisungen filtern die Liste. Die Vorschau verwendet Spielerregeln.</value>
+  </data>
+  <data name="Simulator.OffHandPowerLabel" xml:space="preserve">
+    <value>Nebenhandkraft</value>
+  </data>
+  <data name="Simulator.ExtraMeleePowerLabel" xml:space="preserve">
+    <value>Zusätzliche Nahkampfkraft (DpsInc)</value>
+  </data>
+  <data name="Simulator.ExtraMagicPowerLabel" xml:space="preserve">
+    <value>Zusätzliche Magiekraft (MDpsInc)</value>
+  </data>
+  <data name="Simulator.WeaponSpeedLabel" xml:space="preserve">
+    <value>Waffengeschwindigkeit (ms, 1000 = neutral)</value>
+  </data>
+  <data name="Simulator.WeaponSpreadPercentLabel" xml:space="preserve">
+    <value>Waffenstreuung (%)</value>
+  </data>
+  <data name="Simulator.ExtraRangedPowerLabel" xml:space="preserve">
+    <value>Zusätzliche Fernkampfkraft (RangedDpsInc)</value>
+  </data>
+  <data name="Simulator.ExtraHealingPowerLabel" xml:space="preserve">
+    <value>Zusätzliche Heilkraft (HDpsInc)</value>
+  </data>
+  <data name="Simulator.HealingSelfOption" xml:space="preserve">
+    <value>Selbstheilung</value>
+  </data>
+  <data name="Simulator.NormalHitPreviewLimitsHint" xml:space="preserve">
+    <value>Normale Treffer gegen ein neutrales Ziel mit manuell eingegebenen Bonusrängen und Waffenwerten. Verteidigung, kritische Treffer, Stärkungen und andere Ausrüstungsmodifikatoren sind ausgeschlossen. Jede Zeile zeigt einen einzelnen Effekt; bedingte Zweige ergeben keine Gesamtsumme.</value>
+  </data>
+  <data name="Simulator.NpcSkillPreviewLimitsHint" xml:space="preserve">
+    <value>NSC-Zuweisungen filtern die Liste. Die Berechnung nutzt Spielerregeln und die ausgewählten Kräfte, ohne NSC-Kampfskalierung.</value>
+  </data>
+  <data name="Simulator.PerHitDamageHealingHeading" xml:space="preserve">
+    <value>Schaden oder Heilung pro Treffer</value>
+  </data>
+  <data name="Simulator.LoadingWeightsStatus" xml:space="preserve">
+    <value>Attributgewichtungen werden geladen …</value>
+  </data>
+  <data name="Simulator.ChooseSlotAndWeightHint" xml:space="preserve">
+    <value>Wähle einen Platz und eine Gewichtungs-ID. Änderungen werden sofort angezeigt.</value>
+  </data>
+  <data name="Simulator.UsingDatabaseFormulaStatus" xml:space="preserve">
+    <value>Datenbankwerte werden verwendet.</value>
+  </data>
+  <data name="Simulator.InvalidFormulaConstantsStatus" xml:space="preserve">
+    <value>Gib ganze Zahlen ab null ein. stat_value_const muss größer als null sein.</value>
+  </data>
+  <data name="Simulator.TemporaryFormulaOverridesStatus" xml:space="preserve">
+    <value>Temporäre Formelwerte sind aktiv.</value>
+  </data>
+  <data name="Simulator.SelectWeightIdHeading" xml:space="preserve">
+    <value>Gewichtungs-ID auswählen</value>
+  </data>
+  <data name="Simulator.FormulaResultsOutsideRange" xml:space="preserve">
+    <value>Diese Einstellungen erzeugen Attribute außerhalb des unterstützten Bereichs. Verwende kleinere Multiplikatoren oder einen größeren stat_value_const.</value>
+  </data>
+  <data name="Simulator.ItemStatConfigurationMissing" xml:space="preserve">
+    <value>Die Konfiguration der Gegenstandsattribute fehlt.</value>
+  </data>
+  <data name="Simulator.StatValueConstantMustBePositive" xml:space="preserve">
+    <value>Die Konstante für Attributwerte muss positiv sein.</value>
+  </data>
+  <data name="Simulator.LoadingSkillsStatus" xml:space="preserve">
+    <value>Fertigkeiten werden geladen …</value>
+  </data>
+  <data name="Simulator.SelectSkillInputsHint" xml:space="preserve">
+    <value>Wähle eine Fertigkeit. Änderungen werden sofort in der Vorschau angezeigt.</value>
+  </data>
+  <data name="Simulator.SearchUnavailableStatus" xml:space="preserve">
+    <value>Suche nicht verfügbar</value>
+  </data>
+  <data name="Simulator.CorrectSkillInputHint" xml:space="preserve">
+    <value>Korrigiere die Eingabe, um Ergebnisse zu sehen.</value>
+  </data>
+  <data name="Simulator.CorrectSkillLevelsHint" xml:space="preserve">
+    <value>Korrigiere die eingegebenen Stufen.</value>
+  </data>
+  <data name="Simulator.WholeSkillLevelAndSpeedRequired" xml:space="preserve">
+    <value>Stufen und Waffengeschwindigkeit müssen ganze Zahlen sein.</value>
+  </data>
+  <data name="Simulator.EquipmentPassivesAddRanksHint" xml:space="preserve">
+    <value>Ausrüstung und passive Effekte gewähren Bonusränge.</value>
+  </data>
+  <data name="Simulator.ZeroStepIgnoresBonusRanksHint" xml:space="preserve">
+    <value>Bei Schrittweite 0 bleibt die Formelstufe auf der Freischaltstufe. Bonusränge zählen nicht.</value>
+  </data>
+  <data name="Simulator.GeneralSkillIgnoresBonusRanksHint" xml:space="preserve">
+    <value>Allgemeine Fertigkeiten ignorieren Bonusränge aus Ausrüstung und passiven Effekten.</value>
+  </data>
+  <data name="Simulator.BaseRankUnavailableStatus" xml:space="preserve">
+    <value>Grundrang nicht verfügbar. Prüfe die Berechnungshinweise.</value>
+  </data>
+  <data name="Simulator.SkillRankUnavailableStatus" xml:space="preserve">
+    <value>Fertigkeitsrang nicht verfügbar. Siehe Berechnungshinweise.</value>
+  </data>
+  <data name="Simulator.InvalidSavedSimulatorState" xml:space="preserve">
+    <value>Ungültiger gespeicherter Simulatorzustand.</value>
+  </data>
+  <data name="Simulator.NpcAssignmentsUnavailable" xml:space="preserve">
+    <value>NSC-Fertigkeitszuweisungen (np_skills) sind in dieser Datenbank nicht verfügbar.</value>
+  </data>
+  <data name="Simulator.FriendlyTargetCondition" xml:space="preserve">
+    <value>Verbündetes Ziel</value>
+  </data>
+  <data name="Simulator.HostileTargetCondition" xml:space="preserve">
+    <value>Feindliches Ziel</value>
+  </data>
+  <data name="Simulator.FrontOnlyCondition" xml:space="preserve">
+    <value>Nur von vorn</value>
+  </data>
+  <data name="Simulator.BackOnlyCondition" xml:space="preserve">
+    <value>Nur von hinten</value>
+  </data>
+  <data name="Simulator.StackOrResourceCondition" xml:space="preserve">
+    <value>Bedingung für Stapel oder Kampfressourcen</value>
+  </data>
+  <data name="Simulator.PlotBranchNotSimulatedNote" xml:space="preserve">
+    <value>Skriptzweig: Ziel, Ereignisbedingungen und Wiederholungszeiten werden nicht simuliert</value>
+  </data>
+  <data name="Simulator.BaseEffectIgnoresModifiersNote" xml:space="preserve">
+    <value>Fertigkeits- und Einheitenmodifikatoren werden in dieser Grundeffektvorschau nicht angewendet.</value>
+  </data>
+  <data name="Simulator.EffectIdPrefix" xml:space="preserve">
+    <value>Effekt #</value>
+  </data>
+  <data name="Simulator.PowerLabel" xml:space="preserve">
+    <value> Kraft </value>
+  </data>
+  <data name="Simulator.MidpointLabel" xml:space="preserve">
+    <value>Mittelwert </value>
+  </data>
+  <data name="Simulator.WeightIdCountFormat" xml:space="preserve">
+    <value>{0:N0} Gewichtungs-IDs</value>
+  </data>
+  <data name="Simulator.RatioFilterHintFormat" xml:space="preserve">
+    <value>{0}
+Beliebige Attribute. Wähle mehrere Verhältnisse aus, um sie gemeinsam anzuzeigen.</value>
+  </data>
+  <data name="Simulator.RatioAccessibleNameFormat" xml:space="preserve">
+    <value>Verhältnis {0}</value>
+  </data>
+  <data name="Simulator.ResetFormulaFailedFormat" xml:space="preserve">
+    <value>Datenbankwerte konnten nicht wiederhergestellt werden: {0}</value>
+  </data>
+  <data name="Simulator.SelectedWeightHeadingFormat" xml:space="preserve">
+    <value>Gewichtungs-ID {0}</value>
+  </data>
+  <data name="Simulator.StrengthAttribute" xml:space="preserve">
+    <value>Stärke</value>
+  </data>
+  <data name="Simulator.DexterityAttribute" xml:space="preserve">
+    <value>Geschicklichkeit</value>
+  </data>
+  <data name="Simulator.StaminaAttribute" xml:space="preserve">
+    <value>Ausdauer</value>
+  </data>
+  <data name="Simulator.IntelligenceAttribute" xml:space="preserve">
+    <value>Intelligenz</value>
+  </data>
+  <data name="Simulator.SpiritAttribute" xml:space="preserve">
+    <value>Willenskraft</value>
+  </data>
+  <data name="Simulator.AliasTooltipFormat" xml:space="preserve">
+    <value>Alias: {0}</value>
+  </data>
+  <data name="Simulator.AliasMismatchTooltipFormat" xml:space="preserve">
+    <value>Der Alias stimmt nicht mit den gespeicherten Gewichtungen überein.
+Werte: str:{0},dex:{1},sta:{2},int:{3},spi:{4}</value>
+  </data>
+  <data name="Simulator.WeaponSlotMultiplierFormat" xml:space="preserve">
+    <value>{0} (Waffe: {1:0} %)</value>
+  </data>
+  <data name="Simulator.NumberRangeHintFormat" xml:space="preserve">
+    <value>Gib eine Zahl zwischen {0} und {1} ein.</value>
+  </data>
+  <data name="Simulator.SkillResultsCountFormat" xml:space="preserve">
+    <value>{0:N0} von {1:N0} Fertigkeiten</value>
+  </data>
+  <data name="Simulator.LoadingSkillFormat" xml:space="preserve">
+    <value>Fertigkeit #{0} wird geladen …</value>
+  </data>
+  <data name="Simulator.UnavailableSkillFormat" xml:space="preserve">
+    <value>Fertigkeit #{0} nicht verfügbar</value>
+  </data>
+  <data name="Simulator.CasterUnlockTimingFormat" xml:space="preserve">
+    <value>Fähigkeit #{0} | Freischaltung auf Charakterstufe {1} | Basiswirkzeit: {2} | Basisabklingzeit: {3:0.###} s</value>
+  </data>
+  <data name="Simulator.ClassUnlockTimingFormat" xml:space="preserve">
+    <value>Fähigkeit #{0} | Freischaltung auf Klassenstufe {1} | Basiswirkzeit: {2} | Basisabklingzeit: {3:0.###} s</value>
+  </data>
+  <data name="Simulator.InstantCastLabel" xml:space="preserve">
+    <value>sofort</value>
+  </data>
+  <data name="Simulator.CastSecondsFormat" xml:space="preserve">
+    <value>{0:0.###} s</value>
+  </data>
+  <data name="Simulator.InvalidSpecificInputFormat" xml:space="preserve">
+    <value>Prüfe {0}: Gib einen Wert zwischen {1} und {2} ein.</value>
+  </data>
+  <data name="Simulator.RankAfterUnlockFormat" xml:space="preserve">
+    <value>Grundrang nach Freischaltung: {0}. </value>
+  </data>
+  <data name="Simulator.SkillRankSummaryFormat" xml:space="preserve">
+    <value>Grundrang {0}; Gesamtrang {1}; Fähigkeitsstufe laut Formel {2}</value>
+  </data>
+  <data name="Simulator.PerHitPreviewCountFormat" xml:space="preserve">
+    <value>{0} Treffervorschauen. Die Simulation ändert keine Spieldaten.</value>
+  </data>
+  <data name="Simulator.BuffNotSimulatedFormat" xml:space="preserve">
+    <value>{0}: Stärkung/Schwächung #{1}; regelmäßiger Schaden und Heilung werden noch nicht simuliert.</value>
+  </data>
+  <data name="Simulator.MissingSimulationEffectFormat" xml:space="preserve">
+    <value>Effekt #{0} fehlt für Fertigkeitseffekt #{1}.</value>
+  </data>
+  <data name="Simulator.EffectChanceConditionFormat" xml:space="preserve">
+    <value>{0} % Effektchance</value>
+  </data>
+  <data name="Simulator.DirectEffectOriginFormat" xml:space="preserve">
+    <value>Direkt #{0}</value>
+  </data>
+  <data name="Simulator.PlotEffectOriginFormat" xml:space="preserve">
+    <value>Skriptereignis #{0} / Effekt #{1}</value>
+  </data>
+  <data name="Simulator.UnsimulatedEffectsCountFormat" xml:space="preserve">
+    <value>{0} weitere Effektdefinitionen werden in dieser Schadens- und Heilungsvorschau nicht berücksichtigt.</value>
+  </data>
+  <data name="Simulator.CharacterLevelOutOfRange" xml:space="preserve">
+    <value>Die Charakterstufe muss zwischen 1 und 255 liegen.</value>
+  </data>
+  <data name="Simulator.BonusLevelsOutOfRange" xml:space="preserve">
+    <value>Zusätzliche Fähigkeitsstufen müssen zwischen 0 und 254 liegen.</value>
+  </data>
+  <data name="Simulator.SkillCalculationUnavailableFormat" xml:space="preserve">
+    <value>Fertigkeit nicht verfügbar: {0}</value>
+  </data>
+  <data name="Simulator.GeneralAndZeroStepIgnoreBonus" xml:space="preserve">
+    <value>Allgemeine Fertigkeiten und solche mit Schrittweite null ignorieren Bonusränge aus Ausrüstung und passiven Effekten.</value>
+  </data>
+  <data name="Simulator.HealingEffectKind" xml:space="preserve">
+    <value>Heilung</value>
+  </data>
+  <data name="Simulator.DamageEffectKind" xml:space="preserve">
+    <value>Schaden</value>
+  </data>
+  <data name="Simulator.EffectDisabledStatus" xml:space="preserve">
+    <value>Deaktivierter Effekt</value>
+  </data>
+  <data name="Simulator.PlotOnlyEffectInactive" xml:space="preserve">
+    <value>Inaktiv: Nur Skriptfertigkeit</value>
+  </data>
+  <data name="Simulator.EffectRequiredLevelFormat" xml:space="preserve">
+    <value>Benötigte Effektstufe: {0}–{1} (aktuell {2})</value>
+  </data>
+  <data name="Simulator.EffectDefinitionMissing" xml:space="preserve">
+    <value>Die Effektdefinition fehlt.</value>
+  </data>
+  <data name="Simulator.DamageTypeUnsupported" xml:space="preserve">
+    <value>Schadenstyp wird nicht unterstützt.</value>
+  </data>
+  <data name="Simulator.MeleePowerKind" xml:space="preserve">
+    <value>Nahkampf</value>
+  </data>
+  <data name="Simulator.RangedPowerKind" xml:space="preserve">
+    <value>Fernkampf</value>
+  </data>
+  <data name="Simulator.MagicPowerKind" xml:space="preserve">
+    <value>Magie</value>
+  </data>
+  <data name="Simulator.HealingPowerKind" xml:space="preserve">
+    <value>Heilung</value>
+  </data>
+  <data name="Simulator.SiegePowerKind" xml:space="preserve">
+    <value>Belagerung</value>
+  </data>
+  <data name="Simulator.FixedAmountIgnoresPowerAndLevel" xml:space="preserve">
+    <value>Fester Wert; Kraft und Stufe ändern diesen Effekt nicht</value>
+  </data>
+  <data name="Simulator.HealthScaledEffectUnsupported" xml:space="preserve">
+    <value>Gesundheits- und prozentbasierte Effekte benötigen die Zielgesundheit und werden noch nicht unterstützt.</value>
+  </data>
+  <data name="Simulator.SiegeUnsupportedInPreview" xml:space="preserve">
+    <value>Belagerungskraft wird in diesem Modus nicht unterstützt.</value>
+  </data>
+  <data name="Simulator.LevelDpsFormulaUnavailable" xml:space="preserve">
+    <value>Die LevelDps-Formel für den Charakter ist nicht verfügbar.</value>
+  </data>
+  <data name="Simulator.EffectLevelContributionFormat" xml:space="preserve">
+    <value>Stufenbeitrag: {0:N1}–{1:N1}</value>
+  </data>
+  <data name="Simulator.EffectDpsContributionFormat" xml:space="preserve">
+    <value>DPS-Beitrag {0:N1}; nutzbare Waffe vorausgesetzt</value>
+  </data>
+  <data name="Simulator.ChargesExcludedDetail" xml:space="preserve">
+    <value>Ladungsboni ausgeschlossen (keine Ladungen)</value>
+  </data>
+  <data name="Simulator.TargetBuffExcludedDetail" xml:space="preserve">
+    <value>Zielbonus ausgeschlossen (keine Stärkungen)</value>
+  </data>
+  <data name="Simulator.ProficiencyExcludedDetail" xml:space="preserve">
+    <value>Fertigkeitsbonus ausgeschlossen</value>
+  </data>
+  <data name="Simulator.NegativeDamageOrHealingBounds" xml:space="preserve">
+    <value>Die Formel hat negative Schadens- oder Heilungsgrenzen erzeugt.</value>
+  </data>
+  <data name="Simulator.ConditionalHitStatus" xml:space="preserve">
+    <value>Bedingte Vorschau</value>
+  </data>
+  <data name="Simulator.NormalHitStatus" xml:space="preserve">
+    <value>Normaler Treffer</value>
+  </data>
+  <data name="Simulator.NoDamageOrHealingEffects" xml:space="preserve">
+    <value>Keine direkten Schadens- oder Heilungsdefinitionen gefunden. Stärkungen, Schwächungen oder ausgelöste Fertigkeiten können den Effekt enthalten.</value>
+  </data>
+  <data name="Simulator.FiniteNonNegativePowerRequired" xml:space="preserve">
+    <value>Die Kraft muss endlich und nicht negativ sein.</value>
+  </data>
+  <data name="Simulator.MissingCalculationFieldFormat" xml:space="preserve">
+    <value>Berechnungsfeld fehlt: {0}.</value>
+  </data>
+  <data name="Simulator.InvalidCalculationFieldFormat" xml:space="preserve">
+    <value>Ungültiges Berechnungsfeld: {0}.</value>
+  </data>
+  <data name="Simulator.HitRangeUnavailable" xml:space="preserve">
+    <value>Nicht verfügbar</value>
+  </data>
+  <data name="Simulator.HitRangeFormat" xml:space="preserve">
+    <value>{0:N0}–{1:N0}</value>
+  </data>
+  <data name="Simulator.HitAverageFormat" xml:space="preserve">
+    <value>{0:N1}</value>
+  </data>
+  <data name="Simulator.FormulaTooLong" xml:space="preserve">
+    <value>Die Formel ist zu lang.</value>
+  </data>
+  <data name="Simulator.FormulaResultNotFinite" xml:space="preserve">
+    <value>Die Formel hat keinen endlichen Wert erzeugt.</value>
+  </data>
+  <data name="Simulator.FormulaNestingTooDeep" xml:space="preserve">
+    <value>Die Formel ist zu tief verschachtelt.</value>
+  </data>
+  <data name="Simulator.UnsupportedFormulaVariableFormat" xml:space="preserve">
+    <value>Nicht unterstützte Formelvariable: {0}.</value>
+  </data>
+  <data name="Simulator.UnsupportedFormulaFunctionFormat" xml:space="preserve">
+    <value>Nicht unterstützte Formelfunktion: {0}.</value>
+  </data>
+  <data name="Simulator.InvalidFormulaPositionFormat" xml:space="preserve">
+    <value>Ungültige Formel nahe Position {0}.</value>
+  </data>
+  <data name="Simulator.ExpectedFormulaTokenFormat" xml:space="preserve">
+    <value>„{0}“ in der Formel erwartet.</value>
+  </data>
+  <data name="Simulator.UnexpectedFormulaContent" xml:space="preserve">
+    <value>Unerwarteter Formelinhalt.</value>
+  </data>
+  <data name="Simulator.SkillNotUnlocked" xml:space="preserve">
+    <value>Die Fertigkeit ist auf dieser Fähigkeitsstufe noch nicht freigeschaltet.</value>
+  </data>
+  <data name="Simulator.StatBonusesOverflow" xml:space="preserve">
+    <value>Attributsboni überschreiten den endlichen Zahlenbereich.</value>
+  </data>
+  <data name="Simulator.InvalidDamageBounds" xml:space="preserve">
+    <value>Die Schadensgrenzen müssen endlich und aufsteigend geordnet sein.</value>
+  </data>
+</root>

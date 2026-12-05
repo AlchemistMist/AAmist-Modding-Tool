@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Tooling.DialogToolOutputAccessibleName" xml:space="preserve">
+    <value>Werkzeugausgabe</value>
+  </data>
+  <data name="Tooling.DialogToolStatusAccessibleName" xml:space="preserve">
+    <value>Werkzeugstatus</value>
+  </data>
+  <data name="Tooling.DialogRequiredFieldLabel" xml:space="preserve">
+    <value>{0} *</value>
+  </data>
+  <data name="Tooling.DialogImageNotFound" xml:space="preserve">
+    <value>[Bild nicht gefunden: {0}]</value>
+  </data>
+  <data name="Tooling.DialogChooseFolderTitle" xml:space="preserve">
+    <value>Ordner auswählen</value>
+  </data>
+  <data name="Tooling.DialogChooseOutputFileTitle" xml:space="preserve">
+    <value>Ausgabedatei auswählen</value>
+  </data>
+  <data name="Tooling.DialogChooseInputFileTitle" xml:space="preserve">
+    <value>Eingabedatei auswählen</value>
+  </data>
+  <data name="Tooling.DialogRequiredFieldIsEmpty" xml:space="preserve">
+    <value>Pflichtfeld ist leer: {0}</value>
+  </data>
+  <data name="Tooling.DialogRunningStatus" xml:space="preserve">
+    <value>Wird ausgeführt…</value>
+  </data>
+  <data name="Tooling.DialogToolError" xml:space="preserve">
+    <value>Werkzeugfehler: {0}</value>
+  </data>
+  <data name="Tooling.DialogUnsupportedElementType" xml:space="preserve">
+    <value>Unbekannter ToolElement-Typ: {0}</value>
+  </data>
+  <data name="Tooling.UnknownToolButton" xml:space="preserve">
+    <value>Unbekannte Schaltfläche: „{0}“</value>
+  </data>
+  <data name="Tooling.MissingRequiredToolInput" xml:space="preserve">
+    <value>Erforderliche Eingabe fehlt: {0}</value>
+  </data>
+  <data name="Tooling.HelloToolDescription" xml:space="preserve">
+    <value>Dieses Beispiel zeigt, wie ein Werkzeug ausgeführt wird.</value>
+  </data>
+  <data name="Tooling.HelloNameFieldLabel" xml:space="preserve">
+    <value>Ihr Name</value>
+  </data>
+  <data name="Tooling.HelloOutputFolderFieldLabel" xml:space="preserve">
+    <value>Ausgabeordner</value>
+  </data>
+  <data name="Tooling.HelloRunButton" xml:space="preserve">
+    <value>Ausführen</value>
+  </data>
+  <data name="Tooling.HelloProgressStarted" xml:space="preserve">
+    <value>[{0:HH:mm:ss}] Beispielwerkzeug gestartet</value>
+  </data>
+  <data name="Tooling.HelloProgressGreeting" xml:space="preserve">
+    <value>[{0:HH:mm:ss}] Hallo, {1}!</value>
+  </data>
+  <data name="Tooling.HelloProgressLogWritten" xml:space="preserve">
+    <value>[{0:HH:mm:ss}] Protokoll gespeichert unter {1}</value>
+  </data>
+  <data name="Tooling.HelloProgressDone" xml:space="preserve">
+    <value>[{0:HH:mm:ss}] Fertig</value>
+  </data>
+  <data name="Tooling.HelloSuccessLogPath" xml:space="preserve">
+    <value>Protokolldatei: {0}</value>
+  </data>
+  <data name="Tooling.DumpSqlBaseToolDescription" xml:space="preserve">
+    <value>Exportiert die Client-Datenbank in eine .sql-Datei pro Tabelle. Diese Dateien sind die bearbeitbare Quelle.</value>
+  </data>
+  <data name="Tooling.DumpSourceDatabaseFieldLabel" xml:space="preserve">
+    <value>Client-Quelldatenbank (compact.sqlite3)</value>
+  </data>
+  <data name="Tooling.DumpOutputFolderFieldLabel" xml:space="preserve">
+    <value>Ausgabeordner sql_base</value>
+  </data>
+  <data name="Tooling.DumpButton" xml:space="preserve">
+    <value>Exportieren</value>
+  </data>
+  <data name="Tooling.DumpConfirmOverwriteFiles" xml:space="preserve">
+    <value>sql_base enthält bereits Dateien ({0}). Überschreiben?</value>
+  </data>
+  <data name="Tooling.DumpSourceDatabaseNotFound" xml:space="preserve">
+    <value>Quelldatenbank nicht gefunden: {0}</value>
+  </data>
+  <data name="Tooling.DumpProgressStarted" xml:space="preserve">
+    <value>Export gestartet: {0} → {1}</value>
+  </data>
+  <data name="Tooling.DumpNulWarningCount" xml:space="preserve">
+    <value>Warnungen zu NUL-Bytes: {0}</value>
+  </data>
+  <data name="Tooling.DumpNulWarningRow" xml:space="preserve">
+    <value>  {0}/{1} (Primärschlüssel: {2})</value>
+  </data>
+  <data name="Tooling.DumpProgressCompleted" xml:space="preserve">
+    <value>Fertig. Tabellen: {0}, Zeilen: {1}. Dauer: {2:F1} s. Protokoll: {3}</value>
+  </data>
+  <data name="Tooling.DumpSuccessWithoutWarnings" xml:space="preserve">
+    <value>Export abgeschlossen. Tabellen: {0}, Zeilen: {1}.</value>
+  </data>
+  <data name="Tooling.DumpSuccessWithWarnings" xml:space="preserve">
+    <value>Export abgeschlossen. Tabellen: {0}, Zeilen: {1}. Warnungen zu NUL-Bytes: {2}.</value>
+  </data>
+  <data name="Tooling.DumpFailed" xml:space="preserve">
+    <value>Export fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Tooling.BuildCompactToolDescription" xml:space="preserve">
+    <value>Erstellt die bearbeitbare Spieldatenbank aus sql_base und wendet vorhandene Patches aus sql_update an.</value>
+  </data>
+  <data name="Tooling.BuildSqlBaseFolderFieldLabel" xml:space="preserve">
+    <value>Ordner sql_base</value>
+  </data>
+  <data name="Tooling.BuildSqlUpdateFolderFieldLabel" xml:space="preserve">
+    <value>Ordner sql_update (optional)</value>
+  </data>
+  <data name="Tooling.BuildOutputDatabaseFieldLabel" xml:space="preserve">
+    <value>Ausgabedatei für die Spieldatenbank</value>
+  </data>
+  <data name="Tooling.BuildButton" xml:space="preserve">
+    <value>Erstellen</value>
+  </data>
+  <data name="Tooling.BuildConfirmReplaceDatabase" xml:space="preserve">
+    <value>Die Spieldatenbank ist bereits vorhanden. Soll sie ersetzt werden?</value>
+  </data>
+  <data name="Tooling.BuildSqlBaseFilesMissing" xml:space="preserve">
+    <value>Der Ordner sql_base fehlt oder enthält keine .sql-Dateien.</value>
+  </data>
+  <data name="Tooling.BuildProgressStarted" xml:space="preserve">
+    <value>Erstellung von mist_compact gestartet.</value>
+  </data>
+  <data name="Tooling.BuildProgressClosingDatabase" xml:space="preserve">
+    <value>Spieldatenbank wird geschlossen.</value>
+  </data>
+  <data name="Tooling.BuildProgressReplacingDatabase" xml:space="preserve">
+    <value>Vorhandene Spieldatenbank wird ersetzt.</value>
+  </data>
+  <data name="Tooling.BuildProgressNoUpdatePatches" xml:space="preserve">
+    <value>Keine Patches in sql_update. Nur die Basis wird erstellt.</value>
+  </data>
+  <data name="Tooling.BuildProgressCompleted" xml:space="preserve">
+    <value>Erstellung abgeschlossen. Basisdateien: {0}, angewendete Patches: {1}. Dauer: {2:F1} s.</value>
+  </data>
+  <data name="Tooling.BuildFailed" xml:space="preserve">
+    <value>Erstellung fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Tooling.BuildFailedToReopenDatabase" xml:space="preserve">
+    <value>Spieldatenbank konnte nach dem Fehler nicht erneut geöffnet werden: {0}</value>
+  </data>
+  <data name="Tooling.DatabaseToolFileProgress" xml:space="preserve">
+    <value>({0}/{1}) {2}</value>
+  </data>
+</root>

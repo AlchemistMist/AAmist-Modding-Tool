@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Compact.SourceEditLocked" xml:space="preserve">
+    <value>Diese Änderung ist gesperrt. Stellen Sie die Compact-Anzeigesprache auf die Basissprache ein, um bestehende Quelldatensätze zu bearbeiten.</value>
+  </data>
+  <data name="Compact.EmptyDatabaseFilePath" xml:space="preserve">
+    <value>Der Dateipfad darf nicht leer sein.</value>
+  </data>
+  <data name="Compact.GameDatabaseNotLoaded" xml:space="preserve">
+    <value>Die Spieldatenbank ist nicht geladen.</value>
+  </data>
+  <data name="Compact.InstallWriteCheckFailed" xml:space="preserve">
+    <value>Die Prüfung für Schreibvorgänge an der Compact-Lokalisierung konnte nicht eingerichtet werden.</value>
+  </data>
+  <data name="Compact.WriteCheckAlreadyRunning" xml:space="preserve">
+    <value>Eine Prüfung für einen Compact-Schreibvorgang läuft bereits.</value>
+  </data>
+  <data name="Compact.UnknownLanguageColumn" xml:space="preserve">
+    <value>Unbekannte Sprachspalte.</value>
+  </data>
+  <data name="Compact.NoSourceMappingForField" xml:space="preserve">
+    <value>In Compact ist keine Quelle für {0}.{1} zugeordnet.</value>
+  </data>
+  <data name="Compact.RequestedTranslationLanguageUnavailable" xml:space="preserve">
+    <value>Die gewählte Übersetzungssprache ist nicht verfügbar.</value>
+  </data>
+  <data name="Compact.ConfiguredBaseLanguageUnavailable" xml:space="preserve">
+    <value>Die eingestellte Basissprache von Compact ist nicht verfügbar.</value>
+  </data>
+  <data name="Compact.BaseNameCannotBeNull" xml:space="preserve">
+    <value>Der Name in der Basissprache darf nicht NULL sein.</value>
+  </data>
+  <data name="Compact.SourceAndBaseFieldTextMustMatch" xml:space="preserve">
+    <value>Der Quelltext und der Text in der Basissprache für „{0}“ müssen übereinstimmen. Bearbeiten Sie nur einen der Texte oder geben Sie in beide denselben Text ein.</value>
+  </data>
+  <data name="Compact.BaseFieldTextRequiredForDraftHandover" xml:space="preserve">
+    <value>Geben Sie den Text für „{0}“ in der Basissprache ein, um den Entwurf zu übernehmen.</value>
+  </data>
+  <data name="Compact.TranslationRowNoLongerExists" xml:space="preserve">
+    <value>Die Übersetzung ist nicht mehr vorhanden.</value>
+  </data>
+  <data name="Compact.TranslationFieldRequiresTextOrNull" xml:space="preserve">
+    <value>Ein übersetztes Feld muss Text oder NULL enthalten.</value>
+  </data>
+  <data name="Compact.DraftCopyRequiresRecordFromCurrentSave" xml:space="preserve">
+    <value>Text aus einem Entwurf kann nur in einen Datensatz kopiert werden, der bei diesem Speichervorgang erstellt wurde.</value>
+  </data>
+  <data name="Compact.DraftFieldHasMultipleTranslations" xml:space="preserve">
+    <value>Für ein Entwurfsfeld wurde mehr als eine Übersetzung angegeben.</value>
+  </data>
+  <data name="Compact.RecordKeyValueRequired" xml:space="preserve">
+    <value>Geben Sie den Wert für den Datensatzschlüssel {0} in {1} an.</value>
+  </data>
+  <data name="Compact.NoSupportedRecordKey" xml:space="preserve">
+    <value>Compact unterstützt für {0} keinen Datensatzschlüssel.</value>
+  </data>
+  <data name="Compact.TranslationRowIdentityRequired" xml:space="preserve">
+    <value>Ein Übersetzungseintrag benötigt eine Tabelle, ein Feld und eine Datensatz-ID.</value>
+  </data>
+  <data name="Compact.RecordIdAlreadyHasTranslationData" xml:space="preserve">
+    <value>Für diese Datensatz-ID sind bereits Übersetzungsdaten vorhanden. Wählen Sie eine noch nicht verwendete ID.</value>
+  </data>
+  <data name="Compact.NewSourceRecordReadFailed" xml:space="preserve">
+    <value>Der neue Datensatz {0} #{1} konnte nicht gelesen werden.</value>
+  </data>
+  <data name="Compact.TranslationFieldAlreadyExists" xml:space="preserve">
+    <value>Dieses Übersetzungsfeld ist bereits vorhanden. Laden Sie es, um Änderungen vorzunehmen.</value>
+  </data>
+  <data name="Compact.InsertCompactRecordFailed" xml:space="preserve">
+    <value>Der Compact-Datensatz konnte nicht hinzugefügt werden.</value>
+  </data>
+  <data name="Compact.NoKnownRecordKey" xml:space="preserve">
+    <value>Für {0} ist kein Compact-Datensatzschlüssel bekannt.</value>
+  </data>
+  <data name="Compact.RecordIdMatchesMultipleRows" xml:space="preserve">
+    <value>{0} #{1} entspricht mehr als einem Datensatz.</value>
+  </data>
+  <data name="Compact.SourceFieldRequiresExactlyOneMatchingRow" xml:space="preserve">
+    <value>Compact konnte {0}.{1} #{2} keinem eindeutigen Quelldatensatz zuordnen.</value>
+  </data>
+  <data name="Compact.ChooseCompactSourceTable" xml:space="preserve">
+    <value>Wählen Sie eine Compact-Quelltabelle aus.</value>
+  </data>
+  <data name="Compact.DraftCreationRequiresNonBaseLanguage" xml:space="preserve">
+    <value>Wählen Sie eine andere Compact-Sprache als die Basissprache, um einen Übersetzungsentwurf zu erstellen.</value>
+  </data>
+  <data name="Compact.DraftAndBaseLanguagesUnavailable" xml:space="preserve">
+    <value>Sowohl die Entwurfssprache als auch die Basissprache müssen in Compact verfügbar sein.</value>
+  </data>
+  <data name="Compact.DraftFieldReadFailed" xml:space="preserve">
+    <value>Der Entwurfstext für {0}.{1} #{2} konnte nicht gelesen werden.</value>
+  </data>
+  <data name="Compact.DraftFieldTextRequiredBeforeCreation" xml:space="preserve">
+    <value>Geben Sie vor dem Erstellen eines Entwurfs einen Text für „{0}“ ein.</value>
+  </data>
+  <data name="Compact.DraftFieldCannotBeBlank" xml:space="preserve">
+    <value>Das Entwurfsfeld „{0}“ darf nicht leer sein.</value>
+  </data>
+  <data name="Compact.DraftSourceAndTranslationNoLongerMatch" xml:space="preserve">
+    <value>Der Entwurf und seine Übersetzung ({0}) stimmen nicht mehr überein. Ändern Sie die Quelle nicht und bitten Sie jemanden, der die Basissprache bearbeitet, sie zu prüfen.</value>
+  </data>
+  <data name="Compact.ChooseExistingGameTable" xml:space="preserve">
+    <value>Wählen Sie eine vorhandene Spieltabelle aus.</value>
+  </data>
+  <data name="Compact.ChooseTextFieldOnExistingGameRecord" xml:space="preserve">
+    <value>Wählen Sie ein Textfeld in einem vorhandenen Spieldatensatz aus.</value>
+  </data>
+  <data name="Compact.SourceRecordDoesNotExist" xml:space="preserve">
+    <value>Der Quelldatensatz ist nicht vorhanden.</value>
+  </data>
+  <data name="Compact.SourceRecordKeyNotUnique" xml:space="preserve">
+    <value>Der Schlüssel des Quelldatensatzes ist nicht eindeutig.</value>
+  </data>
+</root>

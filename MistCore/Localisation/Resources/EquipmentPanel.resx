@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="EquipmentPanel.SheetWindowTitle" xml:space="preserve">
+    <value>Equipment Manager - Sheet</value>
+  </data>
+  <data name="EquipmentPanel.AssetsWindowTitle" xml:space="preserve">
+    <value>Equipment Manager - Assets</value>
+  </data>
+  <data name="EquipmentPanel.ManagerErrorTitle" xml:space="preserve">
+    <value>Equipment Manager</value>
+  </data>
+  <data name="EquipmentPanel.WindowStartFailed" xml:space="preserve">
+    <value>Could not start equipment view: {0}</value>
+  </data>
+  <data name="EquipmentPanel.DiscardSheetChangesConfirmation" xml:space="preserve">
+    <value>Discard unsaved sheet changes? Use Save to app DB in the sheet to keep them.</value>
+  </data>
+  <data name="EquipmentPanel.ArmourManagerWindowTitle" xml:space="preserve">
+    <value>Armour Asset Manager - {0}</value>
+  </data>
+  <data name="EquipmentPanel.SharedChrAndDiffuseTitleSuffix" xml:space="preserve">
+    <value>{0} - Shared CHR + diffuse</value>
+  </data>
+  <data name="EquipmentPanel.SharedChrTitleSuffix" xml:space="preserve">
+    <value>{0} - Shared CHR</value>
+  </data>
+  <data name="EquipmentPanel.LiveInventoryReadOnly" xml:space="preserve">
+    <value>The live wearable inventory is read-only.</value>
+  </data>
+  <data name="EquipmentPanel.SelectPiecesToAssembleSet" xml:space="preserve">
+    <value>Select pieces in the grid to assemble a set.</value>
+  </data>
+  <data name="EquipmentPanel.SetPreviewErrorTitle" xml:space="preserve">
+    <value>Set preview</value>
+  </data>
+  <data name="EquipmentPanel.WaitForDraftOperation" xml:space="preserve">
+    <value>Wait for the current draft operation.</value>
+  </data>
+  <data name="EquipmentPanel.CloseDraftReviewBeforeChanges" xml:space="preserve">
+    <value>Close the draft review before changing it.</value>
+  </data>
+  <data name="EquipmentPanel.PieceNoLongerInCatalogue" xml:space="preserve">
+    <value>One of these pieces is no longer in the catalogue.</value>
+  </data>
+  <data name="EquipmentPanel.DraftStagedStatus" xml:space="preserve">
+    <value>Draft staged. Game files are unchanged.</value>
+  </data>
+  <data name="EquipmentPanel.BlenderStartupFailed" xml:space="preserve">
+    <value>Blender startup: {0}</value>
+  </data>
+  <data name="EquipmentPanel.MissingBlenderExecutable" xml:space="preserve">
+    <value>No Blender executable selected.</value>
+  </data>
+  <data name="EquipmentPanel.PreviewCancelled" xml:space="preserve">
+    <value>Preview update cancelled.</value>
+  </data>
+  <data name="EquipmentPanel.PreviewCompleteProgress" xml:space="preserve">
+    <value>{0} complete</value>
+  </data>
+  <data name="EquipmentPanel.PreviewStoppedProgress" xml:space="preserve">
+    <value>{0} stopped</value>
+  </data>
+</root>

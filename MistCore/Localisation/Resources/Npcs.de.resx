@@ -1,0 +1,538 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Npcs.BrowseEditorHeading" xml:space="preserve">
+    <value>NSCs</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateDifficultyHelp" xml:space="preserve">
+    <value>Schwierigkeitsgrad des NSC.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateFactionHelp" xml:space="preserve">
+    <value>Fraktion dieser NSC-Vorlage.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateLevelHelp" xml:space="preserve">
+    <value>Stufe der NSC-Vorlage.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateLinkedDoodadHelp" xml:space="preserve">
+    <value>Mit diesem NSC verknüpftes Weltobjekt.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateNameHelp" xml:space="preserve">
+    <value>Name der NSC-Vorlage. In den Informationsansichten hat der übersetzte Name Vorrang.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplatePlayerInteractionsHelp" xml:space="preserve">
+    <value>Verfügbare Spielerinteraktionen mit diesem NSC.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateRaceHelp" xml:space="preserve">
+    <value>Volk dieser NSC-Vorlage.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateServerAiHelp" xml:space="preserve">
+    <value>Server-KI-Parameter dieses NSC.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateTypeHelp" xml:space="preserve">
+    <value>Typ des NSC.</value>
+  </data>
+  <data name="Npcs.CardsDefaultCategory" xml:space="preserve">
+    <value>Karten</value>
+  </data>
+  <data name="Npcs.CardsFitToWidth" xml:space="preserve">
+    <value>An Breite anpassen</value>
+  </data>
+  <data name="Npcs.CardsGroupCategory" xml:space="preserve">
+    <value>Gruppe</value>
+  </data>
+  <data name="Npcs.CardsNoneInDirectory" xml:space="preserve">
+    <value>Keine NSC-Karten in {0} gefunden</value>
+  </data>
+  <data name="Npcs.CardsOpenFailed" xml:space="preserve">
+    <value>Karte konnte nicht geöffnet werden: {0}</value>
+  </data>
+  <data name="Npcs.CardsShowActualSize" xml:space="preserve">
+    <value>Tatsächliche Größe</value>
+  </data>
+  <data name="Npcs.CardsZoneCategory" xml:space="preserve">
+    <value>Gebiet</value>
+  </data>
+  <data name="Npcs.OutfitAddClothingPack" xml:space="preserve">
+    <value>Kleidungspaket hinzufügen</value>
+  </data>
+  <data name="Npcs.OutfitAddWeaponPack" xml:space="preserve">
+    <value>Waffenpaket hinzufügen</value>
+  </data>
+  <data name="Npcs.OutfitAllRacesFilter" xml:space="preserve">
+    <value>Alle Völker</value>
+  </data>
+  <data name="Npcs.OutfitAllZonesFilter" xml:space="preserve">
+    <value>Alle Gebiete</value>
+  </data>
+  <data name="Npcs.OutfitBlenderPreviewContext" xml:space="preserve">
+    <value>Kleidungsvorschau in Blender - {0} | {1}</value>
+  </data>
+  <data name="Npcs.OutfitBlenderPreviewHeading" xml:space="preserve">
+    <value>Kleidungsvorschau in Blender</value>
+  </data>
+  <data name="Npcs.OutfitCancelThumbnailGeneration" xml:space="preserve">
+    <value>Erstellung der Vorschaubilder abbrechen</value>
+  </data>
+  <data name="Npcs.OutfitChooseOrRemoveItemHint" xml:space="preserve">
+    <value>Ausrüstungsgegenstand auswählen oder entfernen</value>
+  </data>
+  <data name="Npcs.OutfitClearBlenderPreview" xml:space="preserve">
+    <value>Vorschau leeren</value>
+  </data>
+  <data name="Npcs.OutfitConfirmDiscardUnsavedPack" xml:space="preserve">
+    <value>Nicht gespeicherte Änderungen am Ausrüstungspaket verwerfen?</value>
+  </data>
+  <data name="Npcs.OutfitDeselectAllRelatedSlots" xml:space="preserve">
+    <value>Keine Plätze</value>
+  </data>
+  <data name="Npcs.OutfitDiscardPendingPackChanges" xml:space="preserve">
+    <value>Ausstehende Paketänderungen verwerfen? Wählen Sie zuerst „Übernehmen“, um sie zu speichern.</value>
+  </data>
+  <data name="Npcs.OutfitDwarfRaceLabel" xml:space="preserve">
+    <value>Zwerg</value>
+  </data>
+  <data name="Npcs.OutfitEditorDialogTitle" xml:space="preserve">
+    <value>NSC-Kleidung</value>
+  </data>
+  <data name="Npcs.OutfitElfRaceLabel" xml:space="preserve">
+    <value>Elf</value>
+  </data>
+  <data name="Npcs.OutfitEmptyRelatedSlotHint" xml:space="preserve">
+    <value>Dieser Platz ist leer</value>
+  </data>
+  <data name="Npcs.OutfitEmptySlotLabel" xml:space="preserve">
+    <value>Leer</value>
+  </data>
+  <data name="Npcs.OutfitEquipmentGradeHint" xml:space="preserve">
+    <value>Ausrüstungsgrad im Paket</value>
+  </data>
+  <data name="Npcs.OutfitEquipmentItemNotFound" xml:space="preserve">
+    <value>Gegenstand nicht gefunden: {0}</value>
+  </data>
+  <data name="Npcs.OutfitFairyRaceLabel" xml:space="preserve">
+    <value>Fee</value>
+  </data>
+  <data name="Npcs.OutfitFemaleNpcLabel" xml:space="preserve">
+    <value>weiblich</value>
+  </data>
+  <data name="Npcs.OutfitGalleryUsageInstructions" xml:space="preserve">
+    <value>Wählen Sie ein Paket. Die Volksschaltflächen ändern die Vorschaureihen. Klicken Sie auf ein 3D-Teil, um es in Blender anzuzeigen.</value>
+  </data>
+  <data name="Npcs.OutfitGeneratePackThumbnails" xml:space="preserve">
+    <value>Vorschaubilder für das Paket erstellen</value>
+  </data>
+  <data name="Npcs.OutfitGradeMustBeNonNegative" xml:space="preserve">
+    <value>Der Grad muss eine nichtnegative ganze Zahl sein: {0}</value>
+  </data>
+  <data name="Npcs.OutfitHideModelThumbnails" xml:space="preserve">
+    <value>3D-Vorschaubilder ausblenden</value>
+  </data>
+  <data name="Npcs.OutfitInvalidPackField" xml:space="preserve">
+    <value>Ungültiges Paketfeld: {0}</value>
+  </data>
+  <data name="Npcs.OutfitItemChangeInstructions" xml:space="preserve">
+    <value>Ändern Sie Gegenstände über „Auswählen“. Nur die Paketfelder werden gespeichert.</value>
+  </data>
+  <data name="Npcs.OutfitLoadingPackAndSpawnUsage" xml:space="preserve">
+    <value>Paketverwendung und Spawnpunkte in Gebieten und Zwischensequenzen werden geladen…</value>
+  </data>
+  <data name="Npcs.OutfitLoadingSlotThumbnail" xml:space="preserve">
+    <value>Wird geladen…</value>
+  </data>
+  <data name="Npcs.OutfitMaleNpcLabel" xml:space="preserve">
+    <value>männlich</value>
+  </data>
+  <data name="Npcs.OutfitMatchRelatedPackBySlotItemTooltip" xml:space="preserve">
+    <value>Gegenstand {1} im Platz {0} abgleichen</value>
+  </data>
+  <data name="Npcs.OutfitMatchingPackCount" xml:space="preserve">
+    <value>{0:N0} passende Pakete</value>
+  </data>
+  <data name="Npcs.OutfitMatchingPacksInZone" xml:space="preserve">
+    <value>{0:N0} passende Pakete in {1}</value>
+  </data>
+  <data name="Npcs.OutfitMissingEquipmentItem" xml:space="preserve">
+    <value>Gegenstand fehlt</value>
+  </data>
+  <data name="Npcs.OutfitMissingSlotThumbnail" xml:space="preserve">
+    <value>Keine 3D-Vorschau</value>
+  </data>
+  <data name="Npcs.OutfitNoAssetForNpcContext" xml:space="preserve">
+    <value>Für diesen NSC-Kontext ist keine Ressource verfügbar.</value>
+  </data>
+  <data name="Npcs.OutfitNoAssetForPackUsers" xml:space="preserve">
+    <value>Keine Ressource für NSCs, die dieses Paket verwenden</value>
+  </data>
+  <data name="Npcs.OutfitNoAssetsToRender" xml:space="preserve">
+    <value>Keine passenden NSC-Ressourcen zum Rendern gefunden.</value>
+  </data>
+  <data name="Npcs.OutfitNoFemaleNpcForRaceTooltip" xml:space="preserve">
+    <value>Kein weiblicher NSC dieses Volkes verwendet dieses Paket</value>
+  </data>
+  <data name="Npcs.OutfitNoMaleNpcForRaceTooltip" xml:space="preserve">
+    <value>Kein männlicher NSC dieses Volkes verwendet dieses Paket</value>
+  </data>
+  <data name="Npcs.OutfitNoMatchingRaceAndGender" xml:space="preserve">
+    <value>Kein NSC dieses Volkes und Geschlechts verwendet dieses Paket.</value>
+  </data>
+  <data name="Npcs.OutfitNpcGenderColumn" xml:space="preserve">
+    <value>Geschlecht</value>
+  </data>
+  <data name="Npcs.OutfitNpcSpawnCountColumn" xml:space="preserve">
+    <value>Anzahl</value>
+  </data>
+  <data name="Npcs.OutfitNpcSpawnUsageHeading" xml:space="preserve">
+    <value>NSCs und Spawngebiete</value>
+  </data>
+  <data name="Npcs.OutfitNpcSpawnZonesColumn" xml:space="preserve">
+    <value>Gebiete</value>
+  </data>
+  <data name="Npcs.OutfitOnlyEquipmentPacksEditable" xml:space="preserve">
+    <value>Hier können nur Ausrüstungspakete bearbeitet werden.</value>
+  </data>
+  <data name="Npcs.OutfitPackSavedStatus" xml:space="preserve">
+    <value>Paket übernommen. Gegenstandstabellen wurden nicht geändert.</value>
+  </data>
+  <data name="Npcs.OutfitPackSearchHint" xml:space="preserve">
+    <value>Ein Paket nach ID oder Name suchen</value>
+  </data>
+  <data name="Npcs.OutfitPreviewFemaleOutfitTooltip" xml:space="preserve">
+    <value>Vollständige weibliche Kleidung anzeigen und ihre Teile auswählen</value>
+  </data>
+  <data name="Npcs.OutfitPreviewMaleOutfitTooltip" xml:space="preserve">
+    <value>Vollständige männliche Kleidung anzeigen und ihre Teile auswählen</value>
+  </data>
+  <data name="Npcs.OutfitPreviewPieceToggleTooltip" xml:space="preserve">
+    <value>{0}: {1}
+Zum Ein- oder Ausblenden dieses Teils in Blender klicken</value>
+  </data>
+  <data name="Npcs.OutfitPreviewReadyControlsHint" xml:space="preserve">
+    <value>Kleidung ist bereit. Zum Drehen ziehen, zum Zoomen das Mausrad verwenden.</value>
+  </data>
+  <data name="Npcs.OutfitRaceAndPackCount" xml:space="preserve">
+    <value>{0} ({1:N0})</value>
+  </data>
+  <data name="Npcs.OutfitRaceDoesNotUsePackTooltip" xml:space="preserve">
+    <value>Kein NSC des Volkes {0} verwendet dieses Paket</value>
+  </data>
+  <data name="Npcs.OutfitRaceFilterLabel" xml:space="preserve">
+    <value>Volk</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPackPreviewTooltip" xml:space="preserve">
+    <value>Nur Vorschau: {0} | {1} ({2})</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPackSharedSlotsTooltip" xml:space="preserve">
+    <value>{0}
+Gemeinsame Plätze: {1}</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPacksHeading" xml:space="preserve">
+    <value>Verwandte Pakete</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPacksIgnoreGalleryFiltersHint" xml:space="preserve">
+    <value>Durchsucht alle Pakete unabhängig von der Hauptsuche und den Gebiets- oder Volksfiltern.</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPacksMatchingSlotCount" xml:space="preserve">
+    <value>{0:N0} verwandte Pakete - mindestens ein ausgewählter Platz stimmt überein.</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPreviewContext" xml:space="preserve">
+    <value>Vorschau der verwandten Kleidung - {0} | {1}</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPreviewErrorTitle" xml:space="preserve">
+    <value>Vorschau der verwandten Kleidung</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPreviewGenderUnavailable" xml:space="preserve">
+    <value>Für dieses Geschlecht ist kein Modellkontext verfügbar</value>
+  </data>
+  <data name="Npcs.OutfitRelatedSlotMatchingHint" xml:space="preserve">
+    <value>Pakete anzeigen, die in einem ausgewählten Platz dieselbe Gegenstands-ID verwenden. Leere Plätze zählen nicht als Übereinstimmung.</value>
+  </data>
+  <data name="Npcs.OutfitRevertPackChanges" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
+  <data name="Npcs.OutfitSelectAllRelatedSlots" xml:space="preserve">
+    <value>Alle Plätze</value>
+  </data>
+  <data name="Npcs.OutfitSelectPackForComparison" xml:space="preserve">
+    <value>Wählen Sie ein Paket, um seine Gegenstände zu vergleichen.</value>
+  </data>
+  <data name="Npcs.OutfitSelectRaceTooltip" xml:space="preserve">
+    <value>Volk auswählen: {0}</value>
+  </data>
+  <data name="Npcs.OutfitShowAssembledPreview" xml:space="preserve">
+    <value>Kleidung anzeigen</value>
+  </data>
+  <data name="Npcs.OutfitSlotBackpack" xml:space="preserve">
+    <value>Rucksack</value>
+  </data>
+  <data name="Npcs.OutfitSlotBelt" xml:space="preserve">
+    <value>Gürtel</value>
+  </data>
+  <data name="Npcs.OutfitSlotBracelet" xml:space="preserve">
+    <value>Armband</value>
+  </data>
+  <data name="Npcs.OutfitSlotCape" xml:space="preserve">
+    <value>Umhang</value>
+  </data>
+  <data name="Npcs.OutfitSlotChest" xml:space="preserve">
+    <value>Brust</value>
+  </data>
+  <data name="Npcs.OutfitSlotCosplay" xml:space="preserve">
+    <value>Kostüm</value>
+  </data>
+  <data name="Npcs.OutfitSlotFeet" xml:space="preserve">
+    <value>Füße</value>
+  </data>
+  <data name="Npcs.OutfitSlotGloves" xml:space="preserve">
+    <value>Handschuhe</value>
+  </data>
+  <data name="Npcs.OutfitSlotHead" xml:space="preserve">
+    <value>Kopf</value>
+  </data>
+  <data name="Npcs.OutfitSlotLegs" xml:space="preserve">
+    <value>Beine</value>
+  </data>
+  <data name="Npcs.OutfitSlotMainHand" xml:space="preserve">
+    <value>Haupthand</value>
+  </data>
+  <data name="Npcs.OutfitSlotMusicalInstrument" xml:space="preserve">
+    <value>Instrument</value>
+  </data>
+  <data name="Npcs.OutfitSlotNecklace" xml:space="preserve">
+    <value>Halskette</value>
+  </data>
+  <data name="Npcs.OutfitSlotOffHand" xml:space="preserve">
+    <value>Nebenhand</value>
+  </data>
+  <data name="Npcs.OutfitSlotRangedWeapon" xml:space="preserve">
+    <value>Fernkampf</value>
+  </data>
+  <data name="Npcs.OutfitSlotStabilizer" xml:space="preserve">
+    <value>Stabilisator</value>
+  </data>
+  <data name="Npcs.OutfitSlotUnderpants" xml:space="preserve">
+    <value>Unterhose</value>
+  </data>
+  <data name="Npcs.OutfitSlotUndershirt" xml:space="preserve">
+    <value>Unterhemd</value>
+  </data>
+  <data name="Npcs.OutfitThumbnailGenerationProgress" xml:space="preserve">
+    <value>Vorschaubilder: {0}/{1}, {2} fehlgeschlagen.</value>
+  </data>
+  <data name="Npcs.OutfitThumbnailsUpdatedStatus" xml:space="preserve">
+    <value>Die Paketvorschaubilder sind aktualisiert.</value>
+  </data>
+  <data name="Npcs.OutfitUnavailableSlotThumbnail" xml:space="preserve">
+    <value>Nicht verfügbar</value>
+  </data>
+  <data name="Npcs.OutfitUnknownModelRaceAndGender" xml:space="preserve">
+    <value>Volk und Geschlecht des NSC-Modells sind unbekannt</value>
+  </data>
+  <data name="Npcs.OutfitUnusedPackCardLabel" xml:space="preserve">
+    <value>Unbenutztes Paket</value>
+  </data>
+  <data name="Npcs.OutfitUnusedPackEditHint" xml:space="preserve">
+    <value>Dieses Paket wird nicht verwendet. Die Volksschaltflächen sind deaktiviert; die Paketfelder bleiben bearbeitbar.</value>
+  </data>
+  <data name="Npcs.OutfitUpdatingBlenderPreview" xml:space="preserve">
+    <value>Blender-Vorschau wird aktualisiert…</value>
+  </data>
+  <data name="Npcs.OutfitVariantAssetNameConflict" xml:space="preserve">
+    <value>{0}
+Dieser Gegenstand verwendet je nach Volk und Geschlecht unterschiedliche Ressourcennamen.</value>
+  </data>
+  <data name="Npcs.OutfitZoneAndPackCount" xml:space="preserve">
+    <value>{0} ({1:N0} Pakete)</value>
+  </data>
+  <data name="Npcs.OutfitZoneFilterLabel" xml:space="preserve">
+    <value>Gebiet</value>
+  </data>
+  <data name="Npcs.SpawnersCinematicZoneLabel" xml:space="preserve">
+    <value>Zwischensequenz</value>
+  </data>
+  <data name="Npcs.SpawnersInstanceKeyColumn" xml:space="preserve">
+    <value>Instanzschlüssel</value>
+  </data>
+  <data name="Npcs.SpawnersLoadedPlacementCount" xml:space="preserve">
+    <value>{0:N0} NSC-Platzierungen. Editor- und Serverquellen werden getrennt angezeigt.</value>
+  </data>
+  <data name="Npcs.SpawnersNoPlacementFound" xml:space="preserve">
+    <value>Keine Platzierung gefunden</value>
+  </data>
+  <data name="Npcs.SpawnersNpcIdentifierColumn" xml:space="preserve">
+    <value>NSC-ID</value>
+  </data>
+  <data name="Npcs.SpawnersPlacementIdentifierColumn" xml:space="preserve">
+    <value>Platzierungs-ID</value>
+  </data>
+  <data name="Npcs.SpawnersPositionColumn" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Npcs.SpawnersReloadPlacementFiles" xml:space="preserve">
+    <value>Spawn-Dateien neu laden</value>
+  </data>
+  <data name="Npcs.SpawnersSearchByNpcZoneOrSource" xml:space="preserve">
+    <value>NSC-ID, Gebiet oder Quelle</value>
+  </data>
+  <data name="Npcs.SpawnersSourceFileColumn" xml:space="preserve">
+    <value>Quelle</value>
+  </data>
+  <data name="Npcs.SpawnersSpawnerTypeColumn" xml:space="preserve">
+    <value>Spawn-Typ</value>
+  </data>
+  <data name="Npcs.SpawnersUnmappedZoneLabel" xml:space="preserve">
+    <value>Nicht zugeordnetes Gebiet</value>
+  </data>
+  <data name="Npcs.SpawnersUnresolvedZoneKeyLabel" xml:space="preserve">
+    <value>Gebietsschlüssel {0}</value>
+  </data>
+  <data name="Npcs.SpawnersWorldFolderMissingWarning" xml:space="preserve">
+    <value>Weltordner nicht gefunden: {0}</value>
+  </data>
+  <data name="Npcs.SummonsAdditionalPreviewWarnings" xml:space="preserve">
+    <value> (+{0} weitere)</value>
+  </data>
+  <data name="Npcs.SummonsAllFamiliesFilter" xml:space="preserve">
+    <value>Alle Familien</value>
+  </data>
+  <data name="Npcs.SummonsAllGroupsFilter" xml:space="preserve">
+    <value>Alle Gruppen</value>
+  </data>
+  <data name="Npcs.SummonsAllTypesFilter" xml:space="preserve">
+    <value>Alle Typen</value>
+  </data>
+  <data name="Npcs.SummonsAnnotationSaveFailed" xml:space="preserve">
+    <value>Nicht gespeichert: {0}</value>
+  </data>
+  <data name="Npcs.SummonsAnnotationsSaved" xml:space="preserve">
+    <value>Gespeichert.</value>
+  </data>
+  <data name="Npcs.SummonsArmourAssetAccessibleName" xml:space="preserve">
+    <value>Rüstungsressource {0}: {1}</value>
+  </data>
+  <data name="Npcs.SummonsArmourAssetItemsTooltip" xml:space="preserve">
+    <value>Ressource Nr. {0}
+Gegenstände:
+{1}</value>
+  </data>
+  <data name="Npcs.SummonsArmourLoadFailed" xml:space="preserve">
+    <value>Rüstung konnte nicht geladen werden: {0}</value>
+  </data>
+  <data name="Npcs.SummonsBattlePetsFilter" xml:space="preserve">
+    <value>Kampfgefährten</value>
+  </data>
+  <data name="Npcs.SummonsFamilyColumn" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="Npcs.SummonsGroupColumn" xml:space="preserve">
+    <value>Gruppe</value>
+  </data>
+  <data name="Npcs.SummonsLinkedItemsTooltip" xml:space="preserve">
+    <value>Beschwörungsgegenstände:
+{0}</value>
+  </data>
+  <data name="Npcs.SummonsLoadingArmour" xml:space="preserve">
+    <value>Rüstung wird geladen…</value>
+  </data>
+  <data name="Npcs.SummonsLoadingModels" xml:space="preserve">
+    <value>Modelle werden geladen…</value>
+  </data>
+  <data name="Npcs.SummonsModelCannotBePreviewedInBlender" xml:space="preserve">
+    <value>Dieses Modell hat keine von Blender unterstützte Ressource.</value>
+  </data>
+  <data name="Npcs.SummonsModelGroupEditorLabel" xml:space="preserve">
+    <value>Modellgruppe (leer = ohne Gruppe)</value>
+  </data>
+  <data name="Npcs.SummonsModelHasNoVisibleGeometry" xml:space="preserve">
+    <value>Dieses Modell enthält keine sichtbare Geometrie.</value>
+  </data>
+  <data name="Npcs.SummonsModelIdentifierColumn" xml:space="preserve">
+    <value>Modell-ID</value>
+  </data>
+  <data name="Npcs.SummonsModelLoadFailed" xml:space="preserve">
+    <value>Die Modelle konnten nicht geladen werden.</value>
+  </data>
+  <data name="Npcs.SummonsModelNotesEditorLabel" xml:space="preserve">
+    <value>Modellnotizen</value>
+  </data>
+  <data name="Npcs.SummonsModelResultCount" xml:space="preserve">
+    <value>{0:N0} Modelle</value>
+  </data>
+  <data name="Npcs.SummonsModelTooltipHeading" xml:space="preserve">
+    <value>{0} (Modell Nr. {1})
+</value>
+  </data>
+  <data name="Npcs.SummonsMountsFilter" xml:space="preserve">
+    <value>Reittiere</value>
+  </data>
+  <data name="Npcs.SummonsNamedUngroupedChoice" xml:space="preserve">
+    <value>„Ungrouped“ (Gruppenname)</value>
+  </data>
+  <data name="Npcs.SummonsNoCompatiblePetArmour" xml:space="preserve">
+    <value>Keine kompatiblen Ressourcen für Begleiterrüstungen.</value>
+  </data>
+  <data name="Npcs.SummonsNoLinkedItems" xml:space="preserve">
+    <value>Keine verknüpften Beschwörungsgegenstände.</value>
+  </data>
+  <data name="Npcs.SummonsNpcTypeFilter" xml:space="preserve">
+    <value>NSCs</value>
+  </data>
+  <data name="Npcs.SummonsOpenBlenderPreview" xml:space="preserve">
+    <value>Blender-Vorschau öffnen</value>
+  </data>
+  <data name="Npcs.SummonsOpenBlenderToPreviewModel" xml:space="preserve">
+    <value>Öffnen Sie Blender, um dieses Modell in der Vorschau zu sehen.</value>
+  </data>
+  <data name="Npcs.SummonsPartialModelResultCount" xml:space="preserve">
+    <value>{0:N0} von {1:N0} Modellen</value>
+  </data>
+  <data name="Npcs.SummonsPetArmourEquipmentHint" xml:space="preserve">
+    <value>Wählen Sie ein Symbol, um ein Teil an- oder abzulegen. Zeigen Sie darauf, um die zugehörigen Gegenstände anzuzeigen.</value>
+  </data>
+  <data name="Npcs.SummonsPetArmourHeading" xml:space="preserve">
+    <value>Begleiterrüstung</value>
+  </data>
+  <data name="Npcs.SummonsPreviewModelHeading" xml:space="preserve">
+    <value>{0}  |  Modell Nr. {1}</value>
+  </data>
+  <data name="Npcs.SummonsPreviewNavigationHint" xml:space="preserve">
+    <value>Zum Drehen ziehen. Zum Zoomen das Mausrad verwenden.</value>
+  </data>
+  <data name="Npcs.SummonsPreviewNavigationWithNotesHint" xml:space="preserve">
+    <value>Zum Drehen ziehen. Zum Zoomen das Mausrad verwenden. Zeigen Sie hierher, um Vorschauhinweise zu lesen.</value>
+  </data>
+  <data name="Npcs.SummonsSaveModelAnnotations" xml:space="preserve">
+    <value>Gruppe und Notizen speichern</value>
+  </data>
+  <data name="Npcs.SummonsSavingAnnotations" xml:space="preserve">
+    <value>Wird gespeichert…</value>
+  </data>
+  <data name="Npcs.SummonsSearchHint" xml:space="preserve">
+    <value>Nach Modell, NSC-Name, Beschwörungsgegenstand, Gruppe oder Notiz suchen</value>
+  </data>
+  <data name="Npcs.SummonsSelectModelForArmour" xml:space="preserve">
+    <value>Wählen Sie ein Modell, um seine Rüstung zu sehen.</value>
+  </data>
+  <data name="Npcs.SummonsSelectModelForPreview" xml:space="preserve">
+    <value>Wählen Sie ein Modell für die Vorschau.</value>
+  </data>
+  <data name="Npcs.SummonsSelectModelThenOpenPreview" xml:space="preserve">
+    <value>Wählen Sie ein Modell, und öffnen Sie dann die Blender-Vorschau.</value>
+  </data>
+  <data name="Npcs.SummonsShowModelWithoutArmour" xml:space="preserve">
+    <value>Modell ohne Rüstung anzeigen</value>
+  </data>
+  <data name="Npcs.SummonsTypeFilterLabel" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Npcs.SummonsUngroupedModelLabel" xml:space="preserve">
+    <value>Ohne Gruppe</value>
+  </data>
+  <data name="Npcs.SummonsUpdatingBlenderPreview" xml:space="preserve">
+    <value>Blender-Vorschau wird aktualisiert…</value>
+  </data>
+</root>

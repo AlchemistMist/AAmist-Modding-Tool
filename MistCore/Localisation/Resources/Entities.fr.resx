@@ -1,0 +1,353 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Entities.FieldColumnHeading" xml:space="preserve">
+    <value>Champ</value>
+  </data>
+  <data name="Entities.ValueColumnHeading" xml:space="preserve">
+    <value>Valeur</value>
+  </data>
+  <data name="Entities.SearchByIdOrNameHint" xml:space="preserve">
+    <value>Rechercher par ID ou par nom</value>
+  </data>
+  <data name="Entities.SwitchViewEditHint" xml:space="preserve">
+    <value>Basculer entre la consultation et la modification</value>
+  </data>
+  <data name="Entities.ApplyDefinitionChangesButton" xml:space="preserve">
+    <value>Appliquer les modifications</value>
+  </data>
+  <data name="Entities.DiscardChangesAndReloadButton" xml:space="preserve">
+    <value>Abandonner / Recharger</value>
+  </data>
+  <data name="Entities.SharedDefinitionChangesNotice" xml:space="preserve">
+    <value>Les définitions liées peuvent être partagées. Les modifications apportées aux effets, contrôleurs, scénarios, groupes ou comportements affectent tous les éléments qui utilisent ces lignes.</value>
+  </data>
+  <data name="Entities.RelationshipsAndUsageHeading" xml:space="preserve">
+    <value>Relations et utilisation</value>
+  </data>
+  <data name="Entities.FilterFieldsHeading" xml:space="preserve">
+    <value>Filtrer les champs</value>
+  </data>
+  <data name="Entities.FilterFieldsByNameHint" xml:space="preserve">
+    <value>Filtrer les champs par nom</value>
+  </data>
+  <data name="Entities.CustomInformationRequiresReadOnlyBrowserError" xml:space="preserve">
+    <value>Un contenu d’information personnalisé exige une vue en lecture seule.</value>
+  </data>
+  <data name="Entities.ReloadDefinitionButton" xml:space="preserve">
+    <value>Recharger</value>
+  </data>
+  <data name="Entities.SelectDefinitionEmptyState" xml:space="preserve">
+    <value>Sélectionnez un résultat pour voir sa définition</value>
+  </data>
+  <data name="Entities.SearchResultCount" xml:space="preserve">
+    <value>{0:N0} résultats sur {1:N0}</value>
+  </data>
+  <data name="Entities.SearchResultCountWhileLoading" xml:space="preserve">
+    <value>{0:N0} résultats sur {1:N0} – chargement…</value>
+  </data>
+  <data name="Entities.NoSearchYetStatus" xml:space="preserve">
+    <value>Aucune recherche pour le moment</value>
+  </data>
+  <data name="Entities.WorkspaceRefreshedStatus" xml:space="preserve">
+    <value>Espace de travail actualisé.</value>
+  </data>
+  <data name="Entities.WorkspaceRestoredStatus" xml:space="preserve">
+    <value>Espace de travail restauré.</value>
+  </data>
+  <data name="Entities.RestoredDraftConflictStatus" xml:space="preserve">
+    <value>La définition enregistrée a changé. Vérifiez les modifications restaurées, puis abandonnez-les et rechargez la définition avant de la modifier.</value>
+  </data>
+  <data name="Entities.SearchingDefinitionsStatus" xml:space="preserve">
+    <value>Recherche en cours…</value>
+  </data>
+  <data name="Entities.NoMatchingDefinitionsStatus" xml:space="preserve">
+    <value>Aucune définition correspondante.</value>
+  </data>
+  <data name="Entities.SelectDefinitionResultStatus" xml:space="preserve">
+    <value>Sélectionnez un résultat pour voir sa définition.</value>
+  </data>
+  <data name="Entities.LoadingRelatedDefinitionsStatus" xml:space="preserve">
+    <value>Chargement des définitions liées…</value>
+  </data>
+  <data name="Entities.QuestInformationLoadedStatus" xml:space="preserve">
+    <value>Informations sur la quête. Rechargez pour les actualiser.</value>
+  </data>
+  <data name="Entities.SelectRelatedDefinitionStatus" xml:space="preserve">
+    <value>Sélectionnez une définition liée pour examiner ses champs.</value>
+  </data>
+  <data name="Entities.ViewModeEditHint" xml:space="preserve">
+    <value>Mode consultation. Sélectionnez Modifier pour changer les valeurs.</value>
+  </data>
+  <data name="Entities.DefinitionTitleWithId" xml:space="preserve">
+    <value>Nº {0} – {1}</value>
+  </data>
+  <data name="Entities.RelationshipsAndUsageCount" xml:space="preserve">
+    <value>Relations et utilisation ({0})</value>
+  </data>
+  <data name="Entities.RecordTableCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Entities.EditingDraftSaveHint" xml:space="preserve">
+    <value>Brouillon en cours de modification. Appliquez les modifications pour les enregistrer dans la base de jeu.</value>
+  </data>
+  <data name="Entities.DefinitionChangesSavedStatus" xml:space="preserve">
+    <value>Modifications enregistrées dans la base de jeu.</value>
+  </data>
+  <data name="Entities.DiscardUnappliedDefinitionChangesPrompt" xml:space="preserve">
+    <value>Abandonner les modifications non appliquées ?</value>
+  </data>
+  <data name="Entities.UnknownEnumValueRetainedLabel" xml:space="preserve">
+    <value>Valeur inconnue – conservée</value>
+  </data>
+  <data name="Entities.UnknownEnumValueLabel" xml:space="preserve">
+    <value>Valeur inconnue</value>
+  </data>
+  <data name="Entities.UnknownEnumValueWithId" xml:space="preserve">
+    <value>Valeur inconnue {0}</value>
+  </data>
+  <data name="Entities.NoFieldDescriptionHint" xml:space="preserve">
+    <value>Ce module ne fournit aucune description pour ce champ.</value>
+  </data>
+  <data name="Entities.FieldSchemaAndTypeHint" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Entities.FieldSchemaAndReadOnlyReasonHint" xml:space="preserve">
+    <value>{0} – {1} – identité ou relation (lecture seule)</value>
+  </data>
+  <data name="Entities.InspectorBackButton" xml:space="preserve">
+    <value>Retour</value>
+  </data>
+  <data name="Entities.OpenDefinitionEditorButton" xml:space="preserve">
+    <value>Ouvrir l’éditeur</value>
+  </data>
+  <data name="Entities.InspectorWindowTitle" xml:space="preserve">
+    <value>Informations</value>
+  </data>
+  <data name="Entities.InspectorLoadingStatus" xml:space="preserve">
+    <value>Chargement des informations…</value>
+  </data>
+  <data name="Entities.DefinitionNameWithId" xml:space="preserve">
+    <value>{0} (nº {1})</value>
+  </data>
+  <data name="Entities.DefinitionUnavailableNotice" xml:space="preserve">
+    <value>Cette définition n’est pas disponible dans la base de données actuelle.</value>
+  </data>
+  <data name="Entities.InspectorFieldWithValue" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
+  <data name="Entities.InspectorFieldWithLinkPrefix" xml:space="preserve">
+    <value>{0} : </value>
+  </data>
+  <data name="Entities.InspectorTableTitleWithId" xml:space="preserve">
+    <value>{0} nº {1}</value>
+  </data>
+  <data name="Entities.InspectorEntityPreviewTitle" xml:space="preserve">
+    <value>{0}
+{1} nº {2}</value>
+  </data>
+  <data name="Entities.InspectDefinitionLinkHint" xml:space="preserve">
+    <value>Cliquez pour examiner</value>
+  </data>
+  <data name="Entities.UnavailableDefinitionLinkHint" xml:space="preserve">
+    <value>Définition indisponible</value>
+  </data>
+  <data name="Entities.SkillsBrowserTitle" xml:space="preserve">
+    <value>Compétences</value>
+  </data>
+  <data name="Entities.BuffsBrowserTitle" xml:space="preserve">
+    <value>Effets actifs</value>
+  </data>
+  <data name="Entities.DoodadsBrowserTitle" xml:space="preserve">
+    <value>Objets du monde</value>
+  </data>
+  <data name="Entities.SkillAbilityFilterLabel" xml:space="preserve">
+    <value>Aptitude (ability_id)</value>
+  </data>
+  <data name="Entities.SkillTagFilterLabel" xml:space="preserve">
+    <value>Étiquette de compétence</value>
+  </data>
+  <data name="Entities.AllAbilitiesFilterOption" xml:space="preserve">
+    <value>Toutes les aptitudes</value>
+  </data>
+  <data name="Entities.AllSkillTagsFilterOption" xml:space="preserve">
+    <value>Toutes les étiquettes de compétence</value>
+  </data>
+  <data name="Entities.UnnamedDefinitionLabel" xml:space="preserve">
+    <value>Sans nom</value>
+  </data>
+  <data name="Entities.MissingDefinitionLabel" xml:space="preserve">
+    <value>Définition manquante</value>
+  </data>
+  <data name="Entities.SkillAbilityFilterValue" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Entities.SkillTagFilterValue" xml:space="preserve">
+    <value>{0} (nº {1})</value>
+  </data>
+  <data name="Entities.ModifierAttributeFieldHelp" xml:space="preserve">
+    <value>Attribut affecté par ce modificateur. Les unités varient selon l’attribut. Les noms proviennent de la base chargée.</value>
+  </data>
+  <data name="Entities.ModifierTypeFieldHelp" xml:space="preserve">
+    <value>Valeur ajoute une quantité fixe dans l’unité de l’attribut. Pourcentage applique un pourcentage à la valeur composée de l’attribut.</value>
+  </data>
+  <data name="Entities.FlatModifierTypeLabel" xml:space="preserve">
+    <value>Valeur</value>
+  </data>
+  <data name="Entities.PercentModifierTypeLabel" xml:space="preserve">
+    <value>Pourcentage</value>
+  </data>
+  <data name="Entities.ModifierRawValueFieldHelp" xml:space="preserve">
+    <value>Valeur brute du modificateur. Pour Pourcentage, -15 signifie -15 %. Pour Valeur, l’échelle dépend de l’attribut et de son utilisation : il n’existe pas de division systématique par 100 ou 1000. La consultation et la modification n’appliquent aucune normalisation.</value>
+  </data>
+  <data name="Entities.ModifierLevelBonusFieldHelp" xml:space="preserve">
+    <value>Paramètre enregistré du bonus selon le niveau. Son application dépend du propriétaire du modificateur et de la logique du serveur. Cette vue ne calcule pas la valeur finale pour le niveau du personnage.</value>
+  </data>
+  <data name="Entities.ModifierDynamicValueFieldHelp" xml:space="preserve">
+    <value>Paramètre dynamique enregistré du modificateur. Son sens dépend du propriétaire et de la logique qui le traite. Cette vue ne l’évalue pas.</value>
+  </data>
+  <data name="Entities.ModifierEnableFieldHelp" xml:space="preserve">
+    <value>Indicateur d’activation enregistré pour ce modificateur. Sa prise en compte dépend de la façon dont le serveur charge le modificateur.</value>
+  </data>
+  <data name="Entities.DoodadNameFieldHelp" xml:space="preserve">
+    <value>Nom de cet objet du monde. La langue d’affichage de Compact a priorité dans les vues d’information.</value>
+  </data>
+  <data name="Entities.DoodadGroupFieldHelp" xml:space="preserve">
+    <value>Groupe d’objets du monde utilisé par les interactions et les conditions.</value>
+  </data>
+  <data name="Entities.DoodadModelKindFieldHelp" xml:space="preserve">
+    <value>Indique comment le client traite le modèle de cet objet du monde.</value>
+  </data>
+  <data name="Entities.DoodadFactionFieldHelp" xml:space="preserve">
+    <value>Faction attribuée à cet objet du monde.</value>
+  </data>
+  <data name="Entities.DoodadNextPhaseFieldHelp" xml:space="preserve">
+    <value>Groupe de fonctions suivant de cet objet du monde. Zéro signifie qu’il n’y a pas de phase suivante.</value>
+  </data>
+  <data name="Entities.DoodadHandlerTypeFieldHelp" xml:space="preserve">
+    <value>Type de traitement qui détermine comment interpréter les données de fonction référencées.</value>
+  </data>
+  <data name="Entities.DoodadFunctionPayloadIdFieldHelp" xml:space="preserve">
+    <value>ID dans la table des données de fonction indiquée par Actual func type.</value>
+  </data>
+  <data name="Entities.InvalidDoodadNextPhaseError" xml:space="preserve">
+    <value>La phase suivante doit appartenir à un groupe de fonctions de cet objet du monde.</value>
+  </data>
+  <data name="Entities.FieldCannotBeNullError" xml:space="preserve">
+    <value>{0} ne peut pas être NULL.</value>
+  </data>
+  <data name="Entities.FieldBooleanInputRequiredError" xml:space="preserve">
+    <value>{0} exige t/f, true/false ou 1/0.</value>
+  </data>
+  <data name="Entities.FieldWholeNumberRequiredError" xml:space="preserve">
+    <value>{0} exige un nombre entier.</value>
+  </data>
+  <data name="Entities.FieldFiniteNumberRequiredError" xml:space="preserve">
+    <value>{0} exige un nombre fini.</value>
+  </data>
+  <data name="Entities.InvalidInformationTableError" xml:space="preserve">
+    <value>Table d’information non valide.</value>
+  </data>
+  <data name="Entities.DefinitionTableMissingError" xml:space="preserve">
+    <value>La table {0} est absente de la base de données.</value>
+  </data>
+  <data name="Entities.UnavailableRelationshipNote" xml:space="preserve">
+    <value>Relation indisponible : {0}.{1}</value>
+  </data>
+  <data name="Entities.SelectedRecordMissingError" xml:space="preserve">
+    <value>L’enregistrement sélectionné n’existe plus.</value>
+  </data>
+  <data name="Entities.UnmappedBehaviorNote" xml:space="preserve">
+    <value>Comportement sans correspondance : {0} -&gt; {1} #{2}</value>
+  </data>
+  <data name="Entities.MissingBehaviorNote" xml:space="preserve">
+    <value>Comportement manquant : {0} -&gt; {1} #{2}</value>
+  </data>
+  <data name="Entities.RelationshipUsageNote" xml:space="preserve">
+    <value>Utilisé par {0:N0} ligne(s) dans {1}.{2}</value>
+  </data>
+  <data name="Entities.ConcurrentDefinitionEditError" xml:space="preserve">
+    <value>Cette définition a changé dans un autre éditeur. Abandonnez vos modifications et rechargez la définition avant d’appliquer des changements.</value>
+  </data>
+  <data name="Entities.DraftRecordSetMismatchError" xml:space="preserve">
+    <value>Le brouillon doit contenir exactement les enregistrements chargés.</value>
+  </data>
+  <data name="Entities.UnrecognizedDraftRecordError" xml:space="preserve">
+    <value>Enregistrement du brouillon non reconnu.</value>
+  </data>
+  <data name="Entities.DraftFieldsSchemaMismatchError" xml:space="preserve">
+    <value>Les champs du brouillon ne correspondent pas au schéma de la base de données.</value>
+  </data>
+  <data name="Entities.DraftChangedRecordIdentityError" xml:space="preserve">
+    <value>Le brouillon a modifié l’identité de l’enregistrement.</value>
+  </data>
+  <data name="Entities.ReadOnlyDefinitionFieldError" xml:space="preserve">
+    <value>{0}.{1} est en lecture seule.</value>
+  </data>
+  <data name="Entities.MissingReferencedDefinitionError" xml:space="preserve">
+    <value>{0} référence l’élément manquant {1} nº {2}.</value>
+  </data>
+  <data name="Entities.EditedRecordMissingError" xml:space="preserve">
+    <value>L’enregistrement modifié n’existe plus.</value>
+  </data>
+  <data name="Entities.NpcKindFieldLabel" xml:space="preserve">
+    <value>ID du type de PNJ</value>
+  </data>
+  <data name="Entities.NpcGradeFieldLabel" xml:space="preserve">
+    <value>ID du rang du PNJ</value>
+  </data>
+  <data name="Entities.RaceIdFieldLabel" xml:space="preserve">
+    <value>ID du peuple du personnage</value>
+  </data>
+  <data name="Entities.ModelKindIdFieldLabel" xml:space="preserve">
+    <value>ID du type de modèle</value>
+  </data>
+  <data name="Entities.FactionIdFieldLabel" xml:space="preserve">
+    <value>ID de la faction</value>
+  </data>
+  <data name="Entities.ModelFieldLabel" xml:space="preserve">
+    <value>Modèle</value>
+  </data>
+  <data name="Entities.ModelIdFieldLabel" xml:space="preserve">
+    <value>ID du modèle</value>
+  </data>
+  <data name="Entities.GroupIdFieldLabel" xml:space="preserve">
+    <value>ID du groupe</value>
+  </data>
+  <data name="Entities.ShortDescriptionFieldLabel" xml:space="preserve">
+    <value>Description courte</value>
+  </data>
+  <data name="Entities.ExceptionWithTechnicalDetails" xml:space="preserve">
+    <value>{0}
+{1}</value>
+  </data>
+  <data name="Entities.WorkspaceLoadFailedStatus" xml:space="preserve">
+    <value>Impossible de restaurer l’espace de travail.</value>
+  </data>
+  <data name="Entities.DefinitionSearchFailedStatus" xml:space="preserve">
+    <value>Impossible de rechercher les définitions.</value>
+  </data>
+  <data name="Entities.DefinitionLoadFailedStatus" xml:space="preserve">
+    <value>Impossible de charger la définition.</value>
+  </data>
+  <data name="Entities.DefinitionSaveFailedStatus" xml:space="preserve">
+    <value>Impossible d’enregistrer la définition.</value>
+  </data>
+  <data name="Entities.SkillFiltersLoadFailedStatus" xml:space="preserve">
+    <value>Impossible de charger les filtres de compétences.</value>
+  </data>
+  <data name="Entities.InspectorLoadFailedStatus" xml:space="preserve">
+    <value>Impossible de charger les informations sur la définition.</value>
+  </data>
+</root>

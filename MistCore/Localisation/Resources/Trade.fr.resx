@@ -1,0 +1,435 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Trade.ModuleTitle" xml:space="preserve">
+    <value>Commerce</value>
+  </data>
+  <data name="Trade.PackBrowserModeLabel" xml:space="preserve">
+    <value>Explorateur de colis</value>
+  </data>
+  <data name="Trade.TurnInBrowserModeLabel" xml:space="preserve">
+    <value>Points de livraison</value>
+  </data>
+  <data name="Trade.CargoModeLabel" xml:space="preserve">
+    <value>Cargaison</value>
+  </data>
+  <data name="Trade.PackPricesModeLabel" xml:space="preserve">
+    <value>Prix des colis</value>
+  </data>
+  <data name="Trade.SearchHint" xml:space="preserve">
+    <value>Recherchez par nom, ID d’objet, ID de recette ou zone</value>
+  </data>
+  <data name="Trade.OpenItemAction" xml:space="preserve">
+    <value>Ouvrir l’objet</value>
+  </data>
+  <data name="Trade.SelectResultHint" xml:space="preserve">
+    <value>Sélectionnez un résultat</value>
+  </data>
+  <data name="Trade.CraftsAndIngredientsTab" xml:space="preserve">
+    <value>Recettes et ingrédients</value>
+  </data>
+  <data name="Trade.OpenRecipeAction" xml:space="preserve">
+    <value>Ouvrir la recette</value>
+  </data>
+  <data name="Trade.OpenIngredientAction" xml:space="preserve">
+    <value>Ouvrir l’ingrédient</value>
+  </data>
+  <data name="Trade.TurnInNpcsTab" xml:space="preserve">
+    <value>PNJ de livraison</value>
+  </data>
+  <data name="Trade.OpenSelectedNpcAction" xml:space="preserve">
+    <value>Ouvrir le PNJ sélectionné</value>
+  </data>
+  <data name="Trade.NpcColumn" xml:space="preserve">
+    <value>PNJ</value>
+  </data>
+  <data name="Trade.NpcIdColumn" xml:space="preserve">
+    <value>ID du PNJ</value>
+  </data>
+  <data name="Trade.ZoneColumn" xml:space="preserve">
+    <value>Zone</value>
+  </data>
+  <data name="Trade.BundleColumn" xml:space="preserve">
+    <value>Lot</value>
+  </data>
+  <data name="Trade.RewardColumn" xml:space="preserve">
+    <value>Récompense</value>
+  </data>
+  <data name="Trade.BuyerEnabledColumn" xml:space="preserve">
+    <value>Acheteur actif</value>
+  </data>
+  <data name="Trade.SellsCargoColumn" xml:space="preserve">
+    <value>Vend des cargaisons</value>
+  </data>
+  <data name="Trade.AcceptedPacksTab" xml:space="preserve">
+    <value>Colis acceptés</value>
+  </data>
+  <data name="Trade.OpenSelectedPackAction" xml:space="preserve">
+    <value>Ouvrir le colis sélectionné</value>
+  </data>
+  <data name="Trade.PriceScenarioTab" xml:space="preserve">
+    <value>Simulation de prix</value>
+  </data>
+  <data name="Trade.ScenarioInputsHeading" xml:space="preserve">
+    <value>Paramètres de simulation</value>
+  </data>
+  <data name="Trade.TurnInNpcLabel" xml:space="preserve">
+    <value>PNJ de livraison</value>
+  </data>
+  <data name="Trade.DemandPercentLabel" xml:space="preserve">
+    <value>Demande (%)</value>
+  </data>
+  <data name="Trade.PackAgeSecondsLabel" xml:space="preserve">
+    <value>Âge du colis (secondes)</value>
+  </data>
+  <data name="Trade.EventMultiplierLabel" xml:space="preserve">
+    <value>Multiplicateur d’événement</value>
+  </data>
+  <data name="Trade.MailInterestPercentLabel" xml:space="preserve">
+    <value>Intérêts par courrier (%)</value>
+  </data>
+  <data name="Trade.ProfitSplitOption" xml:space="preserve">
+    <value>Fabricant et vendeur différents, avec partage des bénéfices activé sur le serveur</value>
+  </data>
+  <data name="Trade.CargoPurchaseHeading" xml:space="preserve">
+    <value>Achat de cargaison</value>
+  </data>
+  <data name="Trade.CurrentCargoStockLabel" xml:space="preserve">
+    <value>Stock actuel de cargaisons</value>
+  </data>
+  <data name="Trade.StockThresholdColumn" xml:space="preserve">
+    <value>Seuil de stock</value>
+  </data>
+  <data name="Trade.SupplyLevelColumn" xml:space="preserve">
+    <value>Niveau d’approvisionnement</value>
+  </data>
+  <data name="Trade.PriceIndexColumn" xml:space="preserve">
+    <value>Indice des prix / 1000</value>
+  </data>
+  <data name="Trade.ChargeColumn" xml:space="preserve">
+    <value>Frais / 1000</value>
+  </data>
+  <data name="Trade.GoldPriceColumn" xml:space="preserve">
+    <value>Prix en or</value>
+  </data>
+  <data name="Trade.PriceScenarioLimitationsHint" xml:space="preserve">
+    <value>La demande, le stock et les événements sont hypothétiques. Les coordonnées exactes des PNJ et l’état du marché du serveur ne sont pas disponibles ici. La zone 0 nécessite un point d’apparition. La distance sur la carte n’entre pas dans la formule de prix du serveur.</value>
+  </data>
+  <data name="Trade.CargoProductionRulesTab" xml:space="preserve">
+    <value>Règles de production des cargaisons</value>
+  </data>
+  <data name="Trade.CargoProductionRulesHint" xml:space="preserve">
+    <value>Chaque étiquette d’approvisionnement exige un nombre de colis. Un ensemble complet produit un lot de cargaisons. Les ID d’approvisionnement sont des ID d’étiquette. Consultez Colis par étiquette pour voir les objets concernés. Modifiez les règles, puis sélectionnez Enregistrer les règles. Les quantités disponibles sont simulées.</value>
+  </data>
+  <data name="Trade.CargoPerBatchLabel" xml:space="preserve">
+    <value>Cargaisons par lot</value>
+  </data>
+  <data name="Trade.PriceRatioLabel" xml:space="preserve">
+    <value>Rapport de prix / 1000</value>
+  </data>
+  <data name="Trade.CopperProfitLabel" xml:space="preserve">
+    <value>Bénéfice (cuivre)</value>
+  </data>
+  <data name="Trade.RowIdColumn" xml:space="preserve">
+    <value>ID de ligne</value>
+  </data>
+  <data name="Trade.SupplyTagIdColumn" xml:space="preserve">
+    <value>ID de l’étiquette d’approvisionnement</value>
+  </data>
+  <data name="Trade.RequiredPacksColumn" xml:space="preserve">
+    <value>Colis requis</value>
+  </data>
+  <data name="Trade.AvailableSupplyColumn" xml:space="preserve">
+    <value>Approvisionnement disponible (simulation)</value>
+  </data>
+  <data name="Trade.AddSupplyAction" xml:space="preserve">
+    <value>Ajouter un approvisionnement</value>
+  </data>
+  <data name="Trade.RemoveSupplyAction" xml:space="preserve">
+    <value>Retirer l’approvisionnement</value>
+  </data>
+  <data name="Trade.SaveRulesAction" xml:space="preserve">
+    <value>Enregistrer les règles</value>
+  </data>
+  <data name="Trade.ReloadRulesAction" xml:space="preserve">
+    <value>Recharger</value>
+  </data>
+  <data name="Trade.SupplyPacksByTagTab" xml:space="preserve">
+    <value>Colis par étiquette</value>
+  </data>
+  <data name="Trade.SavedSelectionMissing" xml:space="preserve">
+    <value>La sélection enregistrée n’existe plus.</value>
+  </data>
+  <data name="Trade.PriceDataUnavailable" xml:space="preserve">
+    <value>Les données de prix sont indisponibles.</value>
+  </data>
+  <data name="Trade.DemandInputName" xml:space="preserve">
+    <value>Demande</value>
+  </data>
+  <data name="Trade.AgeInputName" xml:space="preserve">
+    <value>Âge du colis</value>
+  </data>
+  <data name="Trade.PackAgeCannotBeNegative" xml:space="preserve">
+    <value>L’âge du colis ne peut pas être négatif.</value>
+  </data>
+  <data name="Trade.InterestInputName" xml:space="preserve">
+    <value>Intérêts</value>
+  </data>
+  <data name="Trade.NoAcceptanceBundle" xml:space="preserve">
+    <value>Aucun lot d’acceptation ne relie ce colis à un PNJ de livraison.</value>
+  </data>
+  <data name="Trade.CargoStockInputName" xml:space="preserve">
+    <value>Stock de cargaisons</value>
+  </data>
+  <data name="Trade.FallbackStockLabel" xml:space="preserve">
+    <value>Valeur de secours</value>
+  </data>
+  <data name="Trade.AvailableSupplyInputName" xml:space="preserve">
+    <value>Approvisionnement disponible</value>
+  </data>
+  <data name="Trade.SelectCargoDefinitionHint" xml:space="preserve">
+    <value>Sélectionnez d’abord une définition de cargaison.</value>
+  </data>
+  <data name="Trade.ProfitInputName" xml:space="preserve">
+    <value>Bénéfice</value>
+  </data>
+  <data name="Trade.PriceRatioInputName" xml:space="preserve">
+    <value>Rapport de prix</value>
+  </data>
+  <data name="Trade.DiscardCargoRulesPrompt" xml:space="preserve">
+    <value>Abandonner les modifications non enregistrées des règles de cargaison ?</value>
+  </data>
+  <data name="Trade.CargoRulesDialogTitle" xml:space="preserve">
+    <value>Règles de cargaison</value>
+  </data>
+  <data name="Trade.CargoRulesSavedStatus" xml:space="preserve">
+    <value>Les règles de cargaison ont été enregistrées dans la base de l’outil. Le stock du marché du serveur n’a pas changé.</value>
+  </data>
+  <data name="Trade.SavedWorkspaceUnreadable" xml:space="preserve">
+    <value>Impossible de lire l’espace de commerce enregistré.</value>
+  </data>
+  <data name="Trade.CargoDefinitionMissing" xml:space="preserve">
+    <value>La définition de cargaison n’existe plus.</value>
+  </data>
+  <data name="Trade.CargoIdentityCannotChange" xml:space="preserve">
+    <value>L’identité de la cargaison ne peut pas être modifiée.</value>
+  </data>
+  <data name="Trade.SupplyRequirementRequired" xml:space="preserve">
+    <value>Une cargaison doit avoir au moins une condition d’approvisionnement.</value>
+  </data>
+  <data name="Trade.UnknownSupplyRow" xml:space="preserve">
+    <value>Ligne d’approvisionnement inconnue.</value>
+  </data>
+  <data name="Trade.CargoRulesChanged" xml:space="preserve">
+    <value>Les règles de cargaison ont changé dans une autre fenêtre. Rechargez-les avant d’enregistrer.</value>
+  </data>
+  <data name="Trade.SupplyTagsOverlap" xml:space="preserve">
+    <value>Les étiquettes se chevauchent : un colis répondrait à plusieurs conditions.</value>
+  </data>
+  <data name="Trade.InvalidStockOrBatchSize" xml:space="preserve">
+    <value>Stock ou taille de lot non valide.</value>
+  </data>
+  <data name="Trade.InvalidSupplyRequirements" xml:space="preserve">
+    <value>Conditions d’approvisionnement non valides.</value>
+  </data>
+  <data name="Trade.NegativePackPrice" xml:space="preserve">
+    <value>Les valeurs de prix d’un colis ne peuvent pas être négatives.</value>
+  </data>
+  <data name="Trade.InvalidPayoutInputs" xml:space="preserve">
+    <value>Valeur non valide pour la demande, la fraîcheur, l’événement, les intérêts ou la part du vendeur.</value>
+  </data>
+  <data name="Trade.CargoFallbackPriceRequired" xml:space="preserve">
+    <value>Une cargaison exige exactement une ligne de prix de secours avec un stock négatif.</value>
+  </data>
+  <data name="Trade.InvalidCargoPrice" xml:space="preserve">
+    <value>Valeurs de prix de cargaison non valides.</value>
+  </data>
+  <data name="Trade.CargoPriceOutOfRange" xml:space="preserve">
+    <value>Le prix de cargaison est hors de la plage prise en charge.</value>
+  </data>
+  <data name="Trade.InvalidCoinConversion" xml:space="preserve">
+    <value>Conversion de monnaie non valide.</value>
+  </data>
+  <data name="Trade.CoinPayoutOutOfRange" xml:space="preserve">
+    <value>Le paiement en pièces est hors de la plage prise en charge.</value>
+  </data>
+  <data name="Trade.SearchResultsCountFormat" xml:space="preserve">
+    <value>{0:N0} résultats sur {1:N0}</value>
+  </data>
+  <data name="Trade.LoadingMoreResultsSuffix" xml:space="preserve">
+    <value> … chargement…</value>
+  </data>
+  <data name="Trade.WholeNumberRequiredFormat" xml:space="preserve">
+    <value>{0} : saisissez un nombre entier.</value>
+  </data>
+  <data name="Trade.FiniteNumberRequiredFormat" xml:space="preserve">
+    <value>{0} : saisissez un nombre fini.</value>
+  </data>
+  <data name="Trade.PayoutItemsFormat" xml:space="preserve">
+    <value>{0:N0} {1} (objet nº {2})</value>
+  </data>
+  <data name="Trade.PayoutBreakdownFormat" xml:space="preserve">
+    <value>Base : {0}
+Fraîcheur : {1} % | part du vendeur : {2} %
+Avant intérêts par courrier : {3}
+Total : {4} | Vendeur : {5} | Fabricant : {6}</value>
+  </data>
+  <data name="Trade.NpcNotSpecialtyBuyerNotice" xml:space="preserve">
+    <value>Ce PNJ n’est pas activé comme acheteur de spécialités.</value>
+  </data>
+  <data name="Trade.DestinationSpawnRequiredNotice" xml:space="preserve">
+    <value>La zone de destination est déterminée par le point d’apparition du PNJ.</value>
+  </data>
+  <data name="Trade.CargoStockAndPriceFormat" xml:space="preserve">
+    <value>{0} : {1} par cargaison | stock {2} / {3}.</value>
+  </data>
+  <data name="Trade.NoCargoToBuyNotice" xml:space="preserve">
+    <value>Aucune cargaison disponible à l’achat.</value>
+  </data>
+  <data name="Trade.UnsavedCargoValuesNotice" xml:space="preserve">
+    <value>Les valeurs des règles ne sont pas enregistrées.</value>
+  </data>
+  <data name="Trade.CargoProductionForecastFormat" xml:space="preserve">
+    <value>L’approvisionnement disponible produit {0} cargaisons ({1} lots complets). Stock après production : {2}. Les lots partiels restent en attente.</value>
+  </data>
+  <data name="Trade.SupplyTagMissingFormat" xml:space="preserve">
+    <value>Étiquette d’approvisionnement nº {0} introuvable.</value>
+  </data>
+  <data name="Trade.SupplyTagOverlapsOtherCargoFormat" xml:space="preserve">
+    <value>L’étiquette d’approvisionnement nº {0} chevauche une autre recette de cargaison de cette catégorie.</value>
+  </data>
+  <data name="Trade.CargoRangeRequiredFormat" xml:space="preserve">
+    <value>{0} doit être compris entre 1 et 4294967295.</value>
+  </data>
+  <data name="Trade.CargoSupplyBatchCount" xml:space="preserve">
+    <value>Cargaisons par lot</value>
+  </data>
+  <data name="Trade.SupplyTagLabel" xml:space="preserve">
+    <value>ID de l’étiquette d’approvisionnement</value>
+  </data>
+  <data name="Trade.RequiredPackCountLabel" xml:space="preserve">
+    <value>Colis requis</value>
+  </data>
+  <data name="Trade.BuyerChoiceFormat" xml:space="preserve">
+    <value>{0} - {1} - {2} (PNJ nº {3}, lot nº {4})</value>
+  </data>
+  <data name="Trade.FreshnessBracketFormat" xml:space="preserve">
+    <value>Jusqu’à {0} s : {1} %</value>
+  </data>
+  <data name="Trade.MissingRefundRowFormat" xml:space="preserve">
+    <value>L’objet nº {0} n’a aucune ligne de remboursement.</value>
+  </data>
+  <data name="Trade.DuplicateRefundRowsFormat" xml:space="preserve">
+    <value>L’objet nº {0} a plusieurs lignes de remboursement.</value>
+  </data>
+  <data name="Trade.TurnInBundleOverviewFormat" xml:space="preserve">
+    <value>Contenu du lot d’acceptation de {0}. La zone 0 indique que le serveur détermine la zone à partir du point d’apparition du PNJ. Les entrées inactives sont affichées pour inspection.</value>
+  </data>
+  <data name="Trade.PackOverviewFormat" xml:space="preserve">
+    <value>{0} (objet nº {1}) | {2} | remboursement : {3}. {4} recettes, {5} liens vers des acheteurs. Les prix sont simulés : stock, demande et événements actifs sont gérés par le serveur.</value>
+  </data>
+  <data name="Trade.DuplicateContentConfigurationFormat" xml:space="preserve">
+    <value>Configuration de contenu en double : {0}</value>
+  </data>
+  <data name="Trade.MissingContentConfigurationFormat" xml:space="preserve">
+    <value>Configuration de contenu introuvable : {0}</value>
+  </data>
+  <data name="Trade.GoldCurrencyLabel" xml:space="preserve">
+    <value>Or</value>
+  </data>
+  <data name="Trade.MoneyAmountFormat" xml:space="preserve">
+    <value>{0}o {1}a {2}c</value>
+  </data>
+  <data name="Trade.MissingNpcPrefix" xml:space="preserve">
+    <value>PNJ introuvable nº </value>
+  </data>
+  <data name="Trade.AnyZoneSpawnRequired" xml:space="preserve">
+    <value>Toute zone / point d’apparition requis</value>
+  </data>
+  <data name="Trade.BuyerNpcPrefix" xml:space="preserve">
+    <value>PNJ nº </value>
+  </data>
+  <data name="Trade.BundleIdPrefix" xml:space="preserve">
+    <value>lot nº </value>
+  </data>
+  <data name="Trade.ActiveBuyerLabel" xml:space="preserve">
+    <value>Acheteur</value>
+  </data>
+  <data name="Trade.InactiveBuyerLabel" xml:space="preserve">
+    <value>Acheteur inactif</value>
+  </data>
+  <data name="Trade.CargoSellerLabel" xml:space="preserve">
+    <value>vendeur de cargaisons</value>
+  </data>
+  <data name="Trade.MissingItemPrefix" xml:space="preserve">
+    <value>Objet introuvable nº </value>
+  </data>
+  <data name="Trade.CategoryIdPrefix" xml:space="preserve">
+    <value>Catégorie nº </value>
+  </data>
+  <data name="Trade.CargoBatchPrefix" xml:space="preserve">
+    <value>Lot : </value>
+  </data>
+  <data name="Trade.CargoProfitPrefix" xml:space="preserve">
+    <value>bénéfice : </value>
+  </data>
+  <data name="Trade.RatioPrefix" xml:space="preserve">
+    <value>rapport : </value>
+  </data>
+  <data name="Trade.NoOriginZoneLabel" xml:space="preserve">
+    <value>Pas de zone d’origine</value>
+  </data>
+  <data name="Trade.ItemIdPrefix" xml:space="preserve">
+    <value>Objet nº </value>
+  </data>
+  <data name="Trade.OriginIdPrefix" xml:space="preserve">
+    <value>origine nº </value>
+  </data>
+  <data name="Trade.BundleProfitPrefix" xml:space="preserve">
+    <value>Bénéfice : </value>
+  </data>
+  <data name="Trade.CraftIdPrefix" xml:space="preserve">
+    <value>Recette nº </value>
+  </data>
+  <data name="Trade.DisabledCraftSuffix" xml:space="preserve">
+    <value> (désactivée)</value>
+  </data>
+  <data name="Trade.IngredientCountPrefix" xml:space="preserve">
+    <value>Ingrédient ×</value>
+  </data>
+  <data name="Trade.NoIngredientRowsLabel" xml:space="preserve">
+    <value>Aucune ligne d’ingrédient</value>
+  </data>
+  <data name="Trade.CraftProductCountPrefix" xml:space="preserve">
+    <value>produit ×</value>
+  </data>
+  <data name="Trade.CraftFeePrefix" xml:space="preserve">
+    <value>frais : </value>
+  </data>
+  <data name="Trade.CopperCurrencySuffix" xml:space="preserve">
+    <value> cuivre</value>
+  </data>
+  <data name="Trade.SupplyTagIdPrefix" xml:space="preserve">
+    <value>Étiquette nº </value>
+  </data>
+  <data name="Trade.MaterialTagIdPrefix" xml:space="preserve">
+    <value>Étiquette de matériau nº </value>
+  </data>
+  <data name="Trade.RequiredSupplyPrefix" xml:space="preserve">
+    <value>Requis : </value>
+  </data>
+  <data name="Trade.ProductionBatchSizePrefix" xml:space="preserve">
+    <value>taille du lot produit : </value>
+  </data>
+</root>

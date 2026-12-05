@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Compact.SourceEditLocked" xml:space="preserve">
+    <value>Cette modification est verrouillée. Sélectionnez la langue de base comme langue d’affichage de Compact pour modifier les enregistrements source existants.</value>
+  </data>
+  <data name="Compact.EmptyDatabaseFilePath" xml:space="preserve">
+    <value>Le chemin du fichier ne doit pas être vide.</value>
+  </data>
+  <data name="Compact.GameDatabaseNotLoaded" xml:space="preserve">
+    <value>La base de données de jeu n’est pas chargée.</value>
+  </data>
+  <data name="Compact.InstallWriteCheckFailed" xml:space="preserve">
+    <value>Impossible de mettre en place le contrôle des écritures de localisation dans Compact.</value>
+  </data>
+  <data name="Compact.WriteCheckAlreadyRunning" xml:space="preserve">
+    <value>Un contrôle des écritures Compact est déjà en cours.</value>
+  </data>
+  <data name="Compact.UnknownLanguageColumn" xml:space="preserve">
+    <value>Colonne de langue inconnue.</value>
+  </data>
+  <data name="Compact.NoSourceMappingForField" xml:space="preserve">
+    <value>Compact ne connaît pas la source du champ {0}.{1}.</value>
+  </data>
+  <data name="Compact.RequestedTranslationLanguageUnavailable" xml:space="preserve">
+    <value>La langue de traduction demandée n’est pas disponible.</value>
+  </data>
+  <data name="Compact.ConfiguredBaseLanguageUnavailable" xml:space="preserve">
+    <value>La langue de base configurée pour Compact n’est pas disponible.</value>
+  </data>
+  <data name="Compact.BaseNameCannotBeNull" xml:space="preserve">
+    <value>Le nom dans la langue de base ne peut pas être NULL.</value>
+  </data>
+  <data name="Compact.SourceAndBaseFieldTextMustMatch" xml:space="preserve">
+    <value>Le texte source et le texte en langue de base du champ « {0} » doivent correspondre. Modifiez un seul des textes ou saisissez le même texte dans les deux.</value>
+  </data>
+  <data name="Compact.BaseFieldTextRequiredForDraftHandover" xml:space="preserve">
+    <value>Saisissez le texte du champ « {0} » dans la langue de base pour reprendre le brouillon.</value>
+  </data>
+  <data name="Compact.TranslationRowNoLongerExists" xml:space="preserve">
+    <value>La traduction n’existe plus.</value>
+  </data>
+  <data name="Compact.TranslationFieldRequiresTextOrNull" xml:space="preserve">
+    <value>Un champ traduit doit contenir du texte ou la valeur NULL.</value>
+  </data>
+  <data name="Compact.DraftCopyRequiresRecordFromCurrentSave" xml:space="preserve">
+    <value>Le texte d’un brouillon ne peut être copié que vers un enregistrement créé lors de cet enregistrement.</value>
+  </data>
+  <data name="Compact.DraftFieldHasMultipleTranslations" xml:space="preserve">
+    <value>Plusieurs traductions ont été fournies pour un champ du brouillon.</value>
+  </data>
+  <data name="Compact.RecordKeyValueRequired" xml:space="preserve">
+    <value>Fournissez la valeur de la clé d’enregistrement {0} pour {1}.</value>
+  </data>
+  <data name="Compact.NoSupportedRecordKey" xml:space="preserve">
+    <value>Compact ne prend en charge aucune clé d’enregistrement pour {0}.</value>
+  </data>
+  <data name="Compact.TranslationRowIdentityRequired" xml:space="preserve">
+    <value>Une ligne de traduction nécessite une table, un champ et un identifiant d’enregistrement.</value>
+  </data>
+  <data name="Compact.RecordIdAlreadyHasTranslationData" xml:space="preserve">
+    <value>Cet identifiant d’enregistrement a déjà des données de traduction. Choisissez un identifiant inutilisé.</value>
+  </data>
+  <data name="Compact.NewSourceRecordReadFailed" xml:space="preserve">
+    <value>Impossible de lire le nouvel enregistrement {0} nº {1}.</value>
+  </data>
+  <data name="Compact.TranslationFieldAlreadyExists" xml:space="preserve">
+    <value>Ce champ de traduction existe déjà. Chargez-le pour le modifier.</value>
+  </data>
+  <data name="Compact.InsertCompactRecordFailed" xml:space="preserve">
+    <value>Impossible d’ajouter l’enregistrement Compact.</value>
+  </data>
+  <data name="Compact.NoKnownRecordKey" xml:space="preserve">
+    <value>Aucune clé d’enregistrement Compact n’est connue pour {0}.</value>
+  </data>
+  <data name="Compact.RecordIdMatchesMultipleRows" xml:space="preserve">
+    <value>Plusieurs lignes correspondent à {0} nº {1}.</value>
+  </data>
+  <data name="Compact.SourceFieldRequiresExactlyOneMatchingRow" xml:space="preserve">
+    <value>Compact n’a pas pu trouver une ligne source unique pour {0}.{1} nº {2}.</value>
+  </data>
+  <data name="Compact.ChooseCompactSourceTable" xml:space="preserve">
+    <value>Choisissez une table source Compact.</value>
+  </data>
+  <data name="Compact.DraftCreationRequiresNonBaseLanguage" xml:space="preserve">
+    <value>Choisissez une langue Compact autre que la langue de base pour créer un brouillon de traduction.</value>
+  </data>
+  <data name="Compact.DraftAndBaseLanguagesUnavailable" xml:space="preserve">
+    <value>La langue du brouillon et la langue de base doivent toutes deux être disponibles dans Compact.</value>
+  </data>
+  <data name="Compact.DraftFieldReadFailed" xml:space="preserve">
+    <value>Impossible de lire le texte du brouillon pour {0}.{1} nº {2}.</value>
+  </data>
+  <data name="Compact.DraftFieldTextRequiredBeforeCreation" xml:space="preserve">
+    <value>Saisissez un texte pour le champ « {0} » avant de créer un brouillon.</value>
+  </data>
+  <data name="Compact.DraftFieldCannotBeBlank" xml:space="preserve">
+    <value>Le champ « {0} » du brouillon ne peut pas être vide.</value>
+  </data>
+  <data name="Compact.DraftSourceAndTranslationNoLongerMatch" xml:space="preserve">
+    <value>Le brouillon source et sa traduction ({0}) ne correspondent plus. Laissez la source inchangée et demandez à une personne qui travaille dans la langue de base de la vérifier.</value>
+  </data>
+  <data name="Compact.ChooseExistingGameTable" xml:space="preserve">
+    <value>Choisissez une table de jeu existante.</value>
+  </data>
+  <data name="Compact.ChooseTextFieldOnExistingGameRecord" xml:space="preserve">
+    <value>Choisissez un champ textuel dans un enregistrement de jeu existant.</value>
+  </data>
+  <data name="Compact.SourceRecordDoesNotExist" xml:space="preserve">
+    <value>L’enregistrement source n’existe pas.</value>
+  </data>
+  <data name="Compact.SourceRecordKeyNotUnique" xml:space="preserve">
+    <value>La clé de l’enregistrement source n’est pas unique.</value>
+  </data>
+</root>

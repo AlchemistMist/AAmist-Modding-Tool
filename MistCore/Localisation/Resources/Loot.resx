@@ -1,0 +1,471 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Loot.AddCurrentPackToSheetButton" xml:space="preserve">
+    <value>Add current pack to sheet</value>
+  </data>
+  <data name="Loot.AddGroupButton" xml:space="preserve">
+    <value>Add group</value>
+  </data>
+  <data name="Loot.AddProficiencyRowButton" xml:space="preserve">
+    <value>Add proficiency row</value>
+  </data>
+  <data name="Loot.AddSelectedItemButton" xml:space="preserve">
+    <value>Add selected item</value>
+  </data>
+  <data name="Loot.AmountHeading" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Loot.AmountRangeError" xml:space="preserve">
+    <value>Amounts must be positive and max must be at least min.</value>
+  </data>
+  <data name="Loot.ApplyBeforeLeavingPrompt" xml:space="preserve">
+    <value>Apply this draft before leaving it?</value>
+  </data>
+  <data name="Loot.BooleanFieldHint" xml:space="preserve">
+    <value>{0}: use t/f.</value>
+  </data>
+  <data name="Loot.ChanceHeading" xml:space="preserve">
+    <value>Chance</value>
+  </data>
+  <data name="Loot.ChangesAppliedStatus" xml:space="preserve">
+    <value>Changes applied to the tool's game database.</value>
+  </data>
+  <data name="Loot.ChoiceCountPositiveError" xml:space="preserve">
+    <value>Choice count must be positive.</value>
+  </data>
+  <data name="Loot.ChooseSavedPackError" xml:space="preserve">
+    <value>Choose a saved loot pack.</value>
+  </data>
+  <data name="Loot.ChooseSheetFirst" xml:space="preserve">
+    <value>Create or select a sheet first.</value>
+  </data>
+  <data name="Loot.ClonePackButton" xml:space="preserve">
+    <value>Clone</value>
+  </data>
+  <data name="Loot.ContainsItemFilter" xml:space="preserve">
+    <value>Contains item</value>
+  </data>
+  <data name="Loot.ContentsHeading" xml:space="preserve">
+    <value>Contents</value>
+  </data>
+  <data name="Loot.CreateSheetButton" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="Loot.DeleteSheetButton" xml:space="preserve">
+    <value>Delete sheet</value>
+  </data>
+  <data name="Loot.DeleteSheetConfirm" xml:space="preserve">
+    <value>Delete this sheet? Its loot packs will not be deleted.</value>
+  </data>
+  <data name="Loot.DeleteSheetDialogTitle" xml:space="preserve">
+    <value>Delete loot sheet</value>
+  </data>
+  <data name="Loot.DraftDiscardedStatus" xml:space="preserve">
+    <value>Draft discarded.</value>
+  </data>
+  <data name="Loot.DraftRowsValidationError" xml:space="preserve">
+    <value>A draft must have one pack header and unique rows.</value>
+  </data>
+  <data name="Loot.DuplicateGroupNumberError" xml:space="preserve">
+    <value>Duplicate loot group number.</value>
+  </data>
+  <data name="Loot.DuplicateProficiencyGroupError" xml:space="preserve">
+    <value>Duplicate actability group.</value>
+  </data>
+  <data name="Loot.EmptySheetInstructions" xml:space="preserve">
+    <value>Create a sheet, then add saved packs from the Pack editor tab. Sheets only organise packs; they do not combine reward rolls.</value>
+  </data>
+  <data name="Loot.FieldAlwaysDrop" xml:space="preserve">
+    <value>Always Drop</value>
+  </data>
+  <data name="Loot.FieldCannotBeNegativeError" xml:space="preserve">
+    <value>{0} cannot be negative.</value>
+  </data>
+  <data name="Loot.FieldCount" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="Loot.FieldDropRate" xml:space="preserve">
+    <value>Drop Rate</value>
+  </data>
+  <data name="Loot.FieldGradeDistributionId" xml:space="preserve">
+    <value>Item Grade Distribution Id</value>
+  </data>
+  <data name="Loot.FieldGradeId" xml:space="preserve">
+    <value>Grade Id</value>
+  </data>
+  <data name="Loot.FieldGroupNumber" xml:space="preserve">
+    <value>Group No</value>
+  </data>
+  <data name="Loot.FieldItemId" xml:space="preserve">
+    <value>Item Id</value>
+  </data>
+  <data name="Loot.FieldLootGroupId" xml:space="preserve">
+    <value>Loot Group Id</value>
+  </data>
+  <data name="Loot.FieldLootPackId" xml:space="preserve">
+    <value>Loot Pack Id</value>
+  </data>
+  <data name="Loot.FieldMaximumAmount" xml:space="preserve">
+    <value>Max Amount</value>
+  </data>
+  <data name="Loot.FieldMaximumProficiencyDice" xml:space="preserve">
+    <value>Max Dice</value>
+  </data>
+  <data name="Loot.FieldMinimumAmount" xml:space="preserve">
+    <value>Min Amount</value>
+  </data>
+  <data name="Loot.FieldMinimumProficiencyDice" xml:space="preserve">
+    <value>Min Dice</value>
+  </data>
+  <data name="Loot.FieldNullError" xml:space="preserve">
+    <value>{0} cannot be NULL.</value>
+  </data>
+  <data name="Loot.FieldPackId" xml:space="preserve">
+    <value>Pack Id</value>
+  </data>
+  <data name="Loot.FieldSelectCount" xml:space="preserve">
+    <value>Select Count</value>
+  </data>
+  <data name="Loot.FieldSelectionId" xml:space="preserve">
+    <value>Selective Item Effect Id</value>
+  </data>
+  <data name="Loot.FieldSkillId" xml:space="preserve">
+    <value>Skill Id</value>
+  </data>
+  <data name="Loot.GroupGateHeading" xml:space="preserve">
+    <value>Group {0} - gate {1:0.######}%</value>
+  </data>
+  <data name="Loot.GroupGateRateError" xml:space="preserve">
+    <value>Group number must be positive and gate rate must be at most 10000000.</value>
+  </data>
+  <data name="Loot.GroupHeading" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="Loot.GroupProficiencyDiceHeading" xml:space="preserve">
+    <value>Group {0} - proficiency dice</value>
+  </data>
+  <data name="Loot.IndependentRateError" xml:space="preserve">
+    <value>Independent rate must be at most 10000000.</value>
+  </data>
+  <data name="Loot.InvalidDraftRowError" xml:space="preserve">
+    <value>Invalid draft row.</value>
+  </data>
+  <data name="Loot.InvalidLootTableError" xml:space="preserve">
+    <value>Invalid loot table.</value>
+  </data>
+  <data name="Loot.InvalidRowIdentityError" xml:space="preserve">
+    <value>Invalid row identity.</value>
+  </data>
+  <data name="Loot.ItemChoiceHeading" xml:space="preserve">
+    <value>{0} - choice</value>
+  </data>
+  <data name="Loot.ItemContextRequired" xml:space="preserve">
+    <value>Item context required.</value>
+  </data>
+  <data name="Loot.ItemGroupHeading" xml:space="preserve">
+    <value>{0} - group {1}</value>
+  </data>
+  <data name="Loot.ItemIdFallback" xml:space="preserve">
+    <value>Item #{0}</value>
+  </data>
+  <data name="Loot.ItemIdHeading" xml:space="preserve">
+    <value>Item ID</value>
+  </data>
+  <data name="Loot.ItemNameHeading" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="Loot.LoadingContentsStatus" xml:space="preserve">
+    <value>Loading contents...</value>
+  </data>
+  <data name="Loot.LoadingSheetStatus" xml:space="preserve">
+    <value>Loading sheet...</value>
+  </data>
+  <data name="Loot.LootItemMissingError" xml:space="preserve">
+    <value>The loot item does not exist.</value>
+  </data>
+  <data name="Loot.MissingDatabaseTableError" xml:space="preserve">
+    <value>The database is missing {0}.</value>
+  </data>
+  <data name="Loot.NewDraftEditHint" xml:space="preserve">
+    <value>New draft. Apply saves it; source item skills are assigned in Items.</value>
+  </data>
+  <data name="Loot.NewDraftLabel" xml:space="preserve">
+    <value>New draft</value>
+  </data>
+  <data name="Loot.NewPackButton" xml:space="preserve">
+    <value>New pack</value>
+  </data>
+  <data name="Loot.NewRecordTitle" xml:space="preserve">
+    <value>New {0} row</value>
+  </data>
+  <data name="Loot.NewSelectionButton" xml:space="preserve">
+    <value>New selection</value>
+  </data>
+  <data name="Loot.NoConsumersAssigned" xml:space="preserve">
+    <value>No consumers assigned.</value>
+  </data>
+  <data name="Loot.NoSearchYet" xml:space="preserve">
+    <value>No search yet</value>
+  </data>
+  <data name="Loot.NotesHeading" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Loot.OneSearchResult" xml:space="preserve">
+    <value>1 result</value>
+  </data>
+  <data name="Loot.OpenEditPackButton" xml:space="preserve">
+    <value>Open / edit pack</value>
+  </data>
+  <data name="Loot.OpenPackBeforeLinking" xml:space="preserve">
+    <value>Open or create and apply a pack in the Pack editor tab first.</value>
+  </data>
+  <data name="Loot.OpenedByItemFilter" xml:space="preserve">
+    <value>Opened by item (use skill)</value>
+  </data>
+  <data name="Loot.PackAndEntryPropertiesHeading" xml:space="preserve">
+    <value>Pack and entry properties</value>
+  </data>
+  <data name="Loot.PackEditedElsewhereError" xml:space="preserve">
+    <value>This pack changed in another editor. Discard and reload before applying.</value>
+  </data>
+  <data name="Loot.PackEditorTab" xml:space="preserve">
+    <value>Pack editor</value>
+  </data>
+  <data name="Loot.PackGroupRatesEditHint" xml:space="preserve">
+    <value>Chances reflect group rules. Edit the raw rates and quantities below.</value>
+  </data>
+  <data name="Loot.PackHeaderRemovalError" xml:space="preserve">
+    <value>Cannot remove the pack header.</value>
+  </data>
+  <data name="Loot.PackHeaderReplacementError" xml:space="preserve">
+    <value>The pack header cannot be replaced.</value>
+  </data>
+  <data name="Loot.PackListHeading" xml:space="preserve">
+    <value>Loot packs</value>
+  </data>
+  <data name="Loot.PackMissingError" xml:space="preserve">
+    <value>The selected pack no longer exists.</value>
+  </data>
+  <data name="Loot.PackPropertiesHeading" xml:space="preserve">
+    <value>Pack properties</value>
+  </data>
+  <data name="Loot.PackSummary" xml:space="preserve">
+    <value>{0} - {1} loot entries</value>
+  </data>
+  <data name="Loot.PickFilterItemFirst" xml:space="preserve">
+    <value>Select an item on the left first.</value>
+  </data>
+  <data name="Loot.PreviewAmount" xml:space="preserve">
+    <value>{0}x</value>
+  </data>
+  <data name="Loot.PreviewAmountRange" xml:space="preserve">
+    <value>{0}-{1}x</value>
+  </data>
+  <data name="Loot.PreviewDefaultGroupGate" xml:space="preserve">
+    <value>No group row; gate defaults to 100%</value>
+  </data>
+  <data name="Loot.PreviewError" xml:space="preserve">
+    <value>Preview: {0}</value>
+  </data>
+  <data name="Loot.PreviewFixedGrade" xml:space="preserve">
+    <value>Fixed grade {0}</value>
+  </data>
+  <data name="Loot.PreviewFixedGradeOverride" xml:space="preserve">
+    <value>Fixed grade {0} overrides distribution</value>
+  </data>
+  <data name="Loot.PreviewGateAndDice" xml:space="preserve">
+    <value>Gate {0:0.####}%; dice {1}-{2}</value>
+  </data>
+  <data name="Loot.PreviewGatedPick" xml:space="preserve">
+    <value>Gated pick</value>
+  </data>
+  <data name="Loot.PreviewGrade" xml:space="preserve">
+    <value>Grade {0}</value>
+  </data>
+  <data name="Loot.PreviewGradeDistribution" xml:space="preserve">
+    <value>Grade distribution #{0}</value>
+  </data>
+  <data name="Loot.PreviewGroupMode" xml:space="preserve">
+    <value>Group {0} - {1}</value>
+  </data>
+  <data name="Loot.PreviewIgnoredProficiency" xml:space="preserve">
+    <value>Actability decorator ignored without a matching group row</value>
+  </data>
+  <data name="Loot.PreviewIndependentRoll" xml:space="preserve">
+    <value>Independent</value>
+  </data>
+  <data name="Loot.PreviewMissingItem" xml:space="preserve">
+    <value>Missing item</value>
+  </data>
+  <data name="Loot.PreviewNoPositiveWeights" xml:space="preserve">
+    <value>Group has no positive weights</value>
+  </data>
+  <data name="Loot.PreviewPercent" xml:space="preserve">
+    <value>{0:0.######}%</value>
+  </data>
+  <data name="Loot.PreviewPlayerChoice" xml:space="preserve">
+    <value>Player choice</value>
+  </data>
+  <data name="Loot.PreviewProficiencyBase" xml:space="preserve">
+    <value>Proficiency base</value>
+  </data>
+  <data name="Loot.PreviewQuestRequirement" xml:space="preserve">
+    <value>Requires quest #{0}; extra independent roll</value>
+  </data>
+  <data name="Loot.PreviewSelection" xml:space="preserve">
+    <value>Selection</value>
+  </data>
+  <data name="Loot.PreviewUnresolvedChance" xml:space="preserve">
+    <value>Unresolved</value>
+  </data>
+  <data name="Loot.PreviewUnresolvedProficiency" xml:space="preserve">
+    <value>Proficiency multiplier unknown; group gate combination unresolved</value>
+  </data>
+  <data name="Loot.PreviewUnverifiedAlwaysDrop" xml:space="preserve">
+    <value>always_drop set; behavior unverified</value>
+  </data>
+  <data name="Loot.PreviewWeightedPick" xml:space="preserve">
+    <value>Weighted pick</value>
+  </data>
+  <data name="Loot.ProficiencyDiceRangeError" xml:space="preserve">
+    <value>Maximum proficiency dice must be at least minimum dice.</value>
+  </data>
+  <data name="Loot.ProtectedFieldError" xml:space="preserve">
+    <value>{0} cannot be changed.</value>
+  </data>
+  <data name="Loot.RecordTitle" xml:space="preserve">
+    <value>{0} #{1}</value>
+  </data>
+  <data name="Loot.ReloadAfterSchemaChangeError" xml:space="preserve">
+    <value>The schema changed. Reload this pack.</value>
+  </data>
+  <data name="Loot.ReloadBeforeApplyConflict" xml:space="preserve">
+    <value>Discard and reload this changed pack before applying.</value>
+  </data>
+  <data name="Loot.RemovePackFromSheetButton" xml:space="preserve">
+    <value>Remove from sheet</value>
+  </data>
+  <data name="Loot.RemoveRowButton" xml:space="preserve">
+    <value>Remove row</value>
+  </data>
+  <data name="Loot.RemoveRowError" xml:space="preserve">
+    <value>Could not remove the row.</value>
+  </data>
+  <data name="Loot.RenameSheetButton" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Loot.RestoreError" xml:space="preserve">
+    <value>Restore: {0}</value>
+  </data>
+  <data name="Loot.RowAddedDraftStatus" xml:space="preserve">
+    <value>Row added to draft. Adjust its properties and Apply.</value>
+  </data>
+  <data name="Loot.SaveRowError" xml:space="preserve">
+    <value>Could not save the row.</value>
+  </data>
+  <data name="Loot.SavedDraftConflict" xml:space="preserve">
+    <value>This pack changed since this draft was saved. Discard and reload before applying.</value>
+  </data>
+  <data name="Loot.SearchPackAndItemHint" xml:space="preserve">
+    <value>Search pack ID/name or related item ID/name</value>
+  </data>
+  <data name="Loot.SearchResultCount" xml:space="preserve">
+    <value>{0:N0} results</value>
+  </data>
+  <data name="Loot.SearchStartHint" xml:space="preserve">
+    <value>Search for a pack or selection to begin.</value>
+  </data>
+  <data name="Loot.SearchingStatus" xml:space="preserve">
+    <value>Searching...</value>
+  </data>
+  <data name="Loot.SelectCountPositiveError" xml:space="preserve">
+    <value>Select count must be positive.</value>
+  </data>
+  <data name="Loot.SelectPackForContents" xml:space="preserve">
+    <value>Select a pack to see its contents</value>
+  </data>
+  <data name="Loot.SelectResultForContents" xml:space="preserve">
+    <value>Select a result to view its contents.</value>
+  </data>
+  <data name="Loot.SelectionAndSourceSkillHeading" xml:space="preserve">
+    <value>Selection and source skill</value>
+  </data>
+  <data name="Loot.SelectionListHeading" xml:space="preserve">
+    <value>Select items</value>
+  </data>
+  <data name="Loot.SelectionSkillAlreadyUsedError" xml:space="preserve">
+    <value>This skill already triggers another selection. Choose a separate skill.</value>
+  </data>
+  <data name="Loot.SelectionSkillEditHint" xml:space="preserve">
+    <value>Choices are triggered by the source item's use skill. Edit the skill ID and choices below.</value>
+  </data>
+  <data name="Loot.SelectionSkillMissingError" xml:space="preserve">
+    <value>The selection skill does not exist.</value>
+  </data>
+  <data name="Loot.SelectionSummary" xml:space="preserve">
+    <value>{0} - {1} choices - select {2} - skill #{3}</value>
+  </data>
+  <data name="Loot.SheetNameHint" xml:space="preserve">
+    <value>Sheet name for Create or Rename</value>
+  </data>
+  <data name="Loot.SheetNameRequiredError" xml:space="preserve">
+    <value>Enter a sheet name.</value>
+  </data>
+  <data name="Loot.SheetOverviewTab" xml:space="preserve">
+    <value>Sheet overview</value>
+  </data>
+  <data name="Loot.SheetPackCountAndEditHint" xml:space="preserve">
+    <value>{0} packs. Sheet links save automatically. Pack edits use Apply in the Pack editor and affect every sheet and consumer of that pack.</value>
+  </data>
+  <data name="Loot.SheetPackSummary" xml:space="preserve">
+    <value>#{0} - {1} ({2} entries)</value>
+  </data>
+  <data name="Loot.SheetsHeading" xml:space="preserve">
+    <value>Loot Sheets</value>
+  </data>
+  <data name="Loot.UnappliedSummary" xml:space="preserve">
+    <value>{0} - unapplied changes</value>
+  </data>
+  <data name="Loot.UnavailablePackTitle" xml:space="preserve">
+    <value>Unavailable pack</value>
+  </data>
+  <data name="Loot.UnsavedLootDialogTitle" xml:space="preserve">
+    <value>Unsaved loot changes</value>
+  </data>
+  <data name="Loot.UsageDoodadFunction" xml:space="preserve">
+    <value>Doodad function #{0}</value>
+  </data>
+  <data name="Loot.UsageDropRule" xml:space="preserve">
+    <value>Drop rule #{0}</value>
+  </data>
+  <data name="Loot.UsageItemViaSkill" xml:space="preserve">
+    <value>Item #{0} - {1} (via use skill)</value>
+  </data>
+  <data name="Loot.UsageNpc" xml:space="preserve">
+    <value>NPC #{0}</value>
+  </data>
+  <data name="Loot.UseSelectedItemFilter" xml:space="preserve">
+    <value>Use selected item from the left</value>
+  </data>
+  <data name="Loot.UsedByConsumerCount" xml:space="preserve">
+    <value>Used by ({0}) - edits affect all consumers</value>
+  </data>
+  <data name="Loot.UsedByHeading" xml:space="preserve">
+    <value>Used by</value>
+  </data>
+  <data name="Loot.WaitForPackEditor" xml:space="preserve">
+    <value>Wait for the pack editor to finish loading.</value>
+  </data>
+  <data name="Loot.WholeNumberFieldError" xml:space="preserve">
+    <value>{0} must be a whole number.</value>
+  </data>
+  <data name="Loot.WrongParentPackError" xml:space="preserve">
+    <value>Wrong parent pack.</value>
+  </data>
+</root>

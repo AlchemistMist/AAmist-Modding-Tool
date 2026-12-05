@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data xml:space="preserve" name="Spreadsheets.ModuleTitle">
+    <value>Tabellen</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.LibraryModeLabel">
+    <value>Bibliothek</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchTooltip">
+    <value>Arbeitsmappen, Blattnamen, Zelltexte und Formeln durchsuchen</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookLibraryLoading">
+    <value>Arbeitsmappen werden geladen …</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.NewWorkbookButton">
+    <value>Neue Arbeitsmappe</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.ImportWorkbookButton">
+    <value>XLSX oder natives Format importieren</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.OpenWorkbookFolderButton">
+    <value>Ordner der Arbeitsmappen öffnen</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchHint">
+    <value>Alle gespeicherten Arbeitsmappen durchsuchen (Namen, Blätter und Zelltexte)</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SavedWorkbookListLoading">
+    <value>Liste der gespeicherten Arbeitsmappen wird geladen …</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SortColumnTooltip">
+    <value>Zum Sortieren klicken. Erneut klicken, um die Reihenfolge umzukehren.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.LocalFileModifiedTimeColumnTooltip">
+    <value>Lokaler Änderungszeitpunkt. Zum Sortieren klicken. Erneut klicken, um die Reihenfolge umzukehren.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SavedWorkbookFileSizeColumnTooltip">
+    <value>Größe der gespeicherten .univer.json-Datei</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.LastModifiedColumnHeading">
+    <value>Zuletzt geändert</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.FileSizeColumnHeading">
+    <value>Größe</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SheetCountColumnHeading">
+    <value>Blätter</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SheetNamesColumnHeading">
+    <value>Blattnamen</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SortHeaderDescending">
+    <value>{0} ↓</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SortHeaderAscending">
+    <value>{0} ↑</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.CheckingForWorkbookChanges">
+    <value>Arbeitsmappendateien werden auf Änderungen geprüft …</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.RefreshWorkbooksFailed">
+    <value>Die Arbeitsmappen konnten nicht aktualisiert werden: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchInProgress">
+    <value>Suche läuft …</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchResultsLoading">
+    <value>Ergebnisse werden geladen …</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookResultCountOne">
+    <value>{0:N0} Arbeitsmappe</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookResultCountOther">
+    <value>{0:N0} Arbeitsmappen</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookResultCountOneWithLoaded">
+    <value>{0:N0} Arbeitsmappe ({1:N0} geladen)</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookResultCountOtherWithLoaded">
+    <value>{0:N0} Arbeitsmappen ({1:N0} geladen)</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookStorageFolderSummary">
+    <value>Eine Datei pro Arbeitsmappe mit allen Blättern. Speicherort: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.FileIndexErrorsSummary">
+    <value>Einige Dateien konnten nicht indiziert werden:
+{0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.FileIndexErrorDetail">
+    <value>{0}: {1}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSearchFailed">
+    <value>Die Suche ist fehlgeschlagen: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookActionFailed">
+    <value>Diese Aktion für die Arbeitsmappe ist fehlgeschlagen: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.OpenWorkbookFailed">
+    <value>Die Arbeitsmappe konnte nicht geöffnet werden: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.SpreadsheetImportFileFilter">
+    <value>Tabellen|*.xlsx;*.univer.json|Excel-Arbeitsmappe|*.xlsx|Univer-Arbeitsmappe|*.univer.json</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.UniverWorkbookExportFileFilter">
+    <value>Univer-Arbeitsmappe|*.univer.json</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.XlsxImportConfirmation">
+    <value>Einfache Zellen, Formeln, Schriftarten, RGB-Farben und verbundene Zellen importieren? Diagramme, Bilder, bedingte Formatierungen und andere Excel-Funktionen werden nicht importiert. Die Originaldatei bleibt unverändert.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.XlsxImportDialogTitle">
+    <value>XLSX-Import</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.NewWorkbookWindowTitle">
+    <value>Neue Tabelle</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.EditorStartupFailed">
+    <value>Der Arbeitsmappen-Editor konnte nicht gestartet werden: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.DiscardUnsavedWorkbookConfirmation">
+    <value>Nicht gespeicherte Änderungen verwerfen? Um sie zu behalten, warten Sie auf die Bestätigung der lokalen Speicherung oder speichern Sie die Arbeitsmappe jetzt.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookFileSizeBytes">
+    <value>{0:N0} B</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookFileSizeKilobytes">
+    <value>{0:N1} KB</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookFileSizeMegabytes">
+    <value>{0:N1} MB</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.CheckingSheetNames">
+    <value>Blätter werden geprüft …</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.InvalidWorkbookId">
+    <value>Ungültige Arbeitsmappen-ID.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.InvalidWorkbookSnapshot">
+    <value>Ungültige Arbeitsmappe.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.InvalidWorkbookSheetOrder">
+    <value>Die Arbeitsmappe muss gültige Blätter und eine Blattreihenfolge enthalten.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookNameRequired">
+    <value>Geben Sie einen Namen für die Arbeitsmappe ein.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookChangedOutsideEditor">
+    <value>Diese Arbeitsmappe wurde in einem anderen Fenster oder auf dem Datenträger geändert. Exportieren Sie Ihre Änderungen und öffnen Sie die Arbeitsmappe vor dem Speichern erneut.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookAlreadyExists">
+    <value>Diese Arbeitsmappe ist bereits vorhanden.</value>
+  </data>
+  <data xml:space="preserve" name="Spreadsheets.WorkbookSavedByAnotherWindow">
+    <value>Diese Arbeitsmappe wurde in einem anderen Fenster gespeichert. Exportieren Sie Ihre Änderungen und öffnen Sie die Arbeitsmappe vor dem Speichern erneut.</value>
+  </data>
+</root>

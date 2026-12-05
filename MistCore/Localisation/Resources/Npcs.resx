@@ -1,0 +1,538 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Npcs.BrowseEditorHeading" xml:space="preserve">
+    <value>NPCs</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateDifficultyHelp" xml:space="preserve">
+    <value>NPC difficulty grade.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateFactionHelp" xml:space="preserve">
+    <value>Faction assigned to this NPC template.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateLevelHelp" xml:space="preserve">
+    <value>NPC template level.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateLinkedDoodadHelp" xml:space="preserve">
+    <value>Doodad bound to this NPC.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateNameHelp" xml:space="preserve">
+    <value>Name of the NPC template. The localized name takes precedence in information views.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplatePlayerInteractionsHelp" xml:space="preserve">
+    <value>Available player interactions for this NPC.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateRaceHelp" xml:space="preserve">
+    <value>Character race used by this NPC template.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateServerAiHelp" xml:space="preserve">
+    <value>Server AI parameters used by this NPC.</value>
+  </data>
+  <data name="Npcs.BrowseNpcTemplateTypeHelp" xml:space="preserve">
+    <value>NPC type classification.</value>
+  </data>
+  <data name="Npcs.CardsDefaultCategory" xml:space="preserve">
+    <value>Cards</value>
+  </data>
+  <data name="Npcs.CardsFitToWidth" xml:space="preserve">
+    <value>Fit width</value>
+  </data>
+  <data name="Npcs.CardsGroupCategory" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="Npcs.CardsNoneInDirectory" xml:space="preserve">
+    <value>No NPC cards found in {0}</value>
+  </data>
+  <data name="Npcs.CardsOpenFailed" xml:space="preserve">
+    <value>Could not open card: {0}</value>
+  </data>
+  <data name="Npcs.CardsShowActualSize" xml:space="preserve">
+    <value>Actual size</value>
+  </data>
+  <data name="Npcs.CardsZoneCategory" xml:space="preserve">
+    <value>Zone</value>
+  </data>
+  <data name="Npcs.OutfitAddClothingPack" xml:space="preserve">
+    <value>Add cloth pack</value>
+  </data>
+  <data name="Npcs.OutfitAddWeaponPack" xml:space="preserve">
+    <value>Add weapon pack</value>
+  </data>
+  <data name="Npcs.OutfitAllRacesFilter" xml:space="preserve">
+    <value>All races</value>
+  </data>
+  <data name="Npcs.OutfitAllZonesFilter" xml:space="preserve">
+    <value>All zones</value>
+  </data>
+  <data name="Npcs.OutfitBlenderPreviewContext" xml:space="preserve">
+    <value>Blender outfit view - {0} | {1}</value>
+  </data>
+  <data name="Npcs.OutfitBlenderPreviewHeading" xml:space="preserve">
+    <value>Blender outfit view</value>
+  </data>
+  <data name="Npcs.OutfitCancelThumbnailGeneration" xml:space="preserve">
+    <value>Cancel thumbnails</value>
+  </data>
+  <data name="Npcs.OutfitChooseOrRemoveItemHint" xml:space="preserve">
+    <value>Choose or remove equipment item</value>
+  </data>
+  <data name="Npcs.OutfitClearBlenderPreview" xml:space="preserve">
+    <value>Clear view</value>
+  </data>
+  <data name="Npcs.OutfitConfirmDiscardUnsavedPack" xml:space="preserve">
+    <value>Discard unsaved equipment pack changes?</value>
+  </data>
+  <data name="Npcs.OutfitDeselectAllRelatedSlots" xml:space="preserve">
+    <value>No slots</value>
+  </data>
+  <data name="Npcs.OutfitDiscardPendingPackChanges" xml:space="preserve">
+    <value>Discard unapplied changes to this pack? Use Apply to save them first.</value>
+  </data>
+  <data name="Npcs.OutfitDwarfRaceLabel" xml:space="preserve">
+    <value>Dwarf</value>
+  </data>
+  <data name="Npcs.OutfitEditorDialogTitle" xml:space="preserve">
+    <value>NPC outfit</value>
+  </data>
+  <data name="Npcs.OutfitElfRaceLabel" xml:space="preserve">
+    <value>Elf</value>
+  </data>
+  <data name="Npcs.OutfitEmptyRelatedSlotHint" xml:space="preserve">
+    <value>This slot is empty</value>
+  </data>
+  <data name="Npcs.OutfitEmptySlotLabel" xml:space="preserve">
+    <value>Empty</value>
+  </data>
+  <data name="Npcs.OutfitEquipmentGradeHint" xml:space="preserve">
+    <value>Pack equipment grade</value>
+  </data>
+  <data name="Npcs.OutfitEquipmentItemNotFound" xml:space="preserve">
+    <value>Item not found: {0}</value>
+  </data>
+  <data name="Npcs.OutfitFairyRaceLabel" xml:space="preserve">
+    <value>Fairy</value>
+  </data>
+  <data name="Npcs.OutfitFemaleNpcLabel" xml:space="preserve">
+    <value>female</value>
+  </data>
+  <data name="Npcs.OutfitGalleryUsageInstructions" xml:space="preserve">
+    <value>Choose a pack. Race buttons change its thumbnail rows. Click a 3D piece to add it to Blender.</value>
+  </data>
+  <data name="Npcs.OutfitGeneratePackThumbnails" xml:space="preserve">
+    <value>Generate pack thumbnails</value>
+  </data>
+  <data name="Npcs.OutfitGradeMustBeNonNegative" xml:space="preserve">
+    <value>Grade must be a non-negative whole number: {0}</value>
+  </data>
+  <data name="Npcs.OutfitHideModelThumbnails" xml:space="preserve">
+    <value>Hide 3D thumbnails</value>
+  </data>
+  <data name="Npcs.OutfitInvalidPackField" xml:space="preserve">
+    <value>Invalid pack field: {0}</value>
+  </data>
+  <data name="Npcs.OutfitItemChangeInstructions" xml:space="preserve">
+    <value>Change items with Choose. Only pack fields are saved.</value>
+  </data>
+  <data name="Npcs.OutfitLoadingPackAndSpawnUsage" xml:space="preserve">
+    <value>Reading pack usage and zone/cinema spawns...</value>
+  </data>
+  <data name="Npcs.OutfitLoadingSlotThumbnail" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="Npcs.OutfitMaleNpcLabel" xml:space="preserve">
+    <value>male</value>
+  </data>
+  <data name="Npcs.OutfitMatchRelatedPackBySlotItemTooltip" xml:space="preserve">
+    <value>Match {0} item {1}</value>
+  </data>
+  <data name="Npcs.OutfitMatchingPackCount" xml:space="preserve">
+    <value>{0:N0} matching packs</value>
+  </data>
+  <data name="Npcs.OutfitMatchingPacksInZone" xml:space="preserve">
+    <value>{0:N0} matching packs in {1}</value>
+  </data>
+  <data name="Npcs.OutfitMissingEquipmentItem" xml:space="preserve">
+    <value>Missing item</value>
+  </data>
+  <data name="Npcs.OutfitMissingSlotThumbnail" xml:space="preserve">
+    <value>No 3D thumbnail</value>
+  </data>
+  <data name="Npcs.OutfitNoAssetForNpcContext" xml:space="preserve">
+    <value>No asset is available for this NPC context.</value>
+  </data>
+  <data name="Npcs.OutfitNoAssetForPackUsers" xml:space="preserve">
+    <value>No asset for NPCs using this pack</value>
+  </data>
+  <data name="Npcs.OutfitNoAssetsToRender" xml:space="preserve">
+    <value>No matching NPC assets to render.</value>
+  </data>
+  <data name="Npcs.OutfitNoFemaleNpcForRaceTooltip" xml:space="preserve">
+    <value>No female NPC uses this race with this pack</value>
+  </data>
+  <data name="Npcs.OutfitNoMaleNpcForRaceTooltip" xml:space="preserve">
+    <value>No male NPC uses this race with this pack</value>
+  </data>
+  <data name="Npcs.OutfitNoMatchingRaceAndGender" xml:space="preserve">
+    <value>No NPC uses this race/gender with this pack.</value>
+  </data>
+  <data name="Npcs.OutfitNpcGenderColumn" xml:space="preserve">
+    <value>Gender</value>
+  </data>
+  <data name="Npcs.OutfitNpcSpawnCountColumn" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="Npcs.OutfitNpcSpawnUsageHeading" xml:space="preserve">
+    <value>NPCs and spawn zones</value>
+  </data>
+  <data name="Npcs.OutfitNpcSpawnZonesColumn" xml:space="preserve">
+    <value>Zones</value>
+  </data>
+  <data name="Npcs.OutfitOnlyEquipmentPacksEditable" xml:space="preserve">
+    <value>Only equipment packs can be edited here.</value>
+  </data>
+  <data name="Npcs.OutfitPackSavedStatus" xml:space="preserve">
+    <value>Pack applied. Item tables were not changed.</value>
+  </data>
+  <data name="Npcs.OutfitPackSearchHint" xml:space="preserve">
+    <value>Find a pack by ID or name</value>
+  </data>
+  <data name="Npcs.OutfitPreviewFemaleOutfitTooltip" xml:space="preserve">
+    <value>Show full female outfit and select its pieces</value>
+  </data>
+  <data name="Npcs.OutfitPreviewMaleOutfitTooltip" xml:space="preserve">
+    <value>Show full male outfit and select its pieces</value>
+  </data>
+  <data name="Npcs.OutfitPreviewPieceToggleTooltip" xml:space="preserve">
+    <value>{0}: {1}
+Click to show or hide this piece in Blender</value>
+  </data>
+  <data name="Npcs.OutfitPreviewReadyControlsHint" xml:space="preserve">
+    <value>Outfit ready. Drag to rotate, wheel to zoom.</value>
+  </data>
+  <data name="Npcs.OutfitRaceAndPackCount" xml:space="preserve">
+    <value>{0} ({1:N0})</value>
+  </data>
+  <data name="Npcs.OutfitRaceDoesNotUsePackTooltip" xml:space="preserve">
+    <value>No {0} NPC uses this pack</value>
+  </data>
+  <data name="Npcs.OutfitRaceFilterLabel" xml:space="preserve">
+    <value>Race</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPackPreviewTooltip" xml:space="preserve">
+    <value>Preview only: {0} | {1} ({2})</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPackSharedSlotsTooltip" xml:space="preserve">
+    <value>{0}
+Shared: {1}</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPacksHeading" xml:space="preserve">
+    <value>Related packs</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPacksIgnoreGalleryFiltersHint" xml:space="preserve">
+    <value>Matches all packs, independent of the main search and zone/race filters.</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPacksMatchingSlotCount" xml:space="preserve">
+    <value>{0:N0} related packs - matches any selected slot.</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPreviewContext" xml:space="preserve">
+    <value>Related preview - {0} | {1}</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPreviewErrorTitle" xml:space="preserve">
+    <value>Related outfit preview</value>
+  </data>
+  <data name="Npcs.OutfitRelatedPreviewGenderUnavailable" xml:space="preserve">
+    <value>No model context is available for this gender</value>
+  </data>
+  <data name="Npcs.OutfitRelatedSlotMatchingHint" xml:space="preserve">
+    <value>Show packs sharing the same item ID in any selected slot. Empty slots never match.</value>
+  </data>
+  <data name="Npcs.OutfitRevertPackChanges" xml:space="preserve">
+    <value>Revert</value>
+  </data>
+  <data name="Npcs.OutfitSelectAllRelatedSlots" xml:space="preserve">
+    <value>All slots</value>
+  </data>
+  <data name="Npcs.OutfitSelectPackForComparison" xml:space="preserve">
+    <value>Select a pack to compare its items.</value>
+  </data>
+  <data name="Npcs.OutfitSelectRaceTooltip" xml:space="preserve">
+    <value>Select {0}</value>
+  </data>
+  <data name="Npcs.OutfitShowAssembledPreview" xml:space="preserve">
+    <value>Show outfit</value>
+  </data>
+  <data name="Npcs.OutfitSlotBackpack" xml:space="preserve">
+    <value>Backpack</value>
+  </data>
+  <data name="Npcs.OutfitSlotBelt" xml:space="preserve">
+    <value>Belt</value>
+  </data>
+  <data name="Npcs.OutfitSlotBracelet" xml:space="preserve">
+    <value>Bracelet</value>
+  </data>
+  <data name="Npcs.OutfitSlotCape" xml:space="preserve">
+    <value>Cape</value>
+  </data>
+  <data name="Npcs.OutfitSlotChest" xml:space="preserve">
+    <value>Chest</value>
+  </data>
+  <data name="Npcs.OutfitSlotCosplay" xml:space="preserve">
+    <value>Cosplay</value>
+  </data>
+  <data name="Npcs.OutfitSlotFeet" xml:space="preserve">
+    <value>Feet</value>
+  </data>
+  <data name="Npcs.OutfitSlotGloves" xml:space="preserve">
+    <value>Gloves</value>
+  </data>
+  <data name="Npcs.OutfitSlotHead" xml:space="preserve">
+    <value>Head</value>
+  </data>
+  <data name="Npcs.OutfitSlotLegs" xml:space="preserve">
+    <value>Legs</value>
+  </data>
+  <data name="Npcs.OutfitSlotMainHand" xml:space="preserve">
+    <value>Main hand</value>
+  </data>
+  <data name="Npcs.OutfitSlotMusicalInstrument" xml:space="preserve">
+    <value>Musical</value>
+  </data>
+  <data name="Npcs.OutfitSlotNecklace" xml:space="preserve">
+    <value>Necklace</value>
+  </data>
+  <data name="Npcs.OutfitSlotOffHand" xml:space="preserve">
+    <value>Off hand</value>
+  </data>
+  <data name="Npcs.OutfitSlotRangedWeapon" xml:space="preserve">
+    <value>Ranged</value>
+  </data>
+  <data name="Npcs.OutfitSlotStabilizer" xml:space="preserve">
+    <value>Stabilizer</value>
+  </data>
+  <data name="Npcs.OutfitSlotUnderpants" xml:space="preserve">
+    <value>Underpants</value>
+  </data>
+  <data name="Npcs.OutfitSlotUndershirt" xml:space="preserve">
+    <value>Undershirt</value>
+  </data>
+  <data name="Npcs.OutfitThumbnailGenerationProgress" xml:space="preserve">
+    <value>Thumbnails: {0}/{1}, {2} failed.</value>
+  </data>
+  <data name="Npcs.OutfitThumbnailsUpdatedStatus" xml:space="preserve">
+    <value>Pack thumbnails updated.</value>
+  </data>
+  <data name="Npcs.OutfitUnavailableSlotThumbnail" xml:space="preserve">
+    <value>Unavailable</value>
+  </data>
+  <data name="Npcs.OutfitUnknownModelRaceAndGender" xml:space="preserve">
+    <value>NPC model has no known race/gender context</value>
+  </data>
+  <data name="Npcs.OutfitUnusedPackCardLabel" xml:space="preserve">
+    <value>Unused pack</value>
+  </data>
+  <data name="Npcs.OutfitUnusedPackEditHint" xml:space="preserve">
+    <value>This pack is unused. All race buttons are disabled; pack fields remain editable.</value>
+  </data>
+  <data name="Npcs.OutfitUpdatingBlenderPreview" xml:space="preserve">
+    <value>Updating Blender view...</value>
+  </data>
+  <data name="Npcs.OutfitVariantAssetNameConflict" xml:space="preserve">
+    <value>{0}
+This item ID has different asset names across race/gender variants.</value>
+  </data>
+  <data name="Npcs.OutfitZoneAndPackCount" xml:space="preserve">
+    <value>{0} ({1:N0} packs)</value>
+  </data>
+  <data name="Npcs.OutfitZoneFilterLabel" xml:space="preserve">
+    <value>Zone</value>
+  </data>
+  <data name="Npcs.SpawnersCinematicZoneLabel" xml:space="preserve">
+    <value>Cinema</value>
+  </data>
+  <data name="Npcs.SpawnersInstanceKeyColumn" xml:space="preserve">
+    <value>Instance key</value>
+  </data>
+  <data name="Npcs.SpawnersLoadedPlacementCount" xml:space="preserve">
+    <value>{0:N0} NPC placements. Editor and server sources are shown separately.</value>
+  </data>
+  <data name="Npcs.SpawnersNoPlacementFound" xml:space="preserve">
+    <value>No placement found</value>
+  </data>
+  <data name="Npcs.SpawnersNpcIdentifierColumn" xml:space="preserve">
+    <value>NPC ID</value>
+  </data>
+  <data name="Npcs.SpawnersPlacementIdentifierColumn" xml:space="preserve">
+    <value>Placement ID</value>
+  </data>
+  <data name="Npcs.SpawnersPositionColumn" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Npcs.SpawnersReloadPlacementFiles" xml:space="preserve">
+    <value>Refresh spawn files</value>
+  </data>
+  <data name="Npcs.SpawnersSearchByNpcZoneOrSource" xml:space="preserve">
+    <value>NPC ID, zone or source</value>
+  </data>
+  <data name="Npcs.SpawnersSourceFileColumn" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Npcs.SpawnersSpawnerTypeColumn" xml:space="preserve">
+    <value>Spawner type</value>
+  </data>
+  <data name="Npcs.SpawnersUnmappedZoneLabel" xml:space="preserve">
+    <value>Unmapped zone</value>
+  </data>
+  <data name="Npcs.SpawnersUnresolvedZoneKeyLabel" xml:space="preserve">
+    <value>Zone key {0}</value>
+  </data>
+  <data name="Npcs.SpawnersWorldFolderMissingWarning" xml:space="preserve">
+    <value>World folder not found: {0}</value>
+  </data>
+  <data name="Npcs.SummonsAdditionalPreviewWarnings" xml:space="preserve">
+    <value> (+{0} more)</value>
+  </data>
+  <data name="Npcs.SummonsAllFamiliesFilter" xml:space="preserve">
+    <value>All families</value>
+  </data>
+  <data name="Npcs.SummonsAllGroupsFilter" xml:space="preserve">
+    <value>All groups</value>
+  </data>
+  <data name="Npcs.SummonsAllTypesFilter" xml:space="preserve">
+    <value>All types</value>
+  </data>
+  <data name="Npcs.SummonsAnnotationSaveFailed" xml:space="preserve">
+    <value>Not saved: {0}</value>
+  </data>
+  <data name="Npcs.SummonsAnnotationsSaved" xml:space="preserve">
+    <value>Saved.</value>
+  </data>
+  <data name="Npcs.SummonsArmourAssetAccessibleName" xml:space="preserve">
+    <value>Armour asset {0}: {1}</value>
+  </data>
+  <data name="Npcs.SummonsArmourAssetItemsTooltip" xml:space="preserve">
+    <value>Asset #{0}
+Items:
+{1}</value>
+  </data>
+  <data name="Npcs.SummonsArmourLoadFailed" xml:space="preserve">
+    <value>Could not load armour: {0}</value>
+  </data>
+  <data name="Npcs.SummonsBattlePetsFilter" xml:space="preserve">
+    <value>Battle Pets</value>
+  </data>
+  <data name="Npcs.SummonsFamilyColumn" xml:space="preserve">
+    <value>Family</value>
+  </data>
+  <data name="Npcs.SummonsGroupColumn" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="Npcs.SummonsLinkedItemsTooltip" xml:space="preserve">
+    <value>Summon items:
+{0}</value>
+  </data>
+  <data name="Npcs.SummonsLoadingArmour" xml:space="preserve">
+    <value>Loading armour...</value>
+  </data>
+  <data name="Npcs.SummonsLoadingModels" xml:space="preserve">
+    <value>Loading models...</value>
+  </data>
+  <data name="Npcs.SummonsModelCannotBePreviewedInBlender" xml:space="preserve">
+    <value>This model has no supported Blender asset.</value>
+  </data>
+  <data name="Npcs.SummonsModelGroupEditorLabel" xml:space="preserve">
+    <value>Model group (blank = Ungrouped)</value>
+  </data>
+  <data name="Npcs.SummonsModelHasNoVisibleGeometry" xml:space="preserve">
+    <value>No visible geometry for this model.</value>
+  </data>
+  <data name="Npcs.SummonsModelIdentifierColumn" xml:space="preserve">
+    <value>Model ID</value>
+  </data>
+  <data name="Npcs.SummonsModelLoadFailed" xml:space="preserve">
+    <value>Could not load models.</value>
+  </data>
+  <data name="Npcs.SummonsModelNotesEditorLabel" xml:space="preserve">
+    <value>Model notes</value>
+  </data>
+  <data name="Npcs.SummonsModelResultCount" xml:space="preserve">
+    <value>{0:N0} models</value>
+  </data>
+  <data name="Npcs.SummonsModelTooltipHeading" xml:space="preserve">
+    <value>{0} (model #{1})
+</value>
+  </data>
+  <data name="Npcs.SummonsMountsFilter" xml:space="preserve">
+    <value>Mounts</value>
+  </data>
+  <data name="Npcs.SummonsNamedUngroupedChoice" xml:space="preserve">
+    <value>Ungrouped (named group)</value>
+  </data>
+  <data name="Npcs.SummonsNoCompatiblePetArmour" xml:space="preserve">
+    <value>No compatible pet armour assets.</value>
+  </data>
+  <data name="Npcs.SummonsNoLinkedItems" xml:space="preserve">
+    <value>No linked summon items.</value>
+  </data>
+  <data name="Npcs.SummonsNpcTypeFilter" xml:space="preserve">
+    <value>NPCs</value>
+  </data>
+  <data name="Npcs.SummonsOpenBlenderPreview" xml:space="preserve">
+    <value>Open Blender preview</value>
+  </data>
+  <data name="Npcs.SummonsOpenBlenderToPreviewModel" xml:space="preserve">
+    <value>Open Blender to preview this model.</value>
+  </data>
+  <data name="Npcs.SummonsPartialModelResultCount" xml:space="preserve">
+    <value>{0:N0} of {1:N0} models</value>
+  </data>
+  <data name="Npcs.SummonsPetArmourEquipmentHint" xml:space="preserve">
+    <value>Select an icon to equip or remove it. Hover to see which items use it.</value>
+  </data>
+  <data name="Npcs.SummonsPetArmourHeading" xml:space="preserve">
+    <value>Pet armour</value>
+  </data>
+  <data name="Npcs.SummonsPreviewModelHeading" xml:space="preserve">
+    <value>{0}  |  Model #{1}</value>
+  </data>
+  <data name="Npcs.SummonsPreviewNavigationHint" xml:space="preserve">
+    <value>Drag to rotate. Scroll to zoom.</value>
+  </data>
+  <data name="Npcs.SummonsPreviewNavigationWithNotesHint" xml:space="preserve">
+    <value>Drag to rotate. Scroll to zoom. Hover here for preview notes.</value>
+  </data>
+  <data name="Npcs.SummonsSaveModelAnnotations" xml:space="preserve">
+    <value>Save group and notes</value>
+  </data>
+  <data name="Npcs.SummonsSavingAnnotations" xml:space="preserve">
+    <value>Saving...</value>
+  </data>
+  <data name="Npcs.SummonsSearchHint" xml:space="preserve">
+    <value>Search models, NPC names, summon items, groups, or notes</value>
+  </data>
+  <data name="Npcs.SummonsSelectModelForArmour" xml:space="preserve">
+    <value>Select a model to see its armour.</value>
+  </data>
+  <data name="Npcs.SummonsSelectModelForPreview" xml:space="preserve">
+    <value>Select a model to preview it.</value>
+  </data>
+  <data name="Npcs.SummonsSelectModelThenOpenPreview" xml:space="preserve">
+    <value>Select a model, then open the Blender preview.</value>
+  </data>
+  <data name="Npcs.SummonsShowModelWithoutArmour" xml:space="preserve">
+    <value>Show bare model</value>
+  </data>
+  <data name="Npcs.SummonsTypeFilterLabel" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Npcs.SummonsUngroupedModelLabel" xml:space="preserve">
+    <value>Ungrouped</value>
+  </data>
+  <data name="Npcs.SummonsUpdatingBlenderPreview" xml:space="preserve">
+    <value>Updating Blender preview...</value>
+  </data>
+</root>

@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data xml:space="preserve" name="Icons.ModuleTitle">
+    <value>Symbole</value>
+  </data>
+  <data xml:space="preserve" name="Icons.BrowseModeLabel">
+    <value>Durchsuchen</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchButton">
+    <value>Suchen</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchAccessibleName">
+    <value>Symbole suchen</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchInputHint">
+    <value>Geben Sie eine Symbol-ID oder einen Teil des Dateinamens ein</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchResultsAccessibleName">
+    <value>Suchergebnisse für Symbole</value>
+  </data>
+  <data xml:space="preserve" name="Icons.IconColumnHeading">
+    <value>Symbol</value>
+  </data>
+  <data xml:space="preserve" name="Icons.FilenameColumnHeading">
+    <value>Dateiname</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewHeading">
+    <value>Symbolvorschau</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewSelectionHint">
+    <value>Wählen Sie ein Symbol aus der Liste aus.</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchInProgress">
+    <value>Symbole werden gesucht …</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchFailed">
+    <value>Die Symbolsuche ist fehlgeschlagen: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Icons.LoadMoreResultsFailed">
+    <value>Weitere Symbole konnten nicht geladen werden: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchResultCountOne">
+    <value>{0:N0} Symbol</value>
+  </data>
+  <data xml:space="preserve" name="Icons.SearchResultCountOther">
+    <value>{0:N0} Symbole</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewImageLoading">
+    <value>Bild wird geladen …</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewImageUnavailable">
+    <value>Für dieses Symbol wurde keine lesbare Bilddatei gefunden.</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewImageDimensions">
+    <value>{0} × {1} px</value>
+  </data>
+  <data xml:space="preserve" name="Icons.PreviewImageFailed">
+    <value>Die Symbolvorschau konnte nicht geladen werden: {0}</value>
+  </data>
+</root>

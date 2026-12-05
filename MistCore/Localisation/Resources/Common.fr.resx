@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Common.Search" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="Common.Apply" xml:space="preserve">
+    <value>Appliquer</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Common.Save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="Common.View" xml:space="preserve">
+    <value>Afficher</value>
+  </data>
+  <data name="Common.Discard" xml:space="preserve">
+    <value>Ignorer</value>
+  </data>
+  <data name="Common.Copy" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="Common.Paste" xml:space="preserve">
+    <value>Coller</value>
+  </data>
+  <data name="Common.Clear" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="Common.Details" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="Common.Add" xml:space="preserve">
+    <value>Ajouter</value>
+  </data>
+  <data name="Common.Remove" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="Common.Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="Common.Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Common.Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Common.Id" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Common.Level" xml:space="preserve">
+    <value>Niveau</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Parcourir</value>
+  </data>
+  <data name="Common.BrowseForPath" xml:space="preserve">
+    <value>Parcourir…</value>
+  </data>
+  <data name="Common.Yes" xml:space="preserve">
+    <value>Oui</value>
+  </data>
+  <data name="Common.No" xml:space="preserve">
+    <value>Non</value>
+  </data>
+  <data name="Common.Reload" xml:space="preserve">
+    <value>Recharger</value>
+  </data>
+  <data name="Common.Open" xml:space="preserve">
+    <value>Ouvrir</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Sélectionner</value>
+  </data>
+  <data name="Common.Field" xml:space="preserve">
+    <value>Champ</value>
+  </data>
+  <data name="Common.Value" xml:space="preserve">
+    <value>Valeur</value>
+  </data>
+  <data name="Common.CopyForPrompt" xml:space="preserve">
+    <value>Copier pour le prompt</value>
+  </data>
+  <data name="Common.PromptClipboardUnavailable" xml:space="preserve">
+    <value>Le presse-papiers est occupé. Réessayez de copier pour le prompt.</value>
+  </data>
+  <data name="Common.ChooseBlenderExecutableTitle" xml:space="preserve">
+    <value>Sélectionner l’exécutable Blender</value>
+  </data>
+</root>

@@ -1,0 +1,1788 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data xml:space="preserve" name="Quests.Act.CheckCompleteComponent">
+    <value>Check Complete Component</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.CheckDistance">
+    <value>Check Distance</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.CheckGuard">
+    <value>Check Guard</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.CheckSphere">
+    <value>Check Sphere</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.CheckTimer">
+    <value>Check Timer</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptBuff">
+    <value>Accept Buff</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptComponent">
+    <value>Accept Component</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptDoodad">
+    <value>Accept Doodad</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptItem">
+    <value>Accept Item</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptItemEquip">
+    <value>Accept Item Equip</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptItemGain">
+    <value>Accept Item Gain</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptLevelRange">
+    <value>Accept Level Range</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptLevelUp">
+    <value>Accept Level Up</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptNpc">
+    <value>Accept Npc</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptNpcEmotion">
+    <value>Accept Npc Emotion</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptNpcGroup">
+    <value>Accept Npc Group</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptNpcKill">
+    <value>Accept Npc Kill</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptSkill">
+    <value>Accept Skill</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptSphere">
+    <value>Accept Sphere</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAcceptUi">
+    <value>Accept Ui</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConAutoComplete">
+    <value>Auto Complete</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConFail">
+    <value>Fail</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConReportDoodad">
+    <value>Report Doodad</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConReportJournal">
+    <value>Report Journal</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConReportNpc">
+    <value>Report Npc</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ConReportNpcGroup">
+    <value>Report Npc Group</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.EtcItemObtain">
+    <value>Etc Item Obtain</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjAbilityLevel">
+    <value>Ability Level</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjAggro">
+    <value>Aggro</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjCinema">
+    <value>Cinema</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjCompleteQuest">
+    <value>Complete Quest</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjCompleteQuestGroup">
+    <value>Complete Quest Group</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjCondition">
+    <value>Condition</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjConquestWar">
+    <value>Conquest War</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjConsumeEvolvingMaterial">
+    <value>Consume Evolving Material</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjCraft">
+    <value>Craft</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjDistance">
+    <value>Distance</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjDoodadPhaseCheck">
+    <value>Doodad Phase Check</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjEffectFire">
+    <value>Effect Fire</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjEnchantScaleCount">
+    <value>Enchant Scale Count</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjExpressFire">
+    <value>Express Fire</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjFactionCompetition">
+    <value>Faction Competition</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjGainExpPoint">
+    <value>Gain Exp Point</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjGainHonorPoint">
+    <value>Gain Honor Point</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjGainLivingPoint">
+    <value>Gain Living Point</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjInteraction">
+    <value>Interaction</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjInviteTeamFaction">
+    <value>Invite Team Faction</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjItemGather">
+    <value>Item Gather</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjItemGroupGather">
+    <value>Item Group Gather</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjItemGroupUse">
+    <value>Item Group Use</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjItemUse">
+    <value>Item Use</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjLaborPower">
+    <value>Labor Power</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjLevel">
+    <value>Level</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjMateLevel">
+    <value>Mate Level</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjMonsterContrGroupHunt">
+    <value>Monster Contr Group Hunt</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjMonsterContrHunt">
+    <value>Monster Contr Hunt</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjMonsterGroupHunt">
+    <value>Monster Group Hunt</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjMonsterHunt">
+    <value>Monster Hunt</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjNpcKill">
+    <value>Npc Kill</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjPcKill">
+    <value>Pc Kill</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjSellBackpackGood">
+    <value>Sell Backpack Good</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjSendMail">
+    <value>Send Mail</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjSphere">
+    <value>Sphere</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjTalk">
+    <value>Talk</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjTalkNpcGroup">
+    <value>Talk Npc Group</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjZoneKill">
+    <value>Zone Kill</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjZoneMonsterHunt">
+    <value>Zone Monster Hunt</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjZoneNpcTalk">
+    <value>Zone Npc Talk</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.ObjZoneQuestComplete">
+    <value>Zone Quest Complete</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyAaPoint">
+    <value>Supply Aa Point</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyActability">
+    <value>Supply Actability</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyAppellation">
+    <value>Supply Appellation</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyArchePassPoint">
+    <value>Supply Arche Pass Point</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyContributionPoint">
+    <value>Supply Contribution Point</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyCopper">
+    <value>Supply Copper</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyCrimePoint">
+    <value>Supply Crime Point</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyExp">
+    <value>Supply Exp</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyExpeditionExp">
+    <value>Supply Expedition Exp</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyFactionChange">
+    <value>Supply Faction Change</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyFamilyExp">
+    <value>Supply Family Exp</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyHonorPoint">
+    <value>Supply Honor Point</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyInteraction">
+    <value>Supply Interaction</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyItem">
+    <value>Supply Item</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyJuryPoint">
+    <value>Supply Jury Point</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyLeadershipPoint">
+    <value>Supply Leadership Point</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyLivingPoint">
+    <value>Supply Living Point</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyLocalLp">
+    <value>Supply Local Lp</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyLp">
+    <value>Supply Lp</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyRankedItem">
+    <value>Supply Ranked Item</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyRemoveItem">
+    <value>Supply Remove Item</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyResidentCharge">
+    <value>Supply Resident Charge</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyResidentPoint">
+    <value>Supply Resident Point</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplyResultRankedItem">
+    <value>Supply Result Ranked Item</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplySelectiveItem">
+    <value>Supply Selective Item</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Act.SupplySkill">
+    <value>Supply Skill</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ActBelongsToComponentWire">
+    <value>Act belongs to component</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ActConditionDisplay">
+    <value>Con {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ActObjectiveDisplay">
+    <value>Obj {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ActivityTagsHeading">
+    <value>Activity tags</value>
+  </data>
+  <data xml:space="preserve" name="Quests.AddActToComponentButton">
+    <value>Add act to component</value>
+  </data>
+  <data xml:space="preserve" name="Quests.AddQuestComponentButton">
+    <value>Add component</value>
+  </data>
+  <data xml:space="preserve" name="Quests.AllComponentsRule">
+    <value>ALL components</value>
+  </data>
+  <data xml:space="preserve" name="Quests.AllQuestCategories">
+    <value>All categories</value>
+  </data>
+  <data xml:space="preserve" name="Quests.AllQuestKinds">
+    <value>All kinds</value>
+  </data>
+  <data xml:space="preserve" name="Quests.AllRequirementsText">
+    <value>all requirements</value>
+  </data>
+  <data xml:space="preserve" name="Quests.AnyActiveComponentRule">
+    <value>ANY active component</value>
+  </data>
+  <data xml:space="preserve" name="Quests.AnyProgressComponentField">
+    <value>Any Progress component (selective)</value>
+  </data>
+  <data xml:space="preserve" name="Quests.AnyRequirementText">
+    <value>any requirement</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ApplyDatabaseChangesButton">
+    <value>Apply database changes</value>
+  </data>
+  <data xml:space="preserve" name="Quests.BothQuestsRequiredInWorkspace">
+    <value>Add both quests to the workspace first.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.BrokenDiagnosticSeverity">
+    <value>Broken</value>
+  </data>
+  <data xml:space="preserve" name="Quests.CannotCloneQuestWithMissingPayload">
+    <value>Cannot clone a quest with unmapped or missing act payloads. Inspect its definitions first.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ChainNodeLevel">
+    <value>#{0} / Level {1}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ChainNodeLevelPadded">
+    <value>#{0}  /  Level {1}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ChainRelationshipSummary">
+    <value>{0} / {1} #{2}{3}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ChangeExistingReferenceButton">
+    <value>{0}  /  Change...</value>
+  </data>
+  <data xml:space="preserve" name="Quests.CheckDiagnosticSeverity">
+    <value>Check</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ChooseReferenceWindowTitle">
+    <value>Choose {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ChooseStartComponentHint">
+    <value>Choose the Start component that will own this condition.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.CloneDetachedQuestButton">
+    <value>Clone detached</value>
+  </data>
+  <data xml:space="preserve" name="Quests.CloneDetachedQuestHint">
+    <value>Copy owned records, remove quest-state prerequisites and Reward auto-accepts. Shared NPC/item/group references stay shared. Other cross-quest objectives are retained.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.CloseUnappliedQuestPrompt">
+    <value>This workspace has unapplied quest changes. Save workspace first to keep them. Close without applying?</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ComponentBelongsToStageWire">
+    <value>Component belongs to stage</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ConnectCompletedToRequires">
+    <value>Connect a quest's Completed output to another quest's Requires input.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ConnectPrerequisiteDialogTitle">
+    <value>Connect quest prerequisite</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ConnectionCancelledKept">
+    <value>Connection cancelled. Original relationship kept.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ConnectionCancelledUnchanged">
+    <value>Connection cancelled. The original relationship is unchanged.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.CopperLabel">
+    <value>Copper</value>
+  </data>
+  <data xml:space="preserve" name="Quests.DefaultRewardFormula">
+    <value>{0:N0} (base {1:N0} x degree multiplier {2})</value>
+  </data>
+  <data xml:space="preserve" name="Quests.DefaultRewardLabel">
+    <value>Default {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.DefaultRewardLevelZero">
+    <value>0 (quest level is zero)</value>
+  </data>
+  <data xml:space="preserve" name="Quests.DefaultRewardReplaced">
+    <value>Replaced by explicit reward acts (including zero values)</value>
+  </data>
+  <data xml:space="preserve" name="Quests.DefaultSupplyDefinitionUnavailable">
+    <value>Unavailable - no level-based supply definition</value>
+  </data>
+  <data xml:space="preserve" name="Quests.DisabledActDiagnostic">
+    <value>Act #{0} ({1}) is disabled. This does not disable the whole quest.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.DisabledComponentDiagnostic">
+    <value>{0} component #{1} is disabled.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.DisabledDiagnosticSeverity">
+    <value>Disabled</value>
+  </data>
+  <data xml:space="preserve" name="Quests.DisabledHeadingSuffix">
+    <value> - disabled</value>
+  </data>
+  <data xml:space="preserve" name="Quests.DisabledSuffix">
+    <value> (disabled)</value>
+  </data>
+  <data xml:space="preserve" name="Quests.EarlyCompletionOverachievementField">
+    <value>Early completion / overachievement</value>
+  </data>
+  <data xml:space="preserve" name="Quests.EditQuestStageTextButton">
+    <value>Edit stage text #{0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.EditQuestTextOrTranslationButton">
+    <value>Text / translation #{0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.EnabledField">
+    <value>Enabled</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ExplicitRewardValue">
+    <value>Explicit {0}: {1}{2}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.ability_id">
+    <value>Ability id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.ability_ignore_id">
+    <value>Ability ignore id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.accept_with">
+    <value>Accept with</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.act_detail_id">
+    <value>Act detail id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.act_detail_type">
+    <value>Act detail type</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.actability_group_id">
+    <value>Actability group id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.ai_command_set_id">
+    <value>Ai command set id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.ai_path_name">
+    <value>Ai path name</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.ai_path_type_id">
+    <value>Ai path type id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.amount">
+    <value>Amount</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.appellation_id">
+    <value>Appellation id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.buff_id">
+    <value>Buff id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.category_id">
+    <value>Category id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.chapter_idx">
+    <value>Chapter idx</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.charge">
+    <value>Charge</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.check_buf">
+    <value>Check buf</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.check_exist">
+    <value>Check exist</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.cinema">
+    <value>Cinema</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.cinema_id">
+    <value>Cinema id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.cleanup">
+    <value>Cleanup</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.complete_component">
+    <value>Complete component</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.complete_rank">
+    <value>Complete rank</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.component_kind_id">
+    <value>Component kind id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.condition_id">
+    <value>Condition id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.content_item_id">
+    <value>Content item id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.content_item_type">
+    <value>Content item type</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.count">
+    <value>Count</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.count1">
+    <value>Count1</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.count2">
+    <value>Count2</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.count3">
+    <value>Count3</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.count_npc">
+    <value>Count npc</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.count_pk">
+    <value>Count pk</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.craft_id">
+    <value>Craft id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.de">
+    <value>De</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.degree">
+    <value>Degree</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.destroy_when_drop">
+    <value>Destroy when drop</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.detail_id">
+    <value>Detail id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.display_msg">
+    <value>Display msg</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.distance">
+    <value>Distance</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.doodad_id">
+    <value>Doodad id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.drop_when_destroy">
+    <value>Drop when destroy</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.effect_id">
+    <value>Effect id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.emotion">
+    <value>Emotion</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.en_sg">
+    <value>En sg</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.en_us">
+    <value>En us</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.enable">
+    <value>Enable</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.es">
+    <value>Es</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.exp">
+    <value>XP</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.express_key_id">
+    <value>Express key id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.force_change_component">
+    <value>Force change component</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.fr">
+    <value>Fr</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.grade_bit_flag">
+    <value>Grade bit flag</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.grade_boss_a">
+    <value>Grade boss a</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.grade_boss_b">
+    <value>Grade boss b</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.grade_boss_c">
+    <value>Grade boss c</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.grade_elite">
+    <value>Grade elite</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.grade_id">
+    <value>Grade id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.grade_normal">
+    <value>Grade normal</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.grade_strong">
+    <value>Grade strong</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.heir_level_max">
+    <value>Heir level max</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.heir_level_min">
+    <value>Heir level min</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.hide_chapter_index">
+    <value>Hide chapter index</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.hide_quest_marker">
+    <value>Hide quest marker</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.highlight_doodad_id">
+    <value>Highlight doodad id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.highlight_doodad_phase">
+    <value>Highlight doodad phase</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.id">
+    <value>Id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.idx">
+    <value>Idx</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.ignore_limit">
+    <value>Ignore limit</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.ind">
+    <value>Ind</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.inferior_escape">
+    <value>Inferior escape</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.is_party">
+    <value>Is party</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.is_skill_player">
+    <value>Is skill player</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.item1_id">
+    <value>Item1 id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.item2_id">
+    <value>Item2 id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.item3_id">
+    <value>Item3 id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.item_grade_id">
+    <value>Item grade id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.item_group_id">
+    <value>Item group id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.item_id">
+    <value>Item id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.ja">
+    <value>Ja</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.kind_id">
+    <value>Kind id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.ko">
+    <value>Ko</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.let_it_done">
+    <value>Let it done</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.level">
+    <value>Level</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.level_gap">
+    <value>Level gap</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.level_max">
+    <value>Level max</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.level_min">
+    <value>Level min</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.limit_time">
+    <value>Limit time</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.local_lp">
+    <value>Local lp</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.long_dist">
+    <value>Long dist</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.lp">
+    <value>Lp</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.lv_max">
+    <value>Lv max</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.lv_max_npc">
+    <value>Lv max npc</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.lv_min">
+    <value>Lv min</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.lv_min_npc">
+    <value>Lv min npc</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.max_level">
+    <value>Max level</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.milestone_id">
+    <value>Milestone id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.min_level">
+    <value>Min level</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.name">
+    <value>Name</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.next_component">
+    <value>Next component</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.npc_ai_id">
+    <value>Npc ai id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.npc_faction_exclusive">
+    <value>Npc faction exclusive</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.npc_faction_id">
+    <value>Npc faction id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.npc_group_id">
+    <value>Npc group id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.npc_id">
+    <value>Npc id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.npc_spawner_id">
+    <value>Npc spawner id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.only_one_score_title">
+    <value>Only one score title</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.or_unit_reqs">
+    <value>Or unit reqs</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.owner_id">
+    <value>Owner id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.owner_type">
+    <value>Owner type</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.pc_faction_exclusive">
+    <value>Pc faction exclusive</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.pc_faction_id">
+    <value>Pc faction id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.phase">
+    <value>Phase</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.phase1">
+    <value>Phase1</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.phase2">
+    <value>Phase2</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.play_cinema_before_bubble">
+    <value>Play cinema before bubble</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.play_skill">
+    <value>Play skill</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.point">
+    <value>Point</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.priority">
+    <value>Priority</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.pt">
+    <value>Pt</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.quest_act_obj_alias_id">
+    <value>Quest act obj alias id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.quest_act_obj_invite_id">
+    <value>Quest act obj invite id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.quest_component_id">
+    <value>Quest component id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.quest_component_text_kind_id">
+    <value>Quest component text kind id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.quest_context_group_id">
+    <value>Quest context group id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.quest_context_id">
+    <value>Quest context id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.quest_context_text_kind_id">
+    <value>Quest context text kind id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.quest_doodad_group_id">
+    <value>Quest doodad group id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.quest_id">
+    <value>Quest id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.quest_idx">
+    <value>Quest idx</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.quest_monster_group_id">
+    <value>Quest monster group id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.race">
+    <value>Race</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.range">
+    <value>Range</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.rank">
+    <value>Rank</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.rank1">
+    <value>Rank1</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.rank1_item">
+    <value>Rank1 item</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.rank1_ratio">
+    <value>Rank1 ratio</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.rank2">
+    <value>Rank2</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.rank2_item">
+    <value>Rank2 item</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.rank2_ratio">
+    <value>Rank2 ratio</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.rank3">
+    <value>Rank3</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.rank3_item">
+    <value>Rank3 item</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.rank3_ratio">
+    <value>Rank3 ratio</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.repeatable">
+    <value>Repeatable</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.restart_on_fail">
+    <value>Restart on fail</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.result">
+    <value>Result</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.ru">
+    <value>Ru</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.score">
+    <value>Score</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.selective">
+    <value>Selective</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.show_action_bar">
+    <value>Show action bar</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.skill_id">
+    <value>Skill id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.skill_self">
+    <value>Skill self</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.sound_id">
+    <value>Sound id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.sphere_id">
+    <value>Sphere id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.successive">
+    <value>Successive</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.summary_voice_id">
+    <value>Summary voice id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.sustain_buf">
+    <value>Sustain buf</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.system_faction_id">
+    <value>System faction id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.tbl_column_name">
+    <value>Tbl column name</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.tbl_name">
+    <value>Tbl name</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.team_share">
+    <value>Team share</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.text">
+    <value>Text</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.th">
+    <value>Th</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.timer_npc_id">
+    <value>Timer npc id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.translate">
+    <value>Translate</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.try_equip">
+    <value>Try equip</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.use_accept_message">
+    <value>Use accept message</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.use_alias">
+    <value>Use alias</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.use_complete_message">
+    <value>Use complete message</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.use_grade">
+    <value>Use grade</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.use_quest_camera">
+    <value>Use quest camera</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.use_result">
+    <value>Use result</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.value1">
+    <value>Value1</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.value2">
+    <value>Value2</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.value3">
+    <value>Value3</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.wi_id">
+    <value>Wi id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.within">
+    <value>Within</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.zh_cn">
+    <value>Zh cn</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.zh_tw">
+    <value>Zh tw</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.zone_group_id">
+    <value>Zone group id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Field.zone_id">
+    <value>Zone id</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintEarlyCompletion">
+    <value>Allows early completion and overachievement to affect reward ratios.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestActContextReference">
+    <value>Quest context referenced by this act. Reward-stage AcceptComponent acts can auto-accept this quest after completion.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestActCount">
+    <value>Required or supplied quantity for this act.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestActDoodad">
+    <value>Doodad involved in this act.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestActEnabled">
+    <value>Disabled acts remain visible in the tool but are skipped by the server.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestActHandlerType">
+    <value>Handler type used to interpret this act's payload.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestActItem">
+    <value>Item used, gathered, supplied or removed by this act.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestActMonsterGroup">
+    <value>Shared monster-group definition. Count belongs to this act; changing membership affects all users.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestActNpc">
+    <value>NPC involved in this act.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestActNpcGroup">
+    <value>NPC group referenced by this act. Inspect its handler before changing group semantics.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestActPayloadId">
+    <value>ID in the payload table selected by the act's handler type.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestActReferencedQuest">
+    <value>Quest referenced by this objective.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestActSkill">
+    <value>Skill involved in this act.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestComponentNpc">
+    <value>NPC associated with this quest component.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestComponentSelfTarget">
+    <value>Whether the component skill targets the quest owner.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestComponentSkill">
+    <value>Skill associated with this quest component.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestExplicitCopper">
+    <value>Explicit copper awarded by this act. Zero still replaces default copper.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestExplicitXp">
+    <value>Explicit XP awarded by this act. Zero still replaces default quest XP.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestJournalCategory">
+    <value>The quest journal category.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestLevelRewards">
+    <value>Quest level. Used to look up the default XP and copper rewards.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestMatchAnyRequirement">
+    <value>Yes: any enabled requirement may match. No: all enabled requirements must match.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestNextComponent">
+    <value>Stored link to another quest component. This is not a quest ID.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestPlayKind">
+    <value>Quest category of play, such as Main, Daily or Tutorial.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestRepeatable">
+    <value>Whether the quest can be accepted again after completion.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestRequirementEnabled">
+    <value>Whether the server evaluates this requirement.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestRequirementFailureMessage">
+    <value>Whether this requirement requests a failure message for the player.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestRequirementFirst">
+    <value>First requirement parameter. For quest-state requirements this is a quest ID; for Mother faction it is a system faction ID; for Level it is the minimum level.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestRequirementKind">
+    <value>Requirement type. It determines the meanings of Value1, Value2 and Value3.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestRequirementSecond">
+    <value>Second requirement parameter. Its meaning depends on Kind. For Level it is the maximum level, with zero meaning no upper limit.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestRequirementThird">
+    <value>Third requirement parameter, where supported by the selected Kind.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestRewardDegree">
+    <value>Scales default rewards: 0/1 = 0.5, 2 = 0.75, 3 = 1, 4 = 1.25, higher = 1.5.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestStageLifecycle">
+    <value>Stage in the quest lifecycle. Acts run within their owning stage.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestSupplyDefaultCopper">
+    <value>Base copper for this level before degree scaling. An explicit enabled copper act replaces this default.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestSupplyDefaultXp">
+    <value>Base XP for this level before degree scaling. An explicit enabled XP act replaces this default.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FieldHintQuestTextPurpose">
+    <value>Purpose of this quest text.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FindQuestsHeading">
+    <value>Find quests</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FitQuestChainButton">
+    <value>Fit chain</value>
+  </data>
+  <data xml:space="preserve" name="Quests.FitQuestNodesButton">
+    <value>Fit quest nodes</value>
+  </data>
+  <data xml:space="preserve" name="Quests.GraphDisconnectRelationship">
+    <value>Disconnect relationship</value>
+  </data>
+  <data xml:space="preserve" name="Quests.GraphNavigationHint">
+    <value>Right-drag to pan; wheel to zoom. Drag Completed to Requires to add a Start requirement. Alt-click a wire to disconnect. Layout never changes stage execution order.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.GraphPortCompleted">
+    <value>Completed</value>
+  </data>
+  <data xml:space="preserve" name="Quests.GraphPortContainsNext">
+    <value>Contains / next</value>
+  </data>
+  <data xml:space="preserve" name="Quests.GraphPortOwnerStage">
+    <value>Owner / stage</value>
+  </data>
+  <data xml:space="preserve" name="Quests.GraphPortRequires">
+    <value>Requires</value>
+  </data>
+  <data xml:space="preserve" name="Quests.GraphReconnectCompletedRequirement">
+    <value>Reconnect completed requirement</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ImpossibleQuestLevelRange">
+    <value>Level range is impossible: minimum {0}, maximum {1}.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.IncludeSelectedQuestButton">
+    <value>Add selected quest / connected set</value>
+  </data>
+  <data xml:space="preserve" name="Quests.InvalidQuestActType">
+    <value>Unknown act type.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.InvalidQuestComponentStage">
+    <value>Invalid component stage.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindDaily">
+    <value>Daily</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindDailyGroup">
+    <value>Daily group</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindDailyHunt">
+    <value>Daily hunt</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindDailyLivelihood">
+    <value>Daily livelihood</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindExpedition">
+    <value>Expedition</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindGroup">
+    <value>Group</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindHero">
+    <value>Hero</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindHidden">
+    <value>Hidden</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindLivelihood">
+    <value>Livelihood</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindMain">
+    <value>Main</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindNormal">
+    <value>Normal</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindSaga">
+    <value>Saga</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindTask">
+    <value>Task</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindToday">
+    <value>Today</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindTutorial">
+    <value>Tutorial</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindUnknown">
+    <value>Unknown kind {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.KindWeekly">
+    <value>Weekly</value>
+  </data>
+  <data xml:space="preserve" name="Quests.LevelColumnShort">
+    <value>Lv</value>
+  </data>
+  <data xml:space="preserve" name="Quests.LoadingQuestInformation">
+    <value>Loading quest information...</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MakeLocalActCopyButton">
+    <value>Make local act copy</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MakeLocalActCopyHint">
+    <value>Copies the payload so a shared act definition is not edited for other quests.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MatchAllLabel">
+    <value>ALL</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MatchAllSelectedTags">
+    <value>Match all selected tags</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MatchAnyConditionField">
+    <value>Match any condition</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MatchAnyLabel">
+    <value>ANY</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MissingActDefinitionDiagnostic">
+    <value>Act #{0}: missing {1} definition #{2}.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MissingActPayload">
+    <value>Missing payload</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MissingPayloadInspectBrowseHint">
+    <value>Missing act payload. Inspect Browse before applying.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MissingQuestActDefinitionValue">
+    <value>Unavailable {0} #{1}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MissingQuestComponentsDiagnostic">
+    <value>No quest components are defined.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MissingQuestReferenceTableError">
+    <value>Missing reference table {0}.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MissingQuestTableError">
+    <value>Missing table {0}.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MissingRewardStageDiagnostic">
+    <value>No Reward stage. Check the completion path; some special quests complete without an NPC turn-in.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MissingStartStageDiagnostic">
+    <value>No Start stage. Check whether this quest is started by another quest, an item, or a script.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MoneyDenominationValue">
+    <value>{0}g {1}s {2}c</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MoneyLabel">
+    <value>Money</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MoneySentenceLabel">
+    <value>money</value>
+  </data>
+  <data xml:space="preserve" name="Quests.MonsterGroupField">
+    <value>Monster group</value>
+  </data>
+  <data xml:space="preserve" name="Quests.NewQuestButton">
+    <value>New quest</value>
+  </data>
+  <data xml:space="preserve" name="Quests.NoActsForQuestStep">
+    <value>No acts defined for this step.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.NoQuestSteps">
+    <value>No quest steps defined.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.NoRequiredQuests">
+    <value>No quest requirements defined.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.NoValue">
+    <value>No</value>
+  </data>
+  <data xml:space="preserve" name="Quests.NormalStageProgressionWire">
+    <value>Normal stage progression; missing stages skipped</value>
+  </data>
+  <data xml:space="preserve" name="Quests.OnlyOwnedQuestRelationsCanBeRemoved">
+    <value>Only owned relationship rows may be removed.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.OnlyStartCompletedRelationshipCanReconnect">
+    <value>Only Start-stage Completed requirements can be rewired here. Other relation types remain editable in their act/condition inspector.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.OpenQuestSearchError">
+    <value>Unable to open quest search: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.OpenWorkspaceButton">
+    <value>Open workspace</value>
+  </data>
+  <data xml:space="preserve" name="Quests.OriginalGameTextHeading">
+    <value>Original game text</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestActDefinitionLabel">
+    <value>Definition</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestActDetailsHeading">
+    <value>Act details</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestActHeading">
+    <value>Act {0}: {1} (#{2}){3}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestCannotRequireItself">
+    <value>A quest cannot require its own completion.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestCategoryFilterLabel">
+    <value>Quest category</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestChainWorkspaceHeading">
+    <value>Quest chain / workspace</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestChangesApplied">
+    <value>Quest changes applied in one transaction.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestColumn">
+    <value>Quest</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestCompletionCycle">
+    <value>This connection would create a completion dependency cycle.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestComponentActsAndConditions">
+    <value>{0} acts / {1} conditions ({2})</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestComponentDetailsHeading">
+    <value>Component details</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestComponentNumber">
+    <value>Component #{0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestDefinitionNotesHeading">
+    <value>Definition notes</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestDetailsHeading">
+    <value>Quest details</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestDiagnosticWithSeverity">
+    <value>{0}: {1}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestDisabledDiagnostic">
+    <value>Quest context enable flag is off.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestEditorDialogTitle">
+    <value>Quest editor</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestFieldLabelPrefix">
+    <value>{0}: </value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestInformationLoadError">
+    <value>Unable to load quest information: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestIssuesHeading">
+    <value>Quest issues</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestItemRewardSummary">
+    <value>{0} × {1} / {2}{3}{4}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestKindFilterLabel">
+    <value>Quest kind</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestKindHeading">
+    <value>Kind</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestKindSummary">
+    <value>Kind: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestLevelRequirementMinimum">
+    <value>At least {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestLevelRequirementRange">
+    <value>{0} to {1}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestLinkAutoAccept">
+    <value>Auto-accept</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestLinkRowNotLoaded">
+    <value>The link row was not loaded.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestMissingRecordReferenceDiagnostic">
+    <value>{0} #{1}: {2} references missing {3} #{4}.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestMissingReferenceError">
+    <value>{0}.{1} references missing {2} #{3}.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestNodesMoved">
+    <value>Quest node positions changed; execution order is unchanged.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestRelationChangedWhileSaving">
+    <value>A relationship changed while saving.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestRequirementCompleted">
+    <value>Completed</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestRequirementHeading">
+    <value>{0} #{1} ({2}): {3}{4}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestRequirementInProgress">
+    <value>In progress</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestRequirementNotCompleted">
+    <value>Not completed</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestRequirementNotInProgress">
+    <value>Not in progress</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestRequirementNotReady">
+    <value>Not ready</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestRequirementProgressOrReady">
+    <value>Progress or ready</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestRequirementReady">
+    <value>Ready</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestRequirementsHeading">
+    <value>Requirements</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestRewardActLabel">
+    <value>{0} #{1}: {2} - {3}{4}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestRewardDefinitionNote">
+    <value>Reward values are database definitions. Early completion, overachievement and server rates can change the payout. Supply acts may run before the Reward stage.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestSettingsHeading">
+    <value>Quest settings</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestStagesSummary">
+    <value>Stages: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestStepHeading">
+    <value>{0} - component #{1}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestStepsHeading">
+    <value>Quest steps</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestStoryTextWithKind">
+    <value>{0}{1}: {2}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestTagFilterHint">
+    <value>Definition tag, not a guarantee of runtime support or acquisition method.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestTagsFilterHeading">
+    <value>Quest tags</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestTargetStartStageRequired">
+    <value>The target has no Start component. Add one before connecting.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestTextHeading">
+    <value>Quest text</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestWorkspaceChangedInAnotherEditorError">
+    <value>Quest #{0} changed in another editor. No changes applied; retain/export your workspace and reload.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.QuestWorkspaceFileFilterLabel">
+    <value>Quest workspace ({0})</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ReadOnlyQuestIdentityField">
+    <value>This identity or ownership field cannot be changed.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ReconnectRelationshipArmed">
+    <value>Reconnect armed. Drag an output to the new input. Cancel the wire to keep the original relationship.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RedoButton">
+    <value>Redo</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RedoStatus">
+    <value>Redo.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Reference.buffs">
+    <value>buffs</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Reference.doodad_almighties">
+    <value>doodad almighties</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Reference.items">
+    <value>items</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Reference.npcs">
+    <value>npcs</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Reference.quest_categories">
+    <value>quest categories</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Reference.quest_contexts">
+    <value>quest contexts</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Reference.quest_item_groups">
+    <value>quest item groups</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Reference.quest_monster_groups">
+    <value>quest monster groups</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Reference.skills">
+    <value>skills</value>
+  </data>
+  <data xml:space="preserve" name="Quests.Reference.system_factions">
+    <value>system factions</value>
+  </data>
+  <data xml:space="preserve" name="Quests.ReferenceMatchesCount">
+    <value>{0:N0} of {1:N0} matches</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RemoveQuestActButton">
+    <value>Remove act</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequiredQuestsHeading">
+    <value>Required quests</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequirementKindCompleteQuestContext">
+    <value>Complete quest context</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequirementKindEquipItem">
+    <value>Equip item</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequirementKindExceptCompleteQuestContext">
+    <value>Except complete quest context</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequirementKindExceptProgressQuestContext">
+    <value>Except progress quest context</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequirementKindExceptReadyQuestContext">
+    <value>Except ready quest context</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequirementKindGender">
+    <value>Gender</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequirementKindMotherFaction">
+    <value>Mother faction</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequirementKindOwnItem">
+    <value>Own item</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequirementKindPreCompleteQuestContext">
+    <value>Pre complete quest context</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequirementKindProgressQuestContext">
+    <value>Progress quest context</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequirementKindRace">
+    <value>Race</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequirementKindReadyQuestContext">
+    <value>Ready quest context</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RequirementParameterValues">
+    <value>Value1: {0}; Value2: {1}; Value3: {2}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RewardDegreeField">
+    <value>Reward degree</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RewardGradeSuffix">
+    <value> (grade {0})</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RewardNumber">
+    <value>{0:N0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RewardQuantitySuffix">
+    <value> x {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RewardsAndXpHeading">
+    <value>Rewards and XP</value>
+  </data>
+  <data xml:space="preserve" name="Quests.RewardsHeading">
+    <value>Rewards</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SaveWorkspaceButton">
+    <value>Save workspace</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SearchQuestReferencesError">
+    <value>Unable to search for quest references: {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SelectActOwnerHint">
+    <value>Select the component that will own the new act.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SelectOrCreateQuestHint">
+    <value>Select or create a quest</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SelectOwnedQuestComponent">
+    <value>Select an owned component.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SelectQuestAct">
+    <value>Select an act.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SelectQuestInfoHint">
+    <value>Select a quest to view its information.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SelectedQuestMissing">
+    <value>The selected quest does not exist.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SelectiveRewardSuffix">
+    <value> / choose one</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SharedActPayloadEdit">
+    <value>This act payload is shared. Make a local copy of its act before changing it.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SharedPayloadCopyRequired">
+    <value>A payload is shared. Make a local act copy before changing it.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SharedPayloadEditHint">
+    <value>Shared payload - make a local act copy to edit safely.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SharedQuestDefinitionEdit">
+    <value>This is a shared definition. Open it in its own editor.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.SharedQuestRecordsCannotChange">
+    <value>Shared records cannot be changed by the quest editor.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StageDrop">
+    <value>Drop</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StageFail">
+    <value>Fail</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StageNone">
+    <value>None</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StageProgress">
+    <value>Progress</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StageReady">
+    <value>Ready</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StageReward">
+    <value>Reward</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StageStart">
+    <value>Start</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StageSupply">
+    <value>Supply</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StageUnknown">
+    <value>Unknown stage {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StandardRewardValue">
+    <value>Standard {0}: {1}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StartComponentConditionChoice">
+    <value>Start #{0} / {1} conditions</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StoryAccept">
+    <value>Accept</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StoryBody">
+    <value>Body</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StoryComplete">
+    <value>Complete</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StoryMedia">
+    <value>Media</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StorySummary">
+    <value>Summary</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StoryTeamMessage">
+    <value>Team message</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StoryText">
+    <value>Text</value>
+  </data>
+  <data xml:space="preserve" name="Quests.StoryTextNumber">
+    <value>Text #{0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagAggro">
+    <value>Aggro</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagCinemaReference">
+    <value>Cinema reference</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagCinematicObjective">
+    <value>Cinematic objective</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagCollect">
+    <value>Collect items</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagCombat">
+    <value>NPC or player combat</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagCompleteQuests">
+    <value>Complete quests</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagCraft">
+    <value>Craft</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagEarnPoints">
+    <value>Earn points</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagGatheringInteraction">
+    <value>Gathering interaction</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagInteract">
+    <value>Interact</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagKill">
+    <value>Kill</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagMixedActivities">
+    <value>Mixed activities</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagOtherObjective">
+    <value>Other objective</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagProgression">
+    <value>Progression</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagPvp">
+    <value>PvP</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagRuntimeReview">
+    <value>Runtime support needs review</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagSpendLabor">
+    <value>Spend labor</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagTalkObjective">
+    <value>Talk objective</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagTimed">
+    <value>Timed</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagTrade">
+    <value>Trade</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagTravel">
+    <value>Travel</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagUnclassified">
+    <value>No classified activity</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagUpgrade">
+    <value>Upgrade</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagUseItem">
+    <value>Use item</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TagsColumn">
+    <value>Tags</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TimeLimitMillisecondsField">
+    <value>Time limit (milliseconds)</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TimerExpiryRuntimeEvent">
+    <value>Timer expiry / runtime event</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TimerExpirySummary">
+    <value>{0:N0}s / expiry fails quest</value>
+  </data>
+  <data xml:space="preserve" name="Quests.TimerTriggersFailQuestWire">
+    <value>Timer expiry calls FailQuest</value>
+  </data>
+  <data xml:space="preserve" name="Quests.UnavailableRewardValue">
+    <value>unavailable</value>
+  </data>
+  <data xml:space="preserve" name="Quests.UndoButton">
+    <value>Undo</value>
+  </data>
+  <data xml:space="preserve" name="Quests.UndoStatus">
+    <value>Undo.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.UnknownActPayloadOwnership">
+    <value>Unknown payload ownership.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.UnknownActTypeDiagnostic">
+    <value>Act #{0}: unknown act type {1}. Tool cannot verify it.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.UnknownRequirementLink">
+    <value>Requirement {0}</value>
+  </data>
+  <data xml:space="preserve" name="Quests.UnnamedQuestFilterOption">
+    <value>Unnamed</value>
+  </data>
+  <data xml:space="preserve" name="Quests.UnsupportedQuestActHandlerWarning">
+    <value>This definition has a missing, stub or partial handler in the inspected server catalog. Verify runtime support before using it.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.UnsupportedQuestReferenceTable">
+    <value>Unsupported reference table.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.UseComponentButton">
+    <value>Use component</value>
+  </data>
+  <data xml:space="preserve" name="Quests.UseSelectedQuestReferenceButton">
+    <value>Use selected reference</value>
+  </data>
+  <data xml:space="preserve" name="Quests.WorkspaceDraftChanged">
+    <value>Draft changed. Apply database changes when ready, or save the workspace to keep a draft.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.WorkspaceLayoutChanged">
+    <value>Layout changed. Save workspace to retain node positions.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.WorkspaceQuestCountAndDisconnectedHint">
+    <value>{0:N0} quests in this workspace. Disconnected quests stay here until you start another workspace.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.WorkspaceQuestResultCount">
+    <value>{0:N0} of {1:N0} quests</value>
+  </data>
+  <data xml:space="preserve" name="Quests.WorkspaceRestored">
+    <value>Workspace restored. Apply will reject stale database snapshots.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.WorkspaceSaved">
+    <value>Workspace saved, including disconnected quests, positions and unapplied changes.</value>
+  </data>
+  <data xml:space="preserve" name="Quests.XpLabel">
+    <value>XP</value>
+  </data>
+  <data xml:space="preserve" name="Quests.XpValue">
+    <value>{0:N0} XP</value>
+  </data>
+  <data xml:space="preserve" name="Quests.YesValue">
+    <value>Yes</value>
+  </data>
+</root>

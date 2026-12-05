@@ -1,0 +1,318 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Vendors.AddSelectedItemButton" xml:space="preserve">
+    <value>Ajouter l’objet sélectionné</value>
+  </data>
+  <data name="Vendors.AddSelectedNpcButton" xml:space="preserve">
+    <value>Ajouter le PNJ sélectionné</value>
+  </data>
+  <data name="Vendors.AddVendorPackButton" xml:space="preserve">
+    <value>Ajouter un lot marchand</value>
+  </data>
+  <data name="Vendors.AssignedNpcNames" xml:space="preserve">
+    <value>PNJ : {0}</value>
+  </data>
+  <data name="Vendors.CanOnlyRemoveInventoryAndNpcLinks" xml:space="preserve">
+    <value>Seuls l’inventaire et les liens de PNJ peuvent être supprimés.</value>
+  </data>
+  <data name="Vendors.CannotChangeExistingNpcAssignments" xml:space="preserve">
+    <value>Les associations de PNJ existantes ne peuvent pas être modifiées dans les champs du brouillon.</value>
+  </data>
+  <data name="Vendors.CloneVendorPackButton" xml:space="preserve">
+    <value>Dupliquer le lot marchand</value>
+  </data>
+  <data name="Vendors.ClonedVendorDisplayTitle" xml:space="preserve">
+    <value>{0} (copie)</value>
+  </data>
+  <data name="Vendors.ClonedVendorDraftHint" xml:space="preserve">
+    <value>Inventaire dupliqué prêt. Associez des PNJ, puis appliquez pour enregistrer un nouveau lot marchand.</value>
+  </data>
+  <data name="Vendors.ContributionCurrency" xml:space="preserve">
+    <value>Points de contribution</value>
+  </data>
+  <data name="Vendors.CostHeading" xml:space="preserve">
+    <value>Coût</value>
+  </data>
+  <data name="Vendors.CostOverrideField" xml:space="preserve">
+    <value>Prix forcé</value>
+  </data>
+  <data name="Vendors.CostOverrideHint" xml:space="preserve">
+    <value>Les prix forcés en or sont stockés en pièces de cuivre. Avec zéro, le prix de l’objet est utilisé, sauf dans les boutiques utilisant un objet comme monnaie.</value>
+  </data>
+  <data name="Vendors.CurrencyAmount" xml:space="preserve">
+    <value>{0:N0}</value>
+  </data>
+  <data name="Vendors.CurrencyHeading" xml:space="preserve">
+    <value>Monnaie</value>
+  </data>
+  <data name="Vendors.DiscardUnappliedPrompt" xml:space="preserve">
+    <value>Abandonner les modifications non appliquées ?</value>
+  </data>
+  <data name="Vendors.DraftSchemaMismatchError" xml:space="preserve">
+    <value>Le brouillon ne correspond pas au schéma de la base de données.</value>
+  </data>
+  <data name="Vendors.DraftWithoutNpcLinksError" xml:space="preserve">
+    <value>Créez le brouillon sans lier de PNJ. Ajoutez les liens dans la langue de base de Compact.</value>
+  </data>
+  <data name="Vendors.DuplicateDraftRowsError" xml:space="preserve">
+    <value>Lignes du brouillon en double.</value>
+  </data>
+  <data name="Vendors.EnabledHeading" xml:space="preserve">
+    <value>Activé</value>
+  </data>
+  <data name="Vendors.EnglishNameField" xml:space="preserve">
+    <value>Nom anglais</value>
+  </data>
+  <data name="Vendors.FieldCannotBeNegativeError" xml:space="preserve">
+    <value>Le champ {0} ne peut pas être négatif.</value>
+  </data>
+  <data name="Vendors.FieldCurrencyItemId" xml:space="preserve">
+    <value>Identifiant de l’objet servant de monnaie</value>
+  </data>
+  <data name="Vendors.FieldDisplayOrder" xml:space="preserve">
+    <value>Ordre d’affichage</value>
+  </data>
+  <data name="Vendors.FieldGradeId" xml:space="preserve">
+    <value>Identifiant de la qualité</value>
+  </data>
+  <data name="Vendors.FieldNpcId" xml:space="preserve">
+    <value>Identifiant du PNJ</value>
+  </data>
+  <data name="Vendors.FieldOwnerNpcId" xml:space="preserve">
+    <value>Identifiant du PNJ propriétaire</value>
+  </data>
+  <data name="Vendors.FieldPackId" xml:space="preserve">
+    <value>Identifiant du lot marchand</value>
+  </data>
+  <data name="Vendors.FieldPurchaseLimit" xml:space="preserve">
+    <value>Limite d’achat</value>
+  </data>
+  <data name="Vendors.FieldPurchaseTypeId" xml:space="preserve">
+    <value>Identifiant du type d’achat</value>
+  </data>
+  <data name="Vendors.FieldShopKindId" xml:space="preserve">
+    <value>Identifiant du type de boutique</value>
+  </data>
+  <data name="Vendors.GoldAmount" xml:space="preserve">
+    <value>{0:0.####}</value>
+  </data>
+  <data name="Vendors.GoldCurrency" xml:space="preserve">
+    <value>Or</value>
+  </data>
+  <data name="Vendors.HonorCurrency" xml:space="preserve">
+    <value>Honneur</value>
+  </data>
+  <data name="Vendors.InvalidNewVendorDraftError" xml:space="preserve">
+    <value>Brouillon de nouveau marchand non valide.</value>
+  </data>
+  <data name="Vendors.InvalidPrice" xml:space="preserve">
+    <value>Prix non valide</value>
+  </data>
+  <data name="Vendors.InventoryChangesAffectLinkedNpcs" xml:space="preserve">
+    <value>Les modifications d’inventaire affectent tous les PNJ associés à ce lot.</value>
+  </data>
+  <data name="Vendors.InventoryHeading" xml:space="preserve">
+    <value>Inventaire</value>
+  </data>
+  <data name="Vendors.InventoryItemMissingError" xml:space="preserve">
+    <value>L’objet d’inventaire n’existe pas.</value>
+  </data>
+  <data name="Vendors.InventoryOwnershipError" xml:space="preserve">
+    <value>L’inventaire doit appartenir à ce marchand.</value>
+  </data>
+  <data name="Vendors.InventoryPriceDescription" xml:space="preserve">
+    <value>{0} {1} : {2}. Saisissez les prix forcés en or en pièces de cuivre.</value>
+  </data>
+  <data name="Vendors.InventoryRowHeading" xml:space="preserve">
+    <value>{0} : ligne n° {1}</value>
+  </data>
+  <data name="Vendors.ItemContextRequired" xml:space="preserve">
+    <value>Le contexte d’objet est requis.</value>
+  </data>
+  <data name="Vendors.ItemCountHeading" xml:space="preserve">
+    <value>Objets</value>
+  </data>
+  <data name="Vendors.ItemIdFallback" xml:space="preserve">
+    <value>Objet n° {0}</value>
+  </data>
+  <data name="Vendors.ItemIdHeading" xml:space="preserve">
+    <value>Identifiant de l’objet</value>
+  </data>
+  <data name="Vendors.ItemNameHeading" xml:space="preserve">
+    <value>Objet</value>
+  </data>
+  <data name="Vendors.ItemPriceCurrencySource" xml:space="preserve">
+    <value>Prix de l’objet (monnaie {0})</value>
+  </data>
+  <data name="Vendors.ItemSearchTab" xml:space="preserve">
+    <value>Trouver un objet</value>
+  </data>
+  <data name="Vendors.LinkedNpcCountHeading" xml:space="preserve">
+    <value>PNJ liés ({0:N0})</value>
+  </data>
+  <data name="Vendors.LinkedNpcsEmptyHeading" xml:space="preserve">
+    <value>PNJ liés (0)</value>
+  </data>
+  <data name="Vendors.MatchingVendorPackCount" xml:space="preserve">
+    <value>{0:N0} lots marchands correspondants.</value>
+  </data>
+  <data name="Vendors.MissingCurrencyPriceHint" xml:space="preserve">
+    <value>Il n’existe aucune ligne item_prices pour la monnaie de cette boutique.</value>
+  </data>
+  <data name="Vendors.MissingItemLabel" xml:space="preserve">
+    <value>Objet introuvable</value>
+  </data>
+  <data name="Vendors.MissingNewPackError" xml:space="preserve">
+    <value>Le nouveau lot manque.</value>
+  </data>
+  <data name="Vendors.MissingReferenceError" xml:space="preserve">
+    <value>Le champ {0} pointe vers un enregistrement inexistant dans {1}.</value>
+  </data>
+  <data name="Vendors.MissingTableError" xml:space="preserve">
+    <value>La table {0} manque.</value>
+  </data>
+  <data name="Vendors.NewPackHeading" xml:space="preserve">
+    <value>Nouveau lot</value>
+  </data>
+  <data name="Vendors.NewVendorDefaultTitle" xml:space="preserve">
+    <value>Nouveau lot marchand</value>
+  </data>
+  <data name="Vendors.NewVendorDraftHint" xml:space="preserve">
+    <value>Le brouillon du lot marchand est prêt. Ajoutez des objets et des PNJ, puis appliquez pour enregistrer.</value>
+  </data>
+  <data name="Vendors.NoNpcAssigned" xml:space="preserve">
+    <value>Aucun PNJ n’est associé à ce lot.</value>
+  </data>
+  <data name="Vendors.NoPrice" xml:space="preserve">
+    <value>Aucun prix</value>
+  </data>
+  <data name="Vendors.NoSearchYet" xml:space="preserve">
+    <value>Aucune recherche pour le moment</value>
+  </data>
+  <data name="Vendors.NpcAddedDraftStatus" xml:space="preserve">
+    <value>PNJ ajouté au brouillon. Appliquez les modifications pour lui attribuer ce lot et activer son statut de marchand.</value>
+  </data>
+  <data name="Vendors.NpcAlreadyAssignedError" xml:space="preserve">
+    <value>Ce PNJ est déjà associé à ce lot.</value>
+  </data>
+  <data name="Vendors.NpcHeading" xml:space="preserve">
+    <value>PNJ</value>
+  </data>
+  <data name="Vendors.NpcIdFallback" xml:space="preserve">
+    <value>PNJ n° {0}</value>
+  </data>
+  <data name="Vendors.NpcLinkOwnershipError" xml:space="preserve">
+    <value>Le lien du PNJ doit appartenir à ce marchand.</value>
+  </data>
+  <data name="Vendors.NpcNameWithId" xml:space="preserve">
+    <value>N° {0} : {1}</value>
+  </data>
+  <data name="Vendors.NpcSearchHeading" xml:space="preserve">
+    <value>Trouver un PNJ</value>
+  </data>
+  <data name="Vendors.NpcSearchHint" xml:space="preserve">
+    <value>Rechercher des PNJ par identifiant ou par nom</value>
+  </data>
+  <data name="Vendors.NpcSearchResultCount" xml:space="preserve">
+    <value>{0:N0} PNJ sur {1:N0}</value>
+  </data>
+  <data name="Vendors.OrderHeading" xml:space="preserve">
+    <value>Ordre</value>
+  </data>
+  <data name="Vendors.PackTitle" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
+  <data name="Vendors.PackTitleWithCurrency" xml:space="preserve">
+    <value>{0} : {1} [{2}]</value>
+  </data>
+  <data name="Vendors.PriceUnavailable" xml:space="preserve">
+    <value>Indisponible</value>
+  </data>
+  <data name="Vendors.RemoveSelectedRowButton" xml:space="preserve">
+    <value>Supprimer la ligne sélectionnée</value>
+  </data>
+  <data name="Vendors.SearchAndAddItemHint" xml:space="preserve">
+    <value>Recherchez des lots marchands ou des objets en stock. Sélectionnez un objet à gauche pour l’ajouter à l’inventaire.</value>
+  </data>
+  <data name="Vendors.SearchResultCount" xml:space="preserve">
+    <value>{0:N0} résultats sur {1:N0}</value>
+  </data>
+  <data name="Vendors.SearchResultLoadingCount" xml:space="preserve">
+    <value>{0:N0} résultats sur {1:N0} : chargement…</value>
+  </data>
+  <data name="Vendors.SearchingVendorsStatus" xml:space="preserve">
+    <value>Recherche de marchands…</value>
+  </data>
+  <data name="Vendors.SelectInventoryRow" xml:space="preserve">
+    <value>Sélectionnez une ligne d’inventaire</value>
+  </data>
+  <data name="Vendors.SelectVendorForInventory" xml:space="preserve">
+    <value>Sélectionnez un marchand pour voir son inventaire</value>
+  </data>
+  <data name="Vendors.SelectedNpcMissingError" xml:space="preserve">
+    <value>Le PNJ sélectionné n’existe pas.</value>
+  </data>
+  <data name="Vendors.ShopTypeFallback" xml:space="preserve">
+    <value>Type de boutique {0}</value>
+  </data>
+  <data name="Vendors.StockCostOverridePriceSource" xml:space="preserve">
+    <value>Prix forcé de la ligne de stock</value>
+  </data>
+  <data name="Vendors.UnrecognizedDraftRecordError" xml:space="preserve">
+    <value>Enregistrement du brouillon non reconnu.</value>
+  </data>
+  <data name="Vendors.UnrecognizedDraftRowError" xml:space="preserve">
+    <value>Ligne du brouillon non reconnue.</value>
+  </data>
+  <data name="Vendors.UnrecognizedNewRecordError" xml:space="preserve">
+    <value>Nouvel enregistrement non reconnu.</value>
+  </data>
+  <data name="Vendors.UnsupportedShopTypeHint" xml:space="preserve">
+    <value>Ce type de boutique n’est pas pris en charge par le serveur.</value>
+  </data>
+  <data name="Vendors.VendorChangesSavedStatus" xml:space="preserve">
+    <value>Modifications du marchand enregistrées dans la base de données de jeu.</value>
+  </data>
+  <data name="Vendors.VendorDialogTitle" xml:space="preserve">
+    <value>Marchands</value>
+  </data>
+  <data name="Vendors.VendorLoadedEditHint" xml:space="preserve">
+    <value>Marchand chargé. Choisissez Modifier pour changer ses propriétés, ses prix et son inventaire.</value>
+  </data>
+  <data name="Vendors.VendorPackHeading" xml:space="preserve">
+    <value>Lot marchand</value>
+  </data>
+  <data name="Vendors.VendorPackNameRequired" xml:space="preserve">
+    <value>Le nom du lot marchand est obligatoire.</value>
+  </data>
+  <data name="Vendors.VendorPropertiesHeading" xml:space="preserve">
+    <value>Propriétés du marchand</value>
+  </data>
+  <data name="Vendors.VendorSearchDescription" xml:space="preserve">
+    <value>Identifiant ou nom du lot, du PNJ ou de l’objet en stock</value>
+  </data>
+  <data name="Vendors.VendorSearchHeading" xml:space="preserve">
+    <value>Trouver un marchand</value>
+  </data>
+  <data name="Vendors.VendorSearchHint" xml:space="preserve">
+    <value>Rechercher par lot marchand, PNJ ou objet en stock, par identifiant ou par nom</value>
+  </data>
+  <data name="Vendors.VocationCurrency" xml:space="preserve">
+    <value>Insignes de vocation</value>
+  </data>
+  <data name="Vendors.WorkspaceConflict" xml:space="preserve">
+    <value>Le marchand enregistré a changé. Le brouillon restauré est affiché pour vérification. Abandonnez-le et rechargez le marchand avant de le modifier.</value>
+  </data>
+  <data name="Vendors.WorkspaceRefreshedStatus" xml:space="preserve">
+    <value>Espace Marchands actualisé.</value>
+  </data>
+  <data name="Vendors.WorkspaceRestoredStatus" xml:space="preserve">
+    <value>Espace Marchands restauré.</value>
+  </data>
+</root>
