@@ -1,4 +1,6 @@
 // Author: AAmistAI
+using MistCore.Localisation;
+using MistModules.Contracts;
 namespace MistModules.Crafts.Services;
 
 public sealed record CraftOverviewItem(long Id, string Name, string? IconFilename);
@@ -6,11 +8,15 @@ public sealed record CraftWorkbench(long Id, string Name);
 
 public sealed partial class CraftService
 {
+    public ILootPackLookup? LootPacks { get; init; }
+
+    public LootPackContents? GetOverviewLootPack(long packId) => LootPacks?.FindContents(packId);
+
     public string GetOverviewProficiency(long id)
     {
         using var connection = database.OpenConnection();
         using var transaction = connection.BeginTransaction(deferred: true);
-        if (ReadColumns(connection, transaction, "actability_groups").Count == 0) return $"Actability #{id}";
+        if (ReadColumns(connection, transaction, "actability_groups").Count == 0) return UiText.Format("Crafts.CraftingActabilityNumberLabel", id);
         using var command = connection.CreateCommand();
         command.Transaction = transaction;
         command.CommandText = """
@@ -19,7 +25,7 @@ public sealed partial class CraftService
             FROM actability_groups a WHERE a.id=$id
             """;
         command.Parameters.AddWithValue("$id", id);
-        return command.ExecuteScalar() as string ?? $"Actability #{id}";
+        return command.ExecuteScalar() as string ?? UiText.Format("Crafts.CraftingActabilityNumberLabel", id);
     }
 
     public CraftOverviewItem GetOverviewItem(long id)
@@ -28,29 +34,8 @@ public sealed partial class CraftService
     public Dictionary<long, CraftOverviewItem> GetOverviewItems(IEnumerable<long> itemIds)
     {
         var ids = itemIds.Distinct().ToArray();
-        var result = ids.ToDictionary(id => id, id => new CraftOverviewItem(id, "Missing item", null));
-        if (ids.Length == 0) return result;
-        using var connection = database.OpenConnection();
-        using var transaction = connection.BeginTransaction(deferred: true);
-        foreach (var batch in ids.Chunk(200))
-        {
-            using var command = connection.CreateCommand();
-            command.Transaction = transaction;
-            command.CommandText = """
-                SELECT i.id,COALESCE((SELECT MAX(NULLIF(en_us,'')) FROM localized_texts
-                    WHERE tbl_name='items' AND tbl_column_name='name' AND idx=i.id),i.name),ic.filename
-                FROM items i LEFT JOIN icons ic ON ic.id=i.icon_id WHERE i.id IN (
-                """ + string.Join(',', batch.Select((_, i) => "$id" + i)) + ")";
-            for (var i = 0; i < batch.Length; i++) command.Parameters.AddWithValue("$id" + i, batch[i]);
-            using var reader = command.ExecuteReader();
-            while (reader.Read())
-            {
-                var id = reader.GetInt64(0);
-                result[id] = new(id, reader.IsDBNull(1) ? "Unnamed item" : reader.GetString(1),
-                    reader.IsDBNull(2) ? null : reader.GetString(2));
-            }
-        }
-        transaction.Commit();
+        var result = ids.ToDictionary(id => id, id => new CraftOverviewItem(id, UiText.Get("Crafts.RecipeItemMissing"), null));
+        foreach (var row in items.FindItems(ids)) result[row.Id] = new(row.Id, row.Name, row.IconFilename);
         return result;
     }
 
@@ -82,10 +67,11 @@ public sealed partial class CraftService
         command.Transaction = transaction;
         var names = HasTable("doodad_almighties");
         command.CommandText = "WITH links(id) AS (" + string.Join(" UNION ", links) + ") SELECT l.id," +
-            (names ? "COALESCE((SELECT MAX(NULLIF(en_us,'')) FROM localized_texts WHERE tbl_name='doodad_almighties' AND tbl_column_name='name' AND idx=l.id),d.name,'Missing workbench') FROM links l LEFT JOIN doodad_almighties d ON d.id=l.id" : "'Missing workbench' FROM links l")
+            (names ? "COALESCE((SELECT MAX(NULLIF(en_us,'')) FROM localized_texts WHERE tbl_name='doodad_almighties' AND tbl_column_name='name' AND idx=l.id),d.name,$missingWorkbench) FROM links l LEFT JOIN doodad_almighties d ON d.id=l.id" : "$missingWorkbench FROM links l")
             + " WHERE l.id>0 ORDER BY l.id";
         command.Parameters.AddWithValue("$craft", craftId);
         command.Parameters.AddWithValue("$required", requiredDoodadId ?? 0);
+        command.Parameters.AddWithValue("$missingWorkbench", UiText.Get("Crafts.RecipeWorkbenchMissing"));
         using var reader = command.ExecuteReader();
         var result = new List<CraftWorkbench>();
         while (reader.Read()) result.Add(new(reader.GetInt64(0), reader.GetString(1)));

@@ -1,4 +1,5 @@
 ﻿// Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -17,7 +18,7 @@ public sealed partial class EquipmentSetEditor
         foreach (var group in _entries.Values.GroupBy(e => e.Product.Slot).OrderBy(g => g.Key switch { "head"=>0,"chest"=>1,"legs"=>2,"hands"=>3,"feet"=>4,"waist"=>5,"arms"=>6,_=>7 }).ThenBy(g=>g.Key))
         {
             var section = new StackPanel { Margin = new Thickness(6) };
-            section.Children.Add(new TextBlock { Text = System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(group.Key), FontSize = 17, FontWeight = FontWeights.SemiBold, Margin = new Thickness(4, 4, 4, 8) });
+            section.Children.Add(new TextBlock { Text = CraftDisplayText.EquipmentSlot(group.Key), FontSize = 17, FontWeight = FontWeights.SemiBold, Margin = new Thickness(4, 4, 4, 8) });
             foreach (var item in group.GroupBy(e => e.Slot.ItemId))
             {
                 var first = item.First(); var body = new Grid { Margin = new Thickness(10) };
@@ -27,16 +28,16 @@ public sealed partial class EquipmentSetEditor
                 var identity=new Grid { Margin=new Thickness(0,0,6,8),ClipToBounds=true,Name="RecipeItemHeader" };
                 identity.ColumnDefinitions.Add(new() { Width=new GridLength(44) });identity.ColumnDefinitions.Add(new());
                 identity.Children.Add(new Image { Source=_icons(first.Product.IconFilename),Width=36,Height=36,Margin=new Thickness(0,0,8,0) });
-                var identityText=new StackPanel { VerticalAlignment=VerticalAlignment.Center };identityText.Children.Add(new TextBlock { Text=first.Product.Name,FontWeight=FontWeights.SemiBold,TextTrimming=TextTrimming.CharacterEllipsis,ToolTip=first.Product.Name });identityText.Children.Add(new TextBlock { Text=$"Item #{item.Key}",FontSize=11 });
+                var identityText=new StackPanel { VerticalAlignment=VerticalAlignment.Center };identityText.Children.Add(new TextBlock { Text=first.Product.Name,FontWeight=FontWeights.SemiBold,TextTrimming=TextTrimming.CharacterEllipsis,ToolTip=first.Product.Name });identityText.Children.Add(new TextBlock { Text=UiText.Format("Crafts.ArmourSetItemNumberHeading", item.Key),FontSize=11 });
                 Grid.SetColumn(identityText,1);identity.Children.Add(identityText);body.Children.Add(identity);
                 var header=new DockPanel { Margin=new Thickness(6,0,0,8),ClipToBounds=true,Name="RecipeTabHeader" };Grid.SetColumn(header,2);body.Children.Add(header);
-                var remove = Button("Remove from set", () => { Commit(); if(item.Any(e=>e.Dirty || e.PendingLink is not null)) throw new InvalidOperationException("Apply or Revert this item's drafts before removing it."); _store.RemoveItem(_set.Id,item.Key); foreach(var entry in item.ToList()) _entries.Remove(entry.Key); if(_selectedTarget==item.Key) _selectedTarget=null; Render(); SelectedTargetChanged?.Invoke(); });
+                var remove = Button(UiText.Get("Crafts.RemoveItemFromArmourSet"), () => { Commit(); if(item.Any(e=>e.Dirty || e.PendingLink is not null)) throw new InvalidOperationException(UiText.Get("Crafts.ResolveItemRecipeDraftsBeforeRemoving")); _store.RemoveItem(_set.Id,item.Key); foreach(var entry in item.ToList()) _entries.Remove(entry.Key); if(_selectedTarget==item.Key) _selectedTarget=null; Render(); SelectedTargetChanged?.Invoke(); });
                 remove.VerticalAlignment=VerticalAlignment.Center;DockPanel.SetDock(remove,Dock.Right);header.Children.Add(remove);
                 var tabs = new TabControl { BorderThickness = new Thickness(0), VerticalAlignment = VerticalAlignment.Top };
                 var cards = item.ToDictionary(e => e.Key, e => Card(e,infoColumn));
                 var content = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch };
-                foreach (var entry in item) tabs.Items.Add(new TabItem { Tag = entry.Key, Header = entry.Original.IsNew ? $"New craft {entry.Key}" : $"Craft #{entry.Original.Id}" });
-                var plus = new TabItem { Header = "+", ToolTip = "Add craft" }; tabs.Items.Add(plus);
+                foreach (var entry in item) tabs.Items.Add(new TabItem { Tag = entry.Key, Header = entry.Original.IsNew ? UiText.Format("Crafts.UnsavedArmourBoardRecipeTab", entry.Key) : UiText.Format("Crafts.RecipeNumberLabel", entry.Original.Id) });
+                var plus = new TabItem { Header = "+", ToolTip = UiText.Get("Crafts.AddArmourBoardRecipe") }; tabs.Items.Add(plus);
                 tabs.SelectedItem = tabs.Items.Cast<TabItem>().FirstOrDefault(t => t.Tag is long key && key == _activeRecipes.GetValueOrDefault(item.Key)) ?? tabs.Items[0];
                 var previous = (TabItem)tabs.SelectedItem;
                 content.Content = cards[(long)previous.Tag];
@@ -68,7 +69,7 @@ public sealed partial class EquipmentSetEditor
             }
             _grid.Children.Add(section);
         }
-        if(_entries.Count==0) _grid.Children.Add(new TextBlock { Text="This set is empty. Use + Item to add an item.",Margin=new Thickness(12) });
+        if(_entries.Count==0) _grid.Children.Add(new TextBlock { Text=UiText.Get("Crafts.EmptyArmourSetAddItemHint"),Margin=new Thickness(12) });
     }
     private UIElement Card(Entry entry,ColumnDefinition infoColumn)
     {
@@ -79,28 +80,28 @@ public sealed partial class EquipmentSetEditor
         var footer = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Left,Margin=new Thickness(0,6,0,0),Height=28,ClipToBounds=true,Name="RecipeActionBar" };
         Grid.SetColumn(footer,2);Grid.SetRow(footer,1);root.Children.Add(footer);
         var state = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4), VerticalAlignment = VerticalAlignment.Center };
-        var apply = Button("Apply", () =>
+        var apply = Button(UiText.Get("Common.Apply"), () =>
         {
             Commit(); var id = entry.PendingLink ?? _service.Apply(entry.Original, entry.Records); entry.PendingLink = id;
             // A saved recipe is retained if linking the app record fails; Apply then retries the link instead of creating a duplicate.
             entry.Original = _service.Load(id); entry.Product = entry.Product with { CraftId = id }; SetRecords(entry, entry.Original.Records);
-            entry.Slot = entry.Slot with { CraftId = id }; entry.PendingLink = null; Render(); _status.Text = $"Applied recipe #{id} for {entry.Product.Name}.";
+            entry.Slot = entry.Slot with { CraftId = id }; entry.PendingLink = null; Render(); _status.Text = UiText.Format("Crafts.AppliedArmourBoardRecipeForItem", id, entry.Product.Name);
         });
-        var revert = Button("Revert", () => { var detail = entry.Original.IsNew ? _service.NewEquipmentRecipe(entry.Slot.ItemId).Detail : _service.Load(entry.Original.Id);
-            entry.Original=detail; entry.Other=detail.Records.Where(r=>r.Table!="craft_materials").ToList(); SetRecords(entry,detail.Records); Render(); _status.Text = "Recipe draft reverted. No game data was changed."; });
-        var addMaterial = Button("+ Material", () => { SelectItem(entry.Slot.ItemId); _pick($"Add material to {entry.Product.Name}", id => Run(() => AddMaterialToSelected(id))); }); addMaterial.MinHeight=22;addMaterial.Padding=new Thickness(6,1,6,1);addMaterial.Margin=new Thickness(2);addMaterial.IsEnabled = entry.Materials.Count < 10; addMaterial.HorizontalAlignment = HorizontalAlignment.Left;
-        footer.Children.Add(Button("Edit category",()=>PickCategory(entry,()=> { Commit();Render(); })));
-        footer.Children.Add(Button("Edit workbenches",()=>PickWorkbenches(entry,()=> { Commit();Render(); })));
-        footer.Children.Add(Button("Edit skill",()=>PickSkill(id=> { Commit();entry.Other.First(r=>r.Table=="crafts").Values["skill_id"]=id;Render(); })));
+        var revert = Button(UiText.Get("Crafts.RevertRecipeEdits"), () => { var detail = entry.Original.IsNew ? _service.NewEquipmentRecipe(entry.Slot.ItemId).Detail : _service.Load(entry.Original.Id);
+            entry.Original=detail; entry.Other=detail.Records.Where(r=>r.Table!="craft_materials").ToList(); SetRecords(entry,detail.Records); Render(); _status.Text = UiText.Get("Crafts.ArmourBoardRecipeDraftReverted"); });
+        var addMaterial = Button(UiText.Get("Crafts.AddArmourBoardMaterial"), () => { SelectItem(entry.Slot.ItemId); _pick(UiText.Format("Crafts.AddMaterialToArmourBoardItem", entry.Product.Name), id => Run(() => AddMaterialToSelected(id))); }); addMaterial.MinHeight=22;addMaterial.Padding=new Thickness(6,1,6,1);addMaterial.Margin=new Thickness(2);addMaterial.IsEnabled = entry.Materials.Count < 10; addMaterial.HorizontalAlignment = HorizontalAlignment.Left;
+        footer.Children.Add(Button(UiText.Get("Crafts.EditArmourBoardRecipeCategory"),()=>PickCategory(entry,()=> { Commit();Render(); })));
+        footer.Children.Add(Button(UiText.Get("Crafts.EditRecipeWorkbenches"),()=>PickWorkbenches(entry,()=> { Commit();Render(); })));
+        footer.Children.Add(Button(UiText.Get("Crafts.EditRecipeSkill"),()=>PickSkill(id=> { Commit();entry.Other.First(r=>r.Table=="crafts").Values["skill_id"]=id;Render(); })));
         footer.Children.Add(apply);footer.Children.Add(revert);
-        var deleteRecipe=Button("Delete recipe",()=>DeleteRecipe(entry));deleteRecipe.ToolTip="Delete this recipe, not its item or shared definitions";
+        var deleteRecipe=Button(UiText.Get("Crafts.DeleteRecipeButton"),()=>DeleteRecipe(entry));deleteRecipe.ToolTip=UiText.Get("Crafts.DeleteRecipeKeepsSharedDefinitionsHint");
         footer.Children.Add(deleteRecipe);footer.Children.Add(state);
         foreach(var action in footer.Children.OfType<Button>()){action.MinHeight=24;action.Height=24;action.FontSize=11;action.Padding=new Thickness(4,2,4,2);action.Margin=new Thickness(2,0,2,0);}
         deleteRecipe.MinHeight=20;deleteRecipe.Height=20;deleteRecipe.FontSize=10;deleteRecipe.Padding=new Thickness(3,1,3,1);deleteRecipe.Margin=new Thickness(6,0,2,0);
         deleteRecipe.SetResourceReference(Control.ForegroundProperty,"Theme.Error");deleteRecipe.SetResourceReference(Control.BackgroundProperty,"Theme.Transparent");deleteRecipe.SetResourceReference(Control.BorderBrushProperty,"Theme.Transparent");
         state.FontSize=11;state.Margin=new Thickness(2);
         var info=RecipeInfo(entry,()=> { Commit();Render(); });Grid.SetRowSpan(info,2);root.Children.Add(info);
-        var table = new Grid { Name="RecipeMaterials",ToolTip = "Material and fee percentages are shares of craft cost. Craft cost and Diff percentages use target cost. Target includes all output units.", MinHeight = 300, Margin = new Thickness(8, 0, 0, 4) };
+        var table = new Grid { Name="RecipeMaterials",ToolTip = UiText.Get("Crafts.EquipmentCostPercentageExplanation"), MinHeight = 300, Margin = new Thickness(8, 0, 0, 4) };
         Grid.SetColumn(table,2);root.Children.Add(table);
         foreach(var spec in new[] { (48d,48d,48d),(32d,32d,32d),(2.5,75d,double.PositiveInfinity),(1.1,96d,122d),(.8,62d,90d),(.8,64d,95d),(.65,52d,72d),(24d,24d,24d) })
             table.ColumnDefinitions.Add(new ColumnDefinition { Width=spec.Item2==spec.Item3?new GridLength(spec.Item1):new GridLength(spec.Item1,GridUnitType.Star),MinWidth=spec.Item2,MaxWidth=spec.Item3 });
@@ -118,31 +119,31 @@ public sealed partial class EquipmentSetEditor
         string Gold(decimal? value) => value is { } gold ? gold.ToString("N2") : "?";
         string FeeGold(decimal gold) => gold.ToString(gold * 100m == decimal.Truncate(gold * 100m) ? "N2" : "#,##0.00##");
         string Percent(decimal value, decimal denominator) => denominator > 0 ? (value / denominator).ToString("P1") : "-";
-        foreach (var (title, column) in new[] { ("Item", 1), ("Material", 2), ("Units", 3), ("Gold / unit", 4), ("Total gold", 5), ("%", 6) }) Label(title, 0, column);
+        foreach (var (title, column) in new[] { (UiText.Get("Crafts.ArmourSetItemColumn"), 1), (UiText.Get("Crafts.RecipeMaterialColumn"), 2), (UiText.Get("Crafts.RecipeMaterialUnitsColumn"), 3), (UiText.Get("Crafts.RecipeGoldPerUnitColumn"), 4), (UiText.Get("Crafts.RecipeTotalGoldColumn"), 5), ("%", 6) }) Label(title, 0, column);
         var feeRecord = entry.Other.First(r => r.Table == "crafts");
         decimal Fee() => decimal.TryParse(CraftField.Format(feeRecord.Values.GetValueOrDefault("cost")), out var copper) ? copper / 10000m : 0;
-        var feeInput = new TextBox { Text = FeeGold(Fee()), TextAlignment = TextAlignment.Right, Margin = new Thickness(4, 2, 4, 2), ToolTip = "Craft fee in gold. Saved in the database as copper." };
+        var feeInput = new TextBox { Text = FeeGold(Fee()), TextAlignment = TextAlignment.Right, Margin = new Thickness(4, 2, 4, 2), ToolTip = UiText.Get("Crafts.RecipeCraftFeeCurrencyHint") };
         var totals = new List<(EquipmentCraftingView.Material Material, TextBlock Total, TextBlock Percent)>();
         int addRow = entry.Materials.Count + 1; Cell(addMaterial, addRow, 2);
         int summary = addRow + 1;
-        Label("Craft fee", summary, 4); Cell(feeInput, summary, 5); var feePercent = Label("", summary, 6, true);
-        Label("Craft cost", summary + 1, 4); var craftCost = Label("", summary + 1, 5, true); var craftPercent = Label("", summary + 1, 6, true);
-        Label("Target cost", summary + 2, 4); var targetCost = Label("", summary + 2, 5, true); var targetPercent = Label("", summary + 2, 6, true);
-        Label("Diff", summary + 3, 4); var difference = Label("", summary + 3, 5, true); var differencePercent = Label("", summary + 3, 6, true);
+        Label(UiText.Get("Crafts.RecipeCraftFeeLabel"), summary, 4); Cell(feeInput, summary, 5); var feePercent = Label("", summary, 6, true);
+        Label(UiText.Get("Crafts.RecipeCraftCostLabel"), summary + 1, 4); var craftCost = Label("", summary + 1, 5, true); var craftPercent = Label("", summary + 1, 6, true);
+        Label(UiText.Get("Crafts.RecipeTargetCostLabel"), summary + 2, 4); var targetCost = Label("", summary + 2, 5, true); var targetPercent = Label("", summary + 2, 6, true);
+        Label(UiText.Get("Crafts.RecipeTargetCostDifferenceLabel"), summary + 3, 4); var difference = Label("", summary + 3, 5, true); var differencePercent = Label("", summary + 3, 6, true);
         void Update()
         {
             var invalid = _quantityInputs.Any(input => input.DataContext is EquipmentCraftingView.Material material && entry.Materials.Contains(material) && Validation.GetHasError(input)) || feeInput.Tag is true;
             apply.IsEnabled = !invalid && (entry.Original.IsNew || entry.PendingLink is not null || entry.Dirty || entry.Slot.CraftId != (entry.Original.IsNew ? null : entry.Original.Id));
             revert.IsEnabled = (entry.Dirty || invalid) && entry.PendingLink is null;
-            state.Text = invalid ? "Correct units or craft fee" : entry.Dirty ? "Unsaved" : entry.Original.IsNew ? "New craft - not applied" : "Saved";
+            state.Text = invalid ? UiText.Get("Crafts.CorrectRecipeUnitsOrCraftFee") : entry.Dirty ? UiText.Get("Crafts.UnsavedArmourBoardRecipeState") : entry.Original.IsNew ? UiText.Get("Crafts.UnappliedNewArmourBoardRecipeState") : UiText.Get("Crafts.SavedArmourBoardRecipeState");
             var total = entry.Materials.Sum(m => m.Total ?? 0) + Fee();
             var complete = entry.Materials.All(m => m.UnitPrice is not null);
             var target = entry.Product.Level >= 0 && entry.Product.SlotCost > 0 && entry.Product.Grade is >= 0 and <= 12
                 ? (decimal)(EquipmentCraftBudget.Calculate(entry.Product.Level, entry.Product.SlotCost, entry.Product.Grade) / 10000) * Math.Max(1, entry.Product.OutputAmount) : 0;
             foreach (var row in totals) { row.Total.Text = Gold(row.Material.Total); row.Percent.Text = complete ? Percent(row.Material.Total ?? 0, total) : "?"; }
             feePercent.Text = complete ? Percent(Fee(), total) : "?";
-            craftCost.Text = complete ? Gold(total) : "Incomplete"; craftPercent.Text = complete ? Percent(total, target) : "?";
-            targetCost.Text = target > 0 ? Gold(target) : "Unavailable"; targetPercent.Text = target > 0 ? "100.0%" : "-";
+            craftCost.Text = complete ? Gold(total) : UiText.Get("Crafts.EquipmentBudgetIncomplete"); craftPercent.Text = complete ? Percent(total, target) : "?";
+            targetCost.Text = target > 0 ? Gold(target) : UiText.Get("Crafts.RecipeValueUnavailable"); targetPercent.Text = target > 0 ? "100.0%" : "-";
             difference.Text = complete && target > 0 ? (total - target).ToString("+#,##0.00;-#,##0.00;0.00") : "-";
             differencePercent.Text = complete && target > 0 ? ((total / target - 1) * 100).ToString("+0.0;-0.0;0.0") + "%" : "-";
         }
@@ -167,8 +168,8 @@ public sealed partial class EquipmentSetEditor
                 SetRecords(entry, entry.Other.Concat(records).ToList()); Render();
             }
             var arrows = new StackPanel { Orientation = Orientation.Horizontal };
-            var up = Button("\u2191", () => Move(-1)); up.ToolTip = "Move material up"; up.IsEnabled = position > 0; up.Padding = new Thickness(0);up.Width=22;up.Height=18;up.MinHeight=18;up.Margin=new Thickness(1); arrows.Children.Add(up);
-            var down = Button("\u2193", () => Move(1)); down.ToolTip = "Move material down"; down.IsEnabled = position < entry.Materials.Count - 1; down.Padding = new Thickness(0);down.Width=22;down.Height=18;down.MinHeight=18;down.Margin=new Thickness(1); arrows.Children.Add(down); Cell(arrows, row, 0);
+            var up = Button("\u2191", () => Move(-1)); up.ToolTip = UiText.Get("Crafts.MoveRecipeMaterialUp"); up.IsEnabled = position > 0; up.Padding = new Thickness(0);up.Width=22;up.Height=18;up.MinHeight=18;up.Margin=new Thickness(1); arrows.Children.Add(up);
+            var down = Button("\u2193", () => Move(1)); down.ToolTip = UiText.Get("Crafts.MoveRecipeMaterialDown"); down.IsEnabled = position < entry.Materials.Count - 1; down.Padding = new Thickness(0);down.Width=22;down.Height=18;down.MinHeight=18;down.Margin=new Thickness(1); arrows.Children.Add(down); Cell(arrows, row, 0);
             var crop = new Border { Height = 22, Width = 32, ClipToBounds = true, Child = new Image { Source = material.Icon, Width = 32, Height = 32, VerticalAlignment = VerticalAlignment.Center } }; Cell(crop, row, 1);
             var name = Label(material.Name, row, 2); name.ToolTip = material.Name + "\n" + material.PriceNote;
             var quantity = new DockPanel();

@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Windows;
 using System.Windows.Controls;
 using MistModules.Crafts.Services;
@@ -25,7 +26,7 @@ public sealed partial class EquipmentCraftingView
     {
         WorkspaceHeaderInset = new Thickness(_lastSearchWidth + 12, 0, 0, 0);
         WorkspaceContentInset = new Thickness(visible ? _lastSearchWidth + 12 : 0, 0, 0, 0);
-        if (_searchToggle is not null) { _searchToggle.Margin = new Thickness(_lastSearchWidth - 28, 0, 0, 0); _searchToggle.Content = visible ? "<" : ">"; _searchToggle.ToolTip = visible ? "Hide search" : "Show search"; }
+        if (_searchToggle is not null) { _searchToggle.Margin = new Thickness(_lastSearchWidth - 28, 0, 0, 0); _searchToggle.Content = visible ? "<" : ">"; _searchToggle.ToolTip = visible ? UiText.Get("Crafts.HideRecipeSearchPanel") : UiText.Get("Crafts.ShowRecipeSearchPanel"); }
     }
     private static ControlTemplate WorkspaceTemplate() => (ControlTemplate)System.Windows.Markup.XamlReader.Parse("""
         <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -85,8 +86,8 @@ public sealed partial class EquipmentCraftingView
             _setEditors.Add(set.Id, board);
             var tab = new TabItem { Tag = set.Id, Content = board };
             var header = new StackPanel { Orientation = Orientation.Horizontal }; header.Children.Add(new TextBlock { Text = set.Name, VerticalAlignment = VerticalAlignment.Center });
-            var close = new Button { Content = "x", Padding = new Thickness(5, 0, 5, 0), Margin = new Thickness(8, 0, 0, 0), ToolTip = "Close set tab" };
-            close.Click += (_, _) => Run(() => { board.Commit(); if (board.HasChanges) throw new InvalidOperationException("Apply or Revert this set's recipe drafts before closing its tab."); _setEditors.Remove(set.Id); _workTabs.Items.Remove(tab); });
+            var close = new Button { Content = "x", Padding = new Thickness(5, 0, 5, 0), Margin = new Thickness(8, 0, 0, 0), ToolTip = UiText.Get("Crafts.CloseArmourSetTab") };
+            close.Click += (_, _) => Run(() => { board.Commit(); if (board.HasChanges) throw new InvalidOperationException(UiText.Get("Crafts.ResolveArmourSetDraftsBeforeClosing")); _setEditors.Remove(set.Id); _workTabs.Items.Remove(tab); });
             header.Children.Add(close); tab.Header = header; _workTabs.Items.Add(tab);
         }
         _workTabs.SelectedItem = _workTabs.Items.Cast<TabItem>().First(t => t.Tag is long id && id == set.Id);

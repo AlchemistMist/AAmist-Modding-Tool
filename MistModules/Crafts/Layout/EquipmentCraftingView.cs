@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
@@ -24,15 +25,15 @@ public sealed partial class EquipmentCraftingView : UserControl, IDataWindowSess
         public decimal? UnitPrice { get; init; }
         public string PriceNote { get; init; } = "";
         private long _amount;
-        public long Amount { get => _amount; set { if (value < 1) throw new ArgumentOutOfRangeException(nameof(value), "Quantity must be at least 1."); _amount = value; PropertyChanged?.Invoke(this, new(nameof(Amount))); PropertyChanged?.Invoke(this, new(nameof(Total))); } }
-        public string PriceStatus => UnitPrice is not null ? "AH bot" : "Check price";
+        public long Amount { get => _amount; set { if (value < 1) throw new ArgumentOutOfRangeException(nameof(value), UiText.Get("Crafts.EquipmentQuantityMustBePositive")); _amount = value; PropertyChanged?.Invoke(this, new(nameof(Amount))); PropertyChanged?.Invoke(this, new(nameof(Total))); } }
+        public string PriceStatus => UnitPrice is not null ? UiText.Get("Crafts.AuctionBotPriceSource") : UiText.Get("Crafts.CheckMaterialPrice");
         public decimal? Total => UnitPrice * Amount;
         public CraftRecord Capture() => Record with { Values = new(Record.Values) { ["amount"] = Amount } };
         public event PropertyChangedEventHandler? PropertyChanged;
     }
     private readonly EquipmentCraftSetStore _sets;
     private readonly ComboBox _setPicker = new() { DisplayMemberPath = "Name", MinWidth = 200 };
-    private readonly TextBox _setName = new() { MinWidth = 180, ToolTip = "New armour set name" };
+    private readonly TextBox _setName = new() { MinWidth = 180, ToolTip = UiText.Get("Crafts.NewArmourSetNameHint") };
     private readonly TextBlock _setInfo = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4) };
     private readonly CraftService _service;
     private readonly IItemContextContent _items;
@@ -45,7 +46,7 @@ public sealed partial class EquipmentCraftingView : UserControl, IDataWindowSess
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(6) };
     private readonly TextBlock _budget = new() { FontSize = 18, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(8) };
     private readonly TextBlock _heading = new() { FontSize = 20, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(8) };
-    private readonly ComboBox _basis = new() { ItemsSource = new[] { "Floor", "Midpoint", "Ceiling" }, Width = 110, ToolTip = "Material price basis" };
+    private readonly ComboBox _basis = new() { ItemsSource = new[] { UiText.Get("Crafts.MaterialPriceFloorBasis"), UiText.Get("Crafts.MaterialPriceMidpointBasis"), UiText.Get("Crafts.MaterialPriceCeilingBasis") }, Width = 110, ToolTip = UiText.Get("Crafts.MaterialPriceBasisHint") };
     private readonly DataGrid _rows = new() { AutoGenerateColumns = false, CanUserAddRows = false, CanUserDeleteRows = false, SelectionMode = DataGridSelectionMode.Single };
     private EquipmentCraftRow? _current;
     private bool _busy, _more, _building;
@@ -67,7 +68,7 @@ public sealed partial class EquipmentCraftingView : UserControl, IDataWindowSess
     private async Task Search(bool reset)
     {
         if (_busy) return; _busy = true; UpdateActions();
-        try { await LoadEquipmentFilters(); if (reset) { _appliedQuery = _query.Text; _appliedEquipmentCategories = _equipmentCategories; _appliedSlotId = (_equipmentSlotFilter.SelectedItem as EquipmentSlotFilter)?.Id; _results.Clear(); } var rows = await Task.Run(() => _service.SearchEquipment(_appliedQuery, reset ? 0 : _results.LastOrDefault()?.ProductRowId ?? 0, _appliedEquipmentCategories.B is null && _appliedEquipmentCategories.C is null && _appliedEquipmentCategories.D is null ? null : _appliedEquipmentCategories, _appliedSlotId).Select(p => new RecipeSearchResult(p, _icons(p.IconFilename))).ToList()); foreach (var row in rows) _results.Add(row); _more = rows.Count == 500; _status.Text = $"{_results.Count} equipment recipes loaded. Scroll for more."; }
+        try { await LoadEquipmentFilters(); if (reset) { _appliedQuery = _query.Text; _appliedEquipmentCategories = _equipmentCategories; _appliedSlotId = (_equipmentSlotFilter.SelectedItem as EquipmentSlotFilter)?.Id; _results.Clear(); } var rows = await Task.Run(() => _service.SearchEquipment(_appliedQuery, reset ? 0 : _results.LastOrDefault()?.ProductRowId ?? 0, _appliedEquipmentCategories.B is null && _appliedEquipmentCategories.C is null && _appliedEquipmentCategories.D is null ? null : _appliedEquipmentCategories, _appliedSlotId).Select(p => new RecipeSearchResult(p, _icons(p.IconFilename))).ToList()); foreach (var row in rows) _results.Add(row); _more = rows.Count == 500; _status.Text = UiText.Format("Crafts.LoadedEquipmentRecipeCount", _results.Count); }
         catch (Exception ex) { _status.Text = ex.Message; } finally { _busy = false; UpdateActions(); }
     }
     private void Commit()
@@ -75,10 +76,10 @@ public sealed partial class EquipmentCraftingView : UserControl, IDataWindowSess
         foreach (var input in QuantityInputs(_rows))
         {
             input.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-            if (Validation.GetHasError(input)) throw new InvalidOperationException("Enter a whole quantity of at least 1 before continuing.");
+            if (Validation.GetHasError(input)) throw new InvalidOperationException(UiText.Get("Crafts.EquipmentQuantityWholeNumberRequired"));
         }
         if (!_rows.CommitEdit(DataGridEditingUnit.Cell, true) || !_rows.CommitEdit(DataGridEditingUnit.Row, true))
-            throw new InvalidOperationException("Correct the invalid quantity before continuing.");
+            throw new InvalidOperationException(UiText.Get("Crafts.CorrectInvalidEquipmentQuantity"));
     }
     private static IEnumerable<TextBox> QuantityInputs(DependencyObject parent)
     {
@@ -99,7 +100,7 @@ public sealed partial class EquipmentCraftingView : UserControl, IDataWindowSess
         Commit(); Stash(); _current = product;
         if (!_drafts.ContainsKey(product.CraftId)) { var detail = _service.Load(product.CraftId); _drafts[product.CraftId] = new(product, detail, detail.Records); }
         _heading.Text = product.Name;
-        _recipeMeta.Text = $"{Title(product.Slot)}  /  Level {product.Level}  /  Grade {product.Grade}  /  Recipe #{product.CraftId}";
+        _recipeMeta.Text = UiText.Format("Crafts.EquipmentRecipeMetadata", Title(product.Slot), product.Level, product.Grade, product.CraftId);
         _productIcon.Source = _icons(product.IconFilename);
         _editor.Visibility = Visibility.Visible; _empty.Visibility = Visibility.Collapsed;
         ShowMaterials(false); UpdateActions();
@@ -115,10 +116,10 @@ public sealed partial class EquipmentCraftingView : UserControl, IDataWindowSess
             {
                 var id = long.Parse(CraftField.Format(record.Values["item_id"]));
                 var grade = int.TryParse(CraftField.Format(record.Values.GetValueOrDefault("require_grade")), out var g) ? Math.Max(g, 0) : 0;
-                var item = _service.GetOverviewItem(id); decimal? price = null; var note = "Choose price basis";
+                var item = _service.GetOverviewItem(id); decimal? price = null; var note = UiText.Get("Crafts.ChooseMaterialPriceBasis");
                 if (_basis.SelectedIndex >= 0)
                 {
-                    try { var prices = _service.GetAhBotPrices(id, grade); if (prices.Count == 1) { price = EquipmentCraftBudget.Select(prices[0], (CraftPriceBasis)_basis.SelectedIndex); note = prices[0].Csv; } else note = prices.Count == 0 ? "Missing AH bot price" : "Multiple CSV prices - resolve in Items"; }
+                    try { var prices = _service.GetAhBotPrices(id, grade); if (prices.Count == 1) { price = EquipmentCraftBudget.Select(prices[0], (CraftPriceBasis)_basis.SelectedIndex); note = prices[0].Csv; } else note = prices.Count == 0 ? UiText.Get("Crafts.MissingAuctionBotPrice") : UiText.Get("Crafts.ConflictingAuctionBotPrices"); }
                     catch (Exception ex) { note = ex.Message; }
                 }
                 var row = new Material { Record = record, Name = item.Name, Icon = _icons(item.IconFilename), Amount = long.TryParse(CraftField.Format(record.Values["amount"]), out var count) ? count : 1, UnitPrice = price, PriceNote = note };
@@ -133,8 +134,8 @@ public sealed partial class EquipmentCraftingView : UserControl, IDataWindowSess
         if (_current is null) return;
         if (_current.IsEquipment && (_current.Level < 0 || _current.SlotCost <= 0 || _current.Grade is < 0 or > 12))
         {
-            _budgetTarget.Text = "Unavailable"; _budgetCurrent.Text = "Unavailable"; _budgetDelta.Text = "Check item data";
-            _budget.Text = "Budget needs a valid level, grade and equipment slot cost."; return;
+            _budgetTarget.Text = UiText.Get("Crafts.RecipeValueUnavailable"); _budgetCurrent.Text = UiText.Get("Crafts.RecipeValueUnavailable"); _budgetDelta.Text = UiText.Get("Crafts.CheckEquipmentItemData");
+            _budget.Text = UiText.Get("Crafts.BudgetNeedsValidEquipmentAttributes"); return;
         }
         var target = _current.IsEquipment ? (decimal)(EquipmentCraftBudget.Calculate(_current.Level, _current.SlotCost, _current.Grade) / 10000) : 0m;
         var known = _materials.Sum(m => m.Total ?? 0); var missing = _materials.Count(m => m.UnitPrice is null);
@@ -142,19 +143,19 @@ public sealed partial class EquipmentCraftingView : UserControl, IDataWindowSess
         var fee = decimal.TryParse(CraftField.Format(feeRecord.Values.GetValueOrDefault("cost")), out var copper) ? copper / 10000 : 0;
         var total = known + fee;
         // Budget is per equipment unit; recipe material totals and the fixed copper fee are per craft.
-        if (_current.OutputAmount <= 0) throw new InvalidOperationException("Product output amount must be positive.");
+        if (_current.OutputAmount <= 0) throw new InvalidOperationException(UiText.Get("Crafts.RecipeOutputQuantityMustBePositive"));
         var unit = total / _current.OutputAmount; var delta = unit - target;
-        _budgetTarget.Text = _current.IsEquipment ? $"{target:N4}g" : "Not applicable";
-        _budgetCurrent.Text = missing > 0 ? "Incomplete" : $"{unit:N4}g";
-        _budgetDelta.Text = !_current.IsEquipment ? "No equipment budget" : missing > 0 ? $"{missing} unpriced" : $"{delta:+0.0000;-0.0000;0}g  ({delta / target * 100:+0.00;-0.00;0}%)";
+        _budgetTarget.Text = _current.IsEquipment ? $"{target:N4}g" : UiText.Get("Crafts.EquipmentBudgetNotApplicable");
+        _budgetCurrent.Text = missing > 0 ? UiText.Get("Crafts.EquipmentBudgetIncomplete") : $"{unit:N4}g";
+        _budgetDelta.Text = !_current.IsEquipment ? UiText.Get("Crafts.EquipmentBudgetNotAvailable") : missing > 0 ? UiText.Format("Crafts.MaterialsWithoutPriceCount", missing) : $"{delta:+0.0000;-0.0000;0}g  ({delta / target * 100:+0.00;-0.00;0}%)";
         _budgetDelta.SetResourceReference(TextBlock.ForegroundProperty, !_current.IsEquipment ? "Theme.TextDim" : missing > 0 ? "Theme.Warning" : delta > 0 ? "Theme.Warning" : "Theme.Success");
-        _budget.Text = missing > 0 ? $"Known subtotal: {total:N4}g / craft. Missing or conflicting prices prevent a full comparison." : $"{total:N4}g / craft  /  {_current.OutputAmount} output  /  Craft fee {fee:N4}g";
-        _costDetails.Text = !_current.IsEquipment ? "This recipe output is not equippable, so the equipment budget formula does not apply. Material and craft costs still use saved AH bot prices. Labor is not priced." : "Budget is per output item. Formula returns copper and uses Basic grade cost 5, then 2.11x for each higher grade.\nCraft fee is included. Labor is not priced. AH bot prices come from saved Items CSVs.";
+        _budget.Text = missing > 0 ? UiText.Format("Crafts.EquipmentKnownCostSubtotal", total) : UiText.Format("Crafts.EquipmentRecipeCostSummary", total, _current.OutputAmount, fee);
+        _costDetails.Text = !_current.IsEquipment ? UiText.Get("Crafts.NonEquipmentBudgetExplanation") : UiText.Get("Crafts.EquipmentBudgetFormulaExplanation");
         if (_drafts[_current.CraftId].Records.Count(r => r.Table == "craft_products") != 1)
         {
-            _budgetDelta.Text = "Multiple outputs";
+            _budgetDelta.Text = UiText.Get("Crafts.EquipmentBudgetMultipleOutputs");
             _budgetDelta.SetResourceReference(TextBlock.ForegroundProperty, "Theme.Warning");
-            _budget.Text += " Cost allocation between products is unresolved; this comparison is provisional.";
+            _budget.Text += UiText.Get("Crafts.MultipleOutputCostAllocationProvisional");
         }
     }
     private void AddMaterial(long id)
@@ -168,17 +169,17 @@ public sealed partial class EquipmentCraftingView : UserControl, IDataWindowSess
     private void Apply()
     {
         Commit(); Stash(); if (_current is null) return; var draft = _drafts[_current.CraftId]; _service.Apply(draft.Original, draft.Records);
-        var detail = _service.Load(_current.CraftId); _drafts[_current.CraftId] = new(_current, detail, detail.Records); ShowMaterials(false); RefreshSlotBadges(); _status.Text = "Recipe applied. Other set pieces remain drafts until you Apply each one.";
+        var detail = _service.Load(_current.CraftId); _drafts[_current.CraftId] = new(_current, detail, detail.Records); ShowMaterials(false); RefreshSlotBadges(); _status.Text = UiText.Get("Crafts.EquipmentRecipeAppliedWithOtherDrafts");
     }
     private void RoughIn()
     {
-        Commit(); Stash(); if (_current is null || _current.Slot != "chest" || _current.ArmorType is null) throw new InvalidOperationException("Open the chest recipe to use as the set template.");
-        if (_setPicker.SelectedItem is not EquipmentSet selectedSet || !GetSetMembers(selectedSet.Id).Any(p => p.ItemId == _current.ItemId && p.CraftId == _current.CraftId && p.Slot == "chest")) throw new InvalidOperationException("Assign this chest recipe to the selected set first.");
-        if (GetSetMembers(selectedSet.Id).Count != _set.Count) throw new InvalidOperationException("Assign a recipe to every filled set slot before rough-in.");
+        Commit(); Stash(); if (_current is null || _current.Slot != "chest" || _current.ArmorType is null) throw new InvalidOperationException(UiText.Get("Crafts.OpenChestRecipeForSetTemplate"));
+        if (_setPicker.SelectedItem is not EquipmentSet selectedSet || !GetSetMembers(selectedSet.Id).Any(p => p.ItemId == _current.ItemId && p.CraftId == _current.CraftId && p.Slot == "chest")) throw new InvalidOperationException(UiText.Get("Crafts.AssignChestRecipeToSelectedSetFirst"));
+        if (GetSetMembers(selectedSet.Id).Count != _set.Count) throw new InvalidOperationException(UiText.Get("Crafts.AssignRecipesToAllFilledSlotsBeforeRoughIn"));
         var source = _drafts[_current.CraftId]; var staged = new Dictionary<long, Draft>();
         foreach (var piece in _set.Where(p => p.CraftId != _current.CraftId))
         {
-            if (piece.ArmorType != _current.ArmorType) throw new InvalidOperationException("All set pieces must use the same armour type.");
+            if (piece.ArmorType != _current.ArmorType) throw new InvalidOperationException(UiText.Get("Crafts.AllArmourSetPiecesMustShareType"));
             var target = _drafts.GetValueOrDefault(piece.CraftId); if (target is null) { var d = _service.Load(piece.CraftId); target = new(piece, d, d.Records); }
             var records = target.Records.Where(r => r.Table != "craft_materials").ToList();
             foreach (var material in source.Records.Where(r => r.Table == "craft_materials"))
@@ -190,24 +191,24 @@ public sealed partial class EquipmentCraftingView : UserControl, IDataWindowSess
             }
             staged[piece.CraftId] = target with { Records = records };
         }
-        if (staged.Count == 0) throw new InvalidOperationException("Add the other armour recipes to the set first.");
-        if (MessageBox.Show("Replace material drafts for these pieces?\n\n" + string.Join("\n", staged.Values.Select(d => $"{Title(d.Product.Slot)}: {d.Product.Name}")) + "\n\nQuantities scale by budget and round up. Existing tweaks will be replaced. Nothing saves until you Apply each recipe.", "Rough in armour set", MessageBoxButton.OKCancel) != MessageBoxResult.OK) return;
+        if (staged.Count == 0) throw new InvalidOperationException(UiText.Get("Crafts.AssignOtherArmourRecipesFirst"));
+        if (MessageBox.Show(UiText.Get("Crafts.ReplaceArmourMaterialDraftsPrompt") + string.Join("\n", staged.Values.Select(d => $"{Title(d.Product.Slot)}: {d.Product.Name}")) + UiText.Get("Crafts.ArmourSetRoughInEffectExplanation"), UiText.Get("Crafts.RoughInArmourSetDialogTitle"), MessageBoxButton.OKCancel) != MessageBoxResult.OK) return;
         foreach (var (id, draft) in staged) _drafts[id] = draft;
         RefreshSlotBadges();
-        _status.Text = $"Roughed in {staged.Count} armour pieces. Select each in the set list, tweak materials, then Apply recipe.";
+        _status.Text = UiText.Format("Crafts.RoughInArmourSetCompletedStatus", staged.Count);
     }
     private void AssignSelectedItem()
     {
-        if (_setPicker.SelectedItem is not EquipmentSet set || _items.SelectedItemId is not { } item || SelectedSlot?.Slot is not string slot) throw new InvalidOperationException("Select a set, slot and item on the left.");
+        if (_setPicker.SelectedItem is not EquipmentSet set || _items.SelectedItemId is not { } item || SelectedSlot?.Slot is not string slot) throw new InvalidOperationException(UiText.Get("Crafts.ChooseSetSlotAndItemHint"));
         var actual = _service.GetArmorSlot(item);
-        if (actual != slot) throw new InvalidOperationException("The selected item does not match this armour slot.");
+        if (actual != slot) throw new InvalidOperationException(UiText.Get("Crafts.SelectedItemDoesNotMatchArmourSlot"));
         var recipes = _service.SearchEquipment(item.ToString()).Where(p => p.ItemId == item).ToList();
         _sets.AddItem(set.Id, item); LoadSet();
     }
     private List<EquipmentSetSlot> GetSetMembers(long setId) => _sets.LoadItems(setId).Select(id => new EquipmentSetSlot(_service.GetSetItemInfo(id).Slot,id,_service.GetItemRecipes(id).FirstOrDefault()?.CraftId)).ToList();
     private void LoadSet()
     {
-        _set.Clear(); _slotRows.Clear(); if (_setPicker.SelectedItem is not EquipmentSet set) { _setInfo.Text = "Choose a saved set or create one."; UpdateActions(); return; }
+        _set.Clear(); _slotRows.Clear(); if (_setPicker.SelectedItem is not EquipmentSet set) { _setInfo.Text = UiText.Get("Crafts.ChooseOrCreateArmourSet"); UpdateActions(); return; }
         var descriptions = new List<string>();
         var members = GetSetMembers(set.Id);
         _slotRows.Clear();
@@ -215,22 +216,22 @@ public sealed partial class EquipmentCraftingView : UserControl, IDataWindowSess
         {
             var product = _service.SearchEquipment(member.ItemId.ToString()).FirstOrDefault(p => p.ItemId == member.ItemId && p.CraftId == member.CraftId);
             if (product is not null) _set.Add(product);
-            descriptions.Add($"{member.Slot}: {_service.GetOverviewItem(member.ItemId).Name}" + (product is null ? " (assign a recipe to rough in)" : ""));
+            descriptions.Add($"{member.Slot}: {_service.GetOverviewItem(member.ItemId).Name}" + (product is null ? UiText.Get("Crafts.ArmourPieceNeedsRecipeBeforeRoughIn") : ""));
         }
         foreach (var slot in ArmorSlots)
         {
             var member = members.FirstOrDefault(m => m.Slot == slot);
             var recipe = member is null ? null : _set.FirstOrDefault(p => p.ItemId == member.ItemId && p.CraftId == member.CraftId);
             var item = member is null ? null : _service.GetOverviewItem(member.ItemId);
-            _slotRows.Add(new SlotRow(slot, item?.Name ?? "Empty slot", item is null ? null : _icons(item.IconFilename), recipe, member?.ItemId));
+            _slotRows.Add(new SlotRow(slot, item?.Name ?? UiText.Get("Crafts.ArmourSetSlotEmpty"), item is null ? null : _icons(item.IconFilename), recipe, member?.ItemId));
         }
         _slotList.SelectedIndex = -1;
-        _setInfo.Text = $"{members.Count} / 7 slots assigned. Slot assignments save immediately.";
+        _setInfo.Text = UiText.Format("Crafts.ArmourSetSlotAssignmentsCount", members.Count);
         RefreshSlotBadges(); UpdateActions();
     }
     public bool CanClose()
     {
-        try { Commit(); foreach (var board in _setEditors.Values) board.Commit(); Stash(); return _items.CanClose() && (_drafts.Values.All(d => CraftService.SameSnapshot(d.Original, d.Original with { Records = d.Records })) || MessageBox.Show("Close with equipment recipe drafts? Drafts are saved with the workspace; they are not applied to the database.", "Equipment crafting", MessageBoxButton.OKCancel) == MessageBoxResult.OK); }
+        try { Commit(); foreach (var board in _setEditors.Values) board.Commit(); Stash(); return _items.CanClose() && (_drafts.Values.All(d => CraftService.SameSnapshot(d.Original, d.Original with { Records = d.Records })) || MessageBox.Show(UiText.Get("Crafts.CloseEquipmentWorkspaceWithDraftsPrompt"), UiText.Get("Crafts.EquipmentCraftingDialogTitle"), MessageBoxButton.OKCancel) == MessageBoxResult.OK); }
         catch (Exception ex) { _status.Text = ex.Message; return false; }
     }
     public string CaptureState() { Commit(); Stash(); return JsonSerializer.Serialize(new Workspace(_items.CaptureState(), _query.Text, _drafts.Values.ToList(), _set.Select(p => p.CraftId).ToArray(), _current?.CraftId, _basis.SelectedIndex, 0, 0, (_setPicker.SelectedItem as EquipmentSet)?.Id, _navigation.SelectedIndex, SelectedSlot?.Slot, _equipmentCategories, _equipmentCatalog is null ? _pendingSlotId : (_equipmentSlotFilter.SelectedItem as EquipmentSlotFilter)?.Id, _setEditors.Values.Select(b => b.Capture()).ToList(), (_workTabs.SelectedItem as TabItem)?.Tag as long?, _navigatorCollapsed, _lastSearchWidth)); }

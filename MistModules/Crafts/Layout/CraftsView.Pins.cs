@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -18,7 +19,7 @@ public partial class CraftsView
         if (_busy || _detail is null || _detail.IsNew || _pins.Any(p => p.Id == _detail.Id)) return;
         var id = _detail.Id;
         SetBusy(true);
-        try { await RestorePinsAsync([id]); Status.Text = $"Pinned craft {id} in this tab."; }
+        try { await RestorePinsAsync([id]); Status.Text = UiText.Format("Crafts.RecipePinnedInTabStatus", id); }
         catch (Exception ex) { Status.Text = ex.Message; }
         finally { SetBusy(false); }
     }
@@ -45,7 +46,7 @@ public partial class CraftsView
     {
         _settingSelection = true;
         Results.SelectedItem = _selectedFromPins ? null
-            : (Results.ItemsSource as IEnumerable<SearchRow>)?.FirstOrDefault(r => r.Id == _detail?.Id);
+            : _results?.Find(r => r.Id == _detail?.Id);
         PinnedResults.SelectedItem = _selectedFromPins ? _pins.FirstOrDefault(r => r.Id == _detail?.Id) : null;
         _settingSelection = false;
     }
@@ -71,7 +72,7 @@ public partial class CraftsView
         _settingSelection = false;
         if (_selectedFromPins) { _selectedFromPins = false; ShowDetail(null); }
         UpdateControls();
-        Status.Text = "Cleared all pinned crafts.";
+        Status.Text = UiText.Get("Crafts.RecipePinsClearedStatus");
     }
 
     private void CopyPinned_Click(object sender, RoutedEventArgs e)
@@ -79,9 +80,9 @@ public partial class CraftsView
         try
         {
             _clipboard.SetText(PinnedReferenceText.Format(_pins.Select(p => new PinnedReference("crafts", p.Id))));
-            Status.Text = $"Copied {_pins.Count:N0} pinned craft IDs.";
+            Status.Text = UiText.Format("Crafts.CopiedRecipePinIdsCount", _pins.Count);
         }
-        catch (Exception ex) { Status.Text = $"Could not copy pins: {ex.Message}"; }
+        catch (Exception ex) { Status.Text = UiText.Format("Crafts.CopyRecipePinsFailed", ex.Message); }
     }
 
     private async void PastePinned_Click(object sender, RoutedEventArgs e)
@@ -91,14 +92,14 @@ public partial class CraftsView
         {
             var references = PinnedReferenceText.Parse(_clipboard.GetText());
             if (references.Any(r => !string.Equals(r.Table, "crafts", StringComparison.OrdinalIgnoreCase)))
-                throw new FormatException("Crafts only accepts (crafts, id) entries. No pins were added.");
+                throw new FormatException(UiText.Get("Crafts.RecipePinsRequireCraftEntries"));
             var ids = references.Select(r => r.Id).Distinct().Where(id => _pins.All(p => p.Id != id)).ToList();
-            if (ids.Count == 0) { Status.Text = "The clipboard contains no new craft pins."; return; }
+            if (ids.Count == 0) { Status.Text = UiText.Get("Crafts.ClipboardHasNoNewRecipePins"); return; }
             SetBusy(true);
             var added = await RestorePinsAsync(ids);
-            Status.Text = $"Added {added:N0} pins." + (added < ids.Count ? $" {ids.Count - added:N0} craft IDs were not found." : "");
+            Status.Text = UiText.Format("Crafts.AddedRecipePinsCount", added) + (added < ids.Count ? UiText.Format("Crafts.MissingPastedRecipeIdsCount", ids.Count - added) : "");
         }
-        catch (Exception ex) { Status.Text = $"Could not paste pins: {ex.Message}"; }
+        catch (Exception ex) { Status.Text = UiText.Format("Crafts.PasteRecipePinsFailed", ex.Message); }
         finally { SetBusy(false); }
     }
 
@@ -120,7 +121,7 @@ public partial class CraftsView
 
     private void UpdatePinControls()
     {
-        PinnedLabel.Text = $"Pinned ({_pins.Count:N0})";
+        PinnedLabel.Text = UiText.Format("Crafts.RecipePinsCount", _pins.Count);
         PinnedResults.Visibility = _pins.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
         PinnedResults.Height = Math.Min(4, _pins.Count) * 42 + 2;
         PinnedResults.IsEnabled = !_busy;
@@ -135,7 +136,7 @@ public partial class CraftsView
         if (_detail is null || _service.GetCraftsByIds([_detail.Id]).FirstOrDefault() is not { } row) return;
         var updated = CreateSearchRow(row);
         _settingSelection = true;
-        for (var i = 0; i < _results.Count; i++) if (_results[i].Id == row.Id) _results[i] = updated;
+        _results?.Update(r => r.Id == row.Id, updated);
         for (var i = 0; i < _pins.Count; i++) if (_pins[i].Id == row.Id) _pins[i] = updated;
         RestoreSelection();
         UpdateControls();

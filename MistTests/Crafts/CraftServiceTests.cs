@@ -20,7 +20,7 @@ public sealed class CraftServiceTests : IDisposable
         CreateDatabase(path);
         _database = new GameDatabase(path);
         _database.Open();
-        _service = new(_database);
+        _service = new(_database, new MistModules.Items.Services.ItemService(_database));
     }
 
     internal static void CreateDatabase(string path)
@@ -64,10 +64,27 @@ public sealed class CraftServiceTests : IDisposable
                 ? changes.Last(c => c.Key == r.Key && c.Column == v.Key).Value : v.Value) }).ToList();
 
     [Fact]
+    public void NonBaseRecipeCreationRoutesTextThroughTheDraftWriter()
+    {
+        using var translated = new GameDatabase(_database.FilePath, "ko");
+        translated.Open();
+        var crafts = new CraftService(translated, new MistModules.Items.Services.ItemService(translated));
+        var draft = crafts.NewCraft();
+        var id = crafts.Apply(draft, Edit(draft, ("localized:title", "ko", "Translated recipe")));
+        var saved = crafts.Load(id);
+        Assert.Equal("KO: Translated recipe", saved.Records[0].Values["title"]);
+        var rows = new MistModules.Localisation.TranslationService(translated).Load("crafts", id, "ko");
+        var title = Assert.Single(rows, row => row.Field == "title");
+        Assert.Equal("Translated recipe", title.Text);
+        Assert.Equal("ko", title.DraftLanguage);
+        Assert.Empty(title.BaseText);
+    }
+
+    [Fact]
     public void DetailIndexes_UseIndexedLookupsAndSurviveServiceRecreation()
     {
         var original = _service.Load(10);
-        var second = new CraftService(_database);
+        var second = new CraftService(_database, new MistModules.Items.Services.ItemService(_database));
         second.GetCategories();
         Assert.True(CraftService.SameSnapshot(original, second.Load(10)));
         using var connection = _database.OpenConnection();
@@ -99,7 +116,7 @@ public sealed class CraftServiceTests : IDisposable
         Assert.Equal("potion.dds", items[2].IconFilename);
         Assert.Equal("Missing item", items[999].Name);
         Assert.Empty(_service.GetOverviewItems([]));
-        using (var connection = _database.OpenConnection(readOnly: false))
+        using (var connection = CompactFixture.OpenSeedConnection(_database))
         using (var command = connection.CreateCommand())
         {
             command.CommandText = "UPDATE localized_texts SET en_us='Renamed potion' WHERE tbl_name='items' AND tbl_column_name='name' AND idx=2";
@@ -163,7 +180,7 @@ public sealed class CraftServiceTests : IDisposable
     [Fact]
     public void Categories_CountRecipesAtEveryDepthAndPreserveCompatibleSelections()
     {
-        using (var connection = _database.OpenConnection(readOnly: false))
+        using (var connection = CompactFixture.OpenSeedConnection(_database))
         using (var command = connection.CreateCommand())
         {
             command.CommandText = """
@@ -377,7 +394,7 @@ public sealed class CraftServiceTests : IDisposable
         Skip.IfNot(File.Exists(path), "Local game database is unavailable.");
         using var db = new GameDatabase(path);
         db.Open();
-        var service = new CraftService(db);
+        var service = new CraftService(db, new MistModules.Items.Services.ItemService(db));
         var page = service.Search("");
         Assert.True(page.Total > 1000);
         var detail = service.Load(page.Rows[0].Id);

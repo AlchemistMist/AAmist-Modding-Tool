@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using Microsoft.Data.Sqlite;
 
 namespace MistModules.Crafts.Services;
@@ -40,7 +41,7 @@ public sealed partial class CraftService
             "crafts" => ("crafts", "title", "($filter IS NULL OR p.id IN (SELECT craft_id FROM craft_pack_crafts WHERE craft_pack_id=$filter))"),
             "packs" => ("craft_packs", "name", "($filter IS NULL OR p.id IN (" + PackLinks + " AND g.doodad_almighty_id=$filter))"),
             "benches" => ("doodad_almighties", "name", "p.id IN (SELECT g.doodad_almighty_id " + PackLinkFrom + " WHERE ($filter IS NULL OR cp.craft_pack_id=$filter))"),
-            _ => throw new ArgumentException("Unknown picker column.")
+            _ => throw new ArgumentException(UiText.Get("Crafts.UnknownWorkbenchPickerColumn"))
         };
         q.CommandText = $"""
             WITH names AS (SELECT idx,MAX(NULLIF(en_us,'')) name FROM localized_texts WHERE tbl_name=$table AND tbl_column_name=$column GROUP BY idx)
@@ -66,19 +67,22 @@ public sealed partial class CraftService
         }
         return rows.Values.OrderBy(r => r.Name).ToList();
     }
-    private static void AddPackMemberships(SqliteConnection c, SqliteTransaction tx, long craftId, IEnumerable<long> packs)
+    private void AddPackMemberships(SqliteConnection c, SqliteTransaction tx, long craftId, IEnumerable<long> packs)
     {
         foreach (var pack in packs.Distinct())
         {
             using var q = c.CreateCommand(); q.Transaction = tx;
             q.CommandText = "SELECT COUNT(*) FROM craft_packs WHERE id=$pack"; q.Parameters.AddWithValue("$pack",pack);
-            if (Convert.ToInt64(q.ExecuteScalar()) != 1) throw new InvalidOperationException($"Craft pack #{pack} no longer exists. Reload the picker.");
-            q.CommandText = """
-                INSERT INTO craft_pack_crafts (id,craft_pack_id,craft_id)
-                SELECT (SELECT COALESCE(MAX(id),0)+1 FROM craft_pack_crafts),$pack,$craft
-                WHERE NOT EXISTS (SELECT 1 FROM craft_pack_crafts WHERE craft_pack_id=$pack AND craft_id=$craft)
-                """;
-            q.Parameters.AddWithValue("$craft",craftId); q.ExecuteNonQuery();
+            if (Convert.ToInt64(q.ExecuteScalar()) != 1) throw new InvalidOperationException(UiText.Format("Crafts.RecipePackNoLongerExists", pack));
+            q.CommandText = "SELECT EXISTS(SELECT 1 FROM craft_pack_crafts WHERE craft_pack_id=$pack AND craft_id=$craft)";
+            q.Parameters.AddWithValue("$craft", craftId);
+            if (Convert.ToInt64(q.ExecuteScalar()) != 0) continue;
+            q.CommandText = "SELECT COALESCE(MAX(id),0)+1 FROM craft_pack_crafts";
+            var id = (long)q.ExecuteScalar()!;
+            database.Text.InsertRecord(c, tx, "craft_pack_crafts", new Dictionary<string, object?>
+            {
+                ["id"] = id, ["craft_pack_id"] = pack, ["craft_id"] = craftId
+            });
         }
     }
 }

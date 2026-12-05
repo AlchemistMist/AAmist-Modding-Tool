@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Windows;
@@ -58,7 +59,7 @@ public partial class CraftingSkillsView : UserControl, IDataWindowSessionContent
                 _editor.RestoreState(saved.Editor);
             }
             EditorHost.IsEnabled = Filters.IsEnabled = true;
-            Status.Text = "Search skills referenced by crafts. Select a skill to see all recipes using it.";
+            Status.Text = UiText.Get("Crafts.FindSkillsReferencedByRecipesHint");
         }
         catch (Exception ex) { Status.Text = ex.Message; }
         finally { _busy = false; }
@@ -68,8 +69,8 @@ public partial class CraftingSkillsView : UserControl, IDataWindowSessionContent
         var version = ++_version; ++_detailVersion;
         _skillId = detail?.Id; _rows.Clear(); CraftRecords.ItemsSource = null;
         _hasMore = false; _loadingMore = false;
-        CraftUsage.Text = detail is null ? "Select a skill to see its crafts" : $"Loading crafts for skill #{detail.Id}...";
-        CraftDetailTitle.Text = "Select a craft";
+        CraftUsage.Text = detail is null ? UiText.Get("Crafts.SelectSkillForRecipeList") : UiText.Format("Crafts.LoadingRecipesForSkillStatus", detail.Id);
+        CraftDetailTitle.Text = UiText.Get("Crafts.SelectRecipe");
         if (detail is null) return;
         await LoadCraftPage(version, false);
     }
@@ -85,7 +86,7 @@ public partial class CraftingSkillsView : UserControl, IDataWindowSessionContent
             if (!more) _total = page.Total;
             foreach (var row in page.Rows) _rows.Add(row);
             _hasMore = page.Rows.Count == 500 && _rows.Count < _total;
-            CraftUsage.Text = $"Skill #{skillId} - {_rows.Count:N0} of {_total:N0} crafts";
+            CraftUsage.Text = UiText.Format("Crafts.RecipesLinkedToSkillCount", skillId, _rows.Count, _total);
             if (!more && _rows.Count > 0) Crafts.SelectedIndex = 0;
         }
         catch (Exception ex) { if (version == _version) { Status.Text = ex.Message; _hasMore = false; } }
@@ -110,13 +111,13 @@ public partial class CraftingSkillsView : UserControl, IDataWindowSessionContent
         var version = ++_detailVersion;
         CraftRecords.ItemsSource = null;
         if (DetailsToggle.IsChecked != true || Crafts.SelectedItem is not CraftRow row)
-        { _loadingDetail = false; CraftDetailTitle.Text = "Select a craft"; return; }
+        { _loadingDetail = false; CraftDetailTitle.Text = UiText.Get("Crafts.SelectRecipe"); return; }
         _loadingDetail = true;
         try
         {
             var detail = await Task.Run(() => _crafts.Load(row.Id));
             if (version != _detailVersion) return;
-            CraftDetailTitle.Text = $"Craft #{detail.Id} - {detail.Title}";
+            CraftDetailTitle.Text = UiText.Format("Crafts.CraftingSkillDetailRecipeHeading", detail.Id, detail.Title);
             CraftRecords.ItemsSource = detail.Records.Where(r => !r.IsSkillInfo)
                 .Select(r => new CraftRecordEditor(r)).OrderBy(r => r.DisplayOrder).ToList();
         }

@@ -1,11 +1,12 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Globalization;
 
 namespace MistModules.Crafts.Services;
 
 public sealed record CraftSkillOption(long Id, string Name, long Labor = 0)
 {
-    public string Display => $"{Name} | {Labor:N0} labor (#{Id})";
+    public string Display => UiText.Format("Crafts.RecipeSkillOptionWithLaborAndId", Name, Labor, Id);
 }
 public sealed record RecipeCategoryOption(long? C, long? D, string Name);
 
@@ -64,7 +65,7 @@ public sealed partial class CraftService
             JOIN craft_c_categories c ON c.id=d.craft_c_category_id
             LEFT JOIN craft_b_categories b ON b.id=c.craft_b_category_id LEFT JOIN craft_a_categories a ON a.id=b.craft_a_category_id
             """;
-        var result = new List<RecipeCategoryOption> { new(null, null, "No category") }; using var reader = command.ExecuteReader();
+        var result = new List<RecipeCategoryOption> { new(null, null, UiText.Get("Crafts.NoRecipeCategory")) }; using var reader = command.ExecuteReader();
         while (reader.Read())
         {
             long c = reader.GetInt64(0); long? d = reader.IsDBNull(1) ? null : reader.GetInt64(1);

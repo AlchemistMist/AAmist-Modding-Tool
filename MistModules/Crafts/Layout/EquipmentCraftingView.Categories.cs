@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Windows.Controls;
 using MistModules.Crafts.Services;
 
@@ -19,7 +20,7 @@ public sealed partial class EquipmentCraftingView
         for (var index = 0; index < _equipmentFilters.Length; index++)
         {
             var filter = _equipmentFilters[index];
-            filter.ItemsSource = new[] { new CraftCategory(null, $"All {"BCD"[index]} categories") }; filter.SelectedIndex = 0;
+            filter.ItemsSource = new[] { new CraftCategory(null, UiText.Format("Crafts.AllRecipeCategoriesAtLevel", "BCD"[index])) }; filter.SelectedIndex = 0;
             parent.Children.Add(filter);
             filter.SelectionChanged += (_, _) =>
             {
@@ -28,8 +29,8 @@ public sealed partial class EquipmentCraftingView
                         (_equipmentFilters[1].SelectedItem as CraftCategory)?.Id, (_equipmentFilters[2].SelectedItem as CraftCategory)?.Id));
             };
         }
-        _equipmentSlotFilter.ItemsSource = new[] { new EquipmentSlotFilter(null, "All equipment slots") }; _equipmentSlotFilter.SelectedIndex = 0;
-        Loaded += async (_, _) => { try { await LoadEquipmentFilters(); } catch (Exception ex) { _status.Text = $"Cannot load recipe categories: {ex.Message}"; } };
+        _equipmentSlotFilter.ItemsSource = new[] { new EquipmentSlotFilter(null, UiText.Get("Crafts.AllEquipmentSlots")) }; _equipmentSlotFilter.SelectedIndex = 0;
+        Loaded += async (_, _) => { try { await LoadEquipmentFilters(); } catch (Exception ex) { _status.Text = UiText.Format("Crafts.LoadEquipmentRecipeCategoriesFailed", ex.Message); } };
     }
     private async Task LoadEquipmentFilters()
     {
@@ -59,7 +60,7 @@ public sealed partial class EquipmentCraftingView
                 var options = _equipmentCatalog.GetOptions(level, selected);
                 if (!options.Any(c => c.Id == selected.At(level))) selected = selected.With(level, null);
                 var filter = _equipmentFilters[level - 1];
-                filter.ToolTip = $"Craft category {"ABCD"[level]} within Character Equipment";
+                filter.ToolTip = UiText.Format("Crafts.CharacterEquipmentRecipeCategoryHint", "ABCD"[level]);
                 filter.ItemsSource = options; filter.SelectedItem = options.First(c => c.Id == selected.At(level)); filter.IsEnabled = true;
             }
             _equipmentCategories = selected;

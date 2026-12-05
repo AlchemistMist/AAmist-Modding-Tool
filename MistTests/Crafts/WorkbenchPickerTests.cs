@@ -12,7 +12,7 @@ public sealed class WorkbenchPickerTests : IDisposable
     private readonly CraftService _service;
     public WorkbenchPickerTests()
     {
-        WorkbenchTests.CreateDatabase(_path); _db=new(_path); _db.Open(); _service=new(_db);
+        WorkbenchTests.CreateDatabase(_path); _db=new(_path); _db.Open(); _service=new(_db, new MistModules.Items.Services.ItemService(_db));
         using var c=new SqliteConnection($"Data Source={_path};Pooling=False");c.Open();using var q=c.CreateCommand();
         q.CommandText="INSERT INTO doodad_funcs VALUES(100,12,'DoodadFuncCraftPack',99);";q.ExecuteNonQuery();
     }

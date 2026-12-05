@@ -1,7 +1,9 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.ComponentModel;
 using System.Globalization;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
@@ -15,7 +17,7 @@ public sealed class CategoryEditorRow(RecipeCategoryNode node,long count,string 
 {
     public RecipeCategoryNode Node { get; }=node;
     public long Id=>Node.Id;
-    public string Name=>Node.Name+(Node.IsNew?" (new)":"");
+    public string Name=>Node.IsNew ? UiText.Format("Crafts.NewRecipeCategoryDraftName", Node.Name) : Node.Name;
     public long CraftCount { get; }=count;
     public string ParentLabel { get; }=parentLabel;
     public string PathLabel { get; }=pathLabel;
@@ -71,7 +73,7 @@ public sealed partial class CategoryEditorWindow : Window
         public Pane(Window owner,string title,Action changed)
         {
             var top=new StackPanel();top.Children.Add(new TextBlock { Text=title,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,5) });
-            var bar=new DockPanel { Margin=new Thickness(0,0,0,6) };var clear=new Button { Content="X",Width=24,Padding=new Thickness(0),ToolTip="Clear search" };
+            var bar=new DockPanel { Margin=new Thickness(0,0,0,6) };var clear=new Button { Content="X",Width=24,Padding=new Thickness(0),ToolTip=UiText.Get("Crafts.ClearCategorySearch") };
             clear.Click+=(_,_)=>Query.Clear();DockPanel.SetDock(clear,Dock.Right);bar.Children.Add(clear);bar.Children.Add(Query);top.Children.Add(bar);
             DockPanel.SetDock(top,Dock.Top);Root.Children.Add(top);DockPanel.SetDock(Count,Dock.Bottom);Root.Children.Add(Count);Root.Children.Add(List);
             VirtualizingPanel.SetIsVirtualizing(List,true);VirtualizingPanel.SetIsVirtualizingWhenGrouping(List,true);VirtualizingPanel.SetVirtualizationMode(List,VirtualizationMode.Recycling);ScrollViewer.SetCanContentScroll(List,true);
@@ -83,12 +85,14 @@ public sealed partial class CategoryEditorWindow : Window
     {
         _folio=folio;_service=service;_icons=icons;_craftId=craftId;_saved=saved;_original=craftId is { } id?service.GetRecipeCategoryAssignment(id):initial;_assigned=initial;
         _catalog=service.GetRecipeCategoryEditorCatalog();_folioOriginal=_catalog.Nodes.ToList();_professions.Add(service.GetSkillProfession(skillId));
-        Title="Edit recipe categories";Width=1480;Height=760;MinWidth=1120;MinHeight=560;WindowStartupLocation=WindowStartupLocation.CenterOwner;
+        Title=UiText.Get("Crafts.EditRecipeCategoriesTitle");Width=1480;Height=760;MinWidth=1120;MinHeight=560;WindowStartupLocation=WindowStartupLocation.CenterOwner;
         var root=new DockPanel { Margin=new Thickness(10) };Content=root;
         var top=new DockPanel { Margin=new Thickness(4,0,4,8) };DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
-        top.Children.Add(new TextBlock { Text="Recipe categories",FontSize=17,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(0,0,16,0) });
+        top.Children.Add(new TextBlock { Text=UiText.Get("Crafts.RecipeCategoriesHeading"),FontSize=17,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(0,0,16,0) });
         var professions=new WrapPanel { HorizontalAlignment=HorizontalAlignment.Right };top.Children.Add(professions);
-        professions.Children.Add(Button("All",()=>SetProfessions(true)));professions.Children.Add(Button("None",()=>SetProfessions(false)));
+        var allProfessions = Button(UiText.Get("Crafts.SelectAllProfessions"), () => SetProfessions(true));
+        AutomationProperties.SetAutomationId(allProfessions, "CategoryEditorSelectAllProfessions");
+        professions.Children.Add(allProfessions);professions.Children.Add(Button(UiText.Get("Crafts.DeselectAllProfessions"),()=>SetProfessions(false)));
         foreach(var p in _catalog.Professions)
         {
             var icon=icons(p.IconFilename);var toggle=new ToggleButton { Tag=p.Id,IsChecked=_professions.Contains(p.Id),ToolTip=p.Name,MinWidth=28,Height=28,Padding=new Thickness(0),Margin=new Thickness(2) };
@@ -97,17 +101,29 @@ public sealed partial class CategoryEditorWindow : Window
         }
         var footer=new DockPanel();DockPanel.SetDock(footer,Dock.Bottom);root.Children.Add(footer);
         var buttons=new WrapPanel { HorizontalAlignment=HorizontalAlignment.Right };DockPanel.SetDock(buttons,Dock.Bottom);footer.Children.Add(buttons);
-        _use=Button("Use category",UseCategory);buttons.Children.Add(_use);buttons.Children.Add(Button("Clear recipe category",()=>{_assigned=new();State();}));
-        _apply=Button("Apply",Apply);_revert=Button("Revert",Revert);buttons.Children.Add(_apply);buttons.Children.Add(_revert);if(!folio)buttons.Children.Add(Button("Close",Close));
-        if(folio){_use.Visibility=Visibility.Collapsed;foreach(var b in buttons.Children.OfType<Button>().Where(b=>b.Content as string=="Clear recipe category"))b.Visibility=Visibility.Collapsed;buttons.Children.Insert(0,Button("Rename",RenameCategory));buttons.Children.Insert(1,Button("Remove",RemoveCategory));buttons.Children.Insert(2,Button("Move up",()=>MoveCategory(-1)));buttons.Children.Insert(3,Button("Move down",()=>MoveCategory(1)));}
+        _use=Button(UiText.Get("Crafts.AssignSelectedRecipeCategory"),UseCategory);
+        AutomationProperties.SetAutomationId(_use, "CategoryEditorUseCategory");
+        buttons.Children.Add(_use);
+        var clearAssignment = Button(UiText.Get("Crafts.ClearRecipeCategoryAssignment"),()=>{_assigned=new();State();});
+        buttons.Children.Add(clearAssignment);
+        _apply=Button(UiText.Get("Common.Apply"),Apply);
+        AutomationProperties.SetAutomationId(_apply, "CategoryEditorApply");
+        _revert=Button(UiText.Get("Crafts.RevertRecipeEdits"),Revert);buttons.Children.Add(_apply);buttons.Children.Add(_revert);
+        if(!folio)
+        {
+            var close = Button(UiText.Get("Common.Close"), Close);
+            AutomationProperties.SetAutomationId(close, "CategoryEditorClose");
+            buttons.Children.Add(close);
+        }
+        if(folio){_use.Visibility=Visibility.Collapsed;clearAssignment.Visibility=Visibility.Collapsed;buttons.Children.Insert(0,Button(UiText.Get("Crafts.RenameRecipeCategory"),RenameCategory));buttons.Children.Insert(1,Button(UiText.Get("Common.Remove"),RemoveCategory));buttons.Children.Insert(2,Button(UiText.Get("Crafts.MoveRecipeCategoryUp"),()=>MoveCategory(-1)));buttons.Children.Insert(3,Button(UiText.Get("Crafts.MoveRecipeCategoryDown"),()=>MoveCategory(1)));}
         var info=new StackPanel();info.Children.Add(_assignment);info.Children.Add(_status);footer.Children.Add(info);
         var grid=new Grid();root.Children.Add(grid);for(int i=0;i<4;i++)grid.ColumnDefinitions.Add(new() { Width=new GridLength(1,GridUnitType.Star),MinWidth=160 });grid.ColumnDefinitions.Add(new() { Width=new GridLength(1.6,GridUnitType.Star),MinWidth=240 });
         for(int i=0;i<4;i++)
         {
-            int level=i;var pane=new Pane(this,$"Category {"ABCD"[i]}",()=>Run(RefreshRows));_categories[i]=pane;pane.List.Name=$"Category{"ABCD"[i]}Results";
+            int level=i;var pane=new Pane(this,UiText.Format("Crafts.RecipeCategoryLevelHeading", "ABCD"[i]),()=>Run(RefreshRows));_categories[i]=pane;pane.List.Name=$"Category{"ABCD"[i]}Results";pane.Query.Name=$"Category{"ABCD"[i]}Search";
             Columns(pane.List,false);ScrollViewer.SetHorizontalScrollBarVisibility(pane.List,ScrollBarVisibility.Disabled);var create=new DockPanel { Margin=new Thickness(0,5,0,0) };
             var add=Button($"+ {"ABCD"[i]}",()=>AddCategory(level));_add[i]=add;DockPanel.SetDock(add,Dock.Right);create.Children.Add(add);
-            var name=new TextBox { MinHeight=24,MaxLength=255,VerticalContentAlignment=VerticalAlignment.Center,ToolTip=$"New category {"ABCD"[i]} name",Name=$"NewCategory{"ABCD"[i]}Name" };_names[i]=name;create.Children.Add(name);
+            var name=new TextBox { MinHeight=24,MaxLength=255,VerticalContentAlignment=VerticalAlignment.Center,ToolTip=UiText.Format("Crafts.NewRecipeCategoryNameHint", "ABCD"[i]),Name=$"NewCategory{"ABCD"[i]}Name" };_names[i]=name;create.Children.Add(name);
             DockPanel.SetDock(create,Dock.Bottom);pane.Root.Children.Insert(pane.Root.Children.Count-1,create);Grid.SetColumn(pane.Root,i);grid.Children.Add(pane.Root);
             pane.List.SelectionChanged+=(_,_)=> { if(!_selecting&&pane.List.SelectedItem is CategoryEditorRow row)Run(()=>Select(row.Node,pane.List)); };
             if(i>0)
@@ -116,11 +132,11 @@ public sealed partial class CategoryEditorWindow : Window
                 header.SetResourceReference(TextBlock.ForegroundProperty,"Theme.TextDim");pane.List.GroupStyle.Add(new() { HeaderTemplate=new DataTemplate { VisualTree=header },ContainerStyle=TryFindResource("Theme.ColumnListGroup") as Style });
             }
         }
-        _crafts=new(this,"Crafts in selected category",()=>Run(RefreshCrafts));_crafts.List.Name="CategoryCraftResults";Columns(_crafts.List,true);Grid.SetColumn(_crafts.Root,4);grid.Children.Add(_crafts.Root);
+        _crafts=new(this,UiText.Get("Crafts.RecipesInSelectedCategoryHeading"),()=>Run(RefreshCrafts));_crafts.List.Name="CategoryCraftResults";Columns(_crafts.List,true);Grid.SetColumn(_crafts.Root,4);grid.Children.Add(_crafts.Root);
         _selected=initial.D is { } d?_catalog.Nodes.FirstOrDefault(n=>n.Level==3&&n.Id==d):initial.C is { } c?_catalog.Nodes.FirstOrDefault(n=>n.Level==2&&n.Id==c):null;
         if(folio)SetProfessions(true);
         RefreshRows();State();
-        Closing+=(_,e)=>{if(Dirty&&MessageBox.Show(this,"Discard unapplied category changes?","Edit recipe categories",MessageBoxButton.OKCancel)!=MessageBoxResult.OK)e.Cancel=true;};
+        Closing+=(_,e)=>{if(Dirty&&MessageBox.Show(this,UiText.Get("Crafts.DiscardRecipeCategoryChangesPrompt"),UiText.Get("Crafts.EditRecipeCategoriesTitle"),MessageBoxButton.OKCancel)!=MessageBoxResult.OK)e.Cancel=true;};
     }
     private Button Button(string text,Action action)
     {
@@ -139,14 +155,14 @@ public sealed partial class CategoryEditorWindow : Window
         {
             var color=new MultiBinding { Converter=new ColorConverter() };color.Bindings.Add(new Binding("Related"));color.Bindings.Add(new Binding { RelativeSource=new RelativeSource(RelativeSourceMode.FindAncestor,typeof(ListView),1) });style.Setters.Add(new Setter(ForegroundProperty,color));style.Setters.Add(new Setter(ToolTipProperty,new Binding("PathLabel")));
         }
-        else style.Setters.Add(new Setter(ToolTipProperty,new Binding("Id") { StringFormat="Craft #{0}" }));
-        list.ItemContainerStyle=style;view.Columns.Add(new() { Header="ID",Width=48,CellTemplate=Text("Id") });
+        else style.Setters.Add(new Setter(ToolTipProperty,new Binding("Id") { StringFormat=UiText.Get("Crafts.RecipeNumberLabel") }));
+        list.ItemContainerStyle=style;view.Columns.Add(new() { Header=UiText.Get("Common.Id"),Width=48,CellTemplate=Text("Id") });
         if(craft)
         {
             var crop=new FrameworkElementFactory(typeof(Border));crop.SetValue(FrameworkElement.WidthProperty,32d);crop.SetValue(FrameworkElement.HeightProperty,22d);crop.SetValue(UIElement.ClipToBoundsProperty,true);
-            var image=new FrameworkElementFactory(typeof(Image));image.SetValue(Image.WidthProperty,32d);image.SetValue(Image.HeightProperty,32d);image.SetValue(FrameworkElement.VerticalAlignmentProperty,VerticalAlignment.Center);image.SetBinding(Image.SourceProperty,new Binding("IconFilename") { Converter=new IconConverter(_icons) });crop.AppendChild(image);view.Columns.Add(new() { Header="Icon",Width=36,CellTemplate=new DataTemplate { VisualTree=crop } });
+            var image=new FrameworkElementFactory(typeof(Image));image.SetValue(Image.WidthProperty,32d);image.SetValue(Image.HeightProperty,32d);image.SetValue(FrameworkElement.VerticalAlignmentProperty,VerticalAlignment.Center);image.SetBinding(Image.SourceProperty,new Binding("IconFilename") { Converter=new IconConverter(_icons) });crop.AppendChild(image);view.Columns.Add(new() { Header=UiText.Get("Crafts.RecipeIconColumnHeading"),Width=36,CellTemplate=new DataTemplate { VisualTree=crop } });
         }
-        var name=new GridViewColumn { Header="Name",Width=100,CellTemplate=Text("Name") };view.Columns.Add(name);if(!craft)view.Columns.Add(new() { Header="Crafts",Width=48,CellTemplate=Text("CraftCount") });
+        var name=new GridViewColumn { Header=UiText.Get("Common.Name"),Width=100,CellTemplate=Text("Name") };view.Columns.Add(name);if(!craft)view.Columns.Add(new() { Header=UiText.Get("Crafts.RecipeListHeading"),Width=48,CellTemplate=Text("CraftCount") });
         list.SizeChanged+=(_,_)=>name.Width=Math.Max(60,list.ActualWidth-view.Columns.Where(c=>c!=name).Sum(c=>c.Width)-28);
     }
     private void SetProfessions(bool all)
@@ -172,7 +188,7 @@ public sealed partial class CategoryEditorWindow : Window
                     .Select(n=>new CategoryEditorRow(n,_counts.GetValueOrDefault((n.Level,n.Id)),n.Level==0?"":string.Join(" / ",_catalog.Family(n).SkipLast(1).Reverse().Select(p=>$"{"ABCD"[p.Level]}: {p.Name} (#{p.Id})")),Path(n),string.Join("/",_catalog.Family(n).Select(p=>$"{p.Order:D12}:{p.Id:D12}")))).OrderBy(r=>r.SortKey).ToList();
                 pane.Total=rows.Count;rows=rows.Take(pane.Limit).ToList();
                 var view=new ListCollectionView(rows);if(level>0)view.GroupDescriptions.Add(new PropertyGroupDescription("ParentLabel"));pane.List.ItemsSource=view;
-                pane.List.SelectedItem=_selected?.Level==level?rows.FirstOrDefault(r=>r.Id==_selected.Id):previous is null?null:rows.FirstOrDefault(r=>r.Id==previous.Id);pane.Count.Text=$"{rows.Count:N0} of {_catalog.Nodes.Count(n=>n.Level==level):N0}";
+                pane.List.SelectedItem=_selected?.Level==level?rows.FirstOrDefault(r=>r.Id==_selected.Id):previous is null?null:rows.FirstOrDefault(r=>r.Id==previous.Id);pane.Count.Text=UiText.Format("Crafts.RecipeCategoryResultCount", rows.Count, _catalog.Nodes.Count(n=>n.Level==level));
             }
         }
         finally{_selecting=false;}
@@ -191,12 +207,12 @@ public sealed partial class CategoryEditorWindow : Window
     {
         var query=_crafts.Query.Text.Trim();var node=_selected;
         var rows=node is null?[]:_catalog.Crafts.Where(c=>c.Path.At(node.Level)==node.Id&&(_all||_professions.Contains(c.ProfessionId))&&(query.Length==0||c.Id.ToString()==query||c.Name.Contains(query,StringComparison.OrdinalIgnoreCase))).ToList();
-        _crafts.Total=rows.Count;_crafts.List.ItemsSource=rows.Take(_crafts.Limit).ToList();_crafts.Count.Text=$"{Math.Min(rows.Count,_crafts.Limit):N0} of {rows.Count:N0}";
+        _crafts.Total=rows.Count;_crafts.List.ItemsSource=rows.Take(_crafts.Limit).ToList();_crafts.Count.Text=UiText.Format("Crafts.RecipeCategoryResultCount", Math.Min(rows.Count,_crafts.Limit), rows.Count);
     }
     private RecipeCategoryNode? SelectedParent(int level)=>level==0||_selected is null?null:_catalog.Family(_selected).FirstOrDefault(n=>n.Level==level-1);
     private void AddCategory(int level)
     {
-        var name=_names[level].Text.Trim();if(name.Length==0)throw new ArgumentException("Enter the new category name.");var parent=SelectedParent(level);if(level>0&&parent is null)throw new InvalidOperationException($"Select a category {"ABCD"[level-1]} parent first.");
+        var name=_names[level].Text.Trim();if(name.Length==0)throw new ArgumentException(UiText.Get("Crafts.EnterRecipeCategoryName"));var parent=SelectedParent(level);if(level>0&&parent is null)throw new InvalidOperationException(UiText.Format("Crafts.ChooseRecipeCategoryParentRequired", "ABCD"[level-1]));
         var order=_catalog.Nodes.Where(n=>n.Level==level&&n.ParentId==parent?.Id).Select(n=>n.Order).DefaultIfEmpty(0).Max()+1;
         var node=new RecipeCategoryNode(level,_temporary--,parent?.Id,name,order,true);_catalog.Nodes.Add(node);_categories[level].Limit=Math.Max(500,((_catalog.Nodes.Count(n=>n.Level==level)+499)/500)*500);_names[level].Clear();_selected=node;RefreshRows();
         _categories[level].List.SelectedItem=_categories[level].List.Items.Cast<CategoryEditorRow>().First(r=>r.Id==node.Id);
@@ -205,12 +221,12 @@ public sealed partial class CategoryEditorWindow : Window
     {
         if(_selected is not { Level:>=2 } node)return;var family=_catalog.Family(node);_assigned=new(family.FirstOrDefault(n=>n.Level==2)?.Id,node.Level==3?node.Id:null);State();
     }
-    private string AssignmentText()=>_assigned.D is { } d&&_catalog.Nodes.FirstOrDefault(n=>n.Level==3&&n.Id==d) is { } dn?Path(dn):_assigned.C is { } c&&_catalog.Nodes.FirstOrDefault(n=>n.Level==2&&n.Id==c) is { } cn?Path(cn):"No category";
+    private string AssignmentText()=>_assigned.D is { } d&&_catalog.Nodes.FirstOrDefault(n=>n.Level==3&&n.Id==d) is { } dn?Path(dn):_assigned.C is { } c&&_catalog.Nodes.FirstOrDefault(n=>n.Level==2&&n.Id==c) is { } cn?Path(cn):UiText.Get("Crafts.NoRecipeCategory");
     private void State()
     {
         _use.IsEnabled=_selected is { Level:>=2 };_apply.IsEnabled=Dirty;_revert.IsEnabled=Dirty;
-        for(int i=0;i<4;i++){_add[i].IsEnabled=i==0||SelectedParent(i) is not null;_add[i].ToolTip=i==0?"Add a root category":SelectedParent(i) is { } parent?$"Add under {Path(parent)}":$"Select a category {"ABCD"[i-1]} parent first";}
-        _assignment.Text=_folio?"Folio - select a category to edit. Rename uses the name box below its column.":"Recipe category: "+AssignmentText();_status.Text=(Dirty?"Unapplied category changes. ":"Saved. ")+(_folio?"Add, rename, remove empty categories, or reorder siblings. Apply saves all category changes.":_craftId is null?"New recipe: category assignment is kept in its recipe draft.":"Choose C or D and use category to assign this recipe. Apply saves only category changes.");
+        for(int i=0;i<4;i++){_add[i].IsEnabled=i==0||SelectedParent(i) is not null;_add[i].ToolTip=i==0?UiText.Get("Crafts.AddRootRecipeCategory"):SelectedParent(i) is { } parent?UiText.Format("Crafts.AddRecipeCategoryUnderParent", Path(parent)):UiText.Format("Crafts.SelectRecipeCategoryParentHint", "ABCD"[i-1]);}
+        _assignment.Text=_folio?UiText.Get("Crafts.FolioCategoryEditHint"):UiText.Get("Crafts.RecipeCategoryLabelPrefix")+AssignmentText();_status.Text=(Dirty?UiText.Get("Crafts.UnappliedRecipeCategoryChangesStatus"):UiText.Get("Crafts.RecipeCategoryChangesSavedStatus"))+(_folio?UiText.Get("Crafts.FolioCategoryEditHelp"):_craftId is null?UiText.Get("Crafts.NewRecipeCategoryDraftHelp"):UiText.Get("Crafts.AssignRecipeCategoryHelp"));
     }
     private void Apply()
     {

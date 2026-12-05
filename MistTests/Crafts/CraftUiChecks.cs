@@ -1,5 +1,6 @@
 // Author: AAmistAI
 using System.Windows;
+using MistUi;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
@@ -11,6 +12,8 @@ using MistModules.Crafts.Services;
 using MistModules.Items.Layout;
 using MistModules.Items.Services;
 using MistModules.Contracts;
+
+using MistTests.Helpers;
 
 namespace MistTests.Crafts;
 
@@ -29,7 +32,7 @@ internal static class CraftUiChecks
             command.CommandText = "UPDATE crafts SET craft_c_category_id=21,craft_d_category_id=31 WHERE id=10; UPDATE crafts SET craft_c_category_id=22,craft_d_category_id=32 WHERE id=20;";
             command.ExecuteNonQuery();
         }
-        var service = new CraftService(database);
+        var service = new CraftService(database, new MistModules.Items.Services.ItemService(database));
         var items = new ItemsView(new ItemService(database), listColumns: ["Icon", "Id", "Name"]);
         var clipboard = new TestClipboard();
         var view = new CraftsView(service, items, iconFactory: _ => BitmapSource.Create(1,1,96,96,PixelFormats.Bgra32,null,new byte[4],4), clipboard: clipboard);
@@ -91,11 +94,11 @@ internal static class CraftUiChecks
             Assert.False(Get<ToggleButton>(view, "BothToggle").IsChecked);
             Click(view, "SearchButton");
             PumpUntil(() => Get<Button>(view, "SearchButton").IsEnabled && Get<DataGrid>(view, "Results").Items.Count == 1);
-            Assert.Equal(20, ((CraftsView.SearchRow)Get<DataGrid>(view, "Results").Items[0]).Id);
+            Assert.Equal(20, ((VirtualSearchResults<CraftsView.SearchRow>.Slot)Get<DataGrid>(view, "Results").Items[0]).Row!.Id);
             Get<ToggleButton>(view, "UseToggle").RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
             Click(view, "SearchButton");
             PumpUntil(() => Get<Button>(view, "SearchButton").IsEnabled && Get<DataGrid>(view, "Results").Items.Count == 1);
-            Assert.Equal(10, ((CraftsView.SearchRow)Get<DataGrid>(view, "Results").Items[0]).Id);
+            Assert.Equal(10, ((VirtualSearchResults<CraftsView.SearchRow>.Slot)Get<DataGrid>(view, "Results").Items[0]).Row!.Id);
             Get<ToggleButton>(view, "BothToggle").RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
             Click(view, "SearchButton");
             PumpUntil(() => Get<Button>(view, "SearchButton").IsEnabled && Get<DataGrid>(view, "Results").Items.Count == 2);
@@ -114,7 +117,7 @@ internal static class CraftUiChecks
             Assert.Equal(2, view.OverviewMaterials.Count);
             Assert.NotNull(view.OverviewMaterials[0].Icon);
             Assert.Contains("Cost: 0c", view.OverviewCosts);
-            Assert.NotNull(((CraftsView.SearchRow)Get<DataGrid>(view, "Results").Items[0]).Icon);
+            Assert.NotNull(((VirtualSearchResults<CraftsView.SearchRow>.Slot)Get<DataGrid>(view, "Results").Items[0]).Row!.Icon);
             Click(view, "PinButton");
             PumpUntil(() => Get<DataGrid>(view, "PinnedResults").Items.Count == 1 && Get<Button>(view, "SearchButton").IsEnabled);
             Click(view, "CopyPinnedButton");
@@ -252,7 +255,7 @@ internal static class CraftUiChecks
 
     private static void RunScrollingChecks(GameDatabase database, CraftService service, Func<CraftsView, Window> host)
     {
-        using (var connection = database.OpenConnection(readOnly: false))
+        using (var connection = CompactFixture.OpenSeedConnection(database))
         using (var command = connection.CreateCommand())
         {
             command.CommandText = """
@@ -274,18 +277,22 @@ internal static class CraftUiChecks
             Get<TextBox>(view, "SearchText").Text = "Extra recipe";
             Click(view, "SearchButton");
             var results = Get<DataGrid>(view, "Results");
-            PumpUntil(() => results.IsEnabled && results.Items.Count == 500);
-            Assert.Equal("500 of 1,005 crafts", Get<TextBlock>(view, "SearchCount").Text);
+            PumpUntil(() => results.IsEnabled && results.Items.Count == 1005);
+            Assert.Equal("1,005 crafts", Get<TextBlock>(view, "SearchCount").Text);
             results.SelectedIndex = 0;
             PumpUntil(() => Get<ToggleButton>(view, "ModeToggle").IsEnabled);
             window.UpdateLayout();
             var scroll = Visuals<ScrollViewer>(results).First();
+            var extent = scroll.ExtentHeight;
+            Assert.Equal(1005, extent);
+            var last = Assert.IsType<VirtualSearchResults<CraftsView.SearchRow>.Slot>(results.Items[1004]);
+            Assert.Null(last.Row);
             scroll.ScrollToEnd();
-            PumpUntil(() => results.Items.Count >= 1000);
-            Assert.Equal(100, ((CraftsView.SearchRow)results.SelectedItem).Id);
-            scroll.ScrollToEnd();
-            PumpUntil(() => results.Items.Count == 1005 && Get<TextBlock>(view, "SearchCount").Text == "1,005 of 1,005 crafts");
-            Assert.Equal(1005, results.Items.Cast<CraftsView.SearchRow>().Select(r => r.Id).Distinct().Count());
+            PumpUntil(() => last.Row is not null);
+            Assert.Equal(extent, scroll.ExtentHeight);
+            Assert.Equal(scroll.ScrollableHeight, scroll.VerticalOffset);
+            Assert.Null(Assert.IsType<VirtualSearchResults<CraftsView.SearchRow>.Slot>(results.Items[500]).Row);
+            Assert.Equal(100, ((VirtualSearchResults<CraftsView.SearchRow>.Slot)results.SelectedItem).Row!.Id);
             var saved = view.CaptureState();
             var restored = Create();
             restored.RestoreState(saved);
@@ -295,13 +302,13 @@ internal static class CraftUiChecks
             {
                 PumpUntil(() => Get<Button>(restored, "SearchButton").IsEnabled
                     && Get<DataGrid>(restored, "Results").Items.Count == 1005
-                    && Get<DataGrid>(restored, "Results").SelectedItem is CraftsView.SearchRow { Id: 100 });
+                    && Get<DataGrid>(restored, "Results").SelectedItem is VirtualSearchResults<CraftsView.SearchRow>.Slot { Row.Id: 100 });
             }
             finally { restoredWindow.Close(); }
             Get<TextBox>(view, "SearchText").Text = "Forge Sword";
             Click(view, "SearchButton");
             PumpUntil(() => results.IsEnabled && results.Items.Count == 1);
-            Assert.Equal("1 of 1 crafts", Get<TextBlock>(view, "SearchCount").Text);
+            Assert.Equal("1 craft", Get<TextBlock>(view, "SearchCount").Text);
         }
         finally { window.Close(); }
     }

@@ -17,7 +17,7 @@ public sealed class CategoryEditorTests : IDisposable
     private readonly string _path=Path.Combine(Path.GetTempPath(),"MistCategoryEditor_"+Guid.NewGuid()+".sqlite3");
     private readonly GameDatabase _db;
     private readonly CraftService _service;
-    public CategoryEditorTests(){WorkbenchTests.CreateDatabase(_path);_db=new(_path);_db.Open();_service=new(_db);}
+    public CategoryEditorTests(){WorkbenchTests.CreateDatabase(_path);_db=new(_path);_db.Open();_service=new(_db, new MistModules.Items.Services.ItemService(_db));}
     [Fact]
     public void FolioModeEmbedsEditorAndRestoresPendingChanges()
     {

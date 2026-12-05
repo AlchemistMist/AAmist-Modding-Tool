@@ -11,6 +11,7 @@ public sealed partial class CraftService
     // Indexes contain no game-data changes and stay current after edits.
     private void EnsureDetailIndexes()
     {
+        if (!database.CanEditSource) return;
         lock (_detailIndexLock)
         {
             if (_detailIndexesReady) return;

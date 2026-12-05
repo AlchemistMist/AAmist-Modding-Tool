@@ -3,18 +3,20 @@ using Microsoft.Data.Sqlite;
 using MistCore.Db.Game;
 using MistModules.Crafts.Services;
 
+using MistTests.Helpers;
+
 namespace MistTests.Crafts;
 public sealed class RecipeDeletionTests : IDisposable
 {
     private readonly string _path=Path.Combine(Path.GetTempPath(),"MistRecipeDeletion_"+Guid.NewGuid()+".sqlite3");
     private readonly GameDatabase _db;
     private readonly CraftService _service;
-    public RecipeDeletionTests(){WorkbenchTests.CreateDatabase(_path);_db=new(_path);_db.Open();_service=new(_db);}
+    public RecipeDeletionTests(){WorkbenchTests.CreateDatabase(_path);_db=new(_path);_db.Open();_service=new(_db, new MistModules.Items.Services.ItemService(_db));}
     private long Count(string table,string where="1=1")
     {
         using var c=_db.OpenConnection();using var q=c.CreateCommand();q.CommandText=$"SELECT COUNT(*) FROM {table} WHERE {where}";return Convert.ToInt64(q.ExecuteScalar());
     }
-    private void Sql(string sql){using var c=_db.OpenConnection(false);using var q=c.CreateCommand();q.CommandText=sql;q.ExecuteNonQuery();}
+    private void Sql(string sql){using var c=CompactFixture.OpenSeedConnection(_db);using var q=c.CreateCommand();q.CommandText=sql;q.ExecuteNonQuery();}
     [Fact]
     public void DeleteRemovesRecipeOwnedRowsAndMembershipLinksButKeepsSharedDefinitions()
     {

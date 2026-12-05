@@ -32,7 +32,7 @@ public sealed class WorkbenchEditorVisualTests
             try
             {
                 var app=Application.Current;
-                using var db=new GameDatabase(path);db.Open();var service=new CraftService(db);
+                using var db=new GameDatabase(path);db.Open();var service=new CraftService(db, new MistModules.Items.Services.ItemService(db));
                 var loader=new IconLoader(Path.Combine(root,"game"));
                 BitmapSource? Icon(string? file)=>loader.Load(file) is { } image?DdsBitmap.Create(image):null;
                 var product=service.GetOverviewItem(65315);
@@ -67,7 +67,7 @@ public sealed class WorkbenchEditorVisualTests
             try
             {
                 var rendering=Environment.GetEnvironmentVariable("MIST_RECIPE_INFO_RENDER")=="1";
-                using var db=new GameDatabase(path);db.Open();var service=new CraftService(db);
+                using var db=new GameDatabase(path);db.Open();var service=new CraftService(db, new MistModules.Items.Services.ItemService(db));
                 var loader=new IconLoader(Path.Combine(root,"game"));BitmapSource? Icon(string? file)=>loader.Load(file) is { } image?DdsBitmap.Create(image):null;
                 var membership=service.GetCraftPackIds(12540);service.ApplyWorkbenchMembership(12540,membership,membership.Append(16L).ToHashSet()); // Snapshot only: exercise more than five benches.
                 var store=new EquipmentCraftSetStore(Path.Combine(folder,"sets.sqlite3"));var set=store.Create("Recipe layout review");store.AddItem(set.Id,65315);
@@ -126,7 +126,7 @@ public sealed class WorkbenchEditorVisualTests
             try
             {
                 var app=Application.Current;
-                using var db=new GameDatabase(path);db.Open();var service=new CraftService(db);var loader=new IconLoader(Path.Combine(root,"game"));BitmapSource? Icon(string? file)=>loader.Load(file) is { } image?DdsBitmap.Create(image):null;
+                using var db=new GameDatabase(path);db.Open();var service=new CraftService(db, new MistModules.Items.Services.ItemService(db));var loader=new IconLoader(Path.Combine(root,"game"));BitmapSource? Icon(string? file)=>loader.Load(file) is { } image?DdsBitmap.Create(image):null;
                 window=new(service,Icon,12540,61504,service.GetRecipeCategoryAssignment(12540),_=>{});window.Background=(Brush)app.FindResource("Theme.Background");window.Foreground=(Brush)app.FindResource("Theme.Text");window.ShowInTaskbar=false;window.ShowActivated=false;window.Left=-10000;window.Top=-10000;window.WindowStartupLocation=WindowStartupLocation.Manual;window.Show();window.UpdateLayout();
                 var categories=Descendants(window).OfType<ListView>().Single(l=>l.Name=="CategoryCResults");categories.SelectedIndex=0;window.UpdateLayout();
                 var crafts=Descendants(window).OfType<ListView>().Single(l=>l.Name=="CategoryCraftResults");Assert.NotEmpty(crafts.Items);

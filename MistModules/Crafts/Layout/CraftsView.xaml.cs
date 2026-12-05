@@ -1,5 +1,7 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
+using MistUi;
 using System.ComponentModel;
 using System.Text.Json;
 using System.Windows;
@@ -23,15 +25,14 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
     private GridLength _itemContextWidth = new(1, GridUnitType.Star);
     private CraftDetail? _detail;
     private bool _editing, _busy, _settingSelection, _hasSearched, _conflicted;
-    private readonly ObservableCollection<SearchRow> _results = [];
-    private bool _loadingMore, _hasMore;
+    private VirtualSearchResults<SearchRow>? _results;
     private int _requestVersion;
     private long _total, _temporaryId = -1;
     private string _query = "";
     private CraftItemRelation _relation;
     private ViewState? _pendingRestore;
     public bool IsEditing => _editing && !_busy;
-    public bool IsBusy => _busy || _loadingMore || _items.IsBusy;
+    public bool IsBusy => _busy || _items.IsBusy;
     public Visibility EditVisibility => IsEditing ? Visibility.Visible : Visibility.Collapsed;
     public List<CraftField> SkillFields
     {
@@ -46,10 +47,10 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
                 if (name is "name" or "desc")
                 {
                     var translated = _editors.Where(e => e.Record.Key.StartsWith($"skill-localized:{name}:", StringComparison.Ordinal))
-                        .SelectMany(e => e.Fields).FirstOrDefault(f => f.Name == "en_us" && !f.IsNull && f.Value.Length > 0);
+                        .SelectMany(e => e.Fields).FirstOrDefault(f => f.Name == _service.EditLanguage && !f.IsNull && f.Value.Length > 0);
                     if (translated is not null)
                     {
-                        translated.DisplayLabel = name == "name" ? "Name" : "Description";
+                        translated.DisplayLabel = name == "name" ? UiText.Get("Common.Name") : UiText.Get("Common.Description");
                         skillField = translated;
                     }
                 }
@@ -72,7 +73,7 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
         _service = service;
         _iconFactory = iconFactory;
         _clipboard = clipboard ?? new WindowsTextClipboard();
-        _items = itemContext as IItemContextContent ?? throw new ArgumentException("An item context is required.", nameof(itemContext));
+        _items = itemContext as IItemContextContent ?? throw new ArgumentException(UiText.Get("Crafts.CraftSearchRequiresItemContext"), nameof(itemContext));
         ItemContext.Content = itemContext;
         DataContext = this;
         var records = new ListCollectionView(_editors) { Filter = o => ((CraftRecordEditor)o).Record.Table != "localized_texts" && !((CraftRecordEditor)o).Record.IsSkillInfo };
@@ -80,7 +81,6 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
         records.SortDescriptions.Add(new SortDescription(nameof(CraftRecordEditor.RowId), ListSortDirection.Ascending));
         Records.ItemsSource = records;
         PinnedResults.ItemsSource = _pins;
-        Results.ItemsSource = _results;
         Results.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(Results_ScrollChanged));
         _items.SelectedItemChanged += ItemChanged;
         _items.DetailsVisibilityChanged += ItemDetailsChanged;
@@ -133,61 +133,40 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
 
     private async void Results_ScrollChanged(object sender, ScrollChangedEventArgs e)
     {
-        if (!_busy && !_loadingMore && _hasMore && e.ViewportHeight > 0 && e.ExtentHeight > 0
-            && e.VerticalOffset + e.ViewportHeight >= e.ExtentHeight - 5)
-            await LoadMoreAsync();
-    }
-
-    private async Task LoadMoreAsync()
-    {
-        if (_loadingMore || !_hasMore || _results.Count == 0) return;
-        var version = _requestVersion;
-        var afterId = _results[^1].Id;
-        var query = _query; var relation = _relation; var categories = _appliedCategories;
-        _loadingMore = true;
-        UpdateControls();
-        try
-        {
-            var rows = await Task.Run(() => _service.Search(query, relation: relation, categories: categories,
-                searchRelatedItems: true, afterId: afterId, includeTotal: false).Rows.Select(CreateSearchRow).ToList());
-            if (version != _requestVersion) return;
-            foreach (var row in rows) _results.Add(row);
-            _hasMore = rows.Count == 500 && _results.Count < _total;
-        }
-        catch (Exception ex)
-        {
-            if (version == _requestVersion) { _hasMore = false; Status.Text = ex.Message; }
-        }
-        finally { if (version == _requestVersion) { _loadingMore = false; UpdateControls(); } }
+        if (_results is { } rows && ReferenceEquals(e.OriginalSource, FindScrollViewer(Results)))
+            await rows.LoadViewportAsync(e);
     }
 
     private async Task SearchAsync()
     {
         var version = ++_requestVersion;
-        _loadingMore = _hasMore = false;
         SetBusy(true);
-        Status.Text = "Searching crafts...";
+        Status.Text = UiText.Get("Crafts.SearchingCraftsStatus");
         try
         {
+            var query = _query; var relation = _relation; var categories = _appliedCategories;
             var (result, rows) = await Task.Run(() =>
             {
-                var found = _service.Search(_query, relation: _relation, categories: _appliedCategories, searchRelatedItems: true);
+                var found = _service.Search(query, pageSize: VirtualSearchResults<SearchRow>.PageSize,
+                    relation: relation, categories: categories, searchRelatedItems: true);
                 return (found, found.Rows.Select(CreateSearchRow).ToList());
             });
             if (version != _requestVersion) return;
             _total = result.Total;
             _hasSearched = true;
             _settingSelection = true;
-            _results.Clear();
-            foreach (var row in rows) _results.Add(row);
+            _results = new(result.Total, rows, async page => await Task.Run(() =>
+                _service.Search(query, page, VirtualSearchResults<SearchRow>.PageSize,
+                    relation: relation, categories: categories, searchRelatedItems: true, includeTotal: false).Rows.Select(CreateSearchRow).ToList()),
+                ex => { if (version == _requestVersion) Status.Text = ex.Message; });
+            Results.ItemsSource = _results;
             Results.SelectedItem = null;
             PinnedResults.SelectedItem = null;
             _selectedFromPins = false;
             _settingSelection = false;
-            _hasMore = rows.Count == 500 && _results.Count < _total;
             FindScrollViewer(Results)?.ScrollToTop();
             ShowDetail(null);
-            Status.Text = $"{_total:N0} matching crafts.";
+            Status.Text = UiText.Format("Crafts.MatchingCraftsCount", _total);
         }
         catch (Exception ex) { Status.Text = ex.Message; }
         finally { _settingSelection = false; SetBusy(false); }
@@ -195,7 +174,10 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
 
     private async void Results_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_settingSelection || _busy || Results.SelectedItem is not SearchRow row) return;
+        if (_settingSelection || _busy || _results is not { } results
+            || Results.SelectedItem is not VirtualSearchResults<SearchRow>.Slot slot) return;
+        if (slot.Row is null) await results.LoadRangeAsync(slot.Index);
+        if (!ReferenceEquals(Results.SelectedItem, slot) || slot.Row is not { } row || _busy) return;
         await SelectCraftAsync(row, fromPins: false);
     }
 
@@ -205,7 +187,7 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
         try
         {
             ShowDetail(await Task.Run(() => _service.Load(id)));
-            Status.Text = "Craft loaded. Switch to Edit to change recipe properties, materials and products.";
+            Status.Text = UiText.Get("Crafts.RecipeLoadedEditHint");
         }
         catch (Exception ex) { ShowDetail(null); Status.Text = ex.Message; }
         finally { SetBusy(false); }
@@ -213,7 +195,7 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
 
     private void AddEditor(CraftRecord record)
     {
-        var editor = new CraftRecordEditor(record, GetEditorItemName);
+        var editor = new CraftRecordEditor(record, GetEditorItemName, _service.EditLanguage);
         foreach (var field in editor.Fields) field.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(CraftField.Value) or nameof(CraftField.IsNull))
@@ -242,10 +224,10 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
                 _overviewItems[item.Key] = item.Value;
         _temporaryId = Math.Min(-1, (detail?.Records ?? []).Select(r => long.TryParse(CraftField.Format(r.Values.GetValueOrDefault("id")), out var id) ? id - 1 : -1).DefaultIfEmpty(-1).Min());
         foreach (var record in (detail?.Records ?? []).OrderBy(r => r.Table == "localized_texts" ? 0 : r.Table == "crafts" ? 1 : 2)) AddEditor(record);
-        CraftTitle.Text = detail?.Title ?? "Select a craft to see its details";
-        CraftIdText.Text = detail is null ? "" : detail.IsNew ? "New craft (unapplied)" : $"Craft #{detail.Id}";
+        CraftTitle.Text = detail?.Title ?? UiText.Get("Crafts.SelectRecipeForDetails");
+        CraftIdText.Text = detail is null ? "" : detail.IsNew ? UiText.Get("Crafts.UnsavedNewCraftHeading") : UiText.Format("Crafts.RecipeNumberLabel", detail.Id);
         NotifySkillInfo();
-        RefreshOverview();
+        RefreshOverview(reloadLoot: true);
         UpdateControls();
     }
 
@@ -259,7 +241,7 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
     private void Reload()
     {
         if (_detail is null) return;
-        try { ShowDetail(_detail.IsNew ? null : _service.Load(_detail.Id)); Status.Text = "Craft draft discarded."; }
+        try { ShowDetail(_detail.IsNew ? null : _service.Load(_detail.Id)); Status.Text = UiText.Get("Crafts.RecipeDraftDiscardedStatus"); }
         catch (Exception ex) { Status.Text = ex.Message; UpdateControls(); }
     }
     private void Discard_Click(object sender, RoutedEventArgs e) => Reload();
@@ -268,13 +250,13 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
     private bool ApplyChanges()
     {
         if (_detail is null) return true;
-        if (_conflicted) { Status.Text = "This craft changed since the draft was saved. Discard and reload before applying."; return false; }
+        if (_conflicted) { Status.Text = UiText.Get("Crafts.RecipeChangedSinceDraftSaved"); return false; }
         try
         {
             var id = _service.Apply(_detail, _editors.Select(e => e.Capture()).ToList());
             ShowDetail(_service.Load(id));
             RefreshCraftRows();
-            Status.Text = "Changes applied to the game database.";
+            Status.Text = UiText.Get("Crafts.RecipeChangesAppliedStatus");
             return true;
         }
         catch (Exception ex) { Status.Text = ex.Message; return false; }
@@ -293,7 +275,7 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
             RestoreSelection();
             _editing = true;
             UpdateControls();
-            Status.Text = clone ? "Cloned craft draft ready. Apply to save as a new craft." : "New craft draft ready. Apply to save.";
+            Status.Text = clone ? UiText.Get("Crafts.ClonedRecipeDraftReady") : UiText.Get("Crafts.NewRecipeDraftReady");
         }
         catch (Exception ex) { Status.Text = ex.Message; }
     }
@@ -307,7 +289,7 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
         {
             AddEditor(_service.NewComponent(table, _detail.Id, itemId, _temporaryId--));
             RefreshOverview();
-            Status.Text = "Recipe row added to the draft. Adjust its amount and grade fields, then Apply.";
+            Status.Text = UiText.Get("Crafts.RecipeRowAddedToDraft");
             UpdateControls();
         }
         catch (Exception ex) { Status.Text = ex.Message; }
@@ -319,14 +301,14 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
         _editors.Remove(editor);
         RefreshOverview();
         UpdateControls();
-        Status.Text = "Recipe row removed from the draft. Apply to save.";
+        Status.Text = UiText.Get("Crafts.RecipeRowRemovedFromDraft");
     }
 
     private bool CanLeaveCraft()
     {
-        if (_busy) { Status.Text = "Wait for the craft operation to finish."; return false; }
+        if (_busy) { Status.Text = UiText.Get("Crafts.WaitForRecipeOperation"); return false; }
         if (!HasChanges && !_conflicted) return true;
-        var choice = MessageBox.Show(Window.GetWindow(this), "Apply changes to this craft before leaving it?", "Unsaved craft changes",
+        var choice = MessageBox.Show(Window.GetWindow(this), UiText.Get("Crafts.ApplyRecipeChangesBeforeLeavingPrompt"), UiText.Get("Crafts.UnsavedRecipeChangesDialogTitle"),
             MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
         return choice == MessageBoxResult.No || (choice == MessageBoxResult.Yes && ApplyChanges());
     }
@@ -342,11 +324,11 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
         CloneCraftButton.IsEnabled = !_busy && _detail is { IsNew: false };
         ModeToggle.IsEnabled = !_busy && _detail is not null;
         ModeToggle.IsChecked = _editing;
-        ModeToggle.Content = _editing ? "Edit" : "View";
+        ModeToggle.Content = _editing ? UiText.Get("Common.Edit") : UiText.Get("Common.View");
         ApplyButton.IsEnabled = IsEditing && HasChanges && !_conflicted;
         DiscardButton.IsEnabled = !_busy && _detail is not null && (_editing || _conflicted);
         AddMaterialButton.IsEnabled = AddProductButton.IsEnabled = IsEditing && _items.SelectedItemId is not null && !_conflicted;
-        SearchCount.Text = _hasSearched ? $"{_results.Count:N0} of {_total:N0} crafts" + (_loadingMore ? " - loading..." : "") : "No search yet";
+        SearchCount.Text = !_hasSearched ? UiText.Get("Crafts.CraftsNotSearchedYet") : _total == 1 ? UiText.Get("Crafts.CraftSearchSingleResult") : UiText.Format("Crafts.CraftSearchResultCount", _total);
         PropertyChanged?.Invoke(this, new(nameof(IsEditing)));
         PropertyChanged?.Invoke(this, new(nameof(EditVisibility)));
         UpdatePinControls();
@@ -358,12 +340,15 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
         PropertyChanged?.Invoke(this, new(nameof(SkillInfoVisibility)));
     }
 
+    private int? ResultIndex => Results.SelectedItem is VirtualSearchResults<SearchRow>.Slot { Row: not null } slot
+        ? slot.Index : null;
+
     public string CaptureState() => JsonSerializer.Serialize(_pendingRestore ?? new ViewState(_items.CaptureState(), SearchText.Text,
         false, (int)ReadRelation(), _query, null, _relation, 1,
         _hasSearched, _detail, _editing, _editors.Select(e => e.Capture()).ToList(),
         null, null,
         _pins.Select(p => p.Id).ToList(), _selectedFromPins, ReadCategories(), _appliedCategories,
-        _results.Count, FindScrollViewer(Results)?.VerticalOffset ?? 0));
+        null, FindScrollViewer(Results)?.VerticalOffset ?? 0, ResultIndex));
 
     public void RestoreState(string state)
     {
@@ -404,8 +389,11 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
         if (saved.HasSearched)
         {
             await SearchAsync();
-            var loadedCount = saved.LoadedCount ?? (int)Math.Min(_total, (long)Math.Max(1, saved.Page) * 500);
-            while (_hasMore && _results.Count < Math.Max(500, loadedCount)) await LoadMoreAsync();
+            if (_results is { } restored)
+            {
+                await restored.LoadRangeAsync(saved.SearchOffset);
+                if (saved.SelectedResultIndex is { } index) await restored.LoadRangeAsync(index);
+            }
             if (saved.SearchOffset > 0) _ = Dispatcher.BeginInvoke(() => FindScrollViewer(Results)?.ScrollToVerticalOffset(saved.SearchOffset));
         }
         SetBusy(true);
@@ -436,7 +424,7 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
                 }
                 _editing = true;
                 _conflicted = !CraftService.SameSnapshot(original, current);
-                Status.Text = _conflicted ? "This craft changed since the draft was saved. Discard and reload before applying." : "Unsaved craft draft restored.";
+                Status.Text = _conflicted ? UiText.Get("Crafts.RecipeChangedSinceDraftSaved") : UiText.Get("Crafts.UnsavedRecipeDraftRestored");
             }
             _selectedFromPins = saved.SelectedFromPins;
             RestoreSelection();
@@ -450,7 +438,7 @@ public partial class CraftsView : UserControl, IDataWindowSessionContent, INotif
         CraftDetail? Detail, bool Editing, List<CraftRecord> Records, long? Actability = null,
         long? AppliedActability = null, List<long>? PinnedIds = null, bool SelectedFromPins = false,
         CraftCategoryFilter? Categories = null, CraftCategoryFilter? AppliedCategories = null,
-        int? LoadedCount = null, double SearchOffset = 0);
+        int? LoadedCount = null, double SearchOffset = 0, int? SelectedResultIndex = null);
 
     private static ScrollViewer? FindScrollViewer(DependencyObject element)
     {

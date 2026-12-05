@@ -20,7 +20,7 @@ public sealed class WorkbenchEditorTests : IDisposable
     private readonly CraftService _service;
     public WorkbenchEditorTests()
     {
-        WorkbenchTests.CreateDatabase(_path);_db=new(_path);_db.Open();_service=new(_db);
+        WorkbenchTests.CreateDatabase(_path);_db=new(_path);_db.Open();_service=new(_db, new MistModules.Items.Services.ItemService(_db));
         Sql("INSERT INTO doodad_funcs VALUES(100,12,'DoodadFuncCraftPack',99)");
     }
     private void Sql(string sql) { using var c=_db.OpenConnection(false);using var q=c.CreateCommand();q.CommandText=sql;q.ExecuteNonQuery(); }
@@ -103,7 +103,10 @@ public sealed class WorkbenchEditorTests : IDisposable
                 Assert.True(WorkbenchEditorWindow.GetRelatedIds(packs)!.SetEquals(new long[]{70}));
                 Assert.Same(window.FindResource("Theme.Success"),((ListViewItem)packs.ItemContainerGenerator.ContainerFromIndex(0)).Foreground);
                 List("WorkbenchPacks").SelectedIndex=0;Assert.Null(packs.SelectedItem);
-                Click("Add craft to selected pack");Layout();Assert.Single(List("AssignedPacks").Items);
+                Descendants(window).OfType<Button>()
+                    .Single(b => System.Windows.Automation.AutomationProperties.GetAutomationId(b) == "WorkbenchAddRecipeToPack")
+                    .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+                Layout();Assert.Single(List("AssignedPacks").Items);
                 Assert.Empty(_service.GetCraftPackIds(30)); // Draft membership only.
                 Click("Apply");Assert.Contains(70,_service.GetCraftPackIds(30));
                 Assert.True(CraftService.SameSnapshot(original,_service.Load(30)));

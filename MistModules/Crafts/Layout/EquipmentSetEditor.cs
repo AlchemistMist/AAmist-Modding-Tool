@@ -1,4 +1,5 @@
 ﻿// Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -35,7 +36,7 @@ public sealed partial class EquipmentSetEditor : UserControl
     private readonly UniformGrid _grid = new() { Columns = 1 };
     private readonly ScrollViewer _cardsScroll=new() { VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled };
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(6) };
-    private readonly ComboBox _prices = new() { ItemsSource = new[] { "Floor", "Midpoint", "Ceiling" }, SelectedIndex = 2, Width = 110 };
+    private readonly ComboBox _prices = new() { ItemsSource = new[] { UiText.Get("Crafts.MaterialPriceFloorBasis"), UiText.Get("Crafts.MaterialPriceMidpointBasis"), UiText.Get("Crafts.MaterialPriceCeilingBasis") }, SelectedIndex = 2, Width = 110 };
     private readonly List<Action> _unsubscribe = [];
     private readonly List<TextBox> _quantityInputs = [];
     private readonly List<TextBox> _feeInputs = [];
@@ -51,14 +52,14 @@ public sealed partial class EquipmentSetEditor : UserControl
     public string? SelectedTargetName => _selectedTarget is { } id && ActiveEntry(id) is { } entry ? entry.Product.Name : null;
     public void SelectItem(long itemId)
     {
-        Commit(); if (!_entries.Values.Any(e => e.Slot.ItemId == itemId)) throw new ArgumentException("Choose an item in this set.");
+        Commit(); if (!_entries.Values.Any(e => e.Slot.ItemId == itemId)) throw new ArgumentException(UiText.Get("Crafts.ChooseArmourSetItem"));
         _selectedTarget = itemId; UpdateSelection(); SelectedTargetChanged?.Invoke();
     }
     public void AddMaterialToSelected(long itemId)
     {
         Commit();
-        if (_selectedTarget is not { } selected || ActiveEntry(selected) is not { } entry) throw new InvalidOperationException("Select a piece card first.");
-        if (entry.Materials.Count >= 10) throw new InvalidOperationException("A recipe can have up to 10 materials.");
+        if (_selectedTarget is not { } selected || ActiveEntry(selected) is not { } entry) throw new InvalidOperationException(UiText.Get("Crafts.SelectArmourPieceCardBeforeAddingMaterial"));
+        if (entry.Materials.Count >= 10) throw new InvalidOperationException(UiText.Get("Crafts.ArmourRecipeMaterialLimit"));
         var row = _service.NewComponent("craft_materials", entry.Original.Id, itemId, _temporary--); row.Values["amount"] = 1L;
         SetRecords(entry, entry.Records.Append(row).ToList()); Render();
     }
@@ -79,8 +80,8 @@ public sealed partial class EquipmentSetEditor : UserControl
         _set = set; _store = store; _service = service; _icons = icons; _pick = pick;
         var root = new DockPanel();
         var bar = new WrapPanel { Margin = new Thickness(6) }; DockPanel.SetDock(bar, Dock.Top); root.Children.Add(bar);
-        bar.Children.Add(new TextBlock { Text = "Material prices", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) }); bar.Children.Add(_prices);
-        bar.Children.Add(new TextBlock { Text = "  Apply and Revert act on one item recipe. Set membership is a list of item IDs.", VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
+        bar.Children.Add(new TextBlock { Text = UiText.Get("Crafts.EquipmentMaterialPricesHeading"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) }); bar.Children.Add(_prices);
+        bar.Children.Add(new TextBlock { Text = UiText.Get("Crafts.ArmourBoardRecipeAndSetMembershipHelp"), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
         DockPanel.SetDock(_status, Dock.Bottom); root.Children.Add(_status);
         _cardsScroll.Content=_grid;root.Children.Add(_cardsScroll); Content = root;
         foreach (var itemId in _store.LoadItems(set.Id))
@@ -97,7 +98,7 @@ public sealed partial class EquipmentSetEditor : UserControl
                 AddEntry(new(info.Slot,itemId,draft.Slot.CraftId), draft.Product with { Slot = info.Slot }, draft.Original, draft);
             if (!_entries.Values.Any(e => e.Slot.ItemId == itemId)) NewEntry(itemId);
         }
-        bar.Children.Add(Button("+ Item", () => _pick("Add an item to this set", id=>Run(()=> { Commit(); if(_entries.Values.Any(e=>e.Slot.ItemId==id)) throw new InvalidOperationException("This item is already in the set."); _service.GetSetItemInfo(id); _store.AddItem(_set.Id,id); var recipes=_service.GetItemRecipes(id); if(recipes.Count==0) NewEntry(id); else foreach(var product in recipes) AddEntry(new(product.Slot,id,product.CraftId),product,_service.Load(product.CraftId)); _selectedTarget=id; Render(); SelectedTargetChanged?.Invoke(); }))));
+        bar.Children.Add(Button(UiText.Get("Crafts.AddArmourBoardItem"), () => _pick(UiText.Get("Crafts.AddItemToArmourSetPickerTitle"), id=>Run(()=> { Commit(); if(_entries.Values.Any(e=>e.Slot.ItemId==id)) throw new InvalidOperationException(UiText.Get("Crafts.ItemAlreadyInArmourSet")); _service.GetSetItemInfo(id); _store.AddItem(_set.Id,id); var recipes=_service.GetItemRecipes(id); if(recipes.Count==0) NewEntry(id); else foreach(var product in recipes) AddEntry(new(product.Slot,id,product.CraftId),product,_service.Load(product.CraftId)); _selectedTarget=id; Render(); SelectedTargetChanged?.Invoke(); }))));
         _prices.SelectionChanged += (_, _) => Run(() => { Commit(); foreach (var entry in _entries.Values) SetRecords(entry, entry.Records); Render(); });
 
         Render();
@@ -114,7 +115,7 @@ public sealed partial class EquipmentSetEditor : UserControl
     }
     public void AddCraft(long itemId)
     {
-        Commit(); if (!_entries.Values.Any(e => e.Slot.ItemId == itemId)) throw new ArgumentException("Choose an item in the set.");
+        Commit(); if (!_entries.Values.Any(e => e.Slot.ItemId == itemId)) throw new ArgumentException(UiText.Get("Crafts.SelectItemInArmourSet"));
         var entry = NewEntry(itemId); _activeRecipes[itemId] = entry.Key; _selectedTarget = itemId; Render(); SelectedTargetChanged?.Invoke();
     }
     private void SetRecords(Entry entry, List<CraftRecord> records)
@@ -127,7 +128,7 @@ public sealed partial class EquipmentSetEditor : UserControl
             var itemId = long.Parse(CraftField.Format(record.Values["item_id"])); var item = _service.GetOverviewItem(itemId);
             var grade = int.TryParse(CraftField.Format(record.Values.GetValueOrDefault("require_grade")), out var g) ? Math.Max(0, g) : 0;
             decimal? price = null; string note;
-            try { var prices = _service.GetAhBotPrices(itemId, grade); note = prices.Count == 1 ? prices[0].Csv : "Price missing or conflicting"; if (prices.Count == 1) price = EquipmentCraftBudget.Select(prices[0], (CraftPriceBasis)_prices.SelectedIndex); }
+            try { var prices = _service.GetAhBotPrices(itemId, grade); note = prices.Count == 1 ? prices[0].Csv : UiText.Get("Crafts.MaterialPriceMissingOrConflicting"); if (prices.Count == 1) price = EquipmentCraftBudget.Select(prices[0], (CraftPriceBasis)_prices.SelectedIndex); }
             catch (Exception ex) { note = ex.Message; }
             entry.Materials.Add(new EquipmentCraftingView.Material { Record = record, Name = item.Name, Icon = _icons(item.IconFilename), UnitPrice = price, PriceNote = note, Amount = long.Parse(CraftField.Format(record.Values["amount"])) });
         }
@@ -141,25 +142,25 @@ public sealed partial class EquipmentSetEditor : UserControl
     {
         CommitInputs(entry);
         var savedId=entry.PendingLink??(entry.Original.IsNew?(long?)null:entry.Original.Id);
-        var identity=savedId is { } id?$"recipe #{id}":"this unsaved recipe";
-        var text=$"Delete {identity} for {entry.Product.Name}?\n\n"+
-            (savedId is null?"This discards only the unsaved recipe draft.":"Removes the craft, product and material rows, recipe text and membership links.\nKeeps items, skills, categories and craft packs.\n\nThis cannot be undone.");
-        if(MessageBox.Show(text,"Delete recipe",MessageBoxButton.YesNo,MessageBoxImage.Warning,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
+        var identity=savedId is { } id?UiText.Format("Crafts.RecipeNumberForDeletePrompt", id):UiText.Get("Crafts.UnsavedRecipeForDeletePrompt");
+        var text=UiText.Format("Crafts.ConfirmRecipeDeletionForItemPrompt", identity, entry.Product.Name)+
+            (savedId is null?UiText.Get("Crafts.DeleteRecipeDiscardsOnlyUnsavedDraft"):UiText.Get("Crafts.DeleteSavedRecipeConsequences"));
+        if(MessageBox.Show(text,UiText.Get("Crafts.DeleteRecipeButton"),MessageBoxButton.YesNo,MessageBoxImage.Warning,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
         if(savedId is { } craftId)_service.DeleteRecipe(entry.Original.IsNew?_service.Load(craftId):entry.Original);
         var removed=_entries.Values.Where(e=>e==entry||savedId is { } deleted&&(e.PendingLink==deleted||!e.Original.IsNew&&e.Original.Id==deleted)).ToList();
         var affected=removed.Select(e=>e.Slot.ItemId).Distinct().ToList();foreach(var e in removed)_entries.Remove(e.Key);
         foreach(var item in affected){_activeRecipes.Remove(item);if(!_entries.Values.Any(e=>e.Slot.ItemId==item))NewEntry(item);}
-        Render();SelectedTargetChanged?.Invoke();_status.Text=savedId is { } deletedId?$"Deleted recipe #{deletedId}. Items and shared definitions were kept. Blank recipe tabs are unsaved.":"Unsaved recipe discarded. No game data was deleted.";
+        Render();SelectedTargetChanged?.Invoke();_status.Text=savedId is { } deletedId?UiText.Format("Crafts.SavedRecipeDeletedStatus", deletedId):UiText.Get("Crafts.UnsavedRecipeDeletedStatus");
     }
     public void Commit()=>CommitInputs(null);
     private void CommitInputs(Entry? discard)
     {
-        if (_feeInputs.Any(input => _inputOwners.GetValueOrDefault(input)!=discard && input.Tag is true)) throw new InvalidOperationException("Enter a valid non-negative craft fee in gold.");
+        if (_feeInputs.Any(input => _inputOwners.GetValueOrDefault(input)!=discard && input.Tag is true)) throw new InvalidOperationException(UiText.Get("Crafts.NonNegativeCraftFeeRequired"));
         foreach (var input in _quantityInputs)
         {
             if(discard is not null&&_inputOwners.GetValueOrDefault(input)==discard)continue;
             input.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-            if (Validation.GetHasError(input)) throw new InvalidOperationException("Correct the material quantity before continuing.");
+            if (Validation.GetHasError(input)) throw new InvalidOperationException(UiText.Get("Crafts.CorrectMaterialQuantityBeforeContinuing"));
         }
     }
     public SavedBoard Capture() { Commit(); return new(_set, _entries.Values.Select(e => new SavedEntry(e.Slot, e.Product, e.Original, e.Records, e.PendingLink, e.Key, e.PendingPacks.ToList())).ToList(), _prices.SelectedIndex, new(_selectedVariants), _selectedTarget, new(_activeRecipes), new(_infoWidths)); }

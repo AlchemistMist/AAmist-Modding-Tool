@@ -1,5 +1,8 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using Microsoft.Data.Sqlite;
+using MistCore.Db.Game;
+using MistCore.Db.Game.Editing;
 
 namespace MistModules.Crafts.Services;
 
@@ -23,12 +26,13 @@ public sealed partial class CraftService
     public RecipeCategoryEditorCatalog GetRecipeCategoryEditorCatalog()
     {
         using var c=database.OpenConnection();using var tx=c.BeginTransaction(deferred:true);
+        var namesForEdit = CategoryNameExpression(c, tx);
         var nodes=new List<RecipeCategoryNode>();
         for(int level=0;level<4;level++)
         {
             var table=$"craft_{"abcd"[level]}_categories";using var q=c.CreateCommand();q.Transaction=tx;
             q.CommandText=$"""
-                WITH names AS (SELECT idx,MAX(NULLIF(en_us,'')) name FROM localized_texts WHERE tbl_name=$table AND tbl_column_name='name' GROUP BY idx)
+                WITH names AS (SELECT idx,{namesForEdit} name FROM localized_texts WHERE tbl_name=$table AND tbl_column_name='name' GROUP BY idx)
                 SELECT a.id,COALESCE(n.name,a.name,''),COALESCE(a.ui_order,0),
                 """+(level==0?"NULL":$"a.craft_{"abcd"[level-1]}_category_id")+$" FROM {table} a LEFT JOIN names n ON n.idx=a.id ORDER BY a.ui_order,a.id";
             q.Parameters.AddWithValue("$table",table);using var r=q.ExecuteReader();while(r.Read())nodes.Add(new(level,r.GetInt64(0),r.IsDBNull(3)?null:r.GetInt64(3),r.GetString(1),r.GetInt64(2)));
@@ -56,54 +60,61 @@ public sealed partial class CraftService
             using var r=q.ExecuteReader();while(r.Read())professions.Add(new(r.GetInt64(0),r.GetString(1),r.IsDBNull(2)?null:r.GetString(2)));
         }
         var used=crafts.Select(r=>r.ProfessionId).ToHashSet();professions=professions.Where(p=>used.Contains(p.Id)).ToList();
-        foreach(var id in used.Where(id=>id!=0&&professions.All(p=>p.Id!=id)))professions.Add(new(id,$"Profession #{id}",null));
-        professions.Add(new(0,"No profession",null));tx.Commit();return new(nodes,crafts,professions);
+        foreach(var id in used.Where(id=>id!=0&&professions.All(p=>p.Id!=id)))professions.Add(new(id,UiText.Format("Crafts.RecipeProfessionNumberLabel", id),null));
+        professions.Add(new(0,UiText.Get("Crafts.NoRecipeProfession"),null));tx.Commit();return new(nodes,crafts,professions);
     }
+    private string CategoryNameExpression(SqliteConnection c, SqliteTransaction tx)
+    {
+        var language = database.Localisation.PreferredColumn;
+        return GameLocalisation.AvailableColumns(c, tx).Contains(language) ? $"MAX(NULLIF({Quote(language)},''))" : "NULL";
+    }
+
     public RecipeCategoryAssignment GetRecipeCategoryAssignment(long craftId)
     {
         using var c=database.OpenConnection();using var q=c.CreateCommand();q.CommandText="SELECT craft_c_category_id,craft_d_category_id FROM crafts WHERE id=$id";q.Parameters.AddWithValue("$id",craftId);
-        using var r=q.ExecuteReader();if(!r.Read())throw new InvalidOperationException("Recipe no longer exists.");
+        using var r=q.ExecuteReader();if(!r.Read())throw new InvalidOperationException(UiText.Get("Crafts.RecipeNoLongerExists"));
         return new(r.IsDBNull(0)||r.GetInt64(0)<=0?null:r.GetInt64(0),r.IsDBNull(1)||r.GetInt64(1)<=0?null:r.GetInt64(1));
     }
     public RecipeCategorySave ApplyRecipeCategories(long? craftId,RecipeCategoryAssignment original,RecipeCategoryAssignment assignment,IReadOnlyList<RecipeCategoryNode> added, IReadOnlyList<RecipeCategoryNode>? folioOriginal=null, IReadOnlyList<RecipeCategoryNode>? folioNodes=null)
     {
-        using var c=database.OpenConnection(false);using var tx=c.BeginTransaction();var ids=new Dictionary<long,long>();
+        using var c=database.OpenCreationConnection();using var tx=c.BeginTransaction();var ids=new Dictionary<long,long>();
         if(folioOriginal is not null)
         {
-            if(folioNodes is null)throw new ArgumentException("Missing Folio draft.");
+            if(folioNodes is null)throw new ArgumentException(UiText.Get("Crafts.FolioDraftMissing"));
+            var namesForEdit = CategoryNameExpression(c, tx);
             foreach(var old in folioOriginal)
             {
                 var table=$"craft_{"abcd"[old.Level]}_categories";
                 using var check=c.CreateCommand();check.Transaction=tx;
-                check.CommandText=$"SELECT COALESCE((SELECT MAX(NULLIF(en_us,'')) FROM localized_texts WHERE tbl_name='{table}' AND tbl_column_name='name' AND idx=a.id),a.name,''),COALESCE(ui_order,0) FROM {table} a WHERE id=$id";check.Parameters.AddWithValue("$id",old.Id);
+                check.CommandText=$"SELECT COALESCE((SELECT {namesForEdit} FROM localized_texts WHERE tbl_name='{table}' AND tbl_column_name='name' AND idx=a.id),a.name,''),COALESCE(ui_order,0) FROM {table} a WHERE id=$id";check.Parameters.AddWithValue("$id",old.Id);
                 using var reader=check.ExecuteReader();
-                if(!reader.Read() || reader.GetString(0)!=old.Name || Convert.ToInt64(reader[1])!=old.Order)throw new InvalidOperationException("Categories changed in another editor. Revert and try again.");
+                if(!reader.Read() || reader.GetString(0)!=old.Name || Convert.ToInt64(reader[1])!=old.Order)throw new InvalidOperationException(UiText.Get("Crafts.ConcurrentRecipeCategoryChanges"));
             }
         }
-        if(added.Any(n=>n.Id>=0||!n.IsNew)||added.Select(n=>n.Id).Distinct().Count()!=added.Count)throw new ArgumentException("New categories need unique temporary IDs.");
+        if(added.Any(n=>n.Id>=0||!n.IsNew)||added.Select(n=>n.Id).Distinct().Count()!=added.Count)throw new ArgumentException(UiText.Get("Crafts.RecipeCategoriesRequireUniqueTemporaryIds"));
         if(craftId is { } craft)
         {
             using var q=c.CreateCommand();q.Transaction=tx;q.CommandText="SELECT craft_c_category_id,craft_d_category_id FROM crafts WHERE id=$id";q.Parameters.AddWithValue("$id",craft);
-            using var r=q.ExecuteReader();if(!r.Read())throw new InvalidOperationException("Recipe no longer exists.");
+            using var r=q.ExecuteReader();if(!r.Read())throw new InvalidOperationException(UiText.Get("Crafts.RecipeNoLongerExists"));
             var now=new RecipeCategoryAssignment(r.IsDBNull(0)||r.GetInt64(0)<=0?null:r.GetInt64(0),r.IsDBNull(1)||r.GetInt64(1)<=0?null:r.GetInt64(1));
-            if(now!=original)throw new InvalidOperationException("Recipe categories changed in another editor. Revert to reload them.");
+            if(now!=original)throw new InvalidOperationException(UiText.Get("Crafts.ConcurrentRecipeCategoryAssignmentChanges"));
         }
         void Check(int level,long id)
         {
             using var q=c.CreateCommand();q.Transaction=tx;q.CommandText=$"SELECT COUNT(*) FROM craft_{"abcd"[level]}_categories WHERE id=$id";q.Parameters.AddWithValue("$id",id);
-            if(Convert.ToInt64(q.ExecuteScalar())!=1)throw new InvalidOperationException($"Category {"ABCD"[level]} #{id} no longer exists.");
+            if(Convert.ToInt64(q.ExecuteScalar())!=1)throw new InvalidOperationException(UiText.Format("Crafts.RecipeCategoryNoLongerExists", "ABCD"[level], id));
         }
         foreach(var node in added.OrderBy(n=>n.Level))
         {
-            if(node.Level is <0 or >3||string.IsNullOrWhiteSpace(node.Name)||node.Name.Trim().Length>255)throw new ArgumentException("Use a category name of 1 to 255 characters.");
+            if(node.Level is <0 or >3||string.IsNullOrWhiteSpace(node.Name)||node.Name.Trim().Length>255)throw new ArgumentException(UiText.Get("Crafts.RecipeCategoryNameLengthValidation"));
             var parent=node.ParentId is { } p?ids.GetValueOrDefault(p,p):(long?)null;
-            if(node.Level>0){if(parent is null)throw new ArgumentException("Choose a parent category.");Check(node.Level-1,parent.Value);}
+            if(node.Level>0){if(parent is null)throw new ArgumentException(UiText.Get("Crafts.ChooseParentRecipeCategory"));Check(node.Level-1,parent.Value);}
             var table=$"craft_{"abcd"[node.Level]}_categories";using var next=c.CreateCommand();next.Transaction=tx;next.CommandText=$"SELECT COALESCE(MAX(id),0)+1 FROM {table}";var id=Convert.ToInt64(next.ExecuteScalar());
             var columns=ReadColumns(c,tx,table);var values=columns.ToDictionary(col=>col.Name,col=>DefaultValue(c,tx,col));
             values["id"]=id;values["name"]=node.Name.Trim();values["ui_order"]=node.Order;
             if(node.Level>0)values[$"craft_{"abcd"[node.Level-1]}_category_id"]=parent;
-            using var q=c.CreateCommand();q.Transaction=tx;var names=values.Keys.ToList();q.CommandText=$"INSERT INTO {table} ({string.Join(',',names.Select(Quote))}) VALUES ({string.Join(',',names.Select((_,i)=>"$v"+i))})";
-            for(int i=0;i<names.Count;i++)q.Parameters.AddWithValue("$v"+i,values[names[i]]??DBNull.Value);q.ExecuteNonQuery();ids[node.Id]=id;
+            database.Text.InsertRecord(c, tx, table, values);
+            ids[node.Id]=id;
         }
         long? Resolve(long? id)=>id is { } value?ids.GetValueOrDefault(value,value):null;
         assignment=new(Resolve(assignment.C),Resolve(assignment.D));
@@ -112,9 +123,9 @@ public sealed partial class CraftService
         {
             Check(3,categoryD);using var q=c.CreateCommand();q.Transaction=tx;q.CommandText="SELECT craft_c_category_id FROM craft_d_categories WHERE id=$id";q.Parameters.AddWithValue("$id",categoryD);
             var parentC=Convert.ToInt64(q.ExecuteScalar());Check(2,parentC);
-            if(assignment.C is { } cId&&parentC!=cId)throw new ArgumentException("Category D must belong to the assigned C category.");
+            if(assignment.C is { } cId&&parentC!=cId)throw new ArgumentException(UiText.Get("Crafts.RecipeCategoryDParentMustMatchC"));
         }
-        if(craftId is { } idCraft)
+        if(craftId is { } idCraft && assignment != original)
         {
             using var q=c.CreateCommand();q.Transaction=tx;q.CommandText="UPDATE crafts SET craft_c_category_id=$c,craft_d_category_id=$d WHERE id=$id";
             q.Parameters.AddWithValue("$id",idCraft);q.Parameters.AddWithValue("$c",(object?)assignment.C??DBNull.Value);q.Parameters.AddWithValue("$d",(object?)assignment.D??DBNull.Value);q.ExecuteNonQuery();
@@ -132,21 +143,28 @@ public sealed partial class CraftService
                     {
                         using var children=c.CreateCommand();children.Transaction=tx;
                         children.CommandText=$"SELECT COUNT(*) FROM craft_{"abcd"[old.Level+1]}_categories WHERE craft_{"abcd"[old.Level]}_category_id=$id";children.Parameters.AddWithValue("$id",old.Id);
-                        if(Convert.ToInt64(children.ExecuteScalar())>0)throw new InvalidOperationException("Remove child categories first.");
+                        if(Convert.ToInt64(children.ExecuteScalar())>0)throw new InvalidOperationException(UiText.Get("Crafts.RemoveChildRecipeCategoriesBeforeParent"));
                     }
                     if(old.Level>=2)
                     {
                         using var used=c.CreateCommand();used.Transaction=tx;used.CommandText=$"SELECT COUNT(*) FROM crafts WHERE craft_{"abcd"[old.Level]}_category_id=$id";used.Parameters.AddWithValue("$id",old.Id);
-                        if(Convert.ToInt64(used.ExecuteScalar())>0)throw new InvalidOperationException("Cannot remove a category used by recipes.");
+                        if(Convert.ToInt64(used.ExecuteScalar())>0)throw new InvalidOperationException(UiText.Get("Crafts.CannotRemoveCategoryUsedByRecipes"));
                     }
-                    q.CommandText=$"DELETE FROM {table} WHERE id=$id";q.ExecuteNonQuery();
-                    q.CommandText="DELETE FROM localized_texts WHERE tbl_name=$table AND tbl_column_name='name' AND idx=$id";q.Parameters.AddWithValue("$table",table);q.ExecuteNonQuery();
+                    LocalisedTextWriter.DeleteRecord(c, tx, table, old.Id);
                 }
                 else
                 {
-                    if(string.IsNullOrWhiteSpace(current.Name)||current.Name.Length>255)throw new ArgumentException("Use a category name of 1 to 255 characters.");
-                    q.CommandText=$"UPDATE {table} SET name=$name,ui_order=$order WHERE id=$id";q.Parameters.AddWithValue("$name",current.Name);q.Parameters.AddWithValue("$order",current.Order);q.ExecuteNonQuery();
-                    if(current.Name!=old.Name){q.CommandText="UPDATE localized_texts SET en_us=$name WHERE tbl_name=$table AND tbl_column_name='name' AND idx=$id";q.Parameters.AddWithValue("$table",table);q.ExecuteNonQuery();}
+                    if(string.IsNullOrWhiteSpace(current.Name)||current.Name.Length>255)throw new ArgumentException(UiText.Get("Crafts.RecipeCategoryNameLengthValidation"));
+                    if (current.Order != old.Order)
+                    {
+                        q.CommandText=$"UPDATE {table} SET ui_order=$order WHERE id=$id";q.Parameters.AddWithValue("$order",current.Order);q.ExecuteNonQuery();
+                    }
+                    if (current.Name != old.Name)
+                    {
+                        var text = database.Text.BeginBatch(c, tx);
+                        text.SetDisplayText(table, old.Id, "name", current.Name);
+                        text.Apply();
+                    }
                 }
             }
         }

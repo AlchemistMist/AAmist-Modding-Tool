@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Windows;
@@ -42,10 +43,10 @@ public partial class WorkbenchesView : UserControl, IDataWindowSessionContent
     {
         SearchButton.IsEnabled = SearchText.IsEnabled = BenchPacksOnly.IsEnabled = !_busy;
         FindBenchesButton.IsEnabled = !_busy && !_editor.IsBusy && Packs.SelectedItem is CraftPackRow;
-        Count.Text = _searched ? $"{_rows.Count:N0} of {_total:N0} craft packs" : "No pack search yet";
-        MemberCount.Text = Packs.SelectedItem is null ? "" : $"{_members.Count:N0} of {_memberTotal:N0} membership rows";
-        WorkbenchScope.Text = _benches.PackId is { } pack ? $"Workbenches for craft pack #{pack}"
-            : _benches.CraftId is { } craft ? $"Workbenches for craft #{craft}" : "Search all crafting workbenches";
+        Count.Text = _searched ? UiText.Format("Crafts.WorkbenchPacksResultCount", _rows.Count, _total) : UiText.Get("Crafts.WorkbenchPacksNotSearchedYet");
+        MemberCount.Text = Packs.SelectedItem is null ? "" : UiText.Format("Crafts.WorkbenchPackMembershipResultCount", _members.Count, _memberTotal);
+        WorkbenchScope.Text = _benches.PackId is { } pack ? UiText.Format("Crafts.WorkbenchesForRecipePackHeading", pack)
+            : _benches.CraftId is { } craft ? UiText.Format("Crafts.WorkbenchesForRecipeHeading", craft) : UiText.Get("Crafts.SearchAllCraftingWorkbenches");
         PackDetails.Visibility = DetailsToggle.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
     }
     private async void Search_Click(object sender, RoutedEventArgs e)
@@ -70,8 +71,8 @@ public partial class WorkbenchesView : UserControl, IDataWindowSessionContent
             if (version != _version) return;
             _rows.Clear(); foreach (var row in page.Rows) _rows.Add(row);
             _total = page.Total; _searched = true; _hasMore = page.Rows.Count == 500 && _rows.Count < _total;
-            Status.Text = bench is null ? "Search pack ID/name or a craft inside it. Select a pack to see its crafts and find its workbenches."
-                : $"Craft packs exposed by workbench #{bench}.";
+            Status.Text = bench is null ? UiText.Get("Crafts.FindWorkbenchesByPackOrRecipeHint")
+                : UiText.Format("Crafts.RecipePacksExposedByWorkbench", bench);
             if (_rows.Count > 0) Packs.SelectedIndex = 0;
         }
         catch (Exception ex) { if (version == _version) Status.Text = ex.Message; }
@@ -104,7 +105,7 @@ public partial class WorkbenchesView : UserControl, IDataWindowSessionContent
     {
         var version = ++_memberVersion; _members.Clear(); _hasMoreMembers = _loadingMembers = false;
         _memberTotal = 0;
-        PackTitle.Text = Packs.SelectedItem is CraftPackRow selected ? $"Pack #{selected.Id} - {selected.Name}" : "Select a pack to see its crafts";
+        PackTitle.Text = Packs.SelectedItem is CraftPackRow selected ? UiText.Format("Crafts.SelectedWorkbenchRecipePackHeading", selected.Id, selected.Name) : UiText.Get("Crafts.SelectPackForRecipeList");
         Update();
         if (Packs.SelectedItem is not CraftPackRow row) return;
         await LoadMembersAsync(row.Id, version, false);

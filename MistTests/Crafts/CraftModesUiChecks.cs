@@ -1,5 +1,6 @@
 // Author: AAmistAI
 using System.Windows;
+using MistUi;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
@@ -26,7 +27,7 @@ internal static class CraftModesUiChecks
     {
         var path = Path.Combine(folder, "craft-modes-ui.sqlite3"); WorkbenchTests.CreateDatabase(path);
         using var db = new GameDatabase(path); db.Open();
-        var crafts = new CraftService(db); var skills = new SkillsService(db); var doodads = new DoodadsService(db);
+        var crafts = new CraftService(db, new MistModules.Items.Services.ItemService(db)); var skills = new SkillsService(db); var doodads = new DoodadsService(db);
         CraftsView Browse() => new(crafts, new ItemContext());
         CraftingSkillsView SkillMode() => new(new CraftingSkillsService(db, skills.Profile), crafts);
         WorkbenchesView BenchMode() => new(new WorkbenchService(db, doodads.Profile), new CraftPackService(db));
@@ -144,7 +145,7 @@ internal static class CraftModesUiChecks
         Pump(() => Get<Button>(view, "SearchButton").IsEnabled);
         Get<TextBox>(view, "SearchText").Text = "10"; Click(view, "SearchButton");
         Pump(() => !view.IsBusy && Get<DataGrid>(view, "Results").Items.Count > 0);
-        Get<DataGrid>(view, "Results").SelectedItem = Get<DataGrid>(view, "Results").Items.Cast<CraftsView.SearchRow>().Single(r => r.Id == 10);
+        Get<DataGrid>(view, "Results").SelectedItem = Get<DataGrid>(view, "Results").Items.Cast<VirtualSearchResults<CraftsView.SearchRow>.Slot>().Single(r => r.Row?.Id == 10);
         Pump(() => !view.IsBusy && Get<ToggleButton>(view, "ModeToggle").IsEnabled);
     }
     private static void Mode(ModuleModeHost host, string mode)

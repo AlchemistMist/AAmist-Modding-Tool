@@ -1,4 +1,5 @@
 ﻿// Author: AAmistAI
+using MistCore.Localisation;
 using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
 
@@ -63,13 +64,13 @@ public sealed class CraftingSkillsService : EntityService
             FROM skills s LEFT JOIN actability_groups a ON a.id=s.actability_group_id LEFT JOIN names n ON n.idx=a.id
             WHERE (s.id IN (SELECT skill_id FROM crafts) OR {generic}) ORDER BY s.actability_group_id
             """ : $"SELECT DISTINCT s.actability_group_id,'' FROM skills s WHERE s.id IN (SELECT skill_id FROM crafts) OR {generic} ORDER BY s.actability_group_id";
-        var options = new List<CraftingActability> { new(null, "All actabilities") };
+        var options = new List<CraftingActability> { new(null, UiText.Get("Crafts.AllCraftingActabilitiesFilter")) };
         using (var reader = cmd.ExecuteReader())
         while (reader.Read())
         {
-            if (reader.IsDBNull(0)) { options.Add(new(-1, "Unlisted / NULL")); continue; }
+            if (reader.IsDBNull(0)) { options.Add(new(-1, UiText.Get("Crafts.NoCraftingActabilityFilter"))); continue; }
             var id = reader.GetInt64(0); var name = reader.GetString(1);
-            options.Add(new(id, name.Length == 0 ? $"Actability #{id}" : $"{name} (#{id})"));
+            options.Add(new(id, name.Length == 0 ? UiText.Format("Crafts.CraftingActabilityNumberLabel", id) : $"{name} (#{id})"));
         }
         tx.Commit(); return options;
     }

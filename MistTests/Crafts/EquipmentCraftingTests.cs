@@ -1,4 +1,4 @@
-﻿// Author: AAmistAI
+// Author: AAmistAI
 using MistCore.Db.Game;
 using MistModules.Crafts.Services;
 using MistTests.Helpers;
@@ -73,7 +73,7 @@ public sealed class EquipmentCraftingTests : IDisposable
     {
         var path = Path.Combine(ProjectTestHelper.RepoRoot, "MistBin", "Mist_game_data", "db", "mist_compact.sqlite3");
         Skip.IfNot(File.Exists(path), "Real game database absent.");
-        using var db = new GameDatabase(path); db.Open(); var service = new CraftService(db);
+        using var db = new GameDatabase(path); db.Open(); var service = new CraftService(db, new MistModules.Items.Services.ItemService(db));
         var first = service.SearchEquipment(""); Assert.NotEmpty(first); Assert.True(first.Count <= 500);
         Assert.All(first.Where(row => row.IsEquipment), row => Assert.True(row.SlotCost > 0));
         var next = service.SearchEquipment("", first.Last().ProductRowId);
@@ -108,7 +108,7 @@ public sealed class EquipmentCraftingTests : IDisposable
                 using (var source = new Microsoft.Data.Sqlite.SqliteConnection(new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder { DataSource = path, Mode = Microsoft.Data.Sqlite.SqliteOpenMode.ReadOnly }.ToString()))
                 using (var destination = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={snapshot}"))
                 { source.Open(); destination.Open(); source.BackupDatabase(destination); }
-                using var db = new GameDatabase(snapshot); db.Open(); var service = new CraftService(db);
+                using var db = new GameDatabase(snapshot); db.Open(); var service = new CraftService(db, new MistModules.Items.Services.ItemService(db));
                 var catalog = service.GetCategories(ensureIndexes: false);
                 var equipment = service.SearchEquipment("", categories: new CraftCategoryFilter(A: 1));
                 Assert.NotEmpty(equipment);
@@ -354,19 +354,34 @@ public sealed class EquipmentCraftingTests : IDisposable
                         .Select(s => s.RootVisual).OfType<System.Windows.Window>().First(w => w.Title == "Edit recipe categories");
                     try
                     {
-                        Descendants(dialog).OfType<System.Windows.Controls.Button>().First(b=>b.Content as string=="All").RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
-                        var lists = Descendants(dialog).OfType<System.Windows.Controls.ListBox>().Where(l=>l.Name.StartsWith("Category")&&l.Name.EndsWith("Results")&&l.Name!="CategoryCraftResults").ToArray();
-                        Assert.Equal(4, lists.Length);
                         for (int level = 0; level < 4; level++)
-                            lists[level].SelectedItem = lists[level].Items.Cast<MistModules.Crafts.Layout.CategoryEditorRow>().First(r => r.Id == categoryPath.At(level));
-                        foreach(var text in new[]{"Use category","Apply","Close"}) Descendants(dialog).OfType<System.Windows.Controls.Button>().First(b=>b.Content as string==text)
+                        {
+                            var categoryLevel = "ABCD"[level];
+                            var id = categoryPath.At(level);
+                            var query = Assert.Single(Descendants(dialog).OfType<System.Windows.Controls.TextBox>(), box => box.Name == $"Category{categoryLevel}Search");
+                            query.Text = id!.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                        }
+                        // Refresh the ID searches before selecting from the virtualised lists.
+                        Descendants(dialog).OfType<System.Windows.Controls.Button>()
+                            .First(b=>System.Windows.Automation.AutomationProperties.GetAutomationId(b) == "CategoryEditorSelectAllProfessions").RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                        for (int level = 0; level < 4; level++)
+                        {
+                            var categoryLevel = "ABCD"[level];
+                            var id = categoryPath.At(level);
+                            var list = Assert.Single(Descendants(dialog).OfType<System.Windows.Controls.ListBox>(), view => view.Name == $"Category{categoryLevel}Results");
+                            var row = Assert.Single(list.Items.Cast<MistModules.Crafts.Layout.CategoryEditorRow>(), candidate => candidate.Id == id);
+                            list.SelectedItem = row;
+                        }
+                        foreach(var controlId in new[]{"CategoryEditorUseCategory","CategoryEditorApply","CategoryEditorClose"})
+                            Descendants(dialog).OfType<System.Windows.Controls.Button>()
+                            .First(b=>System.Windows.Automation.AutomationProperties.GetAutomationId(b)==controlId)
                             .RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
                     }
                     catch (Exception ex) { pickerFailure = ex; dialog.Close(); }
                 }));
                 Descendants(board).OfType<System.Windows.Controls.Button>().First(b => b.Content as string == "Edit category" && b.DataContext is long id && id == 60000)
                     .RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
-                if (pickerFailure is not null) throw pickerFailure;
+                if (pickerFailure is not null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(pickerFailure).Throw();
                 board.UpdateLayout();
                 emptyApply = Descendants(board).OfType<System.Windows.Controls.Button>().First(b => b.Content as string == "Apply" && b.DataContext is long id && id == 60000);
                 emptyApply.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
@@ -394,16 +409,34 @@ public sealed class EquipmentCraftingTests : IDisposable
                 Assert.Contains(service.SearchCraftSkills(skillOption.Id.ToString()), s => s.Id == skillOption.Id);
                 Assert.Contains(service.GetRecipeSkillInfo(skillOption.Id), r => r.Table == "skills");
                 var fastPicker = new MistModules.Items.Layout.ItemsView(new MistModules.Items.Services.ItemService(db), detailsVisible: false, selectionOnly: true);
-                var fastResults = (System.Windows.Controls.DataGrid)fastPicker.FindName("Results");
-                var fastRow = new MistModules.Items.Layout.ItemsView.SearchRow(new MistModules.Items.Services.ItemRow(materialId, "Material", 0, 0, 1, null), null);
-                fastResults.ItemsSource = new[] { fastRow }; fastResults.SelectedItem = fastRow;
-                Assert.Equal(materialId, fastPicker.SelectedItemId); Assert.False(fastPicker.IsBusy);
-                fastPicker.Measure(new System.Windows.Size(450, 600)); fastPicker.Arrange(new System.Windows.Rect(0, 0, 450, 600)); fastPicker.UpdateLayout();
-                var fastContainer = (System.Windows.Controls.DataGridRow)fastResults.ItemContainerGenerator.ContainerFromItem(fastRow);
-                Assert.NotNull(fastContainer); long? activatedItem = null; fastPicker.ItemActivated += id => activatedItem = id;
-                fastResults.RaiseEvent(new System.Windows.Input.MouseButtonEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0, System.Windows.Input.MouseButton.Left) { RoutedEvent = System.Windows.Controls.Control.MouseDoubleClickEvent, Source = fastContainer });
-                Assert.Equal(materialId, activatedItem);
-                Assert.True(((System.Windows.Controls.Button)fastPicker.FindName("PinButton")).IsEnabled);
+                var pickerHost = new System.Windows.Window
+                {
+                    Content = fastPicker, Width = 450, Height = 600,
+                    ShowInTaskbar = false, ShowActivated = false, Left = -10000, Top = -10000
+                };
+                try
+                {
+                    pickerHost.Show();
+                    var searchButton = (System.Windows.Controls.Button)fastPicker.FindName("SearchButton");
+                    WaitForPicker(() => searchButton.IsEnabled);
+                    var fastResults = (System.Windows.Controls.DataGrid)fastPicker.FindName("Results");
+                    ((System.Windows.Controls.TextBox)fastPicker.FindName("SearchText")).Text = materialId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    searchButton.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                    WaitForPicker(() => !fastPicker.IsBusy && fastResults.Items.Count == 1);
+                    var fastSlot = Assert.Single(fastResults.Items.Cast<object>());
+                    fastResults.SelectedItem = fastSlot;
+                    Assert.Equal(materialId, fastPicker.SelectedItemId);
+                    Assert.False(fastPicker.IsBusy);
+                    fastPicker.UpdateLayout();
+                    var fastContainer = (System.Windows.Controls.DataGridRow)fastResults.ItemContainerGenerator.ContainerFromItem(fastSlot);
+                    Assert.NotNull(fastContainer);
+                    long? activatedItem = null;
+                    fastPicker.ItemActivated += id => activatedItem = id;
+                    fastResults.RaiseEvent(new System.Windows.Input.MouseButtonEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0, System.Windows.Input.MouseButton.Left) { RoutedEvent = System.Windows.Controls.Control.MouseDoubleClickEvent, Source = fastContainer });
+                    Assert.Equal(materialId, activatedItem);
+                    Assert.True(((System.Windows.Controls.Button)fastPicker.FindName("PinButton")).IsEnabled);
+                }
+                finally { pickerHost.Close(); }
                 var clone = service.NewCraft(product.CraftId);
                 var cloneId = service.Apply(clone, clone.Records);
                 var alternatives = service.SearchEquipment(product.ItemId.ToString());
@@ -415,5 +448,22 @@ public sealed class EquipmentCraftingTests : IDisposable
         }, 45);
         if (failure is not null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
     }
+    private static void WaitForPicker(Func<bool> condition)
+    {
+        if (condition()) return;
+        var frame = new System.Windows.Threading.DispatcherFrame();
+        var deadline = DateTime.UtcNow.AddSeconds(10);
+        var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
+        timer.Tick += (_, _) =>
+        {
+            if (condition() || DateTime.UtcNow >= deadline)
+                frame.Continue = false;
+        };
+        timer.Start();
+        try { System.Windows.Threading.Dispatcher.PushFrame(frame); }
+        finally { timer.Stop(); }
+        Assert.True(condition(), "The item picker did not finish loading.");
+    }
+
     public void Dispose() { Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools(); if (Directory.Exists(_root)) Directory.Delete(_root, true); }
 }

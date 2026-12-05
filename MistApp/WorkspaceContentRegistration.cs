@@ -45,7 +45,8 @@ internal static class WorkspaceContentRegistration
                 ViewFactory = () => new MistModules.Items.Layout.ItemsView(itemService, itemIcons, assetLookup: true)
             }
         }));
-        var craftService = new MistModules.Crafts.Services.CraftService(gameDb) { AhBotPrices = ahBotPrices };
+        var lootService = new MistModules.Loot.Services.LootService(gameDb, itemService);
+        var craftService = new MistModules.Crafts.Services.CraftService(gameDb, itemService) { AhBotPrices = ahBotPrices, LootPacks = lootService };
         var skillsService = new MistModules.Skills.Services.SkillsService(gameDb);
         var doodadsService = new MistModules.Doodads.Services.DoodadsService(gameDb);
         contentRegistry.Register("crafts", new DataWindowContentRegistration(new()
@@ -82,7 +83,6 @@ internal static class WorkspaceContentRegistration
             }
         }));
 
-        var lootService = new MistModules.Loot.Services.LootService(gameDb, itemService);
         contentRegistry.Register("loot", new DataWindowContentRegistration(new()
         {
             ["Loot packs"] = new DataWindowModeFactory { ViewFactory = () => CreateLootView(false) },

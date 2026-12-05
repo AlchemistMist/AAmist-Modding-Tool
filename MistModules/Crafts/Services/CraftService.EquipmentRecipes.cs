@@ -1,16 +1,17 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Globalization;
 
 namespace MistModules.Crafts.Services;
 
 public sealed partial class CraftService
 {
-    public (string Name, int Level, string? IconFilename) GetSetPreviewItem(long itemId)
+    public IReadOnlyList<(string Name, int Level, string? IconFilename)> GetSetPreviewItems(IEnumerable<long> itemIds)
     {
-        var item = GetOverviewItem(itemId);
-        using var connection = database.OpenConnection(); using var command = connection.CreateCommand();
-        command.CommandText = "SELECT level FROM items WHERE id=$id"; command.Parameters.AddWithValue("$id", itemId);
-        return (item.Name, Convert.ToInt32(command.ExecuteScalar() ?? 0), item.IconFilename);
+        var ids = itemIds.ToArray();
+        var found = items.FindItems(ids).ToDictionary(row => row.Id);
+        return ids.Select(id => found.TryGetValue(id, out var row) ? (row.Name, (int)row.Level, row.IconFilename)
+            : (UiText.Get("Crafts.RecipeItemMissing"), 0, (string?)null)).ToArray();
     }
     public (EquipmentCraftRow Product, CraftDetail Detail) NewEquipmentRecipe(long itemId)
     {
@@ -20,7 +21,7 @@ public sealed partial class CraftService
         foreach (var record in detail.Records)
         {
             if (record.Table == "crafts") record.Values["title"] = item.Name;
-            if (record.Key == "localized:title") record.Values["en_us"] = item.Name;
+            if (record.Key == "localized:title" && record.Values.ContainsKey(EditLanguage)) record.Values[EditLanguage] = item.Name;
         }
         var output = NewComponent("craft_products", -1, itemId, -2); output.Values["amount"] = 1L; output.Values["rate"] = 100L;
         detail = detail with { Title = item.Name, Records = detail.Records.Append(output).ToList() };
@@ -34,22 +35,17 @@ public sealed partial class CraftService
     }
     public EquipmentCraftRow GetSetItemInfo(long itemId)
     {
-        var item = GetOverviewItem(itemId); using var connection = database.OpenConnection(); using var q = connection.CreateCommand();
-        q.CommandText = "SELECT i.level,MAX(i.fixed_grade,0),s.name,c.cost,a.type_id,COALESCE(a.item_id,w.item_id,ac.item_id) FROM items i LEFT JOIN item_armors a ON a.item_id=i.id LEFT JOIN item_weapons w ON w.item_id=i.id LEFT JOIN holdables h ON h.id=w.holdable_id LEFT JOIN item_accessories ac ON ac.item_id=i.id LEFT JOIN enum_equip_slot_types s ON s.id=COALESCE(a.slot_type_id,h.slot_type_id,ac.slot_type_id) LEFT JOIN equip_slot_enchanting_costs c ON c.slot_type_id=s.id WHERE i.id=$id";
-        q.Parameters.AddWithValue("$id",itemId); using var r=q.ExecuteReader(); if(!r.Read()) throw new ArgumentException($"Item {itemId} does not exist.");
-        return new(-1,-1,itemId,item.Name,r.IsDBNull(2)?"Other":r.GetString(2),r.GetInt32(0),r.IsDBNull(3)?0:r.GetDouble(3),r.GetInt32(1),1,r.IsDBNull(4)?null:r.GetInt64(4),item.IconFilename,!r.IsDBNull(5));
+        var equipment = items.FindEquipmentItem(itemId) ?? throw new ArgumentException(UiText.Format("Crafts.RecipeItemIdDoesNotExist", itemId));
+        var item = GetOverviewItem(itemId);
+        return new(-1, -1, itemId, item.Name, equipment.Slot ?? "Other", (int)equipment.Level, equipment.EnchantCost,
+            equipment.FixedGrade, 1, equipment.ArmourType, item.IconFilename, equipment.IsEquipment);
     }
-    public string? GetArmorSlot(long itemId)
-    {
-        using var connection = database.OpenConnection(); using var command = connection.CreateCommand();
-        command.CommandText = "SELECT s.name FROM item_armors a JOIN enum_equip_slot_types s ON s.id=a.slot_type_id WHERE a.item_id=$id";
-        command.Parameters.AddWithValue("$id", itemId); return command.ExecuteScalar() as string;
-    }
+    public string? GetArmorSlot(long itemId) => items.FindArmourSlot(itemId);
     public List<EquipmentSlotFilter> GetEquipmentSlotFilters()
     {
         using var connection = database.OpenConnection(); using var command = connection.CreateCommand();
         command.CommandText = "SELECT id,name FROM enum_equip_slot_types ORDER BY id";
-        var result = new List<EquipmentSlotFilter> { new(null, "All equipment slots"), new(-1, "Non-equipment outputs") };
+        var result = new List<EquipmentSlotFilter> { new(null, UiText.Get("Crafts.AllEquipmentSlots")), new(-1, UiText.Get("Crafts.NonEquippableRecipeOutputsFilter")) };
         using var reader = command.ExecuteReader();
         while (reader.Read()) result.Add(new(reader.GetInt64(0), CultureInfo.InvariantCulture.TextInfo.ToTitleCase(reader.GetString(1))));
         return result;

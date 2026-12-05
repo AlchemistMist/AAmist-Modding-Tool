@@ -5,6 +5,8 @@ using MistCore.Db.Game.Editing;
 using MistModules.Crafts.Services;
 using MistModules.Skills.Services;
 
+using MistTests.Helpers;
+
 namespace MistTests.Crafts;
 
 public sealed class CraftingSkillsTests : IDisposable
@@ -18,7 +20,7 @@ public sealed class CraftingSkillsTests : IDisposable
     {
         Directory.CreateDirectory(_folder);
         var path = Path.Combine(_folder, "test.sqlite3"); CreateDatabase(path);
-        _db = new(path); _db.Open(); _crafts = new(_db);
+        _db = new(path); _db.Open(); _crafts = new(_db, new MistModules.Items.Services.ItemService(_db));
         _skills = new(_db, new SkillsService(_db).Profile);
     }
     internal static void CreateDatabase(string path)
@@ -45,7 +47,7 @@ public sealed class CraftingSkillsTests : IDisposable
     }
     private void Sql(string sql)
     {
-        using var c = _db.OpenConnection(false); using var cmd = c.CreateCommand(); cmd.CommandText = sql; cmd.ExecuteNonQuery();
+        using var c = CompactFixture.OpenSeedConnection(_db); using var cmd = c.CreateCommand(); cmd.CommandText = sql; cmd.ExecuteNonQuery();
     }
     private static List<CraftRecord> Edit(CraftDetail detail, string key, string column, object? value)
         => detail.Records.Select(r => r.Key != key ? r : r with { Values = r.Values.ToDictionary(v => v.Key, v => v.Key == column ? value : v.Value) }).ToList();

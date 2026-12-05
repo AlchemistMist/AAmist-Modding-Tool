@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.ComponentModel;
 using System.Globalization;
 using System.Runtime.CompilerServices;
@@ -27,8 +28,50 @@ public sealed class CraftField : INotifyPropertyChanged
     public string? DisplayLabel { get; set; }
     public string DisplayName => DisplayLabel ?? (Name switch
     {
-        "consume_lp" => "Labor points", "actability_group_id" => "Actability ID",
-        "desc" when Table == "skills" => "Description",
+        "consume_lp" => UiText.Get("Crafts.RecipeLaborPointsField"), "actability_group_id" => UiText.Get("Crafts.RecipeActabilityIdField"),
+        "desc" when Table == "skills" => UiText.Get("Common.Description"),
+        "name" => UiText.Get("Common.Name"),
+        "title" => UiText.Get("Crafts.RecipeTitleHeading"),
+        "id" => UiText.Get("Crafts.RecipeFieldId"),
+        "cast_delay" => UiText.Get("Crafts.RecipeFieldCastDelay"),
+        "skill_id" => UiText.Get("Crafts.RecipeFieldSkillId"),
+        "wi_id" => UiText.Get("Crafts.RecipeFieldWorldInteractionId"),
+        "desc" => UiText.Get("Crafts.RecipeFieldDesc"),
+        "milestone_id" => UiText.Get("Crafts.RecipeFieldMilestoneId"),
+        "req_doodad_id" => UiText.Get("Crafts.RecipeFieldRequiredWorkbenchId"),
+        "actability_limit" => UiText.Get("Crafts.RecipeFieldProficiencyRequired"),
+        "recommend_level" => UiText.Get("Crafts.RecipeFieldRecommendedLevel"),
+        "visible_order" => UiText.Get("Crafts.RecipeFieldDisplayOrder"),
+        "translate" => UiText.Get("Crafts.RecipeFieldTranslate"),
+        "enable" => UiText.Get("Crafts.RecipeFieldEnabled"),
+        "products_pack_id" => UiText.Get("Crafts.RecipeFieldProductsPackId"),
+        "use_only_actability" => UiText.Get("Crafts.RecipeFieldUseOnlyProficiency"),
+        "craft_c_category_id" => UiText.Get("Crafts.RecipeFieldCategoryCId"),
+        "craft_d_category_id" => UiText.Get("Crafts.RecipeFieldCategoryDId"),
+        "orderable" => UiText.Get("Crafts.RecipeFieldOrderable"),
+        "cost" => UiText.Get("Crafts.RecipeFieldCost"),
+        "craft_id" => UiText.Get("Crafts.RecipeFieldCraftId"),
+        "item_id" => UiText.Get("Crafts.RecipeFieldItemId"),
+        "amount" => UiText.Get("Crafts.RecipeFieldAmount"),
+        "main_grade" => UiText.Get("Crafts.RecipeFieldPrimaryGrade"),
+        "require_grade" => UiText.Get("Crafts.RecipeFieldRequiredGrade"),
+        "upper_grade" => UiText.Get("Crafts.RecipeFieldAllowHigherGrade"),
+        "rate" => UiText.Get("Crafts.RecipeFieldRate"),
+        "use_grade" => UiText.Get("Crafts.RecipeFieldUseGrade"),
+        "item_grade_id" => UiText.Get("Crafts.RecipeFieldItemGradeId"),
+        "ko" => UiText.Get("Crafts.RecipeFieldLocaleKorean"),
+        "en_us" => UiText.Get("Crafts.RecipeFieldLocaleEnglish"),
+        "zh_cn" => UiText.Get("Crafts.RecipeFieldLocaleChineseSimplified"),
+        "ja" => UiText.Get("Crafts.RecipeFieldLocaleJapanese"),
+        "ru" => UiText.Get("Crafts.RecipeFieldLocaleRussian"),
+        "zh_tw" => UiText.Get("Crafts.RecipeFieldLocaleChineseTraditional"),
+        "de" => UiText.Get("Crafts.RecipeFieldLocaleGerman"),
+        "fr" => UiText.Get("Crafts.RecipeFieldLocaleFrench"),
+        "th" => UiText.Get("Crafts.RecipeFieldLocaleThai"),
+        "ind" => UiText.Get("Crafts.RecipeFieldLocaleIndonesian"),
+        "en_sg" => UiText.Get("Crafts.RecipeFieldLocaleSingaporeEnglish"),
+        "pt" => UiText.Get("Crafts.RecipeFieldLocalePortuguese"),
+        "es" => UiText.Get("Crafts.RecipeFieldLocaleSpanish"),
         _ => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Name.Replace('_', ' '))
     });
     public bool IsReadOnly => Column.PrimaryKey || Name == "craft_id"
@@ -51,9 +94,9 @@ public sealed class CraftRecordEditor : INotifyPropertyChanged
 {
     public CraftRecord Record { get; }
     private readonly Func<long, string>? _itemName;
-    private string _resolvedItemName = "Missing item";
+    private string _resolvedItemName = UiText.Get("Crafts.RecipeItemMissing");
     public string Title => CanRemove && _itemName is not null
-        ? $"{(Record.Table == "craft_materials" ? "Material" : "Product")} - {_resolvedItemName} {Fields.FirstOrDefault(f => f.Name == "amount")?.DisplayValue}x"
+        ? UiText.Format("Crafts.RecipeComponentTitleWithItemAndAmount", (Record.Table == "craft_materials" ? UiText.Get("Crafts.RecipeMaterialColumn") : UiText.Get("Crafts.RecipeProductLabel")), _resolvedItemName, (Fields.FirstOrDefault(f => f.Name == "amount")?.DisplayValue))
         : Record.Title;
     public event PropertyChangedEventHandler? PropertyChanged;
     private void RefreshTitle(bool resolveName)
@@ -63,7 +106,7 @@ public sealed class CraftRecordEditor : INotifyPropertyChanged
         {
             var item = Fields.FirstOrDefault(f => f.Name == "item_id");
             _resolvedItemName = item is { IsNull: false } && long.TryParse(item.Value, out var id)
-                ? _itemName?.Invoke(id) ?? "Missing item" : "Missing item";
+                ? _itemName?.Invoke(id) ?? UiText.Get("Crafts.RecipeItemMissing") : UiText.Get("Crafts.RecipeItemMissing");
         }
         PropertyChanged?.Invoke(this, new(nameof(Title)));
     }
@@ -72,11 +115,11 @@ public sealed class CraftRecordEditor : INotifyPropertyChanged
     public long RowId => long.TryParse(CraftField.Format(Record.Values.GetValueOrDefault("id")), out var id) ? id : 0;
     public List<CraftField> Fields { get; }
     public bool IsDirty => Fields.Any(f => f.IsDirty) || (!Record.Exists && Record.Table != "localized_texts");
-    public CraftRecordEditor(CraftRecord record, Func<long, string>? itemName = null)
+    public CraftRecordEditor(CraftRecord record, Func<long, string>? itemName = null, string editLanguage = "en_us")
     {
         Record = record;
         _itemName = itemName;
-        Fields = record.Columns.Where(c => record.Table != "localized_texts" || c.Name == "en_us")
+        Fields = record.Columns.Where(c => record.Table != "localized_texts" || c.Name == editLanguage)
             .Select(c => new CraftField { Table = record.Table, Column = c, Original = record.Values[c.Name],
                 Value = CraftField.Format(record.Values[c.Name]), IsNull = record.Values[c.Name] is null }).ToList();
         foreach (var field in Fields)

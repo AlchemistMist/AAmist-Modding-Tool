@@ -1,5 +1,6 @@
 // Author: AAmistAI
 using MistCore.Db.Game;
+using MistCore.Localisation;
 
 namespace MistModules.Crafts.Services;
 
@@ -63,12 +64,13 @@ public sealed class CraftPackService(GameDatabase database)
         cmd.CommandText = """
             WITH names AS MATERIALIZED (SELECT idx,MAX(NULLIF(en_us,'')) AS title FROM localized_texts
                 WHERE tbl_name='crafts' AND tbl_column_name='title' GROUP BY idx)
-            SELECT pc.id,pc.craft_pack_id,pc.craft_id,COALESCE(n.title,c.title,'Missing craft #' || pc.craft_id)
+            SELECT pc.id,pc.craft_pack_id,pc.craft_id,COALESCE(n.title,c.title)
             FROM craft_pack_crafts pc LEFT JOIN crafts c ON c.id=pc.craft_id LEFT JOIN names n ON n.idx=c.id
             WHERE pc.craft_pack_id=$pack AND ($after IS NULL OR pc.id>$after) ORDER BY pc.id LIMIT 500
             """;
         var rows = new List<CraftPackMember>();
-        using (var r = cmd.ExecuteReader()) while (r.Read()) rows.Add(new(r.GetInt64(0), r.GetInt64(1), r.GetInt64(2), r.GetString(3)));
+        using (var r = cmd.ExecuteReader()) while (r.Read()) rows.Add(new(r.GetInt64(0), r.GetInt64(1), r.GetInt64(2), r.IsDBNull(3)
+            ? UiText.Format("Crafts.WorkbenchPackMissingRecipe", r.GetInt64(2)) : r.GetString(3)));
         tx.Commit(); return new(rows, total);
     }
 }

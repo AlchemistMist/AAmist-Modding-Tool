@@ -1,6 +1,6 @@
 <UserControl x:Class="MistApp.Shell.CraftingSkillsView"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
- xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:loc="clr-namespace:MistUi.Localisation;assembly=MistUi" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  Background="{DynamicResource Theme.PanelBackground}">
  <Grid>
   <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
@@ -9,14 +9,14 @@
   <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch"/>
   <DockPanel Grid.Column="2" Margin="10">
    <StackPanel DockPanel.Dock="Top">
-    <TextBlock Text="Crafts" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,8"/>
-    <CheckBox x:Name="DetailsToggle" Content="Details" Click="Details_Click" Margin="0,0,0,8"
-              ToolTip="Show craft details beside the list" AutomationProperties.AutomationId="CraftingSkillsCraftDetails"/>
-    <TextBlock x:Name="CraftUsage" Text="Select a skill to see its crafts" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{DynamicResource Theme.TextMuted}"/>
+    <TextBlock Text="{loc:Text Crafts.RecipeListHeading}" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,8"/>
+    <CheckBox x:Name="DetailsToggle" Content="{loc:Text Common.Details}" Click="Details_Click" Margin="0,0,0,8"
+              ToolTip="{loc:Text Crafts.ShowRecipeDetailsBesideSkillResultsHint}" AutomationProperties.AutomationId="CraftingSkillsCraftDetails"/>
+    <TextBlock x:Name="CraftUsage" Text="{loc:Text Crafts.SelectSkillForRecipeList}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{DynamicResource Theme.TextMuted}"/>
    </StackPanel>
    <DataGrid x:Name="Crafts" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False"
              SelectionMode="Single" SelectionUnit="FullRow" EnableRowVirtualization="True" SelectionChanged="CraftSelected">
-    <DataGrid.Columns><DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="65"/><DataGridTextColumn Header="Craft" Binding="{Binding Title}" Width="*"/></DataGrid.Columns>
+    <DataGrid.Columns><DataGridTextColumn Header="{loc:Text Common.Id}" Binding="{Binding Id}" Width="65"/><DataGridTextColumn Header="{loc:Text Crafts.RecipeColumnHeading}" Binding="{Binding Title}" Width="*"/></DataGrid.Columns>
    </DataGrid>
   </DockPanel>
   <!-- Details open horizontally over the editor, without taking height from either search. -->
@@ -24,7 +24,7 @@
           Visibility="Collapsed" Background="{DynamicResource Theme.PanelBackground}"
           BorderBrush="{DynamicResource Theme.BorderSubtle}" BorderThickness="1" Padding="10" Panel.ZIndex="1">
    <DockPanel>
-    <TextBlock x:Name="CraftDetailTitle" DockPanel.Dock="Top" Text="Select a craft" FontSize="18" TextWrapping="Wrap" Margin="0,0,0,10"/>
+    <TextBlock x:Name="CraftDetailTitle" DockPanel.Dock="Top" Text="{loc:Text Crafts.SelectRecipe}" FontSize="18" TextWrapping="Wrap" Margin="0,0,0,10"/>
     <ScrollViewer VerticalScrollBarVisibility="Auto">
      <ItemsControl x:Name="CraftRecords"><ItemsControl.ItemTemplate><DataTemplate>
       <Expander Header="{Binding Title}" IsExpanded="True" Margin="0,0,0,8">

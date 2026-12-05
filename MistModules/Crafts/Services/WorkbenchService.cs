@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
 
@@ -8,7 +9,7 @@ namespace MistModules.Crafts.Services;
 public sealed class WorkbenchService(GameDatabase database, EntityProfile doodadsProfile)
     : EntityService(database, doodadsProfile with
     {
-        Title = "Workbenches",
+        Title = UiText.Get("Crafts.RecipeWorkbenchesHeading"),
         Edges = [.. doodadsProfile.Edges,
             new("doodad_func_craft_packs", "craft_pack_id", "craft_packs", "id"),
             new("craft_packs", "id", "craft_pack_crafts", "craft_pack_id"),

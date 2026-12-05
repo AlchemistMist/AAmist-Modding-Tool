@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
@@ -17,7 +18,7 @@ public sealed partial class EquipmentCraftingView
     {
         public string Slot { get; } = slot;
         public string Label => Title(Slot);
-        public string Summary => ItemId is null ? Label + " - empty" : Label + " - " + Name;
+        public string Summary => ItemId is null ? Label + UiText.Get("Crafts.EmptyArmourSlotSuffix") : Label + " - " + Name;
         public string Name { get; } = name;
         public BitmapSource? Icon { get; } = icon;
         public EquipmentCraftRow? Recipe { get; } = recipe;
@@ -46,7 +47,7 @@ public sealed partial class EquipmentCraftingView
     private TabControl _navigation = null!;
     private readonly ColumnDefinition _navigatorColumn = new() { Width = new GridLength(300), MinWidth = 260 };
     private bool _changingSelection;
-    private static string Title(string text) => System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(text);
+    private static string Title(string text) => CraftDisplayText.EquipmentSlot(text);
     private static TextBlock Label(string text) => new() { Text = text, Margin = new Thickness(0, 0, 0, 6), FontWeight = FontWeights.SemiBold };
     private Button ActionButton(string text, Action action, Func<bool>? enabled = null, string? tip = null)
     {
@@ -74,7 +75,7 @@ public sealed partial class EquipmentCraftingView
         _searchSplitter = split; System.Windows.Controls.Panel.SetZIndex(split, 4); Grid.SetColumn(split, 1); root.Children.Add(split);
         _navigation = new TabControl { Template = NavigatorTemplate() }; System.Windows.Controls.Panel.SetZIndex(_navigation, 2); root.Children.Add(_navigation);
         _navigation.SizeChanged += (_, _) => { if (NavigatorContentVisibility == Visibility.Visible && _navigation.ActualWidth >= 260) { _lastSearchWidth = _navigation.ActualWidth; UpdateWorkspaceInsets(true); } };
-        _searchToggle = new Button { Content = "<", Width = 26, Height = 26, Padding = new Thickness(0), VerticalAlignment = VerticalAlignment.Top, HorizontalAlignment = HorizontalAlignment.Left, ToolTip = "Hide search" };
+        _searchToggle = new Button { Content = "<", Width = 26, Height = 26, Padding = new Thickness(0), VerticalAlignment = VerticalAlignment.Top, HorizontalAlignment = HorizontalAlignment.Left, ToolTip = UiText.Get("Crafts.HideRecipeSearchPanel") };
         _searchToggle.Click += (_, _) => { _navigatorCollapsed = !_navigatorCollapsed; SetNavigatorVisible(!_navigatorCollapsed); };
         Grid.SetColumnSpan(_searchToggle, 3); System.Windows.Controls.Panel.SetZIndex(_searchToggle, 5); root.Children.Add(_searchToggle);
         _navigation.SelectionChanged += (_, e) => { if (e.Source == _navigation) { if (NavigatorContentVisibility == Visibility.Collapsed) { _navigatorCollapsed = false; SetNavigatorVisible(true); } UpdateActions(); } };
@@ -88,7 +89,7 @@ public sealed partial class EquipmentCraftingView
         BuildRecipeNavigator(); BuildSetNavigator();
         var main = new Grid();
         _workTabs = new TabControl { Template = WorkspaceTemplate() }; Grid.SetColumnSpan(_workTabs, 3); root.Children.Add(_workTabs); UpdateWorkspaceInsets(true);
-        _recipeTab = new TabItem { Header = "Recipe", Content = main }; _workTabs.Items.Add(_recipeTab);
+        _recipeTab = new TabItem { Header = UiText.Get("Crafts.EquipmentRecipeEditorTab"), Content = main }; _workTabs.Items.Add(_recipeTab);
         _workTabs.SelectionChanged += (_, e) =>
         {
             if (e.Source != _workTabs || _switchingWorkspace) return;
@@ -96,13 +97,13 @@ public sealed partial class EquipmentCraftingView
             catch (Exception ex) { _status.Text = ex.Message; _switchingWorkspace = true; _workTabs.SelectedItem = _lastWorkspaceTab; _switchingWorkspace = false; }
         };
         _workTabs.PreviewMouseDown += (_, _) => { foreach (var board in _setEditors.Values) { try { board.Commit(); } catch (Exception ex) { _status.Text = ex.Message; } } };
-        _empty.Children.Add(new TextBlock { Text = "Select an equipment recipe", FontSize = 24, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
-        _empty.Children.Add(new TextBlock { Text = "Search recipes on the left, or open an armour set to start balancing its materials.", FontSize = 14, TextWrapping = TextWrapping.Wrap });
+        _empty.Children.Add(new TextBlock { Text = UiText.Get("Crafts.ChooseEquipmentRecipe"), FontSize = 24, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
+        _empty.Children.Add(new TextBlock { Text = UiText.Get("Crafts.EquipmentRecipeSearchOrSetHint"), FontSize = 14, TextWrapping = TextWrapping.Wrap });
         main.Children.Add(_empty); main.Children.Add(_editor);
         BuildEditor(); BuildPicker(itemContext);
         var outer = new DockPanel();
         DockPanel.SetDock(_status, Dock.Bottom); outer.Children.Add(_status); outer.Children.Add(root); Content = outer;
-        _status.Text = "Ready. Recipe drafts are kept when you switch pieces; Apply saves only the open recipe.";
+        _status.Text = UiText.Get("Crafts.EquipmentRecipeDraftRetentionHint");
     }
     public sealed record RecipeSearchResult(EquipmentCraftRow Product, BitmapSource? Icon)
     {
@@ -111,16 +112,16 @@ public sealed partial class EquipmentCraftingView
         public long ProductRowId => Product.ProductRowId;
         public string Name => Product.Name;
     }
-    private readonly ComboBox _equipmentSlotFilter = new() { DisplayMemberPath = "Name", MinHeight = 28, Margin = new Thickness(0, 0, 0, 8), ToolTip = "Equipment slot. Filters apply when you press Search." };
+    private readonly ComboBox _equipmentSlotFilter = new() { DisplayMemberPath = "Name", MinHeight = 28, Margin = new Thickness(0, 0, 0, 8), ToolTip = UiText.Get("Crafts.EquipmentSlotSearchFilterHint") };
     private long? _appliedSlotId, _pendingSlotId;
     private void BuildPicker(FrameworkElement itemContext)
     {
         var panel = new DockPanel(); var top = new DockPanel(); DockPanel.SetDock(top, Dock.Top); panel.Children.Add(top);
-        _pickerTitle.FontSize = 14; _pickerTitle.TextWrapping = TextWrapping.Wrap; _pickerTitle.Text = "Select a piece card to choose a material target.";
+        _pickerTitle.FontSize = 14; _pickerTitle.TextWrapping = TextWrapping.Wrap; _pickerTitle.Text = UiText.Get("Crafts.SelectEquipmentPieceForMaterialTarget");
         top.Children.Add(_pickerTitle);
-        _useItem = ActionButton("Add selected item", () => UseItem(_items.SelectedItemId!.Value), CanUseItem);
+        _useItem = ActionButton(UiText.Get("Crafts.AddSelectedEquipmentItem"), () => UseItem(_items.SelectedItemId!.Value), CanUseItem);
         DockPanel.SetDock(_useItem, Dock.Bottom); panel.Children.Add(_useItem); panel.Children.Add(itemContext);
-        _itemsTab = new TabItem { Header = "Items", Content = panel }; _navigation.Items.Add(_itemsTab);
+        _itemsTab = new TabItem { Header = UiText.Get("Crafts.RecipeItemPickerTab"), Content = panel }; _navigation.Items.Add(_itemsTab);
         _items.ItemActivated += id => Run(() => { if (HasMaterialTarget()) UseItem(id); });
     }
     private TabItem _itemsTab = null!;
@@ -136,24 +137,24 @@ public sealed partial class EquipmentCraftingView
     }
     private void ShowItemsTab() { _navigatorCollapsed = false; SetNavigatorVisible(true); _navigation.SelectedItem = _itemsTab; }
     private SlotRow? SelectedSlot => _slotList.SelectedItem as SlotRow;
-    private void OpenPicker(bool assigning) { _setPickAction = null; _assigningSlot = assigning; _pickerTitle.Text = assigning ? $"Choose {SelectedSlot?.Label} item" : "Add a recipe material"; ShowItemsTab(); UpdateActions(); }
+    private void OpenPicker(bool assigning) { _setPickAction = null; _assigningSlot = assigning; _pickerTitle.Text = assigning ? UiText.Format("Crafts.ChooseArmourSlotItem", SelectedSlot?.Label) : UiText.Get("Crafts.AddMaterialToRecipeHeading"); ShowItemsTab(); UpdateActions(); }
     private void ClosePicker() { _setPickAction = null; SetNavigatorVisible(!_navigatorCollapsed); _picker.Visibility = Visibility.Collapsed; _pickerColumn.Width = new GridLength(0); }
     private bool CurrentDirty() => _current is not null && _drafts.TryGetValue(_current.CraftId, out var draft) && !CraftService.SameSnapshot(draft.Original, draft.Original with { Records = draft.Records });
     private void UpdateActions()
     {
         if (_navigation is not null) _navigation.IsEnabled = !_busy;
         foreach (var (button, enabled) in _actions) button.IsEnabled = !_busy && enabled();
-        _draftState.Text = CurrentDirty() ? "Unsaved recipe changes" : "Recipe saved";
+        _draftState.Text = CurrentDirty() ? UiText.Get("Crafts.UnsavedEquipmentRecipeChanges") : UiText.Get("Crafts.EquipmentRecipeSavedStatus");
         _draftState.SetResourceReference(TextBlock.ForegroundProperty, CurrentDirty() ? "Theme.Warning" : "Theme.TextDim");
-        if (_assignRecipe is not null) _assignRecipe.Content = (_assignmentCandidate ?? _current) is { } candidate ? $"Link #{candidate.CraftId}: {candidate.Name}" : "Find a recipe to link this slot";
+        if (_assignRecipe is not null) _assignRecipe.Content = (_assignmentCandidate ?? _current) is { } candidate ? UiText.Format("Crafts.LinkEquipmentRecipeCandidate", candidate.CraftId, candidate.Name) : UiText.Get("Crafts.FindRecipeForSelectedArmourSlot");
         if (_useItem is not null)
         {
             var target = ActiveSetEditor?.SelectedTargetName ?? (_workTabs?.SelectedItem == _recipeTab ? _current?.Name : null);
-            _useItem.Content = _setPickAction is not null ? "Use selected item" : target is not null ? "Add material" : "Select a piece card first";
-            _useItem.ToolTip = target is not null ? $"Add the selected item as a material to {target}. Double-clicking an item does the same." : "Select a piece card first.";
-            _pickerTitle.Text = _setPickAction is not null ? _pickerTitle.Text : target is not null ? $"Material target: {target}" : "Select a piece card to choose a material target.";
+            _useItem.Content = _setPickAction is not null ? UiText.Get("Crafts.UseSelectedEquipmentItem") : target is not null ? UiText.Get("Crafts.AddRecipeMaterial") : UiText.Get("Crafts.SelectArmourPieceCardFirst");
+            _useItem.ToolTip = target is not null ? UiText.Format("Crafts.AddSelectedMaterialToEquipmentTargetHint", target) : UiText.Get("Crafts.SelectArmourPieceCardBeforeAddingMaterial");
+            _pickerTitle.Text = _setPickAction is not null ? _pickerTitle.Text : target is not null ? UiText.Format("Crafts.CurrentEquipmentMaterialTarget", target) : UiText.Get("Crafts.SelectEquipmentPieceForMaterialTarget");
         }
-        _roughState.Text = _setPicker.SelectedItem is null ? "Choose a set to fill its pieces from the chest." : RoughReady() ? $"Chest ready · {_set.Count - 1} other piece(s) · quantities scale by budget" : "Assign a chest recipe and at least one other piece. Every filled slot needs a recipe.";
+        _roughState.Text = _setPicker.SelectedItem is null ? UiText.Get("Crafts.ChooseSetToRoughInFromChest") : RoughReady() ? UiText.Format("Crafts.ArmourSetChestTemplateReady", _set.Count - 1) : UiText.Get("Crafts.ArmourSetRoughInRecipeRequirements");
     }
     private bool RoughReady() => _setPicker.SelectedItem is EquipmentSet && _slotRows.Any(s => s.Slot == "chest" && s.Recipe is not null) && _set.Count > 1 && _slotRows.Where(s => s.ItemId is not null).All(s => s.Recipe is not null);
     private void ClearEditor() { _current = null; _materials.Clear(); _editor.Visibility = Visibility.Collapsed; _empty.Visibility = Visibility.Visible; ClosePicker(); }
@@ -162,12 +163,12 @@ public sealed partial class EquipmentCraftingView
     {
         if (_setPicker.SelectedItem is not EquipmentSet set || SelectedSlot is not { } slot) return;
         Commit(); Stash(); if (slot.ItemId is { } itemId) _sets.RemoveItem(set.Id, itemId); ClearEditor(); LoadSet();
-        _status.Text = $"{slot.Label} assignment cleared. Recipe data was not changed.";
+        _status.Text = UiText.Format("Crafts.EquipmentSlotAssignmentCleared", slot.Label);
     }
     private void AssignOpenRecipe()
     {
         if ((_assignmentCandidate ?? _current) is not { } product || SelectedSlot is not { } slot || _setPicker.SelectedItem is not EquipmentSet set) return;
-        if (slot.Slot != product.Slot || product.ArmorType is null) throw new InvalidOperationException("Open an armour recipe that matches the highlighted slot.");
+        if (slot.Slot != product.Slot || product.ArmorType is null) throw new InvalidOperationException(UiText.Get("Crafts.OpenRecipeMatchingSelectedArmourSlot"));
         _sets.AddItem(set.Id, product.ItemId); LoadSet();
     }
     private bool _settingSet, _settingBasis;
@@ -200,6 +201,6 @@ public sealed partial class EquipmentCraftingView
     }
     private void RefreshSlotBadges()
     {
-        foreach (var slot in _slotRows) slot.State = slot.ItemId is null ? "Choose an item" : slot.Recipe is null ? "Recipe not linked" : _drafts.TryGetValue(slot.Recipe.CraftId, out var draft) && !CraftService.SameSnapshot(draft.Original, draft.Original with { Records = draft.Records }) ? "Unsaved recipe draft" : $"Recipe #{slot.Recipe.CraftId}";
+        foreach (var slot in _slotRows) slot.State = slot.ItemId is null ? UiText.Get("Crafts.ChooseEquipmentItem") : slot.Recipe is null ? UiText.Get("Crafts.EquipmentSlotRecipeNotLinked") : _drafts.TryGetValue(slot.Recipe.CraftId, out var draft) && !CraftService.SameSnapshot(draft.Original, draft.Original with { Records = draft.Records }) ? UiText.Get("Crafts.UnsavedEquipmentRecipeDraft") : UiText.Format("Crafts.EquipmentRecipeNumberHeading", slot.Recipe.CraftId);
     }
 }

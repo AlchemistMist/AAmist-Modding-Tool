@@ -1,7 +1,9 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
@@ -25,7 +27,7 @@ public sealed class WorkbenchEditorWindow : Window
     private CraftPickerRow? _selectedPack;
     private SearchPane? _packSelectionSource, _benchSelectionSource;
     private readonly TextBlock _status=new() { Margin=new Thickness(4),TextWrapping=TextWrapping.Wrap };
-    private readonly TextBlock _materialsTitle=new() { Text="Materials - select a craft",Margin=new Thickness(4) };
+    private readonly TextBlock _materialsTitle=new() { Text=UiText.Get("Crafts.SelectRecipeToSeeMaterials"),Margin=new Thickness(4) };
     private readonly WrapPanel _materials=new() { Margin=new Thickness(4) };
     private readonly ObservableCollection<CraftPickerRow> _assignedRows=[];
     private readonly ListView _assignedList=new() { HorizontalContentAlignment=HorizontalAlignment.Stretch };
@@ -66,13 +68,13 @@ public sealed class WorkbenchEditorWindow : Window
         public readonly TextBlock Count=new() { Visibility=Visibility.Collapsed,Margin=new Thickness(2,5,2,0) };
         public void ShowCount(int shown,int? total=null)
         {
-            Count.Visibility=Visibility.Visible;Count.Text=total is { } value?$"{shown:N0} of {value:N0}":$"{shown:N0}";
+            Count.Visibility=Visibility.Visible;Count.Text=total is { } value?UiText.Format("Crafts.RecipeCategoryResultCount", shown, value):$"{shown:N0}";
         }
         public SearchPane(Window owner,string title,Action changed)
         {
             var top=new StackPanel();top.Children.Add(new TextBlock { Text=title,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,5) });
             var search=new DockPanel { Margin=new Thickness(0,0,0,6) };
-            var clear=new Button { Content="X",Width=25,Padding=new Thickness(0),ToolTip="Clear search",Margin=new Thickness(3,0,0,0) };
+            var clear=new Button { Content="X",Width=25,Padding=new Thickness(0),ToolTip=UiText.Get("Crafts.ClearWorkbenchSearch"),Margin=new Thickness(3,0,0,0) };
             clear.Click+=(_,_)=>Query.Clear();DockPanel.SetDock(clear,Dock.Right);search.Children.Add(clear);search.Children.Add(Query);top.Children.Add(search);
             DockPanel.SetDock(top,Dock.Top);Root.Children.Add(top);DockPanel.SetDock(Count,Dock.Bottom);Root.Children.Add(Count);Root.Children.Add(List);
             VirtualizingPanel.SetIsVirtualizing(List,true);VirtualizingPanel.SetIsVirtualizingWhenGrouping(List,true);
@@ -87,17 +89,17 @@ public sealed class WorkbenchEditorWindow : Window
         long itemId,string itemName,string? itemIcon,IEnumerable<long> pending,Action saved)
     {
         _service=service;_icons=icons;_craftId=craftId;_saved=saved;_iconConverter=new(icons);
-        Title="Edit workbenches";Width=1280;Height=820;MinWidth=1000;MinHeight=640;WindowStartupLocation=WindowStartupLocation.CenterOwner;
+        Title=UiText.Get("Crafts.EditRecipeWorkbenches");Width=1280;Height=820;MinWidth=1000;MinHeight=640;WindowStartupLocation=WindowStartupLocation.CenterOwner;
         _catalog=service.GetWorkbenchCatalog();_original=craftId is { } id?service.GetCraftPackIds(id):[];_assigned=new(_original);_assigned.UnionWith(pending);
         var profession=service.GetSkillProfession(skillId);_professions.Add(profession);
         var root=new DockPanel { Margin=new Thickness(12) };Content=root;
         var top=new DockPanel { Margin=new Thickness(4,0,4,8) };DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
         var identity=new StackPanel { Orientation=Orientation.Horizontal,Margin=new Thickness(0,0,16,0) };
         identity.Children.Add(new Image { Source=icons(itemIcon),Width=32,Height=32,Margin=new Thickness(0,0,8,0) });
-        identity.Children.Add(new TextBlock { Text=$"{itemName}\nItem #{itemId} / "+(craftId is { } craft?$"Craft #{craft}":"New craft - apply recipe first"),VerticalAlignment=VerticalAlignment.Center });
+        identity.Children.Add(new TextBlock { Text=UiText.Format("Crafts.WorkbenchRecipeItemSubtitle", itemName, itemId)+(craftId is { } craft?UiText.Format("Crafts.RecipeNumberLabel", craft):UiText.Get("Crafts.NewRecipeMustBeAppliedBeforeLinkingWorkbench")),VerticalAlignment=VerticalAlignment.Center });
         DockPanel.SetDock(identity,Dock.Left);top.Children.Add(identity);
         var filterBar=new WrapPanel { VerticalAlignment=VerticalAlignment.Center,HorizontalAlignment=HorizontalAlignment.Right };top.Children.Add(filterBar);
-        filterBar.Children.Add(MakeButton("All",()=>SetProfessions(true)));filterBar.Children.Add(MakeButton("None",()=>SetProfessions(false)));
+        filterBar.Children.Add(MakeButton(UiText.Get("Crafts.SelectAllProfessions"),()=>SetProfessions(true)));filterBar.Children.Add(MakeButton(UiText.Get("Crafts.DeselectAllProfessions"),()=>SetProfessions(false)));
         foreach(var p in _catalog.Professions)
         {
             var icon=icons(p.IconFilename);
@@ -108,11 +110,11 @@ public sealed class WorkbenchEditorWindow : Window
         }
         var footer=new DockPanel { Margin=new Thickness(4,6,4,0) };DockPanel.SetDock(footer,Dock.Bottom);root.Children.Add(footer);
         var buttons=new StackPanel { Orientation=Orientation.Horizontal };DockPanel.SetDock(buttons,Dock.Right);footer.Children.Add(buttons);
-        _apply=MakeButton("Apply",Apply);_revert=MakeButton("Revert",Revert);buttons.Children.Add(_apply);buttons.Children.Add(_revert);buttons.Children.Add(MakeButton("Close",Close));footer.Children.Add(_status);
-        _benches=new(this,"Workbenches",()=>Run(RefreshBrowsers));_packs=new(this,"Craft packs",()=>Run(RefreshPacks));
-        _packBenches=new(this,"Benches that use selected craft pack",()=>Run(RefreshPackBenches));
-        _benchPacks=new(this,"Craft packs used by selected workbench",()=>Run(RefreshBenchPacks));
-        _crafts=new(this,"Crafts in selected pack",()=>Run(RefreshCrafts));
+        _apply=MakeButton(UiText.Get("Common.Apply"),Apply);_revert=MakeButton(UiText.Get("Crafts.RevertRecipeEdits"),Revert);buttons.Children.Add(_apply);buttons.Children.Add(_revert);buttons.Children.Add(MakeButton(UiText.Get("Common.Close"),Close));footer.Children.Add(_status);
+        _benches=new(this,UiText.Get("Crafts.RecipeWorkbenchesHeading"),()=>Run(RefreshBrowsers));_packs=new(this,UiText.Get("Crafts.WorkbenchRecipePacksHeading"),()=>Run(RefreshPacks));
+        _packBenches=new(this,UiText.Get("Crafts.WorkbenchesThatUseSelectedPackHeading"),()=>Run(RefreshPackBenches));
+        _benchPacks=new(this,UiText.Get("Crafts.PacksUsedBySelectedWorkbenchHeading"),()=>Run(RefreshBenchPacks));
+        _crafts=new(this,UiText.Get("Crafts.RecipesInSelectedPackHeading"),()=>Run(RefreshCrafts));
         var grid=new Grid();root.Children.Add(grid);
         for(int i=0;i<3;i++)grid.ColumnDefinitions.Add(new() { Width=new GridLength(1,GridUnitType.Star),MinWidth=260 });
         grid.Children.Add(SplitColumn(_benches.Root,_packBenches.Root));
@@ -124,13 +126,14 @@ public sealed class WorkbenchEditorWindow : Window
         materialPanel.Children.Add(new ScrollViewer { Content=_materials,MaxHeight=104,MinHeight=60,VerticalScrollBarVisibility=ScrollBarVisibility.Auto });
         Grid.SetRow(materialPanel,1);right.Children.Add(materialPanel);
         var assignedPanel=new DockPanel { Margin=new Thickness(4,6,4,0) };
-        var assignedTitle=new TextBlock { Text="Craft packs assigned to this craft",FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,6) };DockPanel.SetDock(assignedTitle,Dock.Top);assignedPanel.Children.Add(assignedTitle);
-        _add=MakeButton("Add craft to selected pack",AddSelected);DockPanel.SetDock(_add,Dock.Bottom);assignedPanel.Children.Add(_add);
+        var assignedTitle=new TextBlock { Text=UiText.Get("Crafts.WorkbenchAssignedRecipePacksHeading"),FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,6) };DockPanel.SetDock(assignedTitle,Dock.Top);assignedPanel.Children.Add(assignedTitle);
+        _add=MakeButton(UiText.Get("Crafts.AddSelectedRecipeToWorkbenchPack"),AddSelected);
+        AutomationProperties.SetAutomationId(_add, "WorkbenchAddRecipeToPack");DockPanel.SetDock(_add,Dock.Bottom);assignedPanel.Children.Add(_add);
         var assignedList=_assignedList;assignedList.ItemsSource=_assignedRows;assignedPanel.Children.Add(assignedList);
         assignedList.SetResourceReference(ItemsControl.ItemContainerStyleProperty,"Theme.ColumnListItem");
         var assignedView=new GridView { AllowsColumnReorder=false };assignedList.View=assignedView;
-        assignedView.Columns.Add(new() { Header="ID",Width=52,CellTemplate=ColumnText("Id",true) });
-        var assignedName=new GridViewColumn { Header="Name",Width=180,CellTemplate=ColumnText("Name") };assignedView.Columns.Add(assignedName);
+        assignedView.Columns.Add(new() { Header=UiText.Get("Common.Id"),Width=52,CellTemplate=ColumnText("Id",true) });
+        var assignedName=new GridViewColumn { Header=UiText.Get("Common.Name"),Width=180,CellTemplate=ColumnText("Name") };assignedView.Columns.Add(assignedName);
         assignedView.Columns.Add(new() { Header="",Width=28,CellTemplate=AssignedTemplate() });
         assignedList.SizeChanged+=(_,_)=>assignedName.Width=Math.Max(70,assignedList.ActualWidth-108);
         assignedList.SelectionChanged+=(_,_)=>
@@ -153,7 +156,7 @@ public sealed class WorkbenchEditorWindow : Window
         _packBenches.List.SelectionChanged+=(_,_)=>SelectBench(_packBenches,_benches);
         _crafts.List.SelectionChanged+=(_,_)=>Run(RefreshMaterials);
         RefreshBrowsers();RefreshAssigned();
-        Closing+=(_,e)=> { if(Dirty && MessageBox.Show(this,"Discard unapplied craft-pack membership changes?","Edit workbenches",MessageBoxButton.OKCancel)!=MessageBoxResult.OK)e.Cancel=true; };
+        Closing+=(_,e)=> { if(Dirty && MessageBox.Show(this,UiText.Get("Crafts.DiscardRecipePackMembershipEditsPrompt"),UiText.Get("Crafts.EditRecipeWorkbenches"),MessageBoxButton.OKCancel)!=MessageBoxResult.OK)e.Cancel=true; };
     }
     private Button MakeButton(string text,Action action)
     {
@@ -188,10 +191,10 @@ public sealed class WorkbenchEditorWindow : Window
         {
             var packs=links.GetValueOrDefault(bench.Id,[]);if(!packs.Overlaps(matching))continue;
             var professions=packs.Where(byPack.ContainsKey).SelectMany(p=>byPack[p]).Distinct().Where(p=>_allProfessions||_professions.Contains(p)).ToList();
-            if(professions.Count==0 && _allProfessions)rows.Add(new(bench.Id,bench.Name,"No recipes",bench.CraftCount,bench.PackCount));
-            foreach(var p in professions)rows.Add(new(bench.Id,bench.Name,professionNames.GetValueOrDefault(p,$"Profession #{p}"),bench.CraftCount,bench.PackCount));
+            if(professions.Count==0 && _allProfessions)rows.Add(new(bench.Id,bench.Name,UiText.Get("Crafts.WorkbenchProfessionHasNoRecipes"),bench.CraftCount,bench.PackCount));
+            foreach(var p in professions)rows.Add(new(bench.Id,bench.Name,professionNames.GetValueOrDefault(p,UiText.Format("Crafts.RecipeProfessionNumberLabel", p)),bench.CraftCount,bench.PackCount));
         }
-        var view=new ListCollectionView(rows.OrderBy(r=>r.Profession).ThenBy(r=>r.Id).ToList());view.GroupDescriptions.Add(new PropertyGroupDescription("Profession"));
+        var view=new ListCollectionView(rows.OrderBy(r=>r.Profession).ThenBy(r=>r.Id).ToList());view.GroupDescriptions.Add(new PropertyGroupDescription(UiText.Get("Crafts.RecipeProfessionFilterLabel")));
         var previous=_benches.List.SelectedItem as ProfessionBench;
         _selecting=true;
         try { _benches.List.ItemsSource=view;_benches.List.SelectedItem=previous is null?null:rows.FirstOrDefault(r=>r.Id==previous.Id&&r.Profession==previous.Profession); }
@@ -252,7 +255,7 @@ public sealed class WorkbenchEditorWindow : Window
     }
     private void RefreshMaterials()
     {
-        _materials.Children.Clear();var craft=_crafts.List.SelectedItem as WorkbenchCraftPreview;_materialsTitle.Text=craft is null?"Materials - select a craft":$"Materials for craft #{craft.Id}";
+        _materials.Children.Clear();var craft=_crafts.List.SelectedItem as WorkbenchCraftPreview;_materialsTitle.Text=craft is null?UiText.Get("Crafts.SelectRecipeToSeeMaterials"):UiText.Format("Crafts.CraftMaterialsForRecipeNumber", craft.Id);
         if(craft is null)return;
         foreach(var item in _service.GetWorkbenchCraftMaterials(craft.Id))
         {
@@ -261,7 +264,7 @@ public sealed class WorkbenchEditorWindow : Window
             var amount=new TextBlock { Text=item.Amount.ToString("N0"),FontWeight=FontWeights.Bold,FontSize=12,Padding=new Thickness(2,0,2,0),HorizontalAlignment=HorizontalAlignment.Left,VerticalAlignment=VerticalAlignment.Top };
             amount.SetResourceReference(TextBlock.BackgroundProperty,"Theme.BackgroundDeep");amount.SetResourceReference(TextBlock.ForegroundProperty,"Theme.TextBright");grid.Children.Add(amount);_materials.Children.Add(grid);
         }
-        if(_materials.Children.Count==0)_materials.Children.Add(new TextBlock { Text="No materials",Margin=new Thickness(4) });
+        if(_materials.Children.Count==0)_materials.Children.Add(new TextBlock { Text=UiText.Get("Crafts.RecipeHasNoMaterials"),Margin=new Thickness(4) });
     }
     private void ConfigureColumns(ListView list,bool pack,bool craft)
     {
@@ -277,12 +280,12 @@ public sealed class WorkbenchEditorWindow : Window
         }
         else list.SetResourceReference(ItemsControl.ItemContainerStyleProperty,"Theme.ColumnListItem");
         ScrollViewer.SetHorizontalScrollBarVisibility(list,ScrollBarVisibility.Auto);
-        view.Columns.Add(new GridViewColumn { Header="ID",Width=52,CellTemplate=ColumnText("Id",true) });
-        if(craft)view.Columns.Add(new GridViewColumn { Header="Icon",Width=36,CellTemplate=CraftIconTemplate() });
-        var name=new GridViewColumn { Header="Name",Width=120,CellTemplate=ColumnText(craft?"ProductName":"Name",false,craft?"Description":"Name") };view.Columns.Add(name);
-        if(!craft)view.Columns.Add(new GridViewColumn { Header="Crafts",Width=48,CellTemplate=ColumnText("CraftCount",true) });
-        if(!pack)view.Columns.Add(new GridViewColumn { Header="Packs",Width=46,CellTemplate=ColumnText("PackCount",true) });
-        if(pack||craft)view.Columns.Add(new GridViewColumn { Header="Benches",Width=60,CellTemplate=ColumnText("BenchCount",true) });
+        view.Columns.Add(new GridViewColumn { Header=UiText.Get("Common.Id"),Width=52,CellTemplate=ColumnText("Id",true) });
+        if(craft)view.Columns.Add(new GridViewColumn { Header=UiText.Get("Crafts.RecipeIconColumnHeading"),Width=36,CellTemplate=CraftIconTemplate() });
+        var name=new GridViewColumn { Header=UiText.Get("Common.Name"),Width=120,CellTemplate=ColumnText(craft?"ProductName":"Name",false,craft?"Description":"Name") };view.Columns.Add(name);
+        if(!craft)view.Columns.Add(new GridViewColumn { Header=UiText.Get("Crafts.RecipeListHeading"),Width=48,CellTemplate=ColumnText("CraftCount",true) });
+        if(!pack)view.Columns.Add(new GridViewColumn { Header=UiText.Get("Crafts.WorkbenchPackCountColumnHeading"),Width=46,CellTemplate=ColumnText("PackCount",true) });
+        if(pack||craft)view.Columns.Add(new GridViewColumn { Header=UiText.Get("Crafts.PackWorkbenchCountColumnHeading"),Width=60,CellTemplate=ColumnText("BenchCount",true) });
         list.SizeChanged+=(_,_)=>name.Width=Math.Max(70,list.ActualWidth-view.Columns.Where(c=>c!=name).Sum(c=>c.Width)-28);
     }
     private static DataTemplate ColumnText(string path,bool numeric=false,string? tooltip=null)
@@ -304,7 +307,7 @@ public sealed class WorkbenchEditorWindow : Window
     }
     private DataTemplate AssignedTemplate()
     {
-        var remove=new FrameworkElementFactory(typeof(Button));remove.SetValue(ContentControl.ContentProperty,"x");remove.SetValue(FrameworkElement.ToolTipProperty,"Remove craft from this pack");
+        var remove=new FrameworkElementFactory(typeof(Button));remove.SetValue(ContentControl.ContentProperty,"x");remove.SetValue(FrameworkElement.ToolTipProperty,UiText.Get("Crafts.RemoveRecipeFromPackHint"));
         remove.SetValue(FrameworkElement.HeightProperty,18d);remove.SetValue(FrameworkElement.MinHeightProperty,18d);remove.SetValue(FrameworkElement.WidthProperty,20d);
         remove.SetValue(Control.PaddingProperty,new Thickness(0));remove.SetValue(FrameworkElement.MarginProperty,new Thickness(0));
         remove.AddHandler(ButtonBase.ClickEvent,new RoutedEventHandler((sender,e)=>Run(()=>
@@ -315,7 +318,7 @@ public sealed class WorkbenchEditorWindow : Window
     private void RefreshAssigned()
     {
         var selected=_assignedList.SelectedItem as CraftPickerRow;_selecting=true;
-        try { _assignedRows.Clear();foreach(var id in _assigned.Order())_assignedRows.Add(_catalog.Packs.FirstOrDefault(p=>p.Id==id)??new(id,"Missing pack"));
+        try { _assignedRows.Clear();foreach(var id in _assigned.Order())_assignedRows.Add(_catalog.Packs.FirstOrDefault(p=>p.Id==id)??new(id,UiText.Get("Crafts.RecipePackMissing")));
             _assignedList.SelectedItem=selected is null?null:_assignedRows.FirstOrDefault(p=>p.Id==selected.Id); }
         finally{_selecting=false;}
         if(selected is not null && _assignedList.SelectedItem is null && _packSelectionSource is null)
@@ -326,8 +329,8 @@ public sealed class WorkbenchEditorWindow : Window
     {
         _add.IsEnabled=_craftId is not null && _selectedPack is not null&&!_assigned.Contains(_selectedPack.Id);
         _apply.IsEnabled=_craftId is not null&&Dirty;_revert.IsEnabled=Dirty;
-        _status.Text=_craftId is null?"Apply the new recipe first. This window saves only pack membership.":
-            (_selectedPack is null?"Select a craft pack":_selectedPack.Display)+$" | {_assigned.Count} assigned"+(Dirty?" | Unsaved changes":" | Saved");
+        _status.Text=_craftId is null?UiText.Get("Crafts.SaveNewRecipeBeforeEditingPackMembership"):
+            (_selectedPack is null?UiText.Get("Crafts.ChooseWorkbenchRecipePack"):_selectedPack.Display)+UiText.Format("Crafts.WorkbenchPackAssignmentsCount", _assigned.Count)+(Dirty?UiText.Get("Crafts.UnsavedWorkbenchMembershipStatusSuffix"):UiText.Get("Crafts.SavedWorkbenchMembershipStatusSuffix"));
     }
     private void Apply()
     {

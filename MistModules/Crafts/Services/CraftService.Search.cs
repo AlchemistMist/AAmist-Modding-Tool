@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Globalization;
 
 namespace MistModules.Crafts.Services;
@@ -72,7 +73,7 @@ public sealed partial class CraftService
         command.CommandText = "SELECT actability_limit,COUNT(*) FROM crafts WHERE actability_limit IS NOT NULL GROUP BY actability_limit ORDER BY actability_limit";
         using var reader = command.ExecuteReader();
         var levels = new List<CraftActabilityLevel>();
-        while (reader.Read()) levels.Add(new(reader.GetInt64(0), $"{reader.GetInt64(0).ToString("N0", CultureInfo.InvariantCulture)} ({reader.GetInt64(1):N0})", reader.GetInt64(1)));
+        while (reader.Read()) levels.Add(new(reader.GetInt64(0), UiText.Format("Crafts.NamedRecipeCategoryCount", reader.GetInt64(0).ToString("N0", CultureInfo.InvariantCulture), reader.GetInt64(1)), reader.GetInt64(1)));
         return levels;
     }
 

@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -20,12 +21,12 @@ public sealed partial class CategoryEditorWindow
         _selected=_catalog.Nodes.FirstOrDefault(n=>n.Level==draft.Level&&n.Id==draft.Selected);
         for(int i=0;i<4;i++)_categories[i].Query.Text=draft.Queries[i];_crafts.Query.Text=draft.CraftQuery;RefreshRows();
     }
-    internal bool CanLeaveFolio() => !Dirty || MessageBox.Show("Discard unapplied Folio changes?", "Folio", MessageBoxButton.OKCancel)==MessageBoxResult.OK;
+    internal bool CanLeaveFolio() => !Dirty || MessageBox.Show(UiText.Get("Crafts.DiscardFolioChangesPrompt"), UiText.Get("Crafts.FolioWindowHeading"), MessageBoxButton.OKCancel)==MessageBoxResult.OK;
     private void RenameCategory()
     {
-        if(_selected is not { } node)throw new InvalidOperationException("Select a category first.");
+        if(_selected is not { } node)throw new InvalidOperationException(UiText.Get("Crafts.SelectRecipeCategoryFirst"));
         var name=_names[node.Level].Text.Trim();
-        if(name.Length==0)throw new ArgumentException("Enter the replacement name below the selected column.");
+        if(name.Length==0)throw new ArgumentException(UiText.Get("Crafts.EnterReplacementRecipeCategoryName"));
         ReplaceNode(node,node with { Name=name });_names[node.Level].Clear();RefreshRows();
     }
     private void ReplaceNode(RecipeCategoryNode old,RecipeCategoryNode replacement)
@@ -35,14 +36,14 @@ public sealed partial class CategoryEditorWindow
     }
     private void RemoveCategory()
     {
-        if(_selected is not { } node)throw new InvalidOperationException("Select a category first.");
+        if(_selected is not { } node)throw new InvalidOperationException(UiText.Get("Crafts.SelectRecipeCategoryFirst"));
         if(_catalog.Nodes.Any(n=>n.Level==node.Level+1&&n.ParentId==node.Id)||_catalog.Crafts.Any(c=>c.Path.At(node.Level)==node.Id))
-            throw new InvalidOperationException("Only empty categories with no children can be removed.");
+            throw new InvalidOperationException(UiText.Get("Crafts.OnlyEmptyLeafRecipeCategoriesCanBeRemoved"));
         _catalog.Nodes.Remove(node);_selected=null;RefreshRows();
     }
     private void MoveCategory(int direction)
     {
-        if(_selected is not { } node)throw new InvalidOperationException("Select a category first.");
+        if(_selected is not { } node)throw new InvalidOperationException(UiText.Get("Crafts.SelectRecipeCategoryFirst"));
         var siblings=_catalog.Nodes.Where(n=>n.Level==node.Level&&n.ParentId==node.ParentId).OrderBy(n=>n.Order).ThenBy(n=>n.Id).ToList();
         int index=siblings.IndexOf(node),target=index+direction;if(target<0||target>=siblings.Count)return;
         siblings.RemoveAt(index);siblings.Insert(target,node);

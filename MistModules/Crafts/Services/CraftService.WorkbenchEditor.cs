@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using Microsoft.Data.Sqlite;
 
 namespace MistModules.Crafts.Services;
@@ -17,9 +18,9 @@ public sealed record WorkbenchCraftProduct(long ItemId, string Name, string? Ico
 public sealed record WorkbenchCraftPreview(long Id, string Name, List<WorkbenchCraftProduct> Products, long PackCount = 0, long BenchCount = 0)
 {
     public string ProductName => Products.FirstOrDefault()?.Name ?? Name;
-    public string Display => $"{ProductName} (Craft #{Id})";
+    public string Display => UiText.Format("Crafts.WorkbenchRecipeProductAndRecipeId", ProductName, Id);
     public string? IconFilename => Products.FirstOrDefault()?.IconFilename;
-    public string Description => $"Craft #{Id}: " + Name + "\n" + string.Join("\n",Products.Select(p=>$"{p.Amount} x {p.Name} (#{p.ItemId})"));
+    public string Description => UiText.Format("Crafts.WorkbenchRecipeNumberPrefix", Id) + Name + "\n" + string.Join("\n",Products.Select(p=>UiText.Format("Crafts.WorkbenchRecipeComponentAmountAndId", p.Amount, p.Name, p.ItemId)));
 }
 public sealed partial class CraftService
 {
@@ -93,8 +94,8 @@ public sealed partial class CraftService
             using var r=q.ExecuteReader();while(r.Read())used.Add(r.GetInt64(0));
         }
         professions=professions.Where(p=>used.Contains(p.Id)).ToList();
-        foreach(var id in used.Where(id=>id!=0 && professions.All(p=>p.Id!=id)))professions.Add(new(id,$"Profession #{id}",null));
-        professions.Add(new(0,"No profession",null));tx.Commit();return new(packs,benches,professions,links,packProfessions,craftUsage);
+        foreach(var id in used.Where(id=>id!=0 && professions.All(p=>p.Id!=id)))professions.Add(new(id,UiText.Format("Crafts.RecipeProfessionNumberLabel", id),null));
+        professions.Add(new(0,UiText.Get("Crafts.NoRecipeProfession"),null));tx.Commit();return new(packs,benches,professions,links,packProfessions,craftUsage);
     }
     public List<WorkbenchCraftPreview> GetWorkbenchPackCrafts(long packId, IReadOnlyDictionary<long,WorkbenchUsage>? usage = null)
     {
@@ -122,12 +123,12 @@ public sealed partial class CraftService
     /// <summary>Edits only this craft's pack membership. Recipe fields and other crafts are never saved here.</summary>
     public void ApplyWorkbenchMembership(long craftId,IReadOnlySet<long> original,IReadOnlySet<long> edited)
     {
-        using var c=database.OpenConnection(false);using var tx=c.BeginTransaction();using var q=c.CreateCommand();q.Transaction=tx;
+        using var c=database.OpenCreationConnection();using var tx=c.BeginTransaction();using var q=c.CreateCommand();q.Transaction=tx;
         q.CommandText="SELECT COUNT(*) FROM crafts WHERE id=$craft";q.Parameters.AddWithValue("$craft",craftId);
-        if(Convert.ToInt64(q.ExecuteScalar())!=1)throw new InvalidOperationException("Apply the new recipe before editing its workbenches.");
+        if(Convert.ToInt64(q.ExecuteScalar())!=1)throw new InvalidOperationException(UiText.Get("Crafts.ApplyNewRecipeBeforeEditingWorkbenches"));
         q.CommandText="SELECT DISTINCT craft_pack_id FROM craft_pack_crafts WHERE craft_id=$craft";var current=new HashSet<long>();
         using(var r=q.ExecuteReader())while(r.Read())current.Add(r.GetInt64(0));
-        if(!current.SetEquals(original))throw new InvalidOperationException("Craft-pack membership changed in another editor. Revert to reload it before applying.");
+        if(!current.SetEquals(original))throw new InvalidOperationException(UiText.Get("Crafts.ConcurrentWorkbenchMembershipChanges"));
         AddPackMemberships(c,tx,craftId,edited.Except(original));
         foreach(var removed in original.Except(edited))
         {

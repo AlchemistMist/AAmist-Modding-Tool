@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.IO;
 using Microsoft.Data.Sqlite;
 
@@ -28,8 +29,8 @@ public sealed class EquipmentCraftSetStore
     }
     private SqliteConnection Open() { var c = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = _path, ForeignKeys = true }.ToString()); c.Open(); return c; }
     public List<EquipmentSet> List() { using var c = Open(); using var q = c.CreateCommand(); q.CommandText = "SELECT id,name FROM equipment_craft_sets ORDER BY name"; using var r = q.ExecuteReader(); var result = new List<EquipmentSet>(); while (r.Read()) result.Add(new(r.GetInt64(0),r.GetString(1))); return result; }
-    public EquipmentSet Create(string name) { name = name.Trim(); if (name.Length == 0) throw new ArgumentException("Enter a set name."); using var c = Open(); using var q = c.CreateCommand(); q.CommandText = "INSERT INTO equipment_craft_sets(name) VALUES($name) RETURNING id"; q.Parameters.AddWithValue("$name", name); return new((long)q.ExecuteScalar()!, name); }
+    public EquipmentSet Create(string name) { name = name.Trim(); if (name.Length == 0) throw new ArgumentException(UiText.Get("Crafts.EnterArmourSetName")); using var c = Open(); using var q = c.CreateCommand(); q.CommandText = "INSERT INTO equipment_craft_sets(name) VALUES($name) RETURNING id"; q.Parameters.AddWithValue("$name", name); return new((long)q.ExecuteScalar()!, name); }
     public List<long> LoadItems(long id) { using var c = Open(); using var q = c.CreateCommand(); q.CommandText = "SELECT item_id FROM equipment_craft_set_items WHERE set_id=$id ORDER BY item_id"; q.Parameters.AddWithValue("$id", id); using var r = q.ExecuteReader(); var items = new List<long>(); while(r.Read()) items.Add(r.GetInt64(0)); return items; }
-    public void AddItem(long setId,long itemId) { if(itemId<=0) throw new ArgumentException("Choose a valid item."); using var c=Open(); using var q=c.CreateCommand(); q.CommandText="INSERT OR IGNORE INTO equipment_craft_set_items(set_id,item_id) VALUES($set,$item)"; q.Parameters.AddWithValue("$set",setId); q.Parameters.AddWithValue("$item",itemId); q.ExecuteNonQuery(); }
+    public void AddItem(long setId,long itemId) { if(itemId<=0) throw new ArgumentException(UiText.Get("Crafts.ChooseValidArmourSetItem")); using var c=Open(); using var q=c.CreateCommand(); q.CommandText="INSERT OR IGNORE INTO equipment_craft_set_items(set_id,item_id) VALUES($set,$item)"; q.Parameters.AddWithValue("$set",setId); q.Parameters.AddWithValue("$item",itemId); q.ExecuteNonQuery(); }
     public void RemoveItem(long setId,long itemId) { using var c=Open(); using var q=c.CreateCommand(); q.CommandText="DELETE FROM equipment_craft_set_items WHERE set_id=$set AND item_id=$item"; q.Parameters.AddWithValue("$set",setId); q.Parameters.AddWithValue("$item",itemId); q.ExecuteNonQuery(); }
 }

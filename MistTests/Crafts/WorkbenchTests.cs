@@ -17,7 +17,7 @@ public sealed class WorkbenchTests : IDisposable
     public WorkbenchTests()
     {
         Directory.CreateDirectory(_folder); var path = Path.Combine(_folder, "test.sqlite3"); CreateDatabase(path);
-        _db = new(path); _db.Open(); _benches = new(_db, new DoodadsService(_db).Profile); _crafts = new(_db);
+        _db = new(path); _db.Open(); _benches = new(_db, new DoodadsService(_db).Profile); _crafts = new(_db, new MistModules.Items.Services.ItemService(_db));
     }
     internal static void CreateDatabase(string path)
     {
@@ -119,7 +119,7 @@ public sealed class WorkbenchTests : IDisposable
     [Fact]
     public void CraftPackMembers_PreserveMembershipIdentityDuplicatesAndMissingCrafts()
     {
-        using (var c = _db.OpenConnection(false))
+        using (var c = CompactFixture.OpenSeedConnection(_db))
         using (var cmd = c.CreateCommand())
         {
             cmd.CommandText = "INSERT INTO craft_pack_crafts VALUES(4,70,99999); INSERT INTO craft_packs VALUES(777,'100%_pack');"
@@ -165,7 +165,7 @@ public sealed class WorkbenchTests : IDisposable
         Skip.IfNot(File.Exists(path), "Local game database is unavailable.");
         using var db = new GameDatabase(path); db.Open();
         var benches = new WorkbenchService(db, new DoodadsService(db).Profile);
-        var skills = new CraftingSkillsService(db, new SkillsService(db).Profile); var crafts = new CraftService(db);
+        var skills = new CraftingSkillsService(db, new SkillsService(db).Profile); var crafts = new CraftService(db, new MistModules.Items.Services.ItemService(db));
         var page = benches.Search("Carpentry"); Assert.NotEmpty(page.Rows);
         Assert.NotEmpty(crafts.Search("", workbenchId: page.Rows[0].Id).Rows);
         var skillPage = skills.Search(""); Assert.True(skillPage.Total > 100); Assert.True(skills.GetActabilities().Count > 5);

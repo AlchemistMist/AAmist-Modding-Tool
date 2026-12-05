@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 namespace MistModules.Crafts.Services;
 
 // Null selects all; -1 selects recipes without a category at this level.
@@ -23,9 +24,9 @@ public sealed record CraftCategoryCatalog(List<List<CraftCategory>> Levels, List
     {
         var paths = Paths.Where(p => selected.Matches(p.Categories, level)).ToList();
         long Count(long? id) => paths.Where(p => id is null || (id == -1 ? p.Categories.At(level) is null : p.Categories.At(level) == id)).Sum(p => p.Count);
-        var options = new List<CraftCategory> { new(null, $"All {"ABCD"[level]} categories ({Count(null):N0})") };
-        if (Count(-1) > 0) options.Add(new(-1, $"Unlisted ({Count(-1):N0})"));
-        options.AddRange(Levels[level].Where(c => Count(c.Id) > 0).Select(c => c with { Name = $"{c.Name} ({Count(c.Id):N0})" }));
+        var options = new List<CraftCategory> { new(null, UiText.Format("Crafts.RecipeCategoryLevelCount", "ABCD"[level], Count(null))) };
+        if (Count(-1) > 0) options.Add(new(-1, UiText.Format("Crafts.UnlistedRecipeCategoryCount", Count(-1))));
+        options.AddRange(Levels[level].Where(c => Count(c.Id) > 0).Select(c => c with { Name = UiText.Format("Crafts.NamedRecipeCategoryCount", c.Name, Count(c.Id)) }));
         return options;
     }
 
