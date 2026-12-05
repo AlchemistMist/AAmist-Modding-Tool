@@ -1,9 +1,19 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using MistCore.Db.Game.Editing;
 using Microsoft.Data.Sqlite;
 namespace MistModules.Quests.Services;
 
-public sealed record QuestDiagnostic(string Severity, string Message);
+public sealed record QuestDiagnostic(string Severity, string Message)
+{
+    public string DisplayText => UiText.Format("Quests.QuestDiagnosticWithSeverity", Severity switch
+    {
+        "Broken" => UiText.Get("Quests.BrokenDiagnosticSeverity"),
+        "Disabled" => UiText.Get("Quests.DisabledDiagnosticSeverity"),
+        "Check" => UiText.Get("Quests.CheckDiagnosticSeverity"),
+        _ => Severity
+    }, Message);
+}
 public sealed partial class QuestsService
 {
     public List<QuestDiagnostic> Diagnose(EntityDetail detail)
@@ -38,25 +48,25 @@ public sealed partial class QuestsService
         var result = new List<QuestDiagnostic>();
         void Add(string severity, string text) => result.Add(new(severity, text));
         var root = detail.Records.First(r => r.Table == "quest_contexts" && r.Id == detail.Id);
-        if (!InfoEnabled(root)) Add("Disabled", "Quest context enable flag is off.");
+        if (!InfoEnabled(root)) Add("Disabled", UiText.Get("Quests.QuestDisabledDiagnostic"));
         var minimum = EntityValue.Number(root, "min_level");
         var maximum = EntityValue.Number(root, "max_level");
-        if (maximum > 0 && minimum > maximum) Add("Broken", $"Level range is impossible: minimum {minimum}, maximum {maximum}.");
+        if (maximum > 0 && minimum > maximum) Add("Broken", UiText.Format("Quests.ImpossibleQuestLevelRange", minimum, maximum));
         var components = detail.Records.Where(r => r.Table == "quest_components" && EntityValue.Number(r, "quest_context_id") == detail.Id).ToList();
-        if (components.Count == 0) Add("Broken", "No quest components are defined.");
+        if (components.Count == 0) Add("Broken", UiText.Get("Quests.MissingQuestComponentsDiagnostic"));
         if (components.Count > 0 && !components.Any(r => EntityValue.Number(r, "component_kind_id") == 2))
-            Add("Check", "No Start stage. Check whether this quest is started by another quest, an item, or a script.");
+            Add("Check", UiText.Get("Quests.MissingStartStageDiagnostic"));
         if (components.Count > 0 && !components.Any(r => EntityValue.Number(r, "component_kind_id") == 8))
-            Add("Check", "No Reward stage. Check the completion path; some special quests complete without an NPC turn-in.");
+            Add("Check", UiText.Get("Quests.MissingRewardStageDiagnostic"));
         void CheckReference(EntityRecord row, string column, string table)
         {
             var id = EntityValue.Number(row, column);
             if (id > 0 && exists(table, id) == false)
-                Add("Broken", $"{row.Table} #{row.Id}: {column} references missing {table} #{id}.");
+                Add("Broken", UiText.Format("Quests.QuestMissingRecordReferenceDiagnostic", row.Table, row.Id, column, table, id));
         }
         foreach (var component in components)
         {
-            if (!InfoEnabled(component)) Add("Disabled", $"{StageName(EntityValue.Number(component, "component_kind_id"))} component #{component.Id} is disabled.");
+            if (!InfoEnabled(component)) Add("Disabled", UiText.Format("Quests.DisabledComponentDiagnostic", StageName(EntityValue.Number(component, "component_kind_id")), component.Id));
             CheckReference(component, "npc_id", "npcs");
             CheckReference(component, "skill_id", "skills");
             foreach (var req in detail.Records.Where(r => r.Table == "unit_reqs" && InfoEnabled(r)
@@ -69,11 +79,11 @@ public sealed partial class QuestsService
             {
                 var type = EntityValue.Format(act.Values.GetValueOrDefault("act_detail_type"));
                 var id = EntityValue.Number(act, "act_detail_id");
-                if (!InfoEnabled(act)) { Add("Disabled", $"Act #{act.Id} ({type}) is disabled. This does not disable the whole quest."); continue; }
+                if (!InfoEnabled(act)) { Add("Disabled", UiText.Format("Quests.DisabledActDiagnostic", act.Id, type)); continue; }
                 if (!Profile.Dispatches[0].Tables.TryGetValue(type, out var table))
-                    Add("Check", $"Act #{act.Id}: unknown act type {type}. Tool cannot verify it.");
+                    Add("Check", UiText.Format("Quests.UnknownActTypeDiagnostic", act.Id, type));
                 else if (!detail.Records.Any(r => r.Table == table && r.Id == id))
-                    Add("Broken", $"Act #{act.Id}: missing {table} definition #{id}.");
+                    Add("Broken", UiText.Format("Quests.MissingActDefinitionDiagnostic", act.Id, table, id));
                 else
                 {
                     var payload = detail.Records.First(r => r.Table == table && r.Id == id);

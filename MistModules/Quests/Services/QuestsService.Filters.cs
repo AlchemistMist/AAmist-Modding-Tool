@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using MistCore.Db.Game.Editing;
 
 namespace MistModules.Quests.Services;
@@ -35,8 +36,8 @@ public sealed partial class QuestsService
         var checks = DiagnoseBatch(page.Rows);
         return page with { Rows = page.Rows.Select(row => {
             var issues = checks[row.Id];
-            var state = issues.Any(i => i.Severity == "Broken") ? "Broken" : issues.Any(i => i.Severity == "Disabled") ? "Disabled" : "";
-            return row with { DiagnosticState = state, DiagnosticText = string.Join("\n", issues.Select(i => i.Severity + ": " + i.Message)) };
+            var state = issues.Any(i => i.Severity == UiText.Get("Quests.BrokenDiagnosticSeverity")) ? UiText.Get("Quests.BrokenDiagnosticSeverity") : issues.Any(i => i.Severity == UiText.Get("Quests.DisabledDiagnosticSeverity")) ? UiText.Get("Quests.DisabledDiagnosticSeverity") : "";
+            return row with { DiagnosticState = state, DiagnosticText = string.Join("\n", issues.Select(i => i.DisplayText)) };
         }).ToList() };
     }
 
@@ -67,11 +68,12 @@ public sealed partial class QuestsService
                     + "FROM localized_texts WHERE tbl_name=$table AND tbl_column_name='name' GROUP BY idx) ";
                 name = $"COALESCE(n.name,{name})";
             }
-            cmd.CommandText = prefix + $"SELECT s.id,COALESCE({name},'Unnamed') FROM ({source}) s "
+            cmd.CommandText = prefix + $"SELECT s.id,COALESCE({name},$unnamed) FROM ({source}) s "
                 + (named ? $"LEFT JOIN {table} d ON d.id=s.id " : "")
                 + (localized ? "LEFT JOIN names n ON n.idx=s.id " : "")
                 + "WHERE s.id IS NOT NULL ORDER BY s.id";
             cmd.Parameters.AddWithValue("$table", table);
+            cmd.Parameters.AddWithValue("$unnamed", UiText.Get("Quests.UnnamedQuestFilterOption"));
             using var r = cmd.ExecuteReader();
             while (r.Read())
             {
@@ -80,8 +82,8 @@ public sealed partial class QuestsService
             }
             return options;
         }
-        var categories = Read("quest_categories", "SELECT DISTINCT category_id AS id FROM quest_contexts", "All categories");
-        var kinds = new List<QuestFilterOption> { new(null, "All kinds") };
+        var categories = Read("quest_categories", "SELECT DISTINCT category_id AS id FROM quest_contexts", UiText.Get("Quests.AllQuestCategories"));
+        var kinds = new List<QuestFilterOption> { new(null, UiText.Get("Quests.AllQuestKinds")) };
         using (var cmd = c.CreateCommand())
         {
             cmd.Transaction = tx;
@@ -97,14 +99,14 @@ public sealed partial class QuestsService
     }
     public static string KindName(long id) => id switch
     {
-        1 => "Normal", 2 => "Main", 3 => "Saga", 4 => "Tutorial", 5 => "Hidden", 6 => "Task",
-        7 => "Daily", 8 => "Livelihood", 9 => "Group", 10 => "Daily hunt", 11 => "Daily livelihood",
-        12 => "Daily group", 13 => "Today", 14 => "Hero", 15 => "Weekly", 16 => "Expedition",
-        _ => $"Unknown kind {id}"
+        1 => UiText.Get("Quests.KindNormal"), 2 => UiText.Get("Quests.KindMain"), 3 => UiText.Get("Quests.KindSaga"), 4 => UiText.Get("Quests.KindTutorial"), 5 => UiText.Get("Quests.KindHidden"), 6 => UiText.Get("Quests.KindTask"),
+        7 => UiText.Get("Quests.KindDaily"), 8 => UiText.Get("Quests.KindLivelihood"), 9 => UiText.Get("Quests.KindGroup"), 10 => UiText.Get("Quests.KindDailyHunt"), 11 => UiText.Get("Quests.KindDailyLivelihood"),
+        12 => UiText.Get("Quests.KindDailyGroup"), 13 => UiText.Get("Quests.KindToday"), 14 => UiText.Get("Quests.KindHero"), 15 => UiText.Get("Quests.KindWeekly"), 16 => UiText.Get("Quests.KindExpedition"),
+        _ => UiText.Format("Quests.KindUnknown", id)
     };
     public static string StageName(long id) => id switch
     {
-        1 => "None", 2 => "Start", 3 => "Supply", 4 => "Progress", 5 => "Fail",
-        6 => "Ready", 7 => "Drop", 8 => "Reward", _ => $"Unknown stage {id}"
+        1 => UiText.Get("Quests.StageNone"), 2 => UiText.Get("Quests.StageStart"), 3 => UiText.Get("Quests.StageSupply"), 4 => UiText.Get("Quests.StageProgress"), 5 => UiText.Get("Quests.StageFail"),
+        6 => UiText.Get("Quests.QuestRequirementReady"), 7 => UiText.Get("Quests.StageDrop"), 8 => UiText.Get("Quests.StageReward"), _ => UiText.Format("Quests.StageUnknown", id)
     };
 }

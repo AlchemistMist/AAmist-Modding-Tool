@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Windows;
 using System.Windows.Controls;
 using MistCore.Data.Imaging;
@@ -24,9 +25,9 @@ public sealed class QuestInfoPanel : ScrollViewer
         HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
         Content = _sections;
     }
-    public void Clear(string message = "Select a quest to view its information.")
+    public void Clear(string? message = null)
     {
-        _sections.Children.Clear(); _sections.Children.Add(Text(message)); ScrollToTop();
+        _sections.Children.Clear(); _sections.Children.Add(Text(message ?? UiText.Get("Quests.SelectQuestInfoHint"))); ScrollToTop();
     }
     public void Show(QuestInfo info, IReadOnlyDictionary<string, System.Windows.Media.ImageSource?> icons)
     {
@@ -36,54 +37,54 @@ public sealed class QuestInfoPanel : ScrollViewer
             var findings = new StackPanel();
             foreach (var finding in info.Diagnostics)
             {
-                var text = Text(finding.Severity + ": " + finding.Message);
+                var text = Text(finding.DisplayText);
                 if (finding.Severity is "Broken" or "Disabled") text.SetResourceReference(TextBlock.ForegroundProperty,
                     finding.Severity == "Broken" ? "Theme.Error" : "Theme.QuestDisabled");
                 findings.Children.Add(text);
             }
-            AddSection("Quest issues", findings);
+            AddSection(UiText.Get("Quests.QuestIssuesHeading"), findings);
         }
-        _sections.Children.Add(Fields(info.Overview.Where(f => f.Label is "Kind" or "Level" or "Category id"), icons));
-        AddSection("Quest details", Fields(info.Overview, icons), false);
+        _sections.Children.Add(Fields(info.Overview.Where(f => f.FieldKey is "detail_id" or "level" or "category_id"), icons));
+        AddSection(UiText.Get("Quests.QuestDetailsHeading"), Fields(info.Overview, icons), false);
         if (info.Texts.Count > 0)
         {
             var story = new StackPanel();
             AddTexts(story, info.FormattedTexts, info.Texts);
-            AddSection("Quest text", story);
+            AddSection(UiText.Get("Quests.QuestTextHeading"), story);
         }
-        AddSection("Required quests", info.RequiredQuests.Count == 0 ? Text("No quest requirements defined.") : Fields(info.RequiredQuests, icons));
-        AddSection("Rewards and XP", Fields(info.Rewards, icons));
-        _sections.Children.Add(new TextBlock { Text = "Quest steps", FontSize = 18, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 10, 0, 6) });
+        AddSection(UiText.Get("Quests.RequiredQuestsHeading"), info.RequiredQuests.Count == 0 ? Text(UiText.Get("Quests.NoRequiredQuests")) : Fields(info.RequiredQuests, icons));
+        AddSection(UiText.Get("Quests.RewardsAndXpHeading"), Fields(info.Rewards, icons));
+        _sections.Children.Add(new TextBlock { Text = UiText.Get("Quests.QuestStepsHeading"), FontSize = 18, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 10, 0, 6) });
         foreach (var step in info.Steps)
         {
             var body = new StackPanel();
             AddTexts(body, step.FormattedTexts, step.Texts);
             if (step.Fields.Count > 0)
             {
-                body.Children.Add(Fields(step.Fields.Where(f => f.Label is "Npc id" or "Skill id" && f.Value.Contains("(#")), icons));
-                body.Children.Add(new Expander { Header = "Component details", Content = Fields(step.Fields, icons), Margin = new Thickness(6, 4, 6, 4) });
+                body.Children.Add(Fields(step.Fields.Where(f => f.FieldKey is "npc_id" or "skill_id" && f.Entity is not null), icons));
+                body.Children.Add(new Expander { Header = UiText.Get("Quests.QuestComponentDetailsHeading"), Content = Fields(step.Fields, icons), Margin = new Thickness(6, 4, 6, 4) });
             }
             if (step.Requirements.Count > 0)
             {
-                body.Children.Add(Text("Requirements", true));
+                body.Children.Add(Text(UiText.Get("Quests.QuestRequirementsHeading"), true));
                 body.Children.Add(Fields(step.Requirements, icons));
             }
             for (var index = 0; index < step.Acts.Count; index++)
             {
                 var act = step.Acts[index];
-                body.Children.Add(Text($"Act {index + 1}: {act.Name} (#{act.Id})" + (act.Enabled ? "" : " - disabled"), true));
-                var visible = act.Fields.Where(f => f.Label is not ("Id" or "Use alias" or "Quest act obj alias id" or "Grade id")
-                    && (f.Value is not ("0" or "Yes" or "No" or "") || f.Label is "Count" or "XP" or "Amount" or "Definition" or "Point"));
+                body.Children.Add(Text(UiText.Format("Quests.QuestActHeading", index + 1, act.Name, act.Id, act.Enabled ? "" : UiText.Get("Quests.DisabledHeadingSuffix")), true));
+                var visible = act.Fields.Where(f => f.FieldKey is not ("id" or "use_alias" or "quest_act_obj_alias_id" or "grade_id")
+                    && (!f.IsTrivial || f.FieldKey is "count" or "exp" or "amount" or "definition" or "point"));
                 body.Children.Add(Fields(visible, icons));
-                body.Children.Add(new Expander { Header = "Act details", Content = Fields(act.Fields, icons), Margin = new Thickness(6, 2, 6, 6) });
+                body.Children.Add(new Expander { Header = UiText.Get("Quests.QuestActDetailsHeading"), Content = Fields(act.Fields, icons), Margin = new Thickness(6, 2, 6, 6) });
             }
-            if (step.Acts.Count == 0) body.Children.Add(Text("No acts defined for this step."));
-            AddSection($"{step.Name} - component #{step.Id}", body);
+            if (step.Acts.Count == 0) body.Children.Add(Text(UiText.Get("Quests.NoActsForQuestStep")));
+            AddSection(UiText.Format("Quests.QuestStepHeading", step.Name, step.Id), body);
         }
-        if (info.Steps.Count == 0) _sections.Children.Add(Text("No quest steps defined."));
+        if (info.Steps.Count == 0) _sections.Children.Add(Text(UiText.Get("Quests.NoQuestSteps")));
         var notes = new StackPanel();
         foreach (var note in info.Notes) notes.Children.Add(Text(note));
-        AddSection("Definition notes", notes, false);
+        AddSection(UiText.Get("Quests.QuestDefinitionNotesHeading"), notes, false);
         ScrollToTop();
     }
     private void AddSection(string title, FrameworkElement body, bool expanded = true)
@@ -104,7 +105,7 @@ public sealed class QuestInfoPanel : ScrollViewer
         if (formatted.Any(t => t.PlainText != t.Raw))
         {
             var raw = new StackPanel(); foreach (var text in formatted) raw.Children.Add(Text(text.Raw));
-            panel.Children.Add(new Expander { Header = "Original game text", Content = raw, Margin = new Thickness(6, 2, 6, 6) });
+            panel.Children.Add(new Expander { Header = UiText.Get("Quests.OriginalGameTextHeading"), Content = raw, Margin = new Thickness(6, 2, 6, 6) });
         }
     }
     private StackPanel Fields(IEnumerable<QuestInfoField> fields, IReadOnlyDictionary<string, System.Windows.Media.ImageSource?> icons)
@@ -119,7 +120,7 @@ public sealed class QuestInfoPanel : ScrollViewer
                 DockPanel.SetDock(image, Dock.Left); row.Children.Add(image);
             }
             var display = new TextBlock { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
-            display.Inlines.Add(new Run(field.Label + ": "));
+            display.Inlines.Add(new Run(UiText.Format("Quests.QuestFieldLabelPrefix", field.Label)));
             if (field.Entity is { } entity) display.Inlines.Add(EntityLink.Create(entity, _open, Icon, field.Value));
             else display.Inlines.Add(new Run(field.Value));
             FieldHelp.Apply(display, field.Help);

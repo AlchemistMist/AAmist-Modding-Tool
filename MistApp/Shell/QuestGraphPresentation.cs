@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
@@ -18,7 +19,7 @@ public sealed class QuestGraphPort : INotifyPropertyChanged
     private Point _anchor;
     public required QuestGraphNode Node { get; init; }
     public required bool Input { get; init; }
-    public string Title => Node.Scope == "chain" ? Input ? "Requires" : "Completed" : Input ? "Owner / stage" : "Contains / next";
+    public string Title => Node.Scope == "chain" ? Input ? UiText.Get("Quests.GraphPortRequires") : UiText.Get("Quests.GraphPortCompleted") : Input ? UiText.Get("Quests.GraphPortOwnerStage") : UiText.Get("Quests.GraphPortContainsNext");
     public bool CanConnect => Node.Scope == "chain";
     public Point Anchor { get => _anchor; set { _anchor = value; PropertyChanged?.Invoke(this, new(nameof(Anchor))); } }
     public event PropertyChangedEventHandler? PropertyChanged;

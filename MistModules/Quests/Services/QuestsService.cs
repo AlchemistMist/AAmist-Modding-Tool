@@ -1,5 +1,6 @@
 // Author: AAmistAI
 using System.Text.Json;
+using MistCore.Localisation;
 using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
 namespace MistModules.Quests.Services;
@@ -13,7 +14,7 @@ public sealed partial class QuestsService : EntityService
     {
         using var stream = typeof(QuestsService).Assembly.GetManifestResourceStream("MistModules.Quests.Services.dispatch.json")!;
         var acts = JsonSerializer.Deserialize<Dictionary<string, string>>(stream)!;
-        return new("Quests", "quest_contexts",
+        return new(UiText.GetOrDefault("Shell.QuestsModuleTitle", "Quests"), "quest_contexts",
         [
             new("quest_contexts", "id", "quest_components", "quest_context_id"),
             new("quest_components", "id", "quest_acts", "quest_component_id"),

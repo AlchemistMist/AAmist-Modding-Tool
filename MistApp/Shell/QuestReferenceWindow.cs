@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -24,13 +25,13 @@ public sealed class QuestReferenceWindow : Window
     public long? SelectedId { get; private set; }
     public QuestReferenceWindow(QuestsService service, string table)
     {
-        _service = service; _table = table; Title = "Choose " + table.Replace('_', ' '); Width = 620; Height = 650; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        _service = service; _table = table; Title = UiText.Format("Quests.ChooseReferenceWindowTitle", QuestsService.ReferenceTableLabel(table)); Width = 620; Height = 650; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         var root = new DockPanel { Margin = new Thickness(12) }; var top = new StackPanel();
-        top.Children.Add(_query); var search = new Button { Content = "Search", Margin = new Thickness(0, 6, 0, 6) }; top.Children.Add(search); top.Children.Add(_status);
+        top.Children.Add(_query); var search = new Button { Content = UiText.Get("Common.Search"), Margin = new Thickness(0, 6, 0, 6) }; top.Children.Add(search); top.Children.Add(_status);
         DockPanel.SetDock(top, Dock.Top); root.Children.Add(top);
-        var choose = new Button { Content = "Use selected reference", Margin = new Thickness(0, 6, 0, 0) }; DockPanel.SetDock(choose, Dock.Bottom); root.Children.Add(choose);
-        _list.Columns.Add(new DataGridTextColumn { Header = "ID", Binding = new Binding("Id"), Width = 85 });
-        _list.Columns.Add(new DataGridTextColumn { Header = "Name", Binding = new Binding("Name"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+        var choose = new Button { Content = UiText.Get("Quests.UseSelectedQuestReferenceButton"), Margin = new Thickness(0, 6, 0, 0) }; DockPanel.SetDock(choose, Dock.Bottom); root.Children.Add(choose);
+        _list.Columns.Add(new DataGridTextColumn { Header = UiText.Get("Common.Id"), Binding = new Binding("Id"), Width = 85 });
+        _list.Columns.Add(new DataGridTextColumn { Header = UiText.Get("Common.Name"), Binding = new Binding("Name"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
         _list.ItemsSource = _rows; root.Children.Add(_list); Content = root;
         search.Click += async (_, _) => await Search(false);
         _query.KeyDown += async (_, e) => { if (e.Key == Key.Enter) { await Search(false); e.Handled = true; } };
@@ -49,9 +50,9 @@ public sealed class QuestReferenceWindow : Window
             var page = await Task.Run(() => _service.SearchReferences(_table, _applied, after));
             if (!more) { _rows.Clear(); _total = page.Total; }
             foreach (var row in page.Rows) _rows.Add(row); _more = page.Rows.Count == 500 && _rows.Count < _total;
-            _status.Text = $"{_rows.Count:N0} of {_total:N0} matches";
+            _status.Text = UiText.Format("Quests.ReferenceMatchesCount", _rows.Count, _total);
         }
-        catch (Exception ex) { _status.Text = ex.Message; }
+        catch (Exception ex) { _status.Text = UiText.Format("Quests.SearchQuestReferencesError", ex.Message); }
         finally { _busy = false; }
     }
 }

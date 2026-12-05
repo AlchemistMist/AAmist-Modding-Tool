@@ -1,6 +1,8 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Text.Json;
 using Microsoft.Data.Sqlite;
+using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
 
 namespace MistModules.Quests.Services;
@@ -10,7 +12,7 @@ public sealed partial class QuestsService
     public GameInformationReader OpenInformation() => new(_database);
     public EntityPage SearchReferences(string table, string query, long? after = null)
     {
-        if (!FieldDefinitions.Values.Any(d => d.ReferenceTable == table) && table is not ("npcs" or "items" or "quest_monster_groups")) throw new ArgumentException("Unsupported reference table.");
+        if (!FieldDefinitions.Values.Any(d => d.ReferenceTable == table) && table is not ("npcs" or "items" or "quest_monster_groups")) throw new ArgumentException(UiText.Get("Quests.UnsupportedQuestReferenceTable"));
         return new EntityService(_database, new(table, table, [], [], [])).Search(query, after);
     }
     public IReadOnlyList<long> MonsterGroupMembers(long id)
@@ -70,10 +72,24 @@ public sealed partial class QuestsService
     public static bool Flag(object? value) => EntityValue.Format(value).ToLowerInvariant() is "t" or "true" or "1";
     public static string RequirementState(long kind) => kind switch
     { 31 => "Completed", 32 => "In progress", 33 => "Ready", 36 => "Not completed", 37 => "Progress or ready", 72 => "Not in progress", 73 => "Not ready", _ => $"Requirement {kind}" };
+    public static string DisplayLinkKind(string kind) => kind switch
+    {
+        "Completed" => UiText.Get("Quests.QuestRequirementCompleted"),
+        "In progress" => UiText.Get("Quests.QuestRequirementInProgress"),
+        "Ready" => UiText.Get("Quests.QuestRequirementReady"),
+        "Not completed" => UiText.Get("Quests.QuestRequirementNotCompleted"),
+        "Progress or ready" => UiText.Get("Quests.QuestRequirementProgressOrReady"),
+        "Not in progress" => UiText.Get("Quests.QuestRequirementNotInProgress"),
+        "Not ready" => UiText.Get("Quests.QuestRequirementNotReady"),
+        "Auto-accept" => UiText.Get("Quests.QuestLinkAutoAccept"),
+        _ when kind.StartsWith("Requirement ", StringComparison.Ordinal) =>
+            UiText.Format("Quests.UnknownRequirementLink", kind["Requirement ".Length..]),
+        _ => kind
+    };
     public void IncludeChain(QuestWorkspace workspace, long seed)
     {
         var graph = ReadGraph(); var byId = graph.Quests.ToDictionary(q => q.Id);
-        if (!byId.ContainsKey(seed)) throw new ArgumentException("The selected quest does not exist.");
+        if (!byId.ContainsKey(seed)) throw new ArgumentException(UiText.Get("Quests.SelectedQuestMissing"));
         var adjacency = new Dictionary<long, HashSet<long>>();
         foreach (var link in graph.Links.Where(l => l.Enabled && l.Source != l.Target && l.Kind is "Completed" or "Auto-accept"))
         {
@@ -108,17 +124,22 @@ public sealed partial class QuestsService
         workspace.Drafts.Add(draft); return draft;
     }
     public static EntityRecord CloneRecord(EntityRecord row) => row with { Columns = row.Columns.ToList(), Values = new(row.Values) };
+    public bool IsDraftFieldReadOnly(QuestDraft draft, EntityRecord row, EntityColumn column)
+    {
+        var isNew = draft.Added.Contains(row.Key);
+        return IsFieldReadOnly(row, column, isNew)
+            || isNew && !_database.CanEditSource && row.Table == "localized_texts"
+              && GameLocalisation.IsLanguageColumn(column.Name) && column.Name != _database.Localisation.PreferredColumn;
+    }
+
     public void SetField(QuestDraft draft, EntityRecord row, EntityColumn column, string text, bool isNull = false)
     {
-        if (IsReadOnly(row, column)) throw new ArgumentException("This identity or ownership field cannot be changed.");
-        if (!IsQuestOwned(row)) throw new ArgumentException("This is a shared definition. Open it in its own editor.");
+        if (IsDraftFieldReadOnly(draft, row, column)) throw new ArgumentException(UiText.Get("Quests.ReadOnlyQuestIdentityField"));
+        if (!IsQuestOwned(row)) throw new ArgumentException(UiText.Get("Quests.SharedQuestDefinitionEdit"));
         if (Profile.Dispatches[0].Tables.Values.Contains(row.Table) && IsSharedPayload(row))
-            throw new ArgumentException("This act payload is shared. Make a local copy of its act before changing it.");
+            throw new ArgumentException(UiText.Get("Quests.SharedActPayloadEdit"));
         row.Values[column.Name] = EntityValue.Parse(column, text, isNull, row.Values.GetValueOrDefault(column.Name));
-        if (row.Table == "quest_contexts" && column.Name == "name")
-            foreach (var translation in draft.Records.Where(r => r.Table == "localized_texts" && EntityValue.Format(r.Values.GetValueOrDefault("tbl_name")) == "quest_contexts" &&
-                EntityValue.Number(r, "idx") == draft.Id && EntityValue.Format(r.Values.GetValueOrDefault("tbl_column_name")) == "name" && r.Values.ContainsKey("en_us")))
-                translation.Values["en_us"] = isNull ? null : text;
+
     }
     public bool IsQuestOwned(EntityRecord row) => row.Table is "quest_contexts" or "quest_components" or "quest_acts" or "unit_reqs" or "quest_context_texts" or "quest_component_texts" ||
         row.Table == "localized_texts" && EntityValue.Format(row.Values.GetValueOrDefault("tbl_name")) is "quest_contexts" or "quest_context_texts" or "quest_component_texts" ||
@@ -147,7 +168,7 @@ public sealed partial class QuestsService
             columns.Add(new(r.GetString(1), r.GetString(2), r.GetInt64(3) != 0, r.GetInt64(5) != 0));
             defaults[r.GetString(1)] = r.IsDBNull(4) ? null : r.GetString(4);
         }
-        if (!columns.Any(col => col.Name == "id")) throw new InvalidOperationException($"Missing table {table}.");
+        if (!columns.Any(col => col.Name == "id")) throw new InvalidOperationException(UiText.Format("Quests.MissingQuestTableError", table));
         var fields = new Dictionary<string, object?>();
         foreach (var col in columns)
         {
@@ -172,14 +193,14 @@ public sealed partial class QuestsService
     }
     public EntityRecord AddComponent(QuestWorkspace workspace, QuestDraft draft, long stage)
     {
-        if (stage is < 1 or > 8) throw new ArgumentException("Invalid component stage.");
+        if (stage is < 1 or > 8) throw new ArgumentException(UiText.Get("Quests.InvalidQuestComponentStage"));
         var row = NewRow(workspace, "quest_components", new Dictionary<string, object?> { ["quest_context_id"] = draft.Id, ["component_kind_id"] = stage, ["or_unit_reqs"] = "f", ["next_component"] = 0L });
         AddRow(draft, row); return row;
     }
     public EntityRecord AddAct(QuestWorkspace workspace, QuestDraft draft, long component, string type)
     {
-        if (!draft.Records.Any(r => r.Table == "quest_components" && r.Id == component)) throw new ArgumentException("Select an owned component.");
-        if (!Profile.Dispatches[0].Tables.TryGetValue(type, out var table)) throw new ArgumentException("Unknown act type.");
+        if (!draft.Records.Any(r => r.Table == "quest_components" && r.Id == component)) throw new ArgumentException(UiText.Get("Quests.SelectOwnedQuestComponent"));
+        if (!Profile.Dispatches[0].Tables.TryGetValue(type, out var table)) throw new ArgumentException(UiText.Get("Quests.InvalidQuestActType"));
         var payload = NewRow(workspace, table, new Dictionary<string, object?> { ["count"] = 1L, ["exp"] = 0L, ["amount"] = 0L, ["limit_time"] = 300000L }); AddRow(draft, payload);
         var row = NewRow(workspace, "quest_acts", new Dictionary<string, object?> { ["quest_component_id"] = component, ["act_detail_type"] = type, ["act_detail_id"] = payload.Id, ["enable"] = "t" });
         AddRow(draft, row); return row;
@@ -193,7 +214,7 @@ public sealed partial class QuestsService
             var type = EntityValue.Format(act.Values["act_detail_type"]);
             if (!Profile.Dispatches[0].Tables.TryGetValue(type, out var target) ||
                 !original.Records.Any(r => r.Table == target && r.Id == EntityValue.Number(act, "act_detail_id")))
-                throw new ArgumentException("Cannot clone a quest with unmapped or missing act payloads. Inspect its definitions first.");
+                throw new ArgumentException(UiText.Get("Quests.CannotCloneQuestWithMissingPayload"));
         }
         var root = original.Records.Single(r => r.Table == "quest_contexts" && r.Id == source);
         var copy = NewRow(workspace, root.Table, root.Values); copy.Values["name"] = EntityValue.Format(root.Values["name"]) + " (copy)";
@@ -235,7 +256,7 @@ public sealed partial class QuestsService
     public void MakeActLocal(QuestWorkspace workspace, QuestDraft draft, EntityRecord act)
     {
         var type = EntityValue.Format(act.Values["act_detail_type"]);
-        if (!Profile.Dispatches[0].Tables.TryGetValue(type, out var target)) throw new ArgumentException("Unknown payload ownership.");
+        if (!Profile.Dispatches[0].Tables.TryGetValue(type, out var target)) throw new ArgumentException(UiText.Get("Quests.UnknownActPayloadOwnership"));
         var original = draft.Records.Single(r => r.Table == target && r.Id == EntityValue.Number(act, "act_detail_id"));
         var payload = NewRow(workspace, target, original.Values); AddRow(draft, payload);
         var copy = NewRow(workspace, "quest_acts", act.Values); copy.Values["act_detail_id"] = payload.Id; AddRow(draft, copy);
@@ -243,7 +264,7 @@ public sealed partial class QuestsService
     }
     public void RemoveAct(QuestDraft draft, EntityRecord row)
     {
-        if (row.Table != "quest_acts") throw new ArgumentException("Select an act.");
+        if (row.Table != "quest_acts") throw new ArgumentException(UiText.Get("Quests.SelectQuestAct"));
         RemoveRow(draft, row);
         var type = EntityValue.Format(row.Values.GetValueOrDefault("act_detail_type")); var id = EntityValue.Number(row, "act_detail_id");
         if (Profile.Dispatches[0].Tables.TryGetValue(type, out var table) &&
@@ -256,18 +277,18 @@ public sealed partial class QuestsService
     }
     public void Connect(QuestWorkspace workspace, long source, long target, long? targetComponent = null)
     {
-        if (source == target) throw new ArgumentException("A quest cannot require its own completion.");
-        if (!workspace.Quests.Any(q => q.Id == source) || !workspace.Quests.Any(q => q.Id == target)) throw new ArgumentException("Add both quests to the workspace first.");
+        if (source == target) throw new ArgumentException(UiText.Get("Quests.QuestCannotRequireItself"));
+        if (!workspace.Quests.Any(q => q.Id == source) || !workspace.Quests.Any(q => q.Id == target)) throw new ArgumentException(UiText.Get("Quests.BothQuestsRequiredInWorkspace"));
         if (workspace.Links.Any(l => l.Source == source && l.Target == target && l.Kind == "Completed" && l.Enabled)) return;
         var visited = new HashSet<long>(); var pending = new Stack<long>(); pending.Push(target);
         while (pending.TryPop(out var id))
         {
-            if (id == source) throw new ArgumentException("This connection would create a completion dependency cycle.");
+            if (id == source) throw new ArgumentException(UiText.Get("Quests.QuestCompletionCycle"));
             if (visited.Add(id)) foreach (var link in workspace.Links.Where(l => l.Enabled && l.Source == id && l.Kind is "Completed" or "Auto-accept")) pending.Push(link.Target);
         }
         var draft = Draft(workspace, target);
         var component = draft.Records.Where(r => r.Table == "quest_components" && EntityValue.Number(r, "component_kind_id") == 2 && (targetComponent == null || r.Id == targetComponent)).OrderBy(r => r.Id).FirstOrDefault()
-            ?? throw new ArgumentException("The target has no Start component. Add one before connecting.");
+            ?? throw new ArgumentException(UiText.Get("Quests.QuestTargetStartStageRequired"));
         var row = NewRow(workspace, "unit_reqs", new Dictionary<string, object?> { ["owner_id"] = component.Id, ["owner_type"] = "QuestComponent", ["kind_id"] = 31L,
             ["value1"] = source, ["value2"] = 0L, ["value3"] = 0L, ["enable"] = "t", ["display_msg"] = "t" });
         AddRow(draft, row); workspace.Links.Add(new(source, target, "Completed", row.Table, row.Id, component.Id, 2, true));
@@ -275,7 +296,7 @@ public sealed partial class QuestsService
     public void Disconnect(QuestWorkspace workspace, QuestGraphLink link)
     {
         var draft = Draft(workspace, link.Table == "unit_reqs" ? link.Target : link.Source);
-        var row = draft.Records.FirstOrDefault(r => r.Table == link.Table && r.Id == link.RowId) ?? throw new ArgumentException("The link row was not loaded.");
+        var row = draft.Records.FirstOrDefault(r => r.Table == link.Table && r.Id == link.RowId) ?? throw new ArgumentException(UiText.Get("Quests.QuestLinkRowNotLoaded"));
         RemoveRow(draft, row); workspace.Links.Remove(link);
         // Do not remove either quest, any draft, or any node position.
     }
@@ -310,9 +331,9 @@ public sealed partial class QuestsService
     public void ApplyWorkspace(QuestWorkspace workspace)
     {
         var dirty = workspace.Drafts.Where(d => d.Dirty).ToArray(); if (dirty.Length == 0) return;
-        using var c = _database.OpenConnection(false); using var tx = c.BeginTransaction();
+        using var c = _database.OpenCreationConnection(); using var tx = c.BeginTransaction();
         foreach (var draft in dirty.Where(d => d.Original != null))
-            if (!SameSnapshot(draft.Original!, Load(c, tx, draft.Id))) throw new InvalidOperationException($"Quest #{draft.Id} changed in another editor. No changes applied; retain/export your workspace and reload.");
+            if (!SameSnapshot(draft.Original!, Load(c, tx, draft.Id))) throw new InvalidOperationException(UiText.Format("Quests.QuestWorkspaceChangedInAnotherEditorError", draft.Id));
         foreach (var draft in dirty)
         {
             foreach (var row in draft.Records)
@@ -320,8 +341,8 @@ public sealed partial class QuestsService
                 var before = draft.Original?.Records.FirstOrDefault(r => r.Key == row.Key);
                 var changed = before == null || row.Values.Any(v => EntityValue.Format(v.Value) != EntityValue.Format(before.Values.GetValueOrDefault(v.Key)));
                 if (!changed) continue;
-                if (!IsQuestOwned(row)) throw new ArgumentException("Shared records cannot be changed by the quest editor.");
-                if (before != null && Profile.Dispatches[0].Tables.Values.Contains(row.Table) && IsSharedPayload(row)) throw new ArgumentException("A payload is shared. Make a local act copy before changing it.");
+                if (!IsQuestOwned(row)) throw new ArgumentException(UiText.Get("Quests.SharedQuestRecordsCannotChange"));
+                if (before != null && Profile.Dispatches[0].Tables.Values.Contains(row.Table) && IsSharedPayload(row)) throw new ArgumentException(UiText.Get("Quests.SharedPayloadCopyRequired"));
                 foreach (var field in row.Columns)
                 {
                     var old = before?.Values.GetValueOrDefault(field.Name);
@@ -331,9 +352,9 @@ public sealed partial class QuestsService
                     var target = EntityValue.Number(row, field.Name);
                     if (reference == null || target <= 0) continue;
                     if (workspace.Drafts.Any(d => d.Records.Any(r => r.Table == reference && r.Id == target && d.Added.Contains(r.Key)))) continue;
-                    if (!HasTable(c, tx, reference)) throw new ArgumentException($"Missing reference table {reference}.");
+                    if (!HasTable(c, tx, reference)) throw new ArgumentException(UiText.Format("Quests.MissingQuestReferenceTableError", reference));
                     using var check = EditCommand(c, tx, $"SELECT COUNT(*) FROM {Quote(reference)} WHERE id=$id"); check.Parameters.AddWithValue("$id", target);
-                    if (Convert.ToInt64(check.ExecuteScalar()) == 0) throw new ArgumentException($"{row.Table}.{field.Name} references missing {reference} #{target}.");
+                    if (Convert.ToInt64(check.ExecuteScalar()) == 0) throw new ArgumentException(UiText.Format("Quests.QuestMissingReferenceError", row.Table, field.Name, reference, target));
                 }
             }
         }
@@ -344,24 +365,23 @@ public sealed partial class QuestsService
         }
         var inserts = dirty.SelectMany(d => d.Records.Where(r => d.Added.Contains(r.Key))).DistinctBy(r => r.Key)
             .OrderBy(r => r.Table == "quest_contexts" ? 0 : r.Table == "quest_components" ? 1 : r.Table == "quest_acts" ? 3 : 2).ToArray();
-        foreach (var row in inserts)
+        _database.Text.InsertRecords(c, tx, inserts.Select(row =>
         {
-            var fields = row.Columns.Where(col => row.Values.ContainsKey(col.Name)).ToArray();
-            using var cmd = EditCommand(c, tx, $"INSERT INTO {Quote(row.Table)} ({string.Join(",", fields.Select(f => Quote(f.Name)))}) VALUES ({string.Join(",", fields.Select((_, i) => "$v" + i))})");
-            for (var i = 0; i < fields.Length; i++)
+            var fields = row.Columns.Where(col => row.Values.ContainsKey(col.Name));
+            IReadOnlyDictionary<string, object?> values = fields.ToDictionary(col => col.Name, col =>
             {
-                var col = fields[i]; var value = row.Values[col.Name];
-                cmd.Parameters.AddWithValue("$v" + i, EntityValue.Parse(col, EntityValue.Format(value), value is null, value) ?? DBNull.Value);
-            }
-            cmd.ExecuteNonQuery();
-        }
+                var value = row.Values[col.Name];
+                return EntityValue.Parse(col, EntityValue.Format(value), value is null, value);
+            });
+            return (row.Table, values);
+        }));
         foreach (var draft in dirty)
             foreach (var key in draft.Removed.Distinct())
             {
                 var row = draft.Original!.Records.Single(r => r.Key == key);
-                if (row.Table is not ("unit_reqs" or "quest_acts")) throw new ArgumentException("Only owned relationship rows may be removed.");
+                if (row.Table is not ("unit_reqs" or "quest_acts")) throw new ArgumentException(UiText.Get("Quests.OnlyOwnedQuestRelationsCanBeRemoved"));
                 using var cmd = EditCommand(c, tx, $"DELETE FROM {Quote(row.Table)} WHERE id=$id"); cmd.Parameters.AddWithValue("$id", row.Id);
-                if (cmd.ExecuteNonQuery() != 1) throw new InvalidOperationException("A relationship changed while saving.");
+                if (cmd.ExecuteNonQuery() != 1) throw new InvalidOperationException(UiText.Get("Quests.QuestRelationChangedWhileSaving"));
             }
         tx.Commit();
         foreach (var draft in dirty)

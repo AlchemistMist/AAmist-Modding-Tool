@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -17,7 +18,7 @@ public sealed class QuestsView : UserControl, IDataWindowSessionContent, IEntity
     private readonly ComboBox _kind = new() { DisplayMemberPath = "Label" };
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
     private readonly Dictionary<string, CheckBox> _tags = new();
-    private readonly CheckBox _allTags = new() { Content = "Match all selected tags", IsChecked = true, Margin = new Thickness(0, 4, 0, 8) };
+    private readonly CheckBox _allTags = new() { Content = UiText.Get("Quests.MatchAllSelectedTags"), IsChecked = true, Margin = new Thickness(0, 4, 0, 8) };
     private bool _loading, _ready, _infoLoading;
     private int _infoVersion;
     private WorkspaceState? _restore;
@@ -28,18 +29,18 @@ public sealed class QuestsView : UserControl, IDataWindowSessionContent, IEntity
         _service = service;
         _editor = new(service, browseOnly: questInfo);
         var filters = new StackPanel { Margin = new Thickness(0, 8, 0, 0) };
-        filters.Children.Add(new TextBlock { Text = "Quest category", Margin = new Thickness(0, 0, 0, 4) });
+        filters.Children.Add(new TextBlock { Text = UiText.Get("Quests.QuestCategoryFilterLabel"), Margin = new Thickness(0, 0, 0, 4) });
         filters.Children.Add(_category);
-        filters.Children.Add(new TextBlock { Text = "Quest kind", Margin = new Thickness(0, 0, 0, 4) });
+        filters.Children.Add(new TextBlock { Text = UiText.Get("Quests.QuestKindFilterLabel"), Margin = new Thickness(0, 0, 0, 4) });
         filters.Children.Add(_kind); filters.Children.Add(_status);
         var tagPanel = new StackPanel();
         tagPanel.Children.Add(_allTags);
         foreach (var tag in QuestTagRules.Options)
         {
-            var check = new CheckBox { Content = tag.Label, Margin = new Thickness(0, 2, 0, 2), ToolTip = "Definition tag, not a guarantee of runtime support or acquisition method." };
+            var check = new CheckBox { Content = tag.Label, Margin = new Thickness(0, 2, 0, 2), ToolTip = UiText.Get("Quests.QuestTagFilterHint") };
             _tags[tag.Id] = check; tagPanel.Children.Add(check);
         }
-        filters.Children.Add(new Expander { Header = "Quest tags", Content = new ScrollViewer { Content = tagPanel, MaxHeight = 240, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }, Margin = new Thickness(0, 8, 0, 0) });
+        filters.Children.Add(new Expander { Header = UiText.Get("Quests.QuestTagsFilterHeading"), Content = new ScrollViewer { Content = tagPanel, MaxHeight = 240, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }, Margin = new Thickness(0, 8, 0, 0) });
         _editor.SetSearchFilters(filters); Content = _editor;
         if (questInfo)
         {
@@ -48,7 +49,7 @@ public sealed class QuestsView : UserControl, IDataWindowSessionContent, IEntity
             _editor.DetailLoaded += async detail =>
             {
                 var version = ++_infoVersion;
-                panel.Clear(detail is null ? "Select a quest to view its information." : "Loading quest information...");
+                panel.Clear(detail is null ? UiText.Get("Quests.SelectQuestInfoHint") : UiText.Get("Quests.LoadingQuestInformation"));
                 if (detail is null) { _infoLoading = false; return; }
                 _infoLoading = true; _editor.IsEnabled = false;
                 try
@@ -60,7 +61,7 @@ public sealed class QuestsView : UserControl, IDataWindowSessionContent, IEntity
                     });
                     if (version == _infoVersion) panel.Show(loaded.Info, loaded.Icons);
                 }
-                catch (Exception ex) { if (version == _infoVersion) panel.Clear("Unable to load quest information: " + ex.Message); }
+                catch (Exception ex) { if (version == _infoVersion) panel.Clear(UiText.Format("Quests.QuestInformationLoadError", ex.Message)); }
                 finally
                 {
                     if (version == _infoVersion)
@@ -83,9 +84,9 @@ public sealed class QuestsView : UserControl, IDataWindowSessionContent, IEntity
                     .OrderBy(r => MistCore.Db.Game.Editing.EntityValue.Number(r, "component_kind_id"))
                     .ThenBy(r => r.Id)
                     .Select(r => $"{QuestsService.StageName(MistCore.Db.Game.Editing.EntityValue.Number(r, "component_kind_id"))} (#{r.Id})");
-                summary.Text = $"Kind: {QuestsService.KindName(MistCore.Db.Game.Editing.EntityValue.Number(root, "detail_id"))}\n"
-                    + "Stages: " + string.Join(", ", stages)
-                    + "\n" + string.Join("\n", _service.Diagnose(detail).Select(d => d.Severity + ": " + d.Message));
+                summary.Text = UiText.Format("Quests.QuestKindSummary", QuestsService.KindName(MistCore.Db.Game.Editing.EntityValue.Number(root, "detail_id"))) + "\n"
+                    + UiText.Format("Quests.QuestStagesSummary", string.Join(", ", stages))
+                    + "\n" + string.Join("\n", _service.Diagnose(detail).Select(d => d.DisplayText));
             };
         }
         _editor.SearchStarting += () => _service.Filter = Selected;
@@ -120,7 +121,7 @@ public sealed class QuestsView : UserControl, IDataWindowSessionContent, IEntity
             }
             _status.Text = ""; _editor.IsEnabled = !_infoLoading;
         }
-        catch (Exception ex) { _status.Text = ex.Message; }
+        catch (Exception ex) { _status.Text = UiText.Format("Quests.OpenQuestSearchError", ex.Message); }
         finally { _loading = false; _category.IsEnabled = _kind.IsEnabled = !IsBusy; }
     }
     public bool CanClose() => !IsBusy && _editor.CanClose();

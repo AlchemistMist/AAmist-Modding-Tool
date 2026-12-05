@@ -1,10 +1,14 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using Microsoft.Data.Sqlite;
 using MistCore.Db.Game.Editing;
 
 namespace MistModules.Quests.Services;
 
-public sealed record QuestTag(string Id, string Label);
+public sealed record QuestTag(string Id, string LabelKey)
+{
+    public string Label => UiText.Get(LabelKey);
+}
 public sealed record QuestActivityDefinition(string Type, long Stage, bool Enabled, bool PayloadExists,
     long NpcKills = 0, long PlayerKills = 0, string Interaction = "");
 public sealed record QuestEditorSearchRow(long Id, string Name, long Level, string Tags, string DiagnosticText);
@@ -14,16 +18,16 @@ public sealed record QuestEditorSearchPage(List<QuestEditorSearchRow> Rows, long
 public static class QuestTagRules
 {
     public static IReadOnlyList<QuestTag> Options { get; } = [
-        new("kill", "Kill"), new("collect", "Collect items"), new("talk", "Talk objective"),
-        new("gather", "Gathering interaction"), new("craft", "Craft"), new("interact", "Interact"),
-        new("use", "Use item"), new("travel", "Travel"), new("complete", "Complete quests"),
-        new("pvp", "PvP"), new("cinema", "Cinematic objective"), new("cinema-reference", "Cinema reference"),
-        new("combat", "NPC or player combat"), new("labor", "Spend labor"), new("aggro", "Aggro"),
-        new("progression", "Progression"), new("points", "Earn points"), new("upgrade", "Upgrade"),
-        new("trade", "Trade"), new("other", "Other objective"), new("unclassified", "No classified activity"),
-        new("timed", "Timed"), new("mixed", "Mixed activities"), new("runtime-review", "Runtime support needs review")];
+        new("kill", "Quests.TagKill"), new("collect", "Quests.TagCollect"), new("talk", "Quests.TagTalkObjective"),
+        new("gather", "Quests.TagGatheringInteraction"), new("craft", "Quests.TagCraft"), new("interact", "Quests.TagInteract"),
+        new("use", "Quests.TagUseItem"), new("travel", "Quests.TagTravel"), new("complete", "Quests.TagCompleteQuests"),
+        new("pvp", "Quests.TagPvp"), new("cinema", "Quests.TagCinematicObjective"), new("cinema-reference", "Quests.TagCinemaReference"),
+        new("combat", "Quests.TagCombat"), new("labor", "Quests.TagSpendLabor"), new("aggro", "Quests.TagAggro"),
+        new("progression", "Quests.TagProgression"), new("points", "Quests.TagEarnPoints"), new("upgrade", "Quests.TagUpgrade"),
+        new("trade", "Quests.TagTrade"), new("other", "Quests.TagOtherObjective"), new("unclassified", "Quests.TagUnclassified"),
+        new("timed", "Quests.TagTimed"), new("mixed", "Quests.TagMixedActivities"), new("runtime-review", "Quests.TagRuntimeReview")];
     private static readonly HashSet<string> UnverifiedHandlers = ["QuestActCheckGuard", "QuestActConFail", "QuestActObjCondition", "QuestActObjEffectFire", "QuestActObjItemGroupGather", "QuestActObjSendMail", "QuestActObjZoneNpcTalk", "QuestActObjZoneQuestComplete", "QuestActSupplyAaPoint", "QuestActSupplyInteraction", "QuestActSupplySkill", "QuestActConAcceptLevelRange", "QuestActConAcceptNpcGroup", "QuestActConReportNpcGroup", "QuestActObjConquestWar", "QuestActObjFactionCompetition", "QuestActObjInviteTeamFaction", "QuestActObjMonsterContrGroupHunt", "QuestActObjMonsterContrHunt", "QuestActObjSellBackpackGood", "QuestActSupplyActability", "QuestActSupplyFactionChange", "QuestActSupplyLeadershipPoint", "QuestActSupplyLocalLp", "QuestActSupplyRankedItem", "QuestActSupplyResidentCharge", "QuestActSupplyResidentPoint", "QuestActSupplyResultRankedItem"];
-    public static string? SupportWarning(string type) => UnverifiedHandlers.Contains(type) ? "This definition has a missing, stub or partial handler in the inspected server catalog. Verify runtime support before using it." : null;
+    public static string? SupportWarning(string type) => UnverifiedHandlers.Contains(type) ? UiText.Get("Quests.UnsupportedQuestActHandlerWarning") : null;
     private static readonly HashSet<string> GatheringActions = ["cutdown", "harvest", "dig_mine", "shearing", "butcher", "mow", "skin_off", "crystal_collect", "treeproduct_collect", "dairy_collect", "fiber_collect", "ore_mine", "rock_mine", "medicalingredient_mine", "fruit_pick", "dyeingredient_collect", "crop_harvest", "seed_collect", "cereal_harvest", "soil_collect", "spice_collect", "plant_collect"];
     public static string Label(string id) => Options.FirstOrDefault(t => t.Id == id)?.Label ?? id;
     public static IReadOnlyList<string> Classify(IEnumerable<QuestActivityDefinition> definitions, bool cinemaReference = false)

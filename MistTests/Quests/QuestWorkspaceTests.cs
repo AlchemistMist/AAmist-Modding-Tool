@@ -4,6 +4,8 @@ using MistCore.Db.Game;
 using MistCore.Db.Game.Editing;
 using MistModules.Quests.Services;
 
+using MistTests.Helpers;
+
 namespace MistTests.Quests;
 
 public sealed class QuestWorkspaceTests : IDisposable
@@ -54,11 +56,38 @@ public sealed class QuestWorkspaceTests : IDisposable
         }
         _db.Open(); _service = new(_db);
     }
-    private void Sql(string sql) { using var c = _db.OpenConnection(false); using var cmd = c.CreateCommand(); cmd.CommandText = sql; cmd.ExecuteNonQuery(); }
+    private void Sql(string sql) { using var c = CompactFixture.OpenSeedConnection(_db); using var cmd = c.CreateCommand(); cmd.CommandText = sql; cmd.ExecuteNonQuery(); }
     private object Scalar(string sql) { using var c = _db.OpenConnection(); using var cmd = c.CreateCommand(); cmd.CommandText = sql; return cmd.ExecuteScalar()!; }
     private QuestWorkspace Open(params long[] ids) { var w = new QuestWorkspace(); foreach (var id in ids) _service.IncludeChain(w, id); return w; }
     private void Set(QuestDraft d, string table, string col, string value)
     { var row = d.Records.First(r => r.Table == table); _service.SetField(d, row, row.Columns.Single(c => c.Name == col), value); }
+    [Fact]
+    public void NonBaseQuestCreationUsesDraftTextAndLeavesExistingQuestsLocked()
+    {
+        Sql("ALTER TABLE localized_texts ADD COLUMN fr TEXT DEFAULT ''");
+        _db.Text.SaveTranslation("quest_contexts", 1, "name", "en_us", "Hunt");
+        using var french = new GameDatabase(_db.FilePath, "fr");
+        french.Open();
+        var service = new QuestsService(french);
+        var workspace = new QuestWorkspace();
+        var draft = service.NewQuest(workspace);
+        var root = draft.Records.Single(row => row.Table == "quest_contexts");
+        service.SetField(draft, root, root.Columns.Single(column => column.Name == "name"), "Nouvelle quete");
+        service.ApplyWorkspace(workspace);
+
+        var detail = service.Load(draft.Id);
+        Assert.Equal("FR: Nouvelle quete", detail.Records.Single(row => row.Table == "quest_contexts").Values["name"]);
+        var translation = Assert.Single(new MistModules.Localisation.TranslationService(french)
+            .Load("quest_contexts", draft.Id, "fr"), row => row.Field == "name");
+        Assert.Equal("Nouvelle quete", translation.Text);
+        Assert.Empty(translation.BaseText);
+        Assert.Equal("fr", translation.DraftLanguage);
+
+        var oldDraft = service.Draft(workspace, 1);
+        var oldRoot = oldDraft.Records.Single(row => row.Table == "quest_contexts");
+        Assert.True(service.IsDraftFieldReadOnly(oldDraft, oldRoot, oldRoot.Columns.Single(column => column.Name == "name")));
+    }
+
     [Fact]
     public void Tags_IgnoreDisabledMissingAndReportActs_AndFilterBefore500RowPaging()
     {

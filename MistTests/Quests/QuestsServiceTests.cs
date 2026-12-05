@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using System.Globalization;
 using Microsoft.Data.Sqlite;
 using MistCore.Db.Game;
 using MistModules.Quests.Services;
@@ -104,7 +105,7 @@ public sealed class QuestsServiceTests : IDisposable
     }
     private void AddInfoFixture()
     {
-        using var c = _db.OpenConnection(false); using var cmd = c.CreateCommand();
+        using var c = CompactFixture.OpenSeedConnection(_db); using var cmd = c.CreateCommand();
         cmd.CommandText = """
             ALTER TABLE quest_contexts ADD COLUMN degree INTEGER DEFAULT 3;
             ALTER TABLE quest_components ADD COLUMN npc_id INTEGER DEFAULT 0;
@@ -171,6 +172,26 @@ public sealed class QuestsServiceTests : IDisposable
         Assert.Contains(info.Rewards, f => f.Label.Contains("Selective") && f.Value.Contains("#999"));
     }
     [Theory]
+    [InlineData("fr", "Départ", "ID d’objet")]
+    [InlineData("de", "Start", "Gegenstands-ID")]
+    public void LocalisedQuestInfoKeepsRewardFieldIdentityAndGameText(string culture, string stageLabel, string itemFieldLabel)
+    {
+        AddInfoFixture();
+        var originalCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+            var info = _service.GetInfo(_service.Load(1));
+            Assert.Equal(stageLabel, info.Steps[0].Name);
+            Assert.Equal(itemFieldLabel, QuestsService.InfoLabel("item_id"));
+            var reward = Assert.Single(info.Rewards, f => f.FieldKey == "item_id" && f.Entity?.Reference.Id == 500);
+            Assert.Equal("English item (#500) × 2", reward.Value);
+            Assert.Contains(info.Texts, text => text.Contains("English story"));
+        }
+        finally { CultureInfo.CurrentUICulture = originalCulture; }
+    }
+
+    [Theory]
     [InlineData(0,100)]
     [InlineData(2,150)]
     [InlineData(3,200)]
@@ -213,7 +234,7 @@ public sealed class QuestsServiceTests : IDisposable
     public void SharedInformation_UsesExplicitEnumMappings_ResolvesFactionRequirementAndClickableText()
     {
         AddInfoFixture();
-        using (var c = _db.OpenConnection(false))
+        using (var c = CompactFixture.OpenSeedConnection(_db))
         {
             using var cmd = c.CreateCommand(); cmd.CommandText = """
                 CREATE TABLE enum_unit_req_kinds (id INTEGER PRIMARY KEY,name TEXT);

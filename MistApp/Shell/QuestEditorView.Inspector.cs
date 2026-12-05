@@ -1,4 +1,5 @@
 // Author: AAmistAI
+using MistCore.Localisation;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -22,26 +23,26 @@ public partial class QuestEditorView
         using var info = _service.OpenInformation();
         foreach (var (col, table) in new[] { ("quest_monster_group_id", "quest_monster_groups"), ("npc_id", "npcs"), ("item_id", "items") })
             if (EntityValue.Number(row, col) is var id && id > 0) return info.Resolve(new(table, id)).Name + (row.Values.ContainsKey("count") ? $" × {EntityValue.Number(row, "count")}" : "");
-        if (row.Values.ContainsKey("exp")) return $"{EntityValue.Number(row, "exp"):N0} XP";
+        if (row.Values.ContainsKey("exp")) return UiText.Format("Quests.XpValue", EntityValue.Number(row, "exp"));
         if (row.Values.ContainsKey("amount")) return Money(EntityValue.Number(row, "amount"));
-        if (row.Values.ContainsKey("limit_time")) return $"{EntityValue.Number(row, "limit_time") / 1000d:N0}s / expiry fails quest";
+        if (row.Values.ContainsKey("limit_time")) return UiText.Format("Quests.TimerExpirySummary", EntityValue.Number(row, "limit_time") / 1000d);
         return row.Label;
     }
     private void ShowRecord(EntityRecord row)
     {
         _record = row; _commitFields.Clear(); Inspector.Children.Clear();
         var draft = Current!;
-        AddText(Inspector, row.Table == "quest_contexts" ? "Quest settings" : row.Label, true);
+        AddText(Inspector, row.Table == "quest_contexts" ? UiText.Get("Quests.QuestSettingsHeading") : row.Label, true);
         if (row.Table == "quest_components")
         {
             foreach (var requirement in draft.Records.Where(r => r.Table == "unit_reqs" && EntityValue.Number(r, "owner_id") == row.Id).ToArray())
             {
-                var show = new Button { Content = QuestsService.RequirementState(EntityValue.Number(requirement, "kind_id")) + $" #{EntityValue.Number(requirement, "value1")}", Margin = new Thickness(0, 3, 0, 3) };
+                var show = new Button { Content = QuestsService.DisplayLinkKind(QuestsService.RequirementState(EntityValue.Number(requirement, "kind_id"))) + $" #{EntityValue.Number(requirement, "value1")}", Margin = new Thickness(0, 3, 0, 3) };
                 show.Click += (_, _) => { if (CommitFields()) ShowRecord(requirement); }; Inspector.Children.Add(show);
             }
             foreach (var text in draft.Records.Where(r => r.Table == "quest_component_texts" && EntityValue.Number(r, "quest_component_id") == row.Id))
             {
-                var button = new Button { Content = "Edit stage text #" + text.Id, Margin = new Thickness(0, 3, 0, 3) };
+                var button = new Button { Content = UiText.Format("Quests.EditQuestStageTextButton", text.Id), Margin = new Thickness(0, 3, 0, 3) };
                 button.Click += (_, _) => { if (CommitFields()) ShowRecord(text); }; Inspector.Children.Add(button);
             }
         }
@@ -49,25 +50,25 @@ public partial class QuestEditorView
         if (row.Table == "quest_acts")
         {
             if (QuestTagRules.SupportWarning(EntityValue.Format(row.Values.GetValueOrDefault("act_detail_type"))) is { } warning) AddText(Inspector, warning);
-            if (Payload(draft, row) is { } payload) editRows.Add(payload); else AddText(Inspector, "Missing act payload. Inspect Browse before applying.");
-            var local = new Button { Content = "Make local act copy", ToolTip = "Copies the payload so a shared act definition is not edited for other quests.", Margin = new Thickness(0, 5, 0, 5) };
+            if (Payload(draft, row) is { } payload) editRows.Add(payload); else AddText(Inspector, UiText.Get("Quests.MissingPayloadInspectBrowseHint"));
+            var local = new Button { Content = UiText.Get("Quests.MakeLocalActCopyButton"), ToolTip = UiText.Get("Quests.MakeLocalActCopyHint"), Margin = new Thickness(0, 5, 0, 5) };
             local.Click += (_, _) => Mutate(() => _service.MakeActLocal(_workspace, draft, row)); Inspector.Children.Add(local);
-            var remove = new Button { Content = "Remove act", Margin = new Thickness(0, 3, 0, 5) }; remove.Click += (_, _) => Mutate(() => _service.RemoveAct(draft, row)); Inspector.Children.Add(remove);
+            var remove = new Button { Content = UiText.Get("Quests.RemoveQuestActButton"), Margin = new Thickness(0, 3, 0, 5) }; remove.Click += (_, _) => Mutate(() => _service.RemoveAct(draft, row)); Inspector.Children.Add(remove);
         }
         if (row.Table == "quest_contexts")
             foreach (var text in draft.Records.Where(r => r.Table == "quest_context_texts" || r.Table == "localized_texts" && EntityValue.Format(r.Values.GetValueOrDefault("tbl_name")) == "quest_contexts"))
             {
-                var button = new Button { Content = "Text / translation #" + text.Id, Margin = new Thickness(0, 3, 0, 3) };
+                var button = new Button { Content = UiText.Format("Quests.EditQuestTextOrTranslationButton", text.Id), Margin = new Thickness(0, 3, 0, 3) };
                 button.Click += (_, _) => { if (CommitFields()) ShowRecord(text); }; Inspector.Children.Add(button);
             }
         var presentations = _service.GetFieldPresentations(new(draft.Id, "", editRows, []));
         foreach (var record in editRows)
         {
             var shared = _service.Profile.Dispatches[0].Tables.Values.Contains(record.Table) && _service.IsSharedPayload(record);
-            if (shared) AddText(Inspector, "Shared payload - make a local act copy to edit safely.");
-            foreach (var col in record.Columns.Where(col => !_service.IsReadOnly(record, col)))
+            if (shared) AddText(Inspector, UiText.Get("Quests.SharedPayloadEditHint"));
+            foreach (var col in record.Columns.Where(col => !_service.IsDraftFieldReadOnly(draft, record, col)))
             {
-                AddText(Inspector, col.Name switch { "detail_id" => "Quest kind", "degree" => "Reward degree", "selective" => "Any Progress component (selective)", "let_it_done" => "Early completion / overachievement", "or_unit_reqs" => "Match any condition", "quest_monster_group_id" => "Monster group", "limit_time" => "Time limit (milliseconds)", _ => QuestsService.InfoLabel(col.Name) });
+                AddText(Inspector, col.Name switch { "detail_id" => UiText.Get("Quests.QuestKindFilterLabel"), "degree" => UiText.Get("Quests.RewardDegreeField"), "selective" => UiText.Get("Quests.AnyProgressComponentField"), "let_it_done" => UiText.Get("Quests.EarlyCompletionOverachievementField"), "or_unit_reqs" => UiText.Get("Quests.MatchAnyConditionField"), "quest_monster_group_id" => UiText.Get("Quests.MonsterGroupField"), "limit_time" => UiText.Get("Quests.TimeLimitMillisecondsField"), _ => QuestsService.InfoLabel(col.Name) });
                 var value = record.Values.GetValueOrDefault(col.Name);
                 var nullable = new CheckBox { Content = "NULL", IsChecked = value is null, IsEnabled = !col.NotNull && !shared, Margin = new Thickness(0, 0, 0, 4) };
                 FrameworkElement input; Func<string> text;
@@ -79,7 +80,7 @@ public partial class QuestEditorView
                 }
                 else if (col.Type.Contains("bool", StringComparison.OrdinalIgnoreCase) || col.Name == "enable" || col.Name == "or_unit_reqs")
                 {
-                    var check = new CheckBox { Content = "Enabled", IsChecked = QuestsService.Flag(value), IsEnabled = !shared }; input = check;
+                    var check = new CheckBox { Content = UiText.Get("Quests.EnabledField"), IsChecked = QuestsService.Flag(value), IsEnabled = !shared }; input = check;
                     text = () => col.Type.Contains("int", StringComparison.OrdinalIgnoreCase) ? check.IsChecked == true ? "1" : "0" : check.IsChecked == true ? "t" : "f";
                 }
                 else
@@ -110,10 +111,10 @@ public partial class QuestEditorView
                 if (record.Table == "unit_reqs" && col.Name == "value1" && EntityValue.Number(record, "kind_id") is 31 or 32 or 33 or 36 or 37 or 72 or 73) referenceTable = "quest_contexts";
                 if (referenceTable is { } table)
                 {
-                    var reference = new Button { Content = "Choose " + table.Replace('_', ' '), Margin = new Thickness(0, 0, 0, 6), IsEnabled = !shared };
+                    var reference = new Button { Content = UiText.Format("Quests.ChooseReferenceWindowTitle", QuestsService.ReferenceTableLabel(table)), Margin = new Thickness(0, 0, 0, 6), IsEnabled = !shared };
                     if (long.TryParse(EntityValue.Format(value), out var refId) && refId > 0)
                     {
-                        using var reader = _service.OpenInformation(); var info = reader.Resolve(new(table, refId)); reference.Content = info.Name + "  /  Change...";
+                        using var reader = _service.OpenInformation(); var info = reader.Resolve(new(table, refId)); reference.Content = UiText.Format("Quests.ChangeExistingReferenceButton", info.Name);
                     }
                     reference.Click += (_, _) =>
                     {
@@ -137,18 +138,18 @@ public partial class QuestEditorView
         Rewards.Children.Clear(); _rewardDefaults.Clear(); _rewardButtons.Clear(); if (Current is not { } draft) return;
         var root = draft.Records.First(r => r.Table == "quest_contexts" && r.Id == draft.Id);
         var defaults = _service.StandardReward(EntityValue.Number(root, "level"), EntityValue.Number(root, "degree"));
-        var bar = new WrapPanel(); AddText(Rewards, "Rewards", true);
-        foreach (var (type, amount, label) in new[] { ("QuestActSupplyExp", defaults.Xp, "XP"), ("QuestActSupplyCopper", defaults.Copper, "Money") })
+        var bar = new WrapPanel(); AddText(Rewards, UiText.Get("Quests.RewardsHeading"), true);
+        foreach (var (type, amount, label) in new[] { ("QuestActSupplyExp", defaults.Xp, UiText.Get("Quests.XpLabel")), ("QuestActSupplyCopper", defaults.Copper, UiText.Get("Quests.MoneyLabel")) })
         {
             var explicitActs = draft.Records.Where(r => r.Table == "quest_acts" && EntityValue.Format(r.Values.GetValueOrDefault("act_detail_type")) == type && Payload(draft, r) != null).ToArray();
-            var standard = new TextBlock { Text = "Standard " + label + ": " + (amount is null ? "unavailable" : type == "QuestActSupplyExp" ? $"{amount:N0}" : Money(amount.Value)), Margin = new Thickness(0, 3, 18, 3) };
+            var standard = new TextBlock { Text = UiText.Format("Quests.StandardRewardValue", label, amount is null ? UiText.Get("Quests.UnavailableRewardValue") : type == "QuestActSupplyExp" ? UiText.Format("Quests.RewardNumber", amount) : Money(amount.Value)), Margin = new Thickness(0, 3, 18, 3) };
             standard.SetResourceReference(TextBlock.ForegroundProperty, explicitActs.Length > 0 ? "Theme.TextDim" : "Theme.Text");
             if (explicitActs.Length > 0) standard.TextDecorations = TextDecorations.Strikethrough;
             bar.Children.Add(standard);
             _rewardDefaults[type] = standard;
             foreach (var a in explicitActs)
             {
-                var button = new Button { Content = "Explicit " + label + ": " + PayloadSummary(Payload(draft, a)!), Padding = new Thickness(6, 2, 6, 2), Margin = new Thickness(0, 0, 8, 3) };
+                var button = new Button { Content = UiText.Format("Quests.ExplicitRewardValue", label, PayloadSummary(Payload(draft, a)!), ""), Padding = new Thickness(6, 2, 6, 2), Margin = new Thickness(0, 0, 8, 3) };
                 button.Click += (_, _) => { if (CommitFields()) ShowRecord(a); }; bar.Children.Add(button);
                 _rewardButtons[a.Id] = button;
             }
@@ -164,8 +165,14 @@ public partial class QuestEditorView
             var row = new StackPanel { Orientation = Orientation.Horizontal };
             if (_icons?.Load(item.Icon) is { } bitmap) row.Children.Add(new Image { Source = MistModules.Items.Layout.DdsBitmap.Create(bitmap), Width = 22, Height = 22, Margin = new Thickness(0, 0, 6, 0) });
             var component = draft.Records.First(r => r.Table == "quest_components" && r.Id == EntityValue.Number(a, "quest_component_id"));
-            row.Children.Add(new TextBlock { Text = item.Name + $" × {EntityValue.Number(payload, "count")} / {QuestsService.StageName(EntityValue.Number(component, "component_kind_id"))}" +
-                (EntityValue.Format(a.Values["act_detail_type"]) == "QuestActSupplySelectiveItem" ? " / choose one" : "") + (QuestsService.Flag(a.Values.GetValueOrDefault("enable")) ? "" : " (disabled)"), VerticalAlignment = VerticalAlignment.Center });
+            row.Children.Add(new TextBlock
+            {
+                Text = UiText.Format("Quests.QuestItemRewardSummary", item.Name, EntityValue.Number(payload, "count"),
+                    QuestsService.StageName(EntityValue.Number(component, "component_kind_id")),
+                    EntityValue.Format(a.Values["act_detail_type"]) == "QuestActSupplySelectiveItem" ? UiText.Get("Quests.SelectiveRewardSuffix") : "",
+                    QuestsService.Flag(a.Values.GetValueOrDefault("enable")) ? "" : UiText.Get("Quests.DisabledSuffix")),
+                VerticalAlignment = VerticalAlignment.Center
+            });
             var button = new Button { Content = row, HorizontalAlignment = HorizontalAlignment.Left, Padding = new Thickness(5, 2, 5, 2), Margin = new Thickness(0, 3, 0, 0) };
             button.Click += (_, _) => { if (CommitFields()) ShowRecord(a); }; Rewards.Children.Add(button);
         }
@@ -181,13 +188,14 @@ public partial class QuestEditorView
             var acts = draft.Records.Where(r => r.Table == "quest_acts" && EntityValue.Format(r.Values.GetValueOrDefault("act_detail_type")) == type && Payload(draft, r) != null).ToArray();
             var replaced = acts.Any(a => QuestsService.Flag(a.Values.GetValueOrDefault("enable")));
             var amount = type == "QuestActSupplyExp" ? defaults.Xp : defaults.Copper;
-            standard.Text = "Standard " + (type == "QuestActSupplyExp" ? "XP: " : "money: ") + (amount is null ? "unavailable" : type == "QuestActSupplyExp" ? $"{amount:N0}" : Money(amount.Value));
+            standard.Text = UiText.Format("Quests.StandardRewardValue", type == "QuestActSupplyExp" ? UiText.Get("Quests.XpLabel") : UiText.Get("Quests.MoneySentenceLabel"), amount is null ? UiText.Get("Quests.UnavailableRewardValue") : type == "QuestActSupplyExp" ? UiText.Format("Quests.RewardNumber", amount) : Money(amount.Value));
             standard.SetResourceReference(TextBlock.ForegroundProperty, replaced ? "Theme.TextDim" : "Theme.Text");
             standard.TextDecorations = replaced ? TextDecorations.Strikethrough : null;
-            foreach (var a in acts) if (_rewardButtons.TryGetValue(a.Id, out var button)) button.Content = "Explicit " + (type == "QuestActSupplyExp" ? "XP: " : "money: ") + PayloadSummary(Payload(draft, a)!) + (QuestsService.Flag(a.Values.GetValueOrDefault("enable")) ? "" : " (disabled)");
+            foreach (var a in acts) if (_rewardButtons.TryGetValue(a.Id, out var button)) button.Content = UiText.Format("Quests.ExplicitRewardValue", UiText.Get(type == "QuestActSupplyExp" ? "Quests.XpLabel" : "Quests.MoneySentenceLabel"),
+                PayloadSummary(Payload(draft, a)!), QuestsService.Flag(a.Values.GetValueOrDefault("enable")) ? "" : UiText.Get("Quests.DisabledSuffix"));
         }
     }
     private static void AddText(Panel parent, string value, bool heading = false) => parent.Children.Add(new TextBlock { Text = value, TextWrapping = TextWrapping.Wrap, FontWeight = heading ? FontWeights.SemiBold : FontWeights.Normal, Margin = new Thickness(0, heading ? 5 : 3, 0, 5) });
-    private static string Money(long copper) => $"{copper / 10000}g {copper % 10000 / 100}s {copper % 100}c";
-    private static string ActTitle(string type) => QuestsService.InfoLabel(type.Replace("QuestAct", "").Replace("Obj", "").Replace("Con", ""));
+    private static string Money(long copper) => UiText.Format("Quests.MoneyDenominationValue", copper / 10000, copper % 10000 / 100, copper % 100);
+    private static string ActTitle(string type) => QuestsService.ActDisplayName(type);
 }
